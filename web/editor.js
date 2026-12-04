@@ -339,6 +339,36 @@ export function createReadingEditor(host, api) {
   const endDrag = () => { if (dragging) { dragging = false; scheduleMenu(); } };
   document.addEventListener("pointerup", endDrag);
   document.addEventListener("pointercancel", endDrag);
+  // Some touch browsers end a long press with only a caret. Let native range
+  // selection and scrolling take precedence, then select the word if needed.
+  let press;
+  host.addEventListener("touchstart", event => {
+    const finger = event.touches[0];
+    press = event.touches.length === 1 ? { x: finger.clientX, y: finger.clientY, time: event.timeStamp } : null;
+  }, { passive: true });
+  host.addEventListener("touchmove", event => {
+    const finger = event.touches[0];
+    if (press && Math.hypot(finger.clientX - press.x, finger.clientY - press.y) > 8) press = null;
+  }, { passive: true });
+  host.addEventListener("touchcancel", () => { press = null; });
+  host.addEventListener("touchend", event => {
+    const start = press;
+    press = null;
+    if (!start || event.timeStamp - start.time < 500 || !event.cancelable || !Intl.Segmenter ||
+        !document.getSelection()?.isCollapsed || view.composing) return;
+    const hit = view.posAtCoords({ left: start.x, top: start.y });
+    if (!hit) return;
+    const doc = view.state.doc;
+    const { node, offset } = doc.childAfter(hit.pos);
+    if (!node?.isText) return;
+    const segment = new Intl.Segmenter(api.language(), { granularity: "word" })
+      .segment(node.text).containing(hit.pos - offset);
+    if (!segment?.isWordLike) return;
+    event.preventDefault();
+    const from = offset + segment.index;
+    view.dispatch(view.state.tr.setSelection(TextSelection.create(doc, from, from + segment.segment.length)));
+    view.focus(); dismissed = null; show();
+  }, { passive: false });
   host.addEventListener("contextmenu", event => {
     if (!view.state.selection.empty) { event.preventDefault(); dismissed = null; show(); }
   });

@@ -1,6 +1,6 @@
 // Browser interactions for selection controls. Run against the built static site.
 const assert = require("node:assert/strict");
-const { chromium } = require(process.env.TTF_PLAYWRIGHT_MODULE || "playwright");
+const { chromium, devices } = require(process.env.TTF_PLAYWRIGHT_MODULE || "playwright");
 const [url] = process.argv.slice(2);
 if (!url) throw new Error("Usage: node tests/web/reading-editor.cjs SITE_URL");
 
@@ -90,6 +90,28 @@ if (!url) throw new Error("Usage: node tests/web/reading-editor.cjs SITE_URL");
     await page.locator("#clear").click();
     assert.equal(await input.textContent(), "");
     assert.deepEqual(errors, []);
-    console.log("Selection, contextual controls, alias, removal, undo/redo, clipboard, native import, multiline and mobile checks passed offline.");
+    await context.close();
+
+    const mobile = await browser.newContext({ ...devices["Pixel 7"] });
+    const phone = await mobile.newPage();
+    await phone.goto(url);
+    await phone.getByText("변환 완료", { exact: true }).waitFor();
+    await mobile.setOffline(true);
+    const touchEditor = phone.locator("#input");
+    await touchEditor.fill("가격 21 원");
+    await touchEditor.scrollIntoViewIfNeeded();
+    const point = await touchEditor.evaluate(el => {
+      const range = document.createRange();
+      range.setStart(el.firstChild, 3); range.setEnd(el.firstChild, 5);
+      const r = range.getBoundingClientRect();
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+    });
+    const touch = await mobile.newCDPSession(phone);
+    await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
+    await new Promise(resolve => setTimeout(resolve, 750));
+    await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await phone.locator('#reading-menu [data-control="@native"]').tap();
+    await phone.waitForFunction(() => document.querySelector("#output").value === "가격 스물하나 원");
+    console.log("Selection, reading previews, alias, removal, undo/redo, clipboard, import, multiline and touch long-press passed offline.");
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
