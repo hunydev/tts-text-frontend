@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+build=${1:-"$root/build-web"}
+emcmake cmake -S "$root" -B "$build" -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release \
+  -DTTF_DEFAULT_RESOURCE_ROOT=/resources
+cmake --build "$build" --target ttf_web --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-4}"
+site="$build/site"
+# Serve the resource bundle compressed under an explicit name, including on hosts that
+# don't apply HTTP compression to .data. The worker expands it before opening the module.
+gzip -n -9 -c "$site/engine.data" > "$site/resources.gz"
+# Keep CMake's intermediate .data in place so incremental rebuilds remain valid.
+dist="$build/dist"
+mkdir -p "$dist"
+cp "$root"/web/static/* "$site"/engine.{mjs,wasm} "$site/resources.gz" "$dist/"
+cat "$root/LICENSE" "$root/resources/unicode-fallback/LICENSE-UNICODE.txt" \
+    "$root/resources/languages/ko-KR/cjk/UNICODE-LICENSE.txt" \
+    "$root/resources/languages/ko-KR"/{cjk,pronunciation,loanwords}/STDICT-LICENSE.txt > "$dist/licenses.txt"

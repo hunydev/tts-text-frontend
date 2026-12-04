@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="다국어 문장의 숫자와 기호를 브라우저에서 TTS용 텍스트로 변환합니다.">
+  <title>텍스트 정규화 · TTS Text Frontend</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="./" aria-label="TTS Text Frontend 홈"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>TTS Text Frontend</a>
+  <a class="source" href="https://github.com/hunydev/tts-text-frontend">GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div><h1>텍스트 정규화<span aria-hidden="true">.</span></h1>
+    <p>언어와 숫자, 기호가 섞인 문장을 TTS가 읽을 텍스트로 변환합니다.</p></div>
+    <canvas id="wave" width="340" height="116" aria-hidden="true"></canvas>
+  </section>
+  <form id="workbench">
+    <div class="toolbar">
+      <div class="control"><label for="language">기준 언어</label><select id="language" name="language">
+        <option value="ko-KR">한국어</option><option value="en-US">English</option><option value="ja-JP">日本語</option>
+        <option value="zh-CN">简体中文</option><option value="vi-VN">Tiếng Việt</option>
+        <option value="th-TH">ไทย</option><option value="ar">العربية</option>
+      </select></div>
+      <fieldset class="mode"><legend>출력 방식</legend><div class="segments">
+        <label><input type="radio" name="mode" value="0" checked><span>텍스트</span></label>
+        <label><input type="radio" name="mode" value="1"><span>발화용</span></label>
+      </div></fieldset>
+      <span class="engine" role="status" id="engine">엔진 불러오는 중</span><button class="quiet" type="button" id="retry" hidden>다시 불러오기</button>
+    </div>
+    <details id="advanced"><summary>세부 읽기 설정</summary><div id="settings"></div></details>
+    <div class="panes">
+      <section class="pane input-pane">
+        <div class="pane-head"><label for="input">입력 텍스트</label><span class="count" id="input-count"></span></div>
+        <textarea id="input" dir="auto" spellcheck="false" placeholder="변환할 문장을 입력하세요.">서울역에서 KTX 2장을 예매했어요.
+총 금액은 59,800원이고, 출발은 오후 3:30입니다.</textarea>
+        <div class="pane-foot"><button class="primary" type="submit" id="run" disabled>변환하기 <span aria-hidden="true">→</span></button><button class="quiet" type="button" id="clear">지우기</button></div>
+      </section>
+      <section class="pane output-pane">
+        <div class="pane-head"><label for="output">변환 결과</label><span class="count" id="output-count"></span></div>
+        <textarea id="output" aria-describedby="feedback" dir="auto" readonly placeholder="변환 결과가 여기에 표시됩니다."></textarea>
+        <div class="pane-foot"><button class="secondary" type="button" id="copy" disabled><i class="copy-icon" aria-hidden="true"></i>결과 복사</button><span id="feedback" role="status"></span></div>
+      </section>
+    </div>
+    <div class="examples"><strong>예문</strong>
+      <button type="button" data-sample="mixed">언어 혼합</button><button type="button" data-sample="time">날짜와 시간</button>
+      <button type="button" data-sample="money">금액과 단위</button><button type="button" data-sample="symbols">기호와 이모지</button>
+    </div>
+    <noscript>이 도구를 사용하려면 JavaScript를 켜 주세요.</noscript>
+  </form>
+  <footer><span class="privacy"><span aria-hidden="true" class="local-mark"></span>입력한 텍스트는 이 브라우저 안에서만 처리됩니다.</span><a href="./licenses.txt">라이선스</a></footer>
+</main>
+</body></html>

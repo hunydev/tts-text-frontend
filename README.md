@@ -256,6 +256,32 @@ they do not certify linguistic correctness. All fixtures carry review classifica
 independent human approval has not been claimed. See [reference changes](docs/audit/reference-corrections-0.9.0.json),
 [audit reports](docs/audit/numeric-reference-audit.md), and [validation](docs/validation.md).
 
+## Static browser normalizer
+
+[Open the normalizer](https://ttf.huny.dev). The page runs the same C engine, generated pack
+registry, seven language packs and shipped system dictionaries locally in a browser worker.
+Input stays on the device. Choose the default language and text or speech output, then enter
+a mixed-script sentence or try an example. The advanced settings expose the native reading
+policies. The initial download requires a modern browser with WebAssembly, module workers
+and gzip DecompressionStream support.
+
+With Emscripten 4.0.23 activated, CMake and gzip on PATH, build and serve the static files:
+
+```sh
+web/build.sh
+python3 -m http.server 4173 --directory build-web/dist
+```
+
+Upload the contents of `build-web/dist/` to the `tts-text-frontend` Cloudflare Pages project
+(Direct Upload). Only static assets are required. To compare browser output with the native CLI,
+serve the build as above and run:
+
+```sh
+npm ci --prefix tests/web
+tests/web/node_modules/.bin/playwright install chromium
+node tests/web/wasm.cjs http://127.0.0.1:4173 build/ttf
+```
+
 ## Web testing workbench
 
 `tools/web/` provides a Korean web UI backed by the actual C shared library:
