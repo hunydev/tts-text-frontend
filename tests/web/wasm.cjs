@@ -24,10 +24,15 @@ async function main() {
   try {
     const ctx = await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] });
     const errors = [];
+    const requests = [];
+    ctx.on("request", request => requests.push([request.method(), new URL(request.url()).origin]));
     const page = await ctx.newPage();
     page.on("pageerror", e => errors.push(e.message));
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector("#feedback").textContent === "변환 완료");
+    assert.ok(requests.every(([method, origin]) => method === "GET" && origin === new URL(url).origin),
+      "Startup must only request same-origin static files");
+    requests.length = 0;
     await ctx.setOffline(true);
     await page.locator("#advanced summary").click();
     for (const mode of ["text", "speech"]) {
@@ -63,6 +68,7 @@ async function main() {
     await page.setViewportSize({ width: 360, height: 800 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);
+    assert.deepEqual(requests, [], "Reading text must not make network requests");
     console.log(`${cases.length * 2} offline browser/native comparisons passed, plus copy, clear, sample and mobile layout.`);
   } finally {
     await browser.close();

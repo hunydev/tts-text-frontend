@@ -5,8 +5,9 @@
 ## 정적 WASM 변환 페이지
 
 - 요청 범위는 브라우저의 텍스트 정규화와 `ttf.huny.dev` 정적 배포다. `web/`에서 C 엔진, 같은 레지스트리와 7개 언어 팩을 사용한다. 일반·주석 입력, 텍스트·발화용 출력, 언어/기호/숫자 읽기 정책을 지원한다.
-- 빌드: Emscripten 4.0.23을 활성화하고 `web/build.sh`. 배포 산출물은 `build-web/dist/`의 정적 파일 8개이며, 압축 사전과 WASM을 포함한다.
+- 빌드: Emscripten 4.0.23을 활성화하고 `web/build.sh`. 배포 산출물은 `build-web/dist/`의 정적 파일 8개와 Pages 응답 헤더 설정이며, 압축 사전과 WASM을 포함한다.
 - 확인: `CHROMIUM_PATH=/usr/bin/chromium node tests/web/wasm.cjs http://127.0.0.1:4173 build-ci-gcc/ttf`. 오프라인 상태의 7개 언어 × 두 출력 방식 등을 포함한 22건이 네이티브 CLI와 일치했다. 복사·지우기·예문·모바일 폭 검사도 통과했다.
+- 실도메인에서도 같은 22건을 확인했다. Pages 헤더는 HTML 자동 변형과 외부 스크립트를 차단한다.
 - Cloudflare Pages Direct Upload 프로젝트는 `tts-text-frontend`다. 다음 배포는 새 빌드의 `dist/` 내용을 같은 프로젝트에 업로드한다.
 
 ## 최근 인계: xvoice5 최신 빌드 재측정 (2026-10-30)
