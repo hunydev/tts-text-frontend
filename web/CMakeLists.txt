@@ -14,5 +14,5 @@ file(GLOB_RECURSE resource_files CONFIGURE_DEPENDS "${resources}/common/*"
 set_property(TARGET ttf_web APPEND PROPERTY LINK_DEPENDS "${resources}/manifest.ttfm" ${resource_files})
 target_link_options(ttf_web PRIVATE --no-entry -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=worker
   -sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=4194304 -sINITIAL_MEMORY=33554432
-  "-sEXPORTED_FUNCTIONS=_malloc,_free,_web_open,_web_engine,_web_normalize,_web_text,_web_length,_web_release,_ttf_status_string,_ttf_engine_freeze,_ttf_engine_set_option"
+  "-sEXPORTED_FUNCTIONS=_malloc,_free,_web_scan,_web_open,_web_engine,_web_normalize,_web_text,_web_length,_web_release,_ttf_status_string,_ttf_engine_freeze,_ttf_engine_set_option"
   "-sEXPORTED_RUNTIME_METHODS=ccall,HEAPU8,UTF8ToString")

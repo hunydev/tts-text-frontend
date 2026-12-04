@@ -261,11 +261,16 @@ independent human approval has not been claimed. See [reference changes](docs/au
 [Open the normalizer](https://ttf.huny.dev). The page runs the same C engine, generated pack
 registry, seven language packs and shipped system dictionaries locally in a browser worker.
 Input stays on the device. Choose the default language and text or speech output, then enter
-a mixed-script sentence or try an example. The advanced settings expose the native reading
-policies. The initial download requires a modern browser with WebAssembly, module workers
+a mixed-script sentence or try an example. Select a word or phrase to choose how it is read.
+The menu previews readings for the selection and accepts a custom pronunciation. Click a
+marked phrase to change or remove its reading. Keyboard users can select with Shift and the
+arrow keys, then press Shift+F10 to enter the menu. Pasting annotated TTF text displays its
+readings as labels. The advanced settings expose the native reading policies.
+The initial download requires a modern browser with WebAssembly, module workers
 and gzip DecompressionStream support.
 
-With Emscripten 4.0.23 activated, CMake and gzip on PATH, build and serve the static files:
+With Emscripten 4.0.23 activated and CMake, gzip, Python 3, Node.js 18+ and npm on PATH,
+build and serve the static files:
 
 ```sh
 web/build.sh
@@ -280,6 +285,7 @@ serve the build as above and run:
 npm ci --prefix tests/web
 tests/web/node_modules/.bin/playwright install chromium
 node tests/web/wasm.cjs http://127.0.0.1:4173 build/ttf
+node tests/web/reading-editor.cjs http://127.0.0.1:4173
 ```
 
 ## Web testing workbench

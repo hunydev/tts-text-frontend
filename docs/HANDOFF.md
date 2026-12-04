@@ -11,6 +11,9 @@
 - 화면 디자인: 일곱 언어의 세로글 병풍, 종이색 배경, 먹빛 남색·주홍색과 音 낙관을 적용했다. 320/390/768/1440px에서 병풍 문구와 가로 넘침을 확인했다. 로컬 브라우저 대조 명령 22건도 통과했다.
 - 캐시 오류: 이전 앱을 캐시한 Chromium에서 병풍 HTML을 열면 파형 캔버스가 없어 앱 시작 전에 ResizeObserver 예외가 났다. `web/build.sh`가 앱과 CSS의 SHA-256을 파일명에 넣고 HTML을 갱신한다. 같은 캐시로 다시 방문해 정상 변환을 확인했고 브라우저 대조 명령 22건도 통과했다.
 - Cloudflare Pages Direct Upload 프로젝트는 `tts-text-frontend`다. 다음 배포는 새 빌드의 `dist/` 내용을 같은 프로젝트에 업로드한다.
+- `web/editor.js`의 ProseMirror 편집기는 선택한 구간의 읽기 방식을 한글 라벨로 표시한다. 붙여넣은 표기는 WASM의 기존 토크나이저로 해석하며 미리보기와 변환에 같은 엔진을 쓴다. 빌드에 Node.js 18+와 npm이 필요하다.
+- 선택 메뉴, 발음 변경·해제, 실행 취소, 클립보드, 여러 줄 및 모바일 폭 검사는 `CHROMIUM_PATH=/usr/bin/chromium node tests/web/reading-editor.cjs http://127.0.0.1:4173`로 통과했다. 같은 빌드에서 위 WASM 대조 22건도 통과했다.
+- `tools/ci/run.sh full`의 GCC 단계는 통과했다. Clang Debug는 421건 중 `evaluation_reports` 1건의 내부 60초 제한으로 중단됐다. `ctest --test-dir build-ci-clang -R '^evaluation_reports$' --output-on-failure`에서도 같은 시간 초과가 발생했다.
 
 ## 최근 인계: xvoice5 최신 빌드 재측정 (2026-10-30)
 

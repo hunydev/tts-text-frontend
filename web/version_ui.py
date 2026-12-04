@@ -1,25 +1,39 @@
-"""Pin the static page to the exact JavaScript and CSS it was built with."""
+"""Pin each static entry point to the exact assets it loads."""
 from hashlib import sha256
 from pathlib import Path
 import re
 import sys
 
 dist = Path(sys.argv[1])
-page = dist / "index.html"
-html = page.read_text(encoding="utf-8")
-for name in ("app.js", "style.css"):
-    asset = dist / name
-    contents = asset.read_bytes()
-    digest = sha256(contents).hexdigest()[:16]
-    versioned = asset.with_stem(f"{asset.stem}.{digest}")
-    reference = f'"./{name}"'
-    if html.count(reference) != 1:
-        raise SystemExit(f"Expected one reference to {name} in the source HTML")
-    versioned.write_bytes(contents)
-    html = html.replace(reference, f'"./{versioned.name}"')
-    # An incremental dist should contain the same files as a clean build.
-    generated_name = re.compile(rf"{asset.stem}\.[0-9a-f]{{16}}{re.escape(asset.suffix)}")
-    for previous in dist.glob(f"{asset.stem}.*{asset.suffix}"):
+versions = {}
+
+
+def pin(name, dependencies=()):
+    path = dist / name
+    data = path.read_bytes()
+    for dependency in dependencies:
+        # Match a quoted filename, allowing the relative prefix in ES imports.
+        pattern = rb'(["\x27])((?:\./)?)' + re.escape(dependency.encode()) + rb'\1'
+        data, count = re.subn(pattern, lambda m: m[1] + m[2] + versions[dependency].encode() + m[1], data)
+        if not count:
+            raise SystemExit(f"Missing {dependency} reference in {name}")
+    if name == "index.html":
+        path.write_bytes(data)
+        return
+    digest = sha256(data).hexdigest()[:16]
+    versioned = path.with_stem(f"{path.stem}.{digest}")
+    versioned.write_bytes(data)
+    versions[name] = versioned.name
+    generated_name = re.compile(rf"{re.escape(path.stem)}\.[0-9a-f]{{16}}{re.escape(path.suffix)}")
+    for previous in dist.glob(f"{path.stem}.*{path.suffix}"):
         if previous != versioned and generated_name.fullmatch(previous.name):
             previous.unlink()
-page.write_text(html, encoding="utf-8")
+
+
+pin("engine.wasm")
+pin("engine.mjs", ["engine.wasm"])
+pin("resources.gz")
+pin("worker.js", ["engine.mjs", "resources.gz"])
+pin("app.js", ["worker.js"])
+pin("style.css")
+pin("index.html", ["app.js", "style.css"])

@@ -13,7 +13,14 @@ gzip -n -9 -c "$site/engine.data" > "$site/resources.gz"
 dist="$build/dist"
 mkdir -p "$dist"
 cp "$root"/web/static/* "$site"/engine.{mjs,wasm} "$site/resources.gz" "$dist/"
+npm ci --prefix "$root/web" --no-audit --no-fund
+npm --prefix "$root/web" run bundle -- --outfile="$(cd "$dist" && pwd)/app.js"
 python3 "$root/web/version_ui.py" "$dist"
 cat "$root/LICENSE" "$root/resources/unicode-fallback/LICENSE-UNICODE.txt" \
     "$root/resources/languages/ko-KR/cjk/UNICODE-LICENSE.txt" \
     "$root/resources/languages/ko-KR"/{cjk,pronunciation,loanwords}/STDICT-LICENSE.txt > "$dist/licenses.txt"
+# Include the bundled editor dependencies' notices in the existing license page.
+for notice in "$root"/web/node_modules/{prosemirror-*,orderedmap,rope-sequence,w3c-keyname}/LICENSE; do
+  printf '\n%s\n' "$(basename "$(dirname "$notice")")" >> "$dist/licenses.txt"
+  cat "$notice" >> "$dist/licenses.txt"
+done
