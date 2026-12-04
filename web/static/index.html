@@ -3,23 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fa">
+  <meta name="theme-color" content="#f5f1e8">
   <meta name="description" content="다국어 문장의 숫자와 기호를 브라우저에서 TTS용 텍스트로 변환합니다.">
   <title>텍스트 정규화 · TTS Text Frontend</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/png" href="./seal.png">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
 <header class="mast"><div class="wrap mast-inner">
-  <a class="brand" href="./" aria-label="TTS Text Frontend 홈"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>TTS Text Frontend</a>
+  <a class="brand" href="./" aria-label="TTS Text Frontend 홈"><img class="logo" src="./seal.png" width="32" height="32" alt="">TTS Text Frontend</a>
   <a class="source" href="https://github.com/hunydev/tts-text-frontend">GitHub <span aria-hidden="true">↗</span></a>
 </div></header>
+<div class="paper-edges" aria-hidden="true">
+  <div><span lang="ko">목소리로 이어지는 글</span><span lang="ja">文字から声へ</span><span lang="en">From the page to a voice</span></div>
+  <div><span lang="vi">Từ chữ viết đến âm thanh</span><span lang="zh-Hans">从文字到声音</span><span lang="th">จากอักษรสู่เสียง</span><span lang="ar" dir="rtl">من الحروف إلى الصوت</span></div>
+</div>
 <main class="wrap">
   <section class="intro">
-    <div><h1>텍스트 정규화<span aria-hidden="true">.</span></h1>
+    <div class="intro-copy"><h1>텍스트 정규화</h1>
     <p>언어와 숫자, 기호가 섞인 문장을 TTS가 읽을 텍스트로 변환합니다.</p></div>
-    <canvas id="wave" width="340" height="116" aria-hidden="true"></canvas>
+    <div class="screen" aria-hidden="true">
+      <div class="leaf" lang="ko"><b>소리가 된 글</b><small>한국어</small></div>
+      <div class="leaf" lang="en"><b>Words into sound</b><small>English</small></div>
+      <div class="leaf" lang="ja"><b>文字が響く</b><small>日本語</small></div>
+      <div class="leaf" lang="zh-Hans"><b>文字化作声音</b><small>简体中文</small></div>
+      <div class="leaf" lang="vi"><b>Chữ thành lời</b><small>Tiếng Việt</small></div>
+      <div class="leaf" lang="th"><b>เสียงจากอักษร</b><small>ภาษาไทย</small></div>
+      <div class="leaf" lang="ar"><b dir="rtl">للكلمات صوت</b><small dir="rtl">العربية</small></div>
+    </div>
   </section>
   <form id="workbench">
     <div class="toolbar">

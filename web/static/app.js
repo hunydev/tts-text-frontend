@@ -134,29 +134,5 @@ copy.onclick = async () => {
   }
 };
 
-// A static waveform in the header. Draw at device resolution for crisp bars.
-const canvas = el("wave");
-function drawWave() {
-  const { width, height } = canvas.getBoundingClientRect();
-  if (!width || !height) return;
-  const scale = window.devicePixelRatio || 1;
-  canvas.width = width * scale; canvas.height = height * scale;
-  const ctx = canvas.getContext("2d");
-  ctx.scale(scale, scale);
-  const middle = height / 2;
-  for (let x = 0; x < width; x += 12) {
-    ctx.fillStyle = "#d5ded2";
-    for (let y = middle % 12; y < height; y += 12) ctx.fillRect(x, y, 1, 1);
-  }
-  for (let x = 0; x < width; x += 4) {
-    const t = x / width;
-    const peak = (at, spread) => Math.exp(-(((t - at) / spread) ** 2));
-    const envelope = .75 * peak(.28, .095) + peak(.57, .11) + .5 * peak(.77, .06);
-    const bar = 1.5 + 39 * envelope * (.3 + .7 * Math.abs(Math.sin(x * .23) * Math.cos(x * .063)));
-    ctx.fillStyle = t > .47 && t < .68 ? "#19754d" : "#64a480";
-    ctx.fillRect(x, middle - bar, 2.4, 2 * bar);
-  }
-}
-new ResizeObserver(drawWave).observe(canvas);
 controls();
 start();
