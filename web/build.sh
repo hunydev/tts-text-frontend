@@ -13,6 +13,7 @@ gzip -n -9 -c "$site/engine.data" > "$site/resources.gz"
 dist="$build/dist"
 mkdir -p "$dist"
 cp "$root"/web/static/* "$site"/engine.{mjs,wasm} "$site/resources.gz" "$dist/"
+python3 "$root/web/version_ui.py" "$dist"
 cat "$root/LICENSE" "$root/resources/unicode-fallback/LICENSE-UNICODE.txt" \
     "$root/resources/languages/ko-KR/cjk/UNICODE-LICENSE.txt" \
     "$root/resources/languages/ko-KR"/{cjk,pronunciation,loanwords}/STDICT-LICENSE.txt > "$dist/licenses.txt"

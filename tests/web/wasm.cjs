@@ -1,5 +1,6 @@
 // Run against a static HTTP server, with a native CLI built from the same revision.
 const assert = require("node:assert/strict");
+const { createHash } = require("node:crypto");
 const { execFileSync } = require("node:child_process");
 const { chromium } = require(process.env.TTF_PLAYWRIGHT_MODULE || "playwright");
 const [url, cli] = process.argv.slice(2);
@@ -28,8 +29,28 @@ async function main() {
     ctx.on("request", request => requests.push([request.method(), new URL(request.url()).origin]));
     const page = await ctx.newPage();
     page.on("pageerror", e => errors.push(e.message));
+    // Returning browsers can still have a fresh copy of the retired /app.js.
+    // Check the actual module and stylesheet bytes loaded with this HTML.
+    const uiResponses = [];
+    page.on("response", response => {
+      if (["script", "stylesheet"].includes(response.request().resourceType()))
+        uiResponses.push(response);
+    });
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector("#feedback").textContent === "변환 완료");
+    const uiUrls = await page.locator('script[type="module"][src], link[rel="stylesheet"]').evaluateAll(
+      elements => elements.map(element => element.src || element.href)
+    );
+    assert.equal(uiUrls.length, 2);
+    for (const assetUrl of uiUrls) {
+      const response = uiResponses.find(item => item.url() === assetUrl);
+      assert.ok(response, `Missing UI asset ${assetUrl}`);
+      const digest = createHash("sha256").update(await response.body()).digest("hex").slice(0, 16);
+      const path = new URL(assetUrl).pathname;
+      const ext = path.slice(path.lastIndexOf("."));
+      assert.ok(path.endsWith(`.${digest}${ext}`),
+        `The page must use a content-versioned URL for ${assetUrl}`);
+    }
     assert.ok(requests.every(([method, origin]) => method === "GET" && origin === new URL(url).origin),
       "Startup must only request same-origin static files");
     requests.length = 0;
