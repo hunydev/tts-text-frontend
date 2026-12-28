@@ -918,13 +918,22 @@ static int other_letters(const char *s, size_t n) {
             return 1;
     return 0;
 }
+/* Whether a sentence is clearly in its language, enough to leave a request in another one. English
+   text is full of names, titles and dates that look Spanish or Dutch (Jeon Su mi (2015), Retrieved
+   7 Mar 2016, Van den Berg 1996): words of the language's own must carry the sentence. */
+static int clear_sentence(const ttf_latin_evidence_t *evidence) {
+    if (!evidence->english && evidence->own * 2 >= evidence->words && evidence->own >= 2)
+        return 1;
+    return evidence->own >= 3 && evidence->own * 3 >= evidence->words && evidence->english * 4 <= evidence->own;
+}
 /* The language of a sentence in Latin letters (src/language/latin_language.c), told apart between
    en, es, pt, it, fr, de and vi (2026-12-28). A sentence of up to three words (Fig. 2., Ok., the piece
    before the stop of Das 7. Kapitel) or without evidence of its own takes the language of the text
    around it: the paragraph read before and the rest of the view.
    Text with letters of another script anywhere around decides nothing. */
 static ttf_latin_t sentence_latin(const ttf_engine_t *e, const ttf_pack_input_t *in, size_t begin,
-                                  size_t end) {
+                                  size_t end, ttf_latin_evidence_t *evidence) {
+    ttf_latin_evidence_t around_evidence;
     enum { AROUND = 512 };
     size_t from = in->tokens[begin].begin, to = in->tokens[end - 1].end, prefix = 0;
     size_t left = from > AROUND ? from - AROUND : 0, right = in->length - to > AROUND ? to + AROUND : in->length;
@@ -946,10 +955,11 @@ static ttf_latin_t sentence_latin(const ttf_engine_t *e, const ttf_pack_input_t 
         ++left;
     while (right < in->length && ((unsigned char)in->text[right] & 0xc0) == 0x80)
         --right;
+    memset(evidence, 0, sizeof(*evidence));
     if (other_letters(in->text + left, right - left) || (prefix && other_letters(before, prefix)))
         return TTF_LATIN_UNKNOWN;
-    own = ttf_latin_language(e, in->text + from, to - from);
-    if ((own != TTF_LATIN_UNKNOWN && words > 3) || (!prefix && from == 0 && to == in->length))
+    own = ttf_latin_language(e, in->text + from, to - from, evidence);
+    if ((own != TTF_LATIN_UNKNOWN && words > 3 && (own == TTF_LATIN_EN || clear_sentence(evidence))) || (!prefix && from == 0 && to == in->length))
         return own;
     if (!(around = (char *)malloc(prefix + 1 + right - left)))
         return own;
@@ -957,9 +967,14 @@ static ttf_latin_t sentence_latin(const ttf_engine_t *e, const ttf_pack_input_t 
         memcpy(around, before, prefix);
     around[prefix] = ' ';
     memcpy(around + prefix + 1, in->text + left, right - left);
-    shared = ttf_latin_language(e, around, prefix + 1 + right - left);
+    shared = ttf_latin_language(e, around, prefix + 1 + right - left, &around_evidence);
     free(around);
-    return shared != TTF_LATIN_UNKNOWN ? shared : own;
+    /* a sentence with evidence of its own keeps its language; the text around it may make it clear:
+       (6.515 euros brutos al mes) inside a Spanish sentence */
+    if (shared == TTF_LATIN_UNKNOWN || (own != TTF_LATIN_UNKNOWN && words > 3 && shared != own))
+        return own;
+    *evidence = around_evidence;
+    return shared;
 }
 /* No small ASCII letter: every word of the sentence is written in capitals. */
 static int capital_line(const ttf_pack_input_t *in, size_t begin, size_t end) {
@@ -989,9 +1004,12 @@ static const ttf_language_pack_t *latin_pack(const ttf_engine_t *e, ttf_latin_t 
     return found;
 }
 /* A sentence in a language of latin_language.c other than English and Vietnamese, when its pack is
-   there. In the pack's own request a sentence without evidence is the pack's. */
+   there. In the pack's own request a sentence without evidence is the pack's, and so is one decided
+   for a language that has no pack: a near relative (Italian for a short Spanish line) reads better
+   than English. */
 static const ttf_language_pack_t *european_sentence(const ttf_engine_t *e, const ttf_pack_input_t *in,
                                                     size_t begin, size_t end) {
+    ttf_latin_evidence_t evidence;
     ttf_latin_t language;
     size_t j;
     for (j = 0; j < e->pack_count; ++j)
@@ -999,12 +1017,24 @@ static const ttf_language_pack_t *european_sentence(const ttf_engine_t *e, const
             break;
     if (j == e->pack_count)
         return NULL;
-    language = sentence_latin(e, in, begin, end);
-    if (language == TTF_LATIN_UNKNOWN) {
-        const ttf_language_pack_t *declared = ttf_find_pack(e, e->default_language);
-        return declared && pack_flag(e, declared, "latin_language", 0) ? declared : NULL;
+    language = sentence_latin(e, in, begin, end, &evidence);
+    {
+        const ttf_language_pack_t *declared = ttf_find_pack(e, e->default_language), *found = latin_pack(e, language);
+        /* Boeing 737-800, Fig. 3: a few names or words in the pack's own request stay with it */
+        if (language == TTF_LATIN_EN && evidence.words < 4 && declared && pack_flag(e, declared, "latin_language", 0))
+            language = TTF_LATIN_UNKNOWN;
+        if (found && found != declared && !(declared && pack_flag(e, declared, "latin_language", 0)) &&
+            !clear_sentence(&evidence))
+            return NULL;
+        if (found || language == TTF_LATIN_EN || language == TTF_LATIN_VI || !declared ||
+            !pack_flag(e, declared, "latin_language", 0))
+            return found;
+        /* text of another script stays with the script's own pack */
+        for (j = begin; j < end; ++j)
+            if (other_letters(in->text + in->tokens[j].begin, in->tokens[j].end - in->tokens[j].begin))
+                return NULL;
+        return declared;
     }
-    return latin_pack(e, language);
 }
 /* The language of each sentence of a text (tests/tools/sentence_language.c): the decision behind the
    routing, named also when no pack reads that language yet, or when a line in capitals keeps the
@@ -1014,13 +1044,14 @@ void ttf_sentence_languages(const ttf_pack_input_t *in, void (*emit)(const char 
     size_t begin = 0, end, k;
     while (begin < in->token_count) {
         const ttf_language_pack_t *pack;
+        ttf_latin_evidence_t evidence;
         ttf_latin_t language;
         char why[40];
         int word = 0;
         sentence_bounds(in, begin, &begin, &end);
         for (k = begin; k < end; ++k)
             word |= in->tokens[k].script != TTF_SCRIPT_WHITESPACE && in->tokens[k].script != TTF_SCRIPT_PUNCTUATION;
-        language = sentence_latin(e, in, begin, end);
+        language = sentence_latin(e, in, begin, end, &evidence);
         if (word && language != TTF_LATIN_UNKNOWN && language != TTF_LATIN_EN && language != TTF_LATIN_VI)
             emit(ttf_latin_name(language), context);
         else if (word && (pack = latin_sentence(e, in, begin, end)) != NULL)
@@ -1041,6 +1072,7 @@ static void matrix_route(const ttf_engine_t *e, const ttf_pack_input_t *in, size
                                             ? ttf_find_pack(e, e->default_language)
                                             : sentence_matrix(e, in, begin, end, why);
     const ttf_language_pack_t *owner_pack;
+    ttf_latin_evidence_t evidence;
     int declared = e->matrix_policy == TTF_MATRIX_DECLARED, forced;
     size_t k;
     /* matrix=declared with foreign_sentence=localize: an English sentence keeps its
@@ -1083,7 +1115,7 @@ static void matrix_route(const ttf_engine_t *e, const ttf_pack_input_t *in, size
     if (!kana && e->matrix_policy == TTF_MATRIX_AUTO && strstr(why, "(default") &&
         (owner_pack = script_pack(e, TTF_SCRIPT_LATIN)) != NULL && owner_pack != matrix &&
         !strcmp(owner_pack->language_tag, "en-US") && !capital_line(in, begin, end) &&
-        sentence_latin(e, in, begin, end) == TTF_LATIN_EN) {
+        sentence_latin(e, in, begin, end, &evidence) == TTF_LATIN_EN) {
         matrix = owner_pack;
         forced = !pack_flag(e, matrix, "absorb_foreign", 1);
         snprintf(why, sizeof(why), "matrix=%s(words)", matrix->language_tag);
@@ -2580,6 +2612,7 @@ ttf_status_t ttf_process_unit_context(const ttf_engine_t *e, const char *prefix,
             han_context = context && context->classify &&
                           (pack_flag(e, context, "han_sentence", 0) ||
                            pack_flag(e, context, "latin_sentence", 0) ||
+                           pack_flag(e, context, "latin_language", 0) ||
                            pack_flag(e, context, "thai_sentence", 0) ||
                            pack_flag(e, context, "arabic_sentence", 0));
             for (j = 0; j < e->pack_count; j++)
@@ -2607,6 +2640,7 @@ ttf_status_t ttf_process_unit_context(const ttf_engine_t *e, const char *prefix,
                       (e->frozen ? e->han_only[j]
                                  : pack_flag(e, e->packs[j], "han_sentence", 0) ||
                                        pack_flag(e, e->packs[j], "latin_sentence", 0) ||
+                                       pack_flag(e, e->packs[j], "latin_language", 0) ||
                                        pack_flag(e, e->packs[j], "thai_sentence", 0) ||
                                        pack_flag(e, e->packs[j], "arabic_sentence", 0)))) {
                     ttf_semantic_t candidate;

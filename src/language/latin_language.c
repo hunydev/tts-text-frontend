@@ -132,6 +132,12 @@ static size_t read_word(const char *text, size_t length, size_t at, word_t *word
     word->bytes[word->length] = 0;
     return at;
 }
+size_t ttf_latin_word(const char *text, size_t length, size_t at, char *out, size_t cap) {
+    word_t word;
+    size_t end = read_word(text, length, at, &word);
+    snprintf(out, cap, "%s", word.too_long || word.length >= cap ? "" : word.bytes);
+    return end;
+}
 static int alnum(const char *text, size_t length, size_t at) {
     unsigned char c = at < length ? (unsigned char)text[at] : 0;
     return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c >= 0xc0;
@@ -258,7 +264,20 @@ static void word_evidence(const ttf_engine_t *e, const word_t *word, int name, i
         total[j] += name && j != TTF_LATIN_EN && j != TTF_LATIN_VI
                         ? (j == TTF_LATIN_DE ? (score[j] * 3 + 3) / 4 : (score[j] + 1) / 2) : score[j];
 }
-ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t length) {
+/* Counts the words of the sentence: `words` the names and the ones some language knows, `own` the ones a language knows and
+   English does not (he, has and a are Spanish too), names inside the sentence left out, and `english` the ones English knows and the language does not. */
+static void count_word(const int before[TTF_LATIN_COUNT], const int after[TTF_LATIN_COUNT], int name,
+                       ttf_latin_evidence_t *evidence, size_t own[], size_t english[]) {
+    size_t j;
+    evidence->words += name || memcmp(before, after, TTF_LATIN_COUNT * sizeof(*before)) != 0;
+    for (j = 0; j < TTF_LATIN_COUNT; ++j) {
+        own[j] += !name && after[j] > before[j] && after[TTF_LATIN_EN] == before[TTF_LATIN_EN];
+        english[j] += after[TTF_LATIN_EN] > before[TTF_LATIN_EN] && after[j] == before[j];
+    }
+}
+ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t length,
+                               ttf_latin_evidence_t *evidence) {
+    size_t own[TTF_LATIN_COUNT] = {0}, english[TTF_LATIN_COUNT] = {0};
     int score[TTF_LATIN_COUNT] = {0}, spelling[TTF_LATIN_COUNT] = {0}, mark[TTF_LATIN_COUNT];
     int accented = 0, seen = 0;
     size_t at, w, j, top = 0, letters = 0, capitals = 0;
@@ -270,6 +289,7 @@ ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t l
             capitals += lower(cp) != cp;
             accented |= cp > 127;
         }
+    memset(evidence, 0, sizeof(*evidence));
     if (!letters)
         return TTF_LATIN_UNKNOWN;
     for (at = 0; at < length && ttf_utf8_decode(text + at, length - at, &cp, &w) == 1;) {
@@ -280,8 +300,10 @@ ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t l
             if (n > 1 && n <= MARK_BYTES) {
                 memcpy(key, text + at, n);
                 if (row(e, "sentence_mark", key, mark))
-                    for (j = 0; j < TTF_LATIN_COUNT; ++j)
+                    for (j = 0; j < TTF_LATIN_COUNT; ++j) {
                         score[j] += mark[j];
+                        own[j] += mark[j] > 0;
+                    }
             }
             at += n;
             continue;
@@ -297,8 +319,12 @@ ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t l
                                     (end < length && text[end] == '.')))) {
             if (apostrophe(text, at) && (!strcmp(word.bytes, "s") || !strcmp(word.bytes, "t")))
                 score[TTF_LATIN_EN] += 3;
-            else
+            else {
+                int before[TTF_LATIN_COUNT];
+                memcpy(before, score, sizeof(before));
                 word_evidence(e, &word, word.capital && seen && capitals * 3 <= letters, score);
+                count_word(before, score, word.capital && seen, evidence, own, english);
+            }
         }
         seen = 1;
         at = end;
@@ -314,5 +340,7 @@ ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t l
     for (j = 0; j < TTF_LATIN_COUNT; ++j)
         if (j != top && spelling[j] == spelling[top])
             return TTF_LATIN_UNKNOWN;
+    evidence->own = own[top];
+    evidence->english = english[top];
     return (ttf_latin_t)top;
 }

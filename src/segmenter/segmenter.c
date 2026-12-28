@@ -291,19 +291,37 @@ static int quantity_before_space(const ttf_engine_t *e, const char *s, const ttf
     return 0;
 }
 /* boundary_period value digit: the period is kept only before a number (Rom. 8:28, Matt. 5:9;
-   2026-11-24, user feedback), so I met Dan. Then ... still ends there. */
+   2026-11-24, user feedback), so I met Dan. Then ... still ends there. Value initial: before
+   a number, a small letter (EE. UU. negocian) or another short part (218 a. C., esc. B; 2026-12-28). */
 static int digit_period(const ttf_engine_t *e, const char *key, const char *s, size_t length, size_t at) {
     size_t pack, p = at + 1;
     const char *value = ttf_resource_get(e, "boundary_period", "*", key, NULL);
-    for (pack = 0; !(value && !strcmp(value, "digit")) && pack < e->pack_count; ++pack)
+    for (pack = 0; !(value && (!strcmp(value, "digit") || !strcmp(value, "initial"))) && pack < e->pack_count; ++pack)
         value = ttf_resource_get(e, "boundary_period", e->packs[pack]->language_tag, key, NULL);
-    if (!value || strcmp(value, "digit"))
+    if (!value || (strcmp(value, "digit") && strcmp(value, "initial")))
         return 0;
     while (p < length && s[p] == ' ')
         ++p;
     /* streaming: the number may still be on its way, so the period waits */
     if (p == length)
         return 1;
+    if (*value == 'i') {
+        size_t letters = 0;
+        while (p + letters < length && letters < 3 && ((s[p + letters] >= 'a' && s[p + letters] <= 'z') ||
+                                                       (s[p + letters] >= 'A' && s[p + letters] <= 'Z')))
+            ++letters;
+        if (p == at + 1)
+            return 0;
+        if ((s[p] >= '0' && s[p] <= '9') || (s[p] >= 'a' && s[p] <= 'z') ||
+            ((unsigned char)s[p] == 0xc3 && p + 1 < length && (unsigned char)s[p + 1] >= 0xa0))
+            return 1;
+        /* s. XIX */
+        if (strspn(s + p, "IVXLC") && !strchr("abcdefghijklmnopqrstuvwxyzABDEFGHJKMNOPQRSTUWYZ", p + strspn(s + p, "IVXLC") < length ? s[p + strspn(s + p, "IVXLC")] : ' '))
+            return 1;
+        return letters && letters < 3 && (p + letters == length || s[p + letters] == '.' ||
+                                          (letters == 1 && !((unsigned char)s[p + 1] >= 0x80) &&
+                                           !(s[p + 1] >= 'a' && s[p + 1] <= 'z') && !(s[p + 1] >= 'A' && s[p + 1] <= 'Z')));
+    }
     return p > at + 1 && s[p] >= '0' && s[p] <= '9';
 }
 static int protected_period(const ttf_engine_t *e, const char *s, size_t length, size_t at) {
@@ -317,8 +335,11 @@ static int protected_period(const ttf_engine_t *e, const char *s, size_t length,
         (((unsigned char)s[at - 2] == 0xb8 && (unsigned char)s[at - 1] >= 0x81) ||
          ((unsigned char)s[at - 2] == 0xb9 && (unsigned char)s[at - 1] <= 0x8e)))
         return 1;
+    /* mié., Núm.: an accented letter (U+00C0-U+00FF) belongs to the word */
     while (begin && ((s[begin - 1] >= 'a' && s[begin - 1] <= 'z') ||
-                     (s[begin - 1] >= 'A' && s[begin - 1] <= 'Z') || s[begin - 1] == '.'))
+                     (s[begin - 1] >= 'A' && s[begin - 1] <= 'Z') || s[begin - 1] == '.' ||
+                     (begin >= 2 && (unsigned char)s[begin - 2] == 0xc3 && (unsigned char)s[begin - 1] >= 0x80) ||
+                     ((unsigned char)s[begin - 1] == 0xc3 && begin < at && (unsigned char)s[begin] >= 0x80)))
         begin--;
     n = at - begin;
     if (!n || n >= sizeof(key))

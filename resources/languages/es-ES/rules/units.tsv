@@ -1,0 +1,272 @@
+# Symbol after a number: singular/plural/gender.
+eu_unit	es-ES	km	kilómetro/kilómetros/m
+eu_unit	es-ES	m	metro/metros/m
+eu_unit	es-ES	cm	centímetro/centímetros/m
+eu_unit	es-ES	mm	milímetro/milímetros/m
+eu_unit	es-ES	dm	decímetro/decímetros/m
+eu_unit	es-ES	hm	hectómetro/hectómetros/m
+eu_unit	es-ES	µm	micrómetro/micrómetros/m
+eu_unit	es-ES	μm	micrómetro/micrómetros/m
+eu_unit	es-ES	nm	nanómetro/nanómetros/m
+eu_unit	es-ES	km²	kilómetro cuadrado/kilómetros cuadrados/m
+eu_unit	es-ES	km2	kilómetro cuadrado/kilómetros cuadrados/m
+eu_unit	es-ES	m²	metro cuadrado/metros cuadrados/m
+eu_unit	es-ES	m2	metro cuadrado/metros cuadrados/m
+eu_unit	es-ES	cm²	centímetro cuadrado/centímetros cuadrados/m
+eu_unit	es-ES	cm2	centímetro cuadrado/centímetros cuadrados/m
+eu_unit	es-ES	mm²	milímetro cuadrado/milímetros cuadrados/m
+eu_unit	es-ES	m³	metro cúbico/metros cúbicos/m
+eu_unit	es-ES	m3	metro cúbico/metros cúbicos/m
+eu_unit	es-ES	cm³	centímetro cúbico/centímetros cúbicos/m
+eu_unit	es-ES	cm3	centímetro cúbico/centímetros cúbicos/m
+eu_unit	es-ES	hm³	hectómetro cúbico/hectómetros cúbicos/m
+eu_unit	es-ES	hm3	hectómetro cúbico/hectómetros cúbicos/m
+eu_unit	es-ES	km³	kilómetro cúbico/kilómetros cúbicos/m
+eu_unit	es-ES	mm³	milímetro cúbico/milímetros cúbicos/m
+eu_unit	es-ES	cc	centímetro cúbico/centímetros cúbicos/m
+eu_unit	es-ES	kg	kilo/kilos/m
+eu_unit	es-ES	g	gramo/gramos/m
+eu_unit	es-ES	gr	gramo/gramos/m
+eu_unit	es-ES	mg	miligramo/miligramos/m
+eu_unit	es-ES	µg	microgramo/microgramos/m
+eu_unit	es-ES	μg	microgramo/microgramos/m
+eu_unit	es-ES	mcg	microgramo/microgramos/m
+eu_unit	es-ES	t	tonelada/toneladas/f
+eu_unit	es-ES	Tm	tonelada/toneladas/f
+eu_unit	es-ES	Mt	megatonelada/megatoneladas/f
+eu_unit	es-ES	lb	libra/libras/f
+eu_unit	es-ES	oz	onza/onzas/f
+eu_unit	es-ES	l	litro/litros/m
+eu_unit	es-ES	L	litro/litros/m
+eu_unit	es-ES	ml	mililitro/mililitros/m
+eu_unit	es-ES	mL	mililitro/mililitros/m
+eu_unit	es-ES	cl	centilitro/centilitros/m
+eu_unit	es-ES	cL	centilitro/centilitros/m
+eu_unit	es-ES	dl	decilitro/decilitros/m
+eu_unit	es-ES	dL	decilitro/decilitros/m
+eu_unit	es-ES	hl	hectolitro/hectolitros/m
+eu_unit	es-ES	ha	hectárea/hectáreas/f
+eu_unit	es-ES	ft	pie/pies/m
+eu_unit	es-ES	mph	milla por hora/millas por hora/f
+eu_unit	es-ES	"	pulgada/pulgadas/f
+eu_unit	es-ES	″	pulgada/pulgadas/f
+eu_unit	es-ES	”	pulgada/pulgadas/f
+eu_unit	es-ES	h	hora/horas/f
+eu_unit	es-ES	hs	hora/horas/f
+eu_unit	es-ES	hrs	hora/horas/f
+eu_unit	es-ES	min	minuto/minutos/m
+eu_unit	es-ES	s	segundo/segundos/m
+eu_unit	es-ES	seg	segundo/segundos/m
+eu_unit	es-ES	ms	milisegundo/milisegundos/m
+eu_unit	es-ES	°C	grado/grados/m
+eu_unit	es-ES	ºC	grado/grados/m
+eu_unit	es-ES	° C	grado/grados/m
+eu_unit	es-ES	º C	grado/grados/m
+eu_unit	es-ES	℃	grado/grados/m
+eu_unit	es-ES	°	grado/grados/m
+eu_unit	es-ES	°F	grado Fahrenheit/grados Fahrenheit/m
+eu_unit	es-ES	ºF	grado Fahrenheit/grados Fahrenheit/m
+eu_unit	es-ES	K	kelvin/kelvin/m
+eu_unit	es-ES	W	vatio/vatios/m
+eu_unit	es-ES	kW	kilovatio/kilovatios/m
+eu_unit	es-ES	KW	kilovatio/kilovatios/m
+eu_unit	es-ES	MW	megavatio/megavatios/m
+eu_unit	es-ES	GW	gigavatio/gigavatios/m
+eu_unit	es-ES	Wh	vatio hora/vatios hora/m
+eu_unit	es-ES	kWh	kilovatio hora/kilovatios hora/m
+eu_unit	es-ES	KWh	kilovatio hora/kilovatios hora/m
+eu_unit	es-ES	MWh	megavatio hora/megavatios hora/m
+eu_unit	es-ES	GWh	gigavatio hora/gigavatios hora/m
+eu_unit	es-ES	TWh	teravatio hora/teravatios hora/m
+eu_unit	es-ES	V	voltio/voltios/m
+eu_unit	es-ES	kV	kilovoltio/kilovoltios/m
+eu_unit	es-ES	mV	milivoltio/milivoltios/m
+eu_unit	es-ES	A	amperio/amperios/m
+eu_unit	es-ES	mA	miliamperio/miliamperios/m
+eu_unit	es-ES	mAh	miliamperio hora/miliamperios hora/m
+eu_unit	es-ES	Ah	amperio hora/amperios hora/m
+eu_unit	es-ES	Ω	ohmio/ohmios/m
+eu_unit	es-ES	J	julio/julios/m
+eu_unit	es-ES	kJ	kilojulio/kilojulios/m
+eu_unit	es-ES	N	newton/newtons/m
+eu_unit	es-ES	Nm	newton metro/newton metro/m
+eu_unit	es-ES	Hz	hercio/hercios/m
+eu_unit	es-ES	kHz	kilohercio/kilohercios/m
+eu_unit	es-ES	KHz	kilohercio/kilohercios/m
+eu_unit	es-ES	MHz	megahercio/megahercios/m
+eu_unit	es-ES	GHz	gigahercio/gigahercios/m
+eu_unit	es-ES	dB	decibelio/decibelios/m
+eu_unit	es-ES	dBA	decibelio a/decibelios a/m
+eu_unit	es-ES	Pa	pascal/pascales/m
+eu_unit	es-ES	hPa	hectopascal/hectopascales/m
+eu_unit	es-ES	kPa	kilopascal/kilopascales/m
+eu_unit	es-ES	MPa	megapascal/megapascales/m
+eu_unit	es-ES	mbar	milibar/milibares/m
+eu_unit	es-ES	mb	milibar/milibares/m
+eu_unit	es-ES	atm	atmósfera/atmósferas/f
+eu_unit	es-ES	mmHg	milímetro de mercurio/milímetros de mercurio/m
+eu_unit	es-ES	mm Hg	milímetro de mercurio/milímetros de mercurio/m
+eu_unit	es-ES	psi	libra por pulgada cuadrada/libras por pulgada cuadrada/f
+eu_unit	es-ES	kcal	kilocaloría/kilocalorías/f
+eu_unit	es-ES	Kcal	kilocaloría/kilocalorías/f
+eu_unit	es-ES	cal	caloría/calorías/f
+eu_unit	es-ES	UI	unidad internacional/unidades internacionales/f
+eu_unit	es-ES	mol	mol/moles/m
+eu_unit	es-ES	mmol	milimol/milimoles/m
+eu_unit	es-ES	rpm	revolución por minuto/revoluciones por minuto/f
+eu_unit	es-ES	r. p. m.	revolución por minuto/revoluciones por minuto/f
+eu_unit	es-ES	ppm	parte por millón/partes por millón/f
+eu_unit	es-ES	lm	lumen/lúmenes/m
+eu_unit	es-ES	lx	lux/lux/m
+eu_unit	es-ES	KB	kilobyte/kilobytes/m
+eu_unit	es-ES	kB	kilobyte/kilobytes/m
+eu_unit	es-ES	MB	mega/megas/m
+eu_unit	es-ES	GB	giga/gigas/m
+eu_unit	es-ES	Gb	giga/gigas/m
+eu_unit	es-ES	TB	tera/teras/m
+eu_unit	es-ES	Mb	mega/megas/m
+eu_unit	es-ES	Mbps	mega/megas/m
+eu_unit	es-ES	Mb/s	mega/megas/m
+eu_unit	es-ES	Gbps	giga/gigas/m
+eu_unit	es-ES	Gb/s	giga/gigas/m
+eu_unit	es-ES	kbps	kilobit por segundo/kilobits por segundo/m
+eu_unit	es-ES	MP	megapíxel/megapíxeles/m
+eu_unit	es-ES	Mpx	megapíxel/megapíxeles/m
+eu_unit	es-ES	px	píxel/píxeles/m
+eu_unit	es-ES	fps	fotograma por segundo/fotogramas por segundo/m
+eu_unit	es-ES	CV	caballo/caballos/m
+eu_unit	es-ES	cv	caballo/caballos/m
+eu_unit	es-ES	p. p.	punto porcentual/puntos porcentuales/m
+eu_unit	es-ES	p.p.	punto porcentual/puntos porcentuales/m
+eu_unit	es-ES	pp	punto porcentual/puntos porcentuales/m
+eu_unit	es-ES	ud	unidad/unidades/f
+eu_unit	es-ES	uds	unidad/unidades/f
+eu_unit	es-ES	ud.	unidad/unidades/f
+eu_unit	es-ES	uds.	unidad/unidades/f
+eu_unit	es-ES	pág.	página/páginas/f
+eu_unit	es-ES	págs.	página/páginas/f
+eu_unit	es-ES	pza	pieza/piezas/f
+eu_unit	es-ES	pzas	pieza/piezas/f
+eu_unit	es-ES	hab.	habitante/habitantes/m
+eu_unit	es-ES	pers.	persona/personas/f
+eu_unit	es-ES	ptos.	punto/puntos/m
+eu_unit	es-ES	pts.	punto/puntos/m
+eu_unit	es-ES	pts	punto/puntos/m
+eu_unit	es-ES	km/h	kilómetro por hora/kilómetros por hora/m
+eu_unit	es-ES	kmh	kilómetro por hora/kilómetros por hora/m
+eu_unit	es-ES	hab./km²	habitante por kilómetro cuadrado/habitantes por kilómetro cuadrado/m
+# Currency: singular/plural/gender, then its hundredth.
+eu_currency	es-ES	EUR	euro/euros/m/céntimo/céntimos/m
+eu_currency	es-ES	USD	dólar/dólares/m/centavo/centavos/m
+eu_currency	es-ES	GBP	libra/libras/f/penique/peniques/m
+eu_currency	es-ES	JPY	yen/yenes/m
+eu_currency	es-ES	CNY	yuan/yuanes/m
+eu_currency	es-ES	CHF	franco suizo/francos suizos/m/céntimo/céntimos/m
+eu_currency	es-ES	PESO	peso/pesos/m/centavo/centavos/m
+eu_currency	es-ES	MXN	peso mexicano/pesos mexicanos/m/centavo/centavos/m
+eu_currency	es-ES	ARS	peso argentino/pesos argentinos/m/centavo/centavos/m
+eu_currency	es-ES	CLP	peso chileno/pesos chilenos/m
+eu_currency	es-ES	COP	peso colombiano/pesos colombianos/m/centavo/centavos/m
+eu_currency	es-ES	BRL	real/reales/m/centavo/centavos/m
+eu_currency	es-ES	PEN	sol/soles/m/céntimo/céntimos/m
+eu_currency	es-ES	KRW	won/wones/m
+eu_currency	es-ES	INR	rupia/rupias/f
+eu_currency	es-ES	RUB	rublo/rublos/m
+eu_currency	es-ES	TRY	lira turca/liras turcas/f
+eu_currency	es-ES	SEK	corona sueca/coronas suecas/f
+eu_currency	es-ES	NOK	corona noruega/coronas noruegas/f
+eu_currency	es-ES	DKK	corona danesa/coronas danesas/f
+eu_currency	es-ES	PLN	esloti/eslotis/m
+eu_currency	es-ES	CZK	corona checa/coronas checas/f
+eu_currency	es-ES	CAD	dólar canadiense/dólares canadienses/m
+eu_currency	es-ES	AUD	dólar australiano/dólares australianos/m
+eu_currency	es-ES	MAD	dírham/dírhams/m
+eu_currency	es-ES	BTC	bitcoin/bitcoines/m
+eu_currency	es-ES	PTA	peseta/pesetas/f
+eu_currency_sign	es-ES	€	EUR
+eu_currency_sign	es-ES	EUR	EUR
+eu_currency_sign	es-ES	eur	EUR
+eu_currency_sign	es-ES	$	USD
+eu_currency_sign	es-ES	US$	USD
+eu_currency_sign	es-ES	USD	USD
+eu_currency_sign	es-ES	U$S	USD
+eu_currency_sign	es-ES	£	GBP
+eu_currency_sign	es-ES	GBP	GBP
+eu_currency_sign	es-ES	¥	JPY
+eu_currency_sign	es-ES	JPY	JPY
+eu_currency_sign	es-ES	CNY	CNY
+eu_currency_sign	es-ES	CHF	CHF
+eu_currency_sign	es-ES	MXN	MXN
+eu_currency_sign	es-ES	ARS	ARS
+eu_currency_sign	es-ES	CLP	CLP
+eu_currency_sign	es-ES	COP	COP
+eu_currency_sign	es-ES	R$	BRL
+eu_currency_sign	es-ES	BRL	BRL
+eu_currency_sign	es-ES	PEN	PEN
+eu_currency_sign	es-ES	S/	PEN
+eu_currency_sign	es-ES	₩	KRW
+eu_currency_sign	es-ES	KRW	KRW
+eu_currency_sign	es-ES	₹	INR
+eu_currency_sign	es-ES	INR	INR
+eu_currency_sign	es-ES	₽	RUB
+eu_currency_sign	es-ES	RUB	RUB
+eu_currency_sign	es-ES	₺	TRY
+eu_currency_sign	es-ES	TRY	TRY
+eu_currency_sign	es-ES	SEK	SEK
+eu_currency_sign	es-ES	NOK	NOK
+eu_currency_sign	es-ES	DKK	DKK
+eu_currency_sign	es-ES	PLN	PLN
+eu_currency_sign	es-ES	CZK	CZK
+eu_currency_sign	es-ES	CAD	CAD
+eu_currency_sign	es-ES	AUD	AUD
+eu_currency_sign	es-ES	MAD	MAD
+eu_currency_sign	es-ES	BTC	BTC
+eu_currency_sign	es-ES	₿	BTC
+eu_currency_sign	es-ES	ptas.	PTA
+eu_currency_sign	es-ES	ptas	PTA
+# A price per something (2 €/kg dos euros el kilo).
+eu_per	es-ES	kg	el kilo
+eu_per	es-ES	Kg	el kilo
+eu_per	es-ES	kilo	el kilo
+eu_per	es-ES	g	el gramo
+eu_per	es-ES	100 g	los cien gramos
+eu_per	es-ES	l	el litro
+eu_per	es-ES	L	el litro
+eu_per	es-ES	litro	el litro
+eu_per	es-ES	m²	el metro cuadrado
+eu_per	es-ES	m2	el metro cuadrado
+eu_per	es-ES	m³	el metro cúbico
+eu_per	es-ES	m3	el metro cúbico
+eu_per	es-ES	m	el metro
+eu_per	es-ES	km	el kilómetro
+eu_per	es-ES	t	la tonelada
+eu_per	es-ES	Tm	la tonelada
+eu_per	es-ES	mes	al mes
+eu_per	es-ES	año	al año
+eu_per	es-ES	día	al día
+eu_per	es-ES	dia	al día
+eu_per	es-ES	h	la hora
+eu_per	es-ES	hora	la hora
+eu_per	es-ES	min	el minuto
+eu_per	es-ES	minuto	el minuto
+eu_per	es-ES	semana	a la semana
+eu_per	es-ES	noche	la noche
+eu_per	es-ES	persona	por persona
+eu_per	es-ES	pers.	por persona
+eu_per	es-ES	pax	por persona
+eu_per	es-ES	ud	la unidad
+eu_per	es-ES	ud.	la unidad
+eu_per	es-ES	unidad	la unidad
+eu_per	es-ES	docena	la docena
+eu_per	es-ES	caja	la caja
+eu_per	es-ES	MWh	el megavatio hora
+eu_per	es-ES	kWh	el kilovatio hora
+eu_per	es-ES	ha	la hectárea
+eu_per	es-ES	barril	el barril
+eu_per	es-ES	trimestre	al trimestre
+eu_per	es-ES	niño	por niño
+eu_per	es-ES	botella	la botella
+eu_per	es-ES	paquete	el paquete
+eu_per	es-ES	sesión	la sesión
+eu_per	es-ES	clase	la clase
+eu_per	es-ES	viaje	el viaje

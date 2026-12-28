@@ -827,11 +827,13 @@ ttf_status_t ttf_foreign_render(const ttf_engine_t *e, const ttf_language_pack_t
        pokemon, pho), so the reading keeps every letter; before, the grapheme guess dropped
        é and ở (크아프으; 2026-10-14). Only when every non-ASCII character is a Latin letter
        or a combining mark, and never for a pack that writes these letters itself
-       (vi-VN, `latin_sentence`). */
+       (vi-VN `latin_sentence`, es-ES `latin_language`). */
     char folded[128];
     size_t at = 0, used = 0;
     int changed = 0;
     const char *own = ttf_resource_get(e, "context", target->language_tag, "latin_sentence", NULL);
+    if (!own || !strcmp(own, "0"))
+        own = ttf_resource_get(e, "context", target->language_tag, "latin_language", NULL);
     if (own && strcmp(own, "0"))
         at = n + 1;
     while (at < n && used + 1 < sizeof(folded)) {

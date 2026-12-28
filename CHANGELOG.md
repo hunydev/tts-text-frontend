@@ -1,5 +1,13 @@
 # Changelog
 
+## Spanish pack, European stage 1 (2026-12-28)
+
+- New pack es-ES (Peninsular Spanish, in development): numbers agreeing with the counted noun, dates, times, money, units, ranges, fractions, ordinals, Roman numerals, phone numbers, codes, abbreviations, maths and addresses. The readers of written forms are shared (`src/european/`); the pack holds only the Spanish grammar and tables, so pt, it and fr can reuse them.
+- A sentence decided for Spanish is read by the pack. In another language's request only a clear one is (`clear_sentence`): at least two words Spanish knows and English does not, carrying half of the sentence. English citations (`Retrieved 9 Mar 2018.`, `Van den Heuvel 1994`) keep the English reading.
+- In an es-ES request a sentence in a language without a pack (pt, it, fr, de) is read by es-ES.
+- Segmenter: an accented letter belongs to the word before a period; `boundary_period` takes `initial` (before a number, a small letter, a Roman numeral or another short part: `EE. UU.`, `218 a. C.`, `s. XIX`).
+- Spanish symbol names from CLDR (`resources/unicode-fallback/es.*`). Contract es_pack1_v186 (55). Docs: `docs/spanish-pack.ko.md`.
+
 ## European languages, stage 0: sentence language (2026-12-28)
 
 - A sentence in Latin letters is told apart between en, es, pt, it, fr, de and vi (`src/language/latin_language.c`, `resources/common/latin-language.tsv`: `sentence_word`, `sentence_ending`, `sentence_letter`, `sentence_mark`, `sentence_gram`). First run on 700 held-out lines: 98.0% in a Korean request, 98.1% in an English one.

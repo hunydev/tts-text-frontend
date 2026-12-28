@@ -1,0 +1,241 @@
+/* Written forms shared by the European packs: letters, words around a number, numbers with a comma
+   decimal, Roman numerals and the gender of the counted noun. */
+#include "european.h"
+#include "../language/latin_language.h"
+
+const char *eu_res(const ttf_european_t *l, const ttf_engine_t *e, const char *kind, const char *key) {
+    return ttf_resource_get(e, kind, l->tag, key, NULL);
+}
+int eu_digit(char c) {
+    return c >= '0' && c <= '9';
+}
+int eu_alpha(char c) {
+    return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+}
+size_t eu_letter(const char *t, size_t n, size_t p) {
+    uint32_t cp;
+    size_t w;
+    if (p >= n || ttf_utf8_decode(t + p, n - p, &cp, &w) != 1)
+        return 0;
+    if (cp < 0x80)
+        return eu_alpha((char)cp);
+    return cp != 0xaa && cp != 0xba && cp != 0xd7 && cp != 0xf7 && cp >= 0xc0 && cp <= 0x24f ? w : 0;
+}
+int eu_letter_before(const char *t, size_t p) {
+    size_t b = p;
+    if (!p)
+        return 0;
+    do
+        --b;
+    while (b && ((unsigned char)t[b] & 0xc0) == 0x80);
+    return eu_letter(t, p, b) == p - b;
+}
+int eu_upper(const char *t, size_t n, size_t p) {
+    if (p >= n)
+        return 0;
+    if ((unsigned char)t[p] < 0x80)
+        return t[p] >= 'A' && t[p] <= 'Z';
+    return p + 1 < n && (unsigned char)t[p] == 0xc3 && (unsigned char)t[p + 1] >= 0x80 &&
+           (unsigned char)t[p + 1] <= 0x9e && (unsigned char)t[p + 1] != 0x97;
+}
+size_t eu_space(const char *t, size_t n, size_t p) {
+    if (p < n && t[p] == ' ')
+        return 1;
+    if (p + 2 <= n && !memcmp(t + p, "\xc2\xa0", 2))
+        return 2;
+    if (p + 3 <= n && (!memcmp(t + p, "\xe2\x80\xaf", 3) || !memcmp(t + p, "\xe2\x80\x89", 3)))
+        return 3;
+    return 0;
+}
+size_t eu_word(const char *t, size_t n, size_t p, char *out, size_t cap) {
+    return ttf_latin_word(t, n, p, out, cap);
+}
+size_t eu_word_before(const char *t, size_t p, char *out, size_t cap) {
+    size_t e = p, b;
+    *out = 0;
+    if (e && t[e - 1] == ' ')
+        --e;
+    else if (e >= 2 && !memcmp(t + e - 2, "\xc2\xa0", 2))
+        e -= 2;
+    b = e;
+    while (b && eu_letter_before(t, b)) {
+        --b;
+        while (b && ((unsigned char)t[b] & 0xc0) == 0x80)
+            --b;
+    }
+    if (b == e)
+        return p;
+    ttf_latin_word(t, e, b, out, cap);
+    return b;
+}
+/* Case folding for ASCII and U+00C0..U+00DE. */
+static int same_folded(const char *a, const char *b, size_t n) {
+    size_t i;
+    for (i = 0; i < n; ++i) {
+        unsigned char x = (unsigned char)a[i], y = (unsigned char)b[i];
+        if (x >= 'A' && x <= 'Z')
+            x = (unsigned char)(x + 32);
+        else if (i && (unsigned char)a[i - 1] == 0xc3 && x >= 0x80 && x <= 0x9e && x != 0x97)
+            x = (unsigned char)(x + 32);
+        if (x != y)
+            return 0;
+    }
+    return 1;
+}
+int eu_before(const char *t, size_t p, const char *phrases) {
+    const char *w = phrases;
+    size_t e = p;
+    while (e && (t[e - 1] == ' ' || t[e - 1] == '(' || t[e - 1] == '"' || t[e - 1] == ':'))
+        --e;
+    while (e >= 2 && (!memcmp(t + e - 2, "\xc2\xa0", 2) || !memcmp(t + e - 2, "\xc2\xab", 2)))
+        e -= 2;
+    while (*w) {
+        const char *bar = strchr(w, '|');
+        size_t n = bar ? (size_t)(bar - w) : strlen(w);
+        if (n && e >= n && same_folded(t + e - n, w, n) && !(e > n && eu_letter_before(t, e - n)))
+            return 1;
+        w += n + (bar != NULL);
+    }
+    return 0;
+}
+int eu_cue_before(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t p, const char *cue) {
+    const char *phrases = eu_res(l, e, "eu_cue", cue);
+    return phrases && eu_before(t, p, phrases);
+}
+int eu_cue_word(const ttf_european_t *l, const ttf_engine_t *e, const char *word, const char *cue) {
+    const char *w = eu_res(l, e, "eu_cue", cue);
+    size_t length = strlen(word);
+    while (w && length && *w) {
+        const char *bar = strchr(w, '|');
+        size_t n = bar ? (size_t)(bar - w) : strlen(w);
+        if (n == length && !memcmp(w, word, n))
+            return 1;
+        w += n + (bar != NULL);
+    }
+    return 0;
+}
+int eu_cue_near(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t n, const char *cue) {
+    const char *phrases = eu_res(l, e, "eu_cue", cue);
+    size_t p;
+    for (p = 1; phrases && p <= n; ++p)
+        if ((p == n || !eu_letter(t, n, p)) && eu_letter_before(t, p) && eu_before(t, p, phrases))
+            return 1;
+    return 0;
+}
+static size_t digits_at(const char *t, size_t n, size_t p) {
+    size_t q = p;
+    while (q < n && eu_digit(t[q]))
+        ++q;
+    return q - p;
+}
+static int add_digits(char *out, size_t cap, const char *s, size_t n) {
+    size_t used = strlen(out);
+    if (used + n >= cap)
+        return 0;
+    memcpy(out + used, s, n);
+    out[used + n] = 0;
+    return 1;
+}
+int eu_number(const char *t, size_t n, size_t p, eu_number_t *out) {
+    size_t head = digits_at(t, n, p), q = p + head, w;
+    char group = 0;
+    memset(out, 0, sizeof(*out));
+    if (!head || !add_digits(out->whole, sizeof(out->whole), t + p, head))
+        return 0;
+    out->zero_led = head > 1 && t[p] == '0';
+    /* 1.347.000, 16 000: groups of exactly three after one to three digits */
+    if (head <= 3 && t[p] != '0')
+        for (;;) {
+            char mark = q < n ? t[q] : 0;
+            w = mark == '.' ? 1 : eu_space(t, n, q);
+            if (!w || digits_at(t, n, q + w) != 3 || (group && group != (mark == '.' ? '.' : ' ')))
+                break;
+            /* a space groups only before the end of the digits: 16 000 familias, not 2 100 mg tablets */
+            group = mark == '.' ? '.' : ' ';
+            if (!add_digits(out->whole, sizeof(out->whole), t + q + w, 3))
+                return 0;
+            q += w + 3;
+            out->grouped = 1;
+        }
+    if (!group && head <= 3 && q < n && t[q] == ',' && digits_at(t, n, q + 1) == 3 && q + 4 < n && t[q + 4] == '.' &&
+        digits_at(t, n, q + 5) == 2) {
+        /* 1,250.00: American grouping, told by its two marks */
+        add_digits(out->whole, sizeof(out->whole), t + q + 1, 3);
+        q += 4;
+        group = ',';
+        out->grouped = 1;
+    }
+    if (q < n && ((t[q] == ',' && group != ',') || t[q] == '\'' || (t[q] == '.' && (!group || group == ',')))) {
+        size_t part = digits_at(t, n, q + 1);
+        if (part && part < sizeof(out->part) && !(t[q] == '\'' && part != 1 && part != 2)) {
+            out->mark = t[q] == '.' ? '.' : ',';
+            add_digits(out->part, sizeof(out->part), t + q + 1, part);
+            q += 1 + part;
+        }
+    }
+    out->end = q;
+    return 1;
+}
+unsigned eu_value(const char *digits, size_t n) {
+    unsigned v = 0;
+    size_t i;
+    for (i = 0; i < n && v < 100000000u; ++i)
+        v = v * 10 + (unsigned)(digits[i] - '0');
+    return v;
+}
+unsigned eu_roman(const char *t, size_t n, size_t p, size_t *end) {
+    static const struct { const char *s; unsigned v; } parts[] = {
+        {"M", 1000}, {"CM", 900}, {"D", 500}, {"CD", 400}, {"C", 100}, {"XC", 90}, {"L", 50},
+        {"XL", 40},  {"X", 10},   {"IX", 9},  {"V", 5},    {"IV", 4},  {"I", 1}};
+    size_t q = p, i;
+    unsigned value = 0;
+    for (i = 0; i < sizeof(parts) / sizeof(*parts); ++i) {
+        size_t w = strlen(parts[i].s), times = 0;
+        while (q + w <= n && !memcmp(t + q, parts[i].s, w) && times < (parts[i].v == 1000 || w == 1 ? 3u : 1u)) {
+            value += parts[i].v;
+            q += w;
+            ++times;
+            if (parts[i].v == 5 || parts[i].v == 50 || parts[i].v == 500)
+                break;
+        }
+    }
+    if (q == p || eu_letter(t, n, q) || (q < n && eu_digit(t[q])))
+        return 0;
+    *end = q;
+    return value;
+}
+int eu_date_ok(unsigned day, unsigned month) {
+    static const unsigned char most[] = {31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    return month >= 1 && month <= 12 && day >= 1 && day <= most[month - 1];
+}
+/* An exact row, else the longest ending: eu_gender <tag> día m, eu_gender_ending <tag> ción f. */
+char eu_gender(const ttf_european_t *l, const ttf_engine_t *e, const char *word) {
+    const char *v = eu_res(l, e, "eu_gender", word), *p;
+    if (v)
+        return *v;
+    for (p = word; *p; ++p)
+        if (((unsigned char)*p & 0xc0) != 0x80 && strlen(p) <= 12 && (v = eu_res(l, e, "eu_gender_ending", p)) != NULL)
+            return *v;
+    return 0;
+}
+char eu_agreement(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t n, size_t p) {
+    char w[48], g;
+    size_t q = p, k, end;
+    for (k = 0; k < 3; ++k) {
+        size_t space = eu_space(t, n, q);
+        if (!space)
+            return k ? EU_MASCULINE : EU_ALONE;
+        q += space;
+        end = eu_word(t, n, q, w, sizeof(w));
+        if (end == q || !*w)
+            return k ? EU_MASCULINE : EU_ALONE;
+        /* 230 de ellas, 1 y 2: a function word is no noun */
+        if (eu_cue_word(l, e, w, "no_noun"))
+            return k ? EU_MASCULINE : EU_ALONE;
+        if ((g = eu_gender(l, e, w)) == EU_MASCULINE || g == EU_FEMININE)
+            return g;
+        /* 31 grandes ciudades: the word after an adjective that shows no gender */
+        q = end;
+    }
+    return EU_MASCULINE;
+}
