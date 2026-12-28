@@ -168,6 +168,10 @@ static int joined(const char *text, size_t length, size_t begin, size_t end, siz
         return 1;
     return after == '.' && letters > 2 && alnum(text, length, end + 1);
 }
+/* Thomé J. W., Silva M. (1997): the first word is a name too when initials follow it. */
+static int before_initial(const char *text, size_t length, size_t end) {
+    return end + 2 < length && text[end] == ' ' && text[end + 1] >= 'A' && text[end + 1] <= 'Z' && text[end + 2] == '.';
+}
 static int apostrophe(const char *text, size_t begin) {
     return (begin >= 1 && text[begin - 1] == '\'') ||
            (begin >= 3 && !memcmp(text + begin - 3, "\xe2\x80\x99", 3));
@@ -323,14 +327,16 @@ ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t l
                 int before[TTF_LATIN_COUNT];
                 memcpy(before, score, sizeof(before));
                 word_evidence(e, &word, word.capital && seen && capitals * 3 <= letters, score);
-                count_word(before, score, word.capital && seen, evidence, own, english);
+                count_word(before, score, word.capital && (seen || before_initial(text, length, end)), evidence, own, english);
             }
         }
         seen = 1;
         at = end;
     }
-    for (j = 0; j < TTF_LATIN_COUNT; ++j)
+    for (j = 0; j < TTF_LATIN_COUNT; ++j) {
+        evidence->weight[j] = score[j];
         spelling[j] += WORD_SCALE * score[j];
+    }
     for (j = 1; j < TTF_LATIN_COUNT; ++j)
         if (spelling[j] > spelling[top])
             top = j;

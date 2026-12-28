@@ -1,0 +1,211 @@
+# Numerals; 100 stands alone, 101 is the form before another number (cento e um).
+eu_number	pt-BR	0	zero
+eu_number	pt-BR	1	um
+eu_number	pt-BR	2	dois
+eu_number	pt-BR	3	três
+eu_number	pt-BR	4	quatro
+eu_number	pt-BR	5	cinco
+eu_number	pt-BR	6	seis
+eu_number	pt-BR	7	sete
+eu_number	pt-BR	8	oito
+eu_number	pt-BR	9	nove
+eu_number	pt-BR	10	dez
+eu_number	pt-BR	11	onze
+eu_number	pt-BR	12	doze
+eu_number	pt-BR	13	treze
+eu_number	pt-BR	14	quatorze
+eu_number	pt-BR	15	quinze
+eu_number	pt-BR	16	dezesseis
+eu_number	pt-BR	17	dezessete
+eu_number	pt-BR	18	dezoito
+eu_number	pt-BR	19	dezenove
+eu_number	pt-BR	20	vinte
+eu_number	pt-BR	30	trinta
+eu_number	pt-BR	40	quarenta
+eu_number	pt-BR	50	cinquenta
+eu_number	pt-BR	60	sessenta
+eu_number	pt-BR	70	setenta
+eu_number	pt-BR	80	oitenta
+eu_number	pt-BR	90	noventa
+eu_number	pt-BR	100	cem
+eu_number	pt-BR	101	cento
+eu_number	pt-BR	200	duzentos
+eu_number	pt-BR	300	trezentos
+eu_number	pt-BR	400	quatrocentos
+eu_number	pt-BR	500	quinhentos
+eu_number	pt-BR	600	seiscentos
+eu_number	pt-BR	700	setecentos
+eu_number	pt-BR	800	oitocentos
+eu_number	pt-BR	900	novecentos
+# Ordinals, masculine singular; the pack makes the other forms.
+eu_number	pt-BR	o1	primeiro
+eu_number	pt-BR	o2	segundo
+eu_number	pt-BR	o3	terceiro
+eu_number	pt-BR	o4	quarto
+eu_number	pt-BR	o5	quinto
+eu_number	pt-BR	o6	sexto
+eu_number	pt-BR	o7	sétimo
+eu_number	pt-BR	o8	oitavo
+eu_number	pt-BR	o9	nono
+eu_number	pt-BR	o10	décimo
+eu_number	pt-BR	o20	vigésimo
+eu_number	pt-BR	o30	trigésimo
+eu_number	pt-BR	o40	quadragésimo
+eu_number	pt-BR	o50	quinquagésimo
+eu_number	pt-BR	o60	sexagésimo
+eu_number	pt-BR	o70	septuagésimo
+eu_number	pt-BR	o80	octogésimo
+eu_number	pt-BR	o90	nonagésimo
+eu_number	pt-BR	o100	centésimo
+eu_number	pt-BR	o200	ducentésimo
+eu_number	pt-BR	o300	trecentésimo
+eu_number	pt-BR	o400	quadringentésimo
+eu_number	pt-BR	o500	quingentésimo
+eu_number	pt-BR	o600	sexcentésimo
+eu_number	pt-BR	o700	septingentésimo
+eu_number	pt-BR	o800	octingentésimo
+eu_number	pt-BR	o900	noningentésimo
+eu_number	pt-BR	o1000	milésimo
+# Denominators; the others are a cardinal and avos.
+eu_number	pt-BR	f2	meio
+eu_number	pt-BR	f3	terço
+eu_number	pt-BR	f4	quarto
+eu_number	pt-BR	f5	quinto
+eu_number	pt-BR	f6	sexto
+eu_number	pt-BR	f7	sétimo
+eu_number	pt-BR	f8	oitavo
+eu_number	pt-BR	f9	nono
+eu_number	pt-BR	f10	décimo
+eu_number	pt-BR	f100	centésimo
+eu_number	pt-BR	f1000	milésimo
+# Words between numbers.
+eu_word	pt-BR	comma	vírgula
+eu_word	pt-BR	dot	ponto
+eu_word	pt-BR	minus	menos
+eu_word	pt-BR	plus	mais
+eu_word	pt-BR	plus_minus	mais ou menos
+eu_word	pt-BR	percent	por cento
+eu_word	pt-BR	permille	por mil
+eu_word	pt-BR	hundred_percent	cem por cento
+eu_word	pt-BR	and	e
+eu_word	pt-BR	or	ou
+eu_word	pt-BR	or_o	ou
+eu_word	pt-BR	to	a
+eu_word	pt-BR	of	de
+eu_word	pt-BR	by	por
+eu_word	pt-BR	per	por
+eu_word	pt-BR	date_of	de
+eu_word	pt-BR	money_and	e
+eu_word	pt-BR	duration_and	e
+eu_word	pt-BR	clock_to	às
+eu_word	pt-BR	clock_to_one	à
+eu_word	pt-BR	score_to	a
+eu_word	pt-BR	law_year	de
+eu_word	pt-BR	quarter	trimestre
+eu_word	pt-BR	million	milhão
+eu_word	pt-BR	millions	milhões
+eu_word	pt-BR	thousand	mil
+eu_word	pt-BR	noon	do meio-dia
+eu_word	pt-BR	afternoon	da tarde
+eu_word	pt-BR	evening	da noite
+eu_word	pt-BR	night	da noite
+eu_word	pt-BR	small_hours	da madrugada
+eu_word	pt-BR	morning	da manhã
+eu_word	pt-BR	squared	ao quadrado
+eu_word	pt-BR	cubed	ao cubo
+eu_word	pt-BR	power	elevado a
+eu_word	pt-BR	root	raiz quadrada de
+eu_word	pt-BR	equals	igual a
+eu_word	pt-BR	not_equal	diferente de
+eu_word	pt-BR	at_most	menor ou igual a
+eu_word	pt-BR	at_least	maior ou igual a
+eu_word	pt-BR	less	menor que
+eu_word	pt-BR	greater	maior que
+eu_word	pt-BR	about_equal	aproximadamente
+eu_word	pt-BR	times	vezes
+eu_word	pt-BR	divided	dividido por
+eu_word	pt-BR	number	número
+eu_word	pt-BR	hashtag	hashtag
+eu_word	pt-BR	version	versão
+eu_word	pt-BR	slash	barra
+eu_word	pt-BR	over	de
+eu_word	pt-BR	sharp	sharp
+eu_word	pt-BR	pi	pi
+eu_word	pt-BR	hyphen	traço
+eu_word	pt-BR	hundredths	centésimos
+eu_word	pt-BR	phone6	meia
+eu_word	pt-BR	scale.mi	milhão/milhões
+eu_word	pt-BR	scale.mi.	milhão/milhões
+eu_word	pt-BR	scale.bi	bilhão/bilhões
+eu_word	pt-BR	scale.tri	trilhão/trilhões
+eu_word	pt-BR	day2	segunda
+eu_word	pt-BR	day3	terça
+eu_word	pt-BR	day4	quarta
+eu_word	pt-BR	day5	quinta
+eu_word	pt-BR	day6	sexta
+# Letter names (Brazil).
+eu_letter	pt-BR	a	á
+eu_letter	pt-BR	b	bê
+eu_letter	pt-BR	c	cê
+eu_letter	pt-BR	d	dê
+eu_letter	pt-BR	e	é
+eu_letter	pt-BR	f	efe
+eu_letter	pt-BR	g	gê
+eu_letter	pt-BR	h	agá
+eu_letter	pt-BR	i	i
+eu_letter	pt-BR	j	jota
+eu_letter	pt-BR	k	cá
+eu_letter	pt-BR	l	ele
+eu_letter	pt-BR	m	eme
+eu_letter	pt-BR	n	ene
+eu_letter	pt-BR	o	ó
+eu_letter	pt-BR	p	pê
+eu_letter	pt-BR	q	quê
+eu_letter	pt-BR	r	erre
+eu_letter	pt-BR	s	esse
+eu_letter	pt-BR	t	tê
+eu_letter	pt-BR	u	u
+eu_letter	pt-BR	v	vê
+eu_letter	pt-BR	w	dáblio
+eu_letter	pt-BR	x	xis
+eu_letter	pt-BR	y	ípsilon
+eu_letter	pt-BR	z	zê
+# What follows the digits of an ordinal: m f, p q plural.
+eu_ordinal_mark	pt-BR	.º	m
+eu_ordinal_mark	pt-BR	.ª	f
+eu_ordinal_mark	pt-BR	º	m
+eu_ordinal_mark	pt-BR	ª	f
+eu_ordinal_mark	pt-BR	°	m
+eu_ordinal_mark	pt-BR	.°	m
+eu_ordinal_mark	pt-BR	.o	m
+eu_ordinal_mark	pt-BR	.a	f
+eu_ordinal_mark	pt-BR	.os	p
+eu_ordinal_mark	pt-BR	.as	q
+eu_ordinal_mark	pt-BR	.ºs	p
+eu_ordinal_mark	pt-BR	.ªs	q
+eu_ordinal_mark	pt-BR	ºs	p
+eu_ordinal_mark	pt-BR	ªs	q
+eu_ordinal_mark	pt-BR	os	p
+eu_ordinal_mark	pt-BR	as	q
+eu_ordinal_mark	pt-BR	.ªˢ	q
+# Symbols the Unicode names read as card suits or in English.
+speech_symbol	pt-BR	★	estrela
+speech_symbol	pt-BR	☆	estrela
+speech_symbol	pt-BR	♥	coração
+speech_symbol	pt-BR	♡	coração
+speech_symbol	pt-BR	❤	coração
+speech_symbol	pt-BR	✓	marca de verificação
+speech_symbol	pt-BR	✔	marca de verificação
+speech_symbol	pt-BR	✗	xis
+speech_symbol	pt-BR	✘	xis
+speech_symbol	pt-BR	♫	nota musical
+speech_symbol	pt-BR	♪	nota musical
+speech_symbol	pt-BR	§	parágrafo
+speech_symbol	pt-BR	↑	seta para cima
+speech_symbol	pt-BR	↓	seta para baixo
+speech_symbol	pt-BR	→	seta para a direita
+speech_symbol	pt-BR	←	seta para a esquerda
+speech_symbol	pt-BR	∞	infinito
+speech_symbol	pt-BR	Ω	ohms
+speech_symbol	pt-BR	∑	somatório
+speech_symbol	pt-BR	π	pi

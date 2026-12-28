@@ -1,0 +1,24 @@
+# European Portuguese pack (2026-12-29): works in a pt-PT request. Its eu_* rows are only those that
+# differ from pt-BR; the others are taken from there.
+context	pt-PT	declared_only	1
+context	pt-PT	absorb_foreign	1
+context	pt-PT	latin_language	1
+# The pack's readings come before the shared ones.
+classifier_priority	pt-PT	ptpt.abbr	100
+classifier_priority	pt-PT	ptpt.amount	100
+classifier_priority	pt-PT	ptpt.code	100
+classifier_priority	pt-PT	ptpt.date	100
+classifier_priority	pt-PT	ptpt.duration	100
+classifier_priority	pt-PT	ptpt.fraction	100
+classifier_priority	pt-PT	ptpt.math	100
+classifier_priority	pt-PT	ptpt.net	100
+classifier_priority	pt-PT	ptpt.number	100
+classifier_priority	pt-PT	ptpt.ordinal	100
+classifier_priority	pt-PT	ptpt.phone	100
+classifier_priority	pt-PT	ptpt.range	100
+classifier_priority	pt-PT	ptpt.roman	100
+classifier_priority	pt-PT	ptpt.sign	100
+classifier_priority	pt-PT	ptpt.size	100
+classifier_priority	pt-PT	ptpt.tag	100
+classifier_priority	pt-PT	ptpt.time	100
+classifier_priority	pt-PT	ptpt.version	100

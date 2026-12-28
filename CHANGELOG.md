@@ -1,5 +1,14 @@
 # Changelog
 
+## Portuguese packs, European stage 2 (2026-12-29)
+
+- New packs pt-BR and pt-PT (in development). They use the shared readers (`src/european/`); pt-PT takes every row it does not have from pt-BR and holds only the differences (dezasseis, mil milhões, cêntimos, `1` um, postcodes, `3.º Esq.`). A Portuguese sentence in another language's request is read by pt-BR; pt-PT reads only in its own request.
+- Shared readers, for the packs that opt in: hours with their letter (`8h15`, `das 9 às 18h`), month and year (`05/2028`, `abril/2027`, `dez/26`), weekdays by ordinal (`2ª a 6ª`), Brazilian phones and codes (CEP, CPF, CNPJ, `0800`), plates, scale letters (`R$ 3 mi`), a decimal agreeing with its noun (`2,5 toneladas` duas), a number whose noun was counted before (`e 300 para cozinheiras` trezentas), items of a law.
+- For Spanish too: `85m²` ochenta y cinco metros cuadrados (was eme al cuadrado), a quotation mark after a number is not inches (`"1984"`), `#7` número siete (the sign was left), `CO₂`, `mc²`, `€ 100-200`.
+- In the request of es, pt-BR or pt-PT a sentence goes to another European language only when that one leads by a function word, as Spanish and Portuguese share most words. A first word before initials is a name (`Thomé J. W., …`).
+- `boundary_period` takes `small` (before a number or a small letter), `dated` (the same, only behind a number: `10 out. 2025`) and `letter` (before a small letter).
+- Portuguese symbol names from CLDR (`resources/unicode-fallback/pt.*`, `pt-PT.*`). Contract pt_pack1_v187 (64). Docs: `docs/portuguese-pack.ko.md`.
+
 ## Spanish pack, European stage 1 (2026-12-28)
 
 - New pack es-ES (Peninsular Spanish, in development): numbers agreeing with the counted noun, dates, times, money, units, ranges, fractions, ordinals, Roman numerals, phone numbers, codes, abbreviations, maths and addresses. The readers of written forms are shared (`src/european/`); the pack holds only the Spanish grammar and tables, so pt, it and fr can reuse them.

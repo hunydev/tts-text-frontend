@@ -15,6 +15,7 @@
      ldni  letters by name                   ttext   text as it is
      k13:15:00f  clock time and its style    q3/4m   fraction
      m3    month                             .       the sentence's own stop (an abbreviation ended it)
+     p3555 digits of a telephone number      (six may have a word of its own there: eu_word phone6)
      <, >  a space before or after the whole reading */
 
 /* Agreement of a number with its noun: standing alone, before a masculine or a feminine noun. */
@@ -22,16 +23,32 @@
 #define EU_MASCULINE 'm'
 #define EU_FEMININE 'f'
 
+/* What a language does and its relatives do not. */
+enum {
+    EU_CENTS_SAID = 1,       /* sete reais e cinquenta centavos; Spanish leaves the hundredths out */
+    EU_FIRST_ORDINAL = 2,    /* primeiro de maio */
+    EU_DECIMAL_AGREES = 4,   /* duas vírgula cinco toneladas */
+    EU_HOUR_LETTER = 8,      /* 8h30, 14h-16h are the usual written form of the time */
+    EU_WEEKDAY_ORDINAL = 16, /* 2ª-feira, 2ª a 6ª */
+    EU_BRAZIL_NUMBERS = 32,  /* (11) 3555-0142, 0800, CEP 01310-100, CPF */
+    EU_PORTUGAL_NUMBERS = 64, /* 210 555 014, 4050-313, 45-TX-08 */
+    EU_STRICT_SYLLABLES = 128, /* IBGE is no word: bg does not join two syllables */
+    EU_MONTH_YEAR = 256      /* 05/2028 maio de 2028 */
+};
 typedef struct {
     const char *tag;    /* es-ES */
+    const char *base;   /* the tag whose rows it takes when it has none of its own (pt-PT: pt-BR), or NULL */
+    unsigned options;   /* EU_* above */
     const char *prefix; /* es: rules es.*, units @es-* */
     ttf_status_t (*cardinal)(const ttf_engine_t *e, ttf_buffer_t *b, const char *digits, size_t n, char agreement);
     /* agreement: m, f, M (before a masculine noun: primer), p (masculine plural), q (feminine plural) */
     ttf_status_t (*ordinal)(const ttf_engine_t *e, ttf_buffer_t *b, unsigned value, char agreement);
-    /* before_unit: 1 before a unit or noun (medio kilo), 2 before the word for parts (tres quintas partes) */
+    /* before_unit: 1 before a unit or noun (medio kilo), 2 before the word for parts (tres quintas partes),
+       3 a share of something (metade da herança), 0 on its own */
     ttf_status_t (*fraction)(const ttf_engine_t *e, ttf_buffer_t *b, unsigned over, unsigned under, char agreement,
                              int before_unit);
-    /* style: h (with the word for hours when nothing else follows), - (plain) */
+    /* style: h (with the word for hours when nothing else follows), l (hours and minutes both named:
+       uma hora e quarenta minutos), - (plain) */
     ttf_status_t (*clock)(const ttf_engine_t *e, ttf_buffer_t *b, unsigned hour, unsigned minute, int second,
                           char style);
     /* n.º 1 after a masculine noun form: how an ordinal of a monarch, chapter or event is said */

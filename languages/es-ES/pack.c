@@ -160,7 +160,7 @@ static ttf_status_t fraction(const ttf_engine_t *e, ttf_buffer_t *b, unsigned ov
         TRY(cardinal(e, b, digits, strlen(digits), EU_FEMININE));
         return ordinal(e, b, under, over == 1 ? 'f' : 'q');
     }
-    if (over == 1 && under == 2 && before_unit)
+    if (over == 1 && under == 2 && before_unit == 1)
         return put(b, agreement == EU_FEMININE ? "media" : "medio");
     /* un litro y cuarto keeps cuarto alone after y (dos y cuarto) */
     if (!(over == 1 && b->length > 2 && !strcmp(b->data + b->length - 2, " y"))) {
@@ -242,7 +242,7 @@ static int joins_changed(const char *next) {
     return (next[at] == 'i' && next[at + 1] != 'e' && next[at + 1] != 'a' && next[at + 1] != 'o') ||
            !strncmp(next + at, "\xc3\xad", 2);
 }
-static const ttf_european_t spanish = {ES, "es", cardinal, ordinal, fraction, clock, 10, joins_changed};
+static const ttf_european_t spanish = {ES, NULL, 0, "es", cardinal, ordinal, fraction, clock, 10, joins_changed};
 
 static int script_score(ttf_script_t script) {
     return script == TTF_SCRIPT_LATIN ? 1 : 0;

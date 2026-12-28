@@ -1,0 +1,33 @@
+# Numerals of Portugal.
+eu_number	pt-PT	14	catorze
+eu_number	pt-PT	16	dezasseis
+eu_number	pt-PT	17	dezassete
+eu_number	pt-PT	19	dezanove
+eu_word	pt-PT	phone6	seis
+eu_word	pt-PT	divided	a dividir por
+eu_word	pt-PT	law_year	barra
+eu_word	pt-PT	small_hours	da manhã
+eu_word	pt-PT	evening	da tarde
+eu_letter	pt-PT	k	capa
+eu_letter	pt-PT	w	dâblio
+# Symbols; the core looks them up under the pack's own tag.
+speech_symbol	pt-PT	★	estrela
+speech_symbol	pt-PT	☆	estrela
+speech_symbol	pt-PT	♥	coração
+speech_symbol	pt-PT	♡	coração
+speech_symbol	pt-PT	❤	coração
+speech_symbol	pt-PT	✓	marca de verificação
+speech_symbol	pt-PT	✔	marca de verificação
+speech_symbol	pt-PT	✗	xis
+speech_symbol	pt-PT	✘	xis
+speech_symbol	pt-PT	♫	nota musical
+speech_symbol	pt-PT	♪	nota musical
+speech_symbol	pt-PT	§	parágrafo
+speech_symbol	pt-PT	↑	seta para cima
+speech_symbol	pt-PT	↓	seta para baixo
+speech_symbol	pt-PT	→	seta para a direita
+speech_symbol	pt-PT	←	seta para a esquerda
+speech_symbol	pt-PT	∞	infinito
+speech_symbol	pt-PT	Ω	ohms
+speech_symbol	pt-PT	∑	somatório
+speech_symbol	pt-PT	π	pi

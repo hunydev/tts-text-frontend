@@ -175,6 +175,17 @@ static ttf_status_t say(const ttf_european_t *l, const ttf_engine_t *e, const tt
         case 'd':
             TRY(digits(l, e, b, data, n));
             break;
+        case 'p': {
+            /* três cinco cinco meia: six on the telephone in Brazil */
+            const char *six = eu_res(l, e, "eu_word", "phone6");
+            size_t i;
+            for (i = 0; i < n; ++i)
+                if (data[i] == '6' && six)
+                    TRY(put(b, six, strlen(six)));
+                else
+                    TRY(digits(l, e, b, data + i, 1));
+            break;
+        }
         case 'l':
             TRY(letters(l, e, b, data, n));
             break;
@@ -214,7 +225,7 @@ static ttf_status_t say(const ttf_european_t *l, const ttf_engine_t *e, const tt
             if (!slash || n < 5)
                 return TTF_EINVAL;
             TRY(l->fraction(e, b, (unsigned)atoi(data), (unsigned)atoi(slash + 1), data[n - 2],
-                            data[n - 1] == 'u' ? 1 : data[n - 1] == 'p' ? 2 : 0));
+                            data[n - 1] == 'u' ? 1 : data[n - 1] == 'p' ? 2 : data[n - 1] == 'o' ? 3 : 0));
             break;
         }
         case '=':
@@ -338,6 +349,12 @@ ttf_status_t ttf_european_verbalize(const ttf_european_t *l, const ttf_engine_t 
             else if (eu_alpha(v[i]))
                 TRY(letters(l, e, b, v + i, 1));
         return TTF_OK;
+    }
+    /* Pedido #7 */
+    if (!strcmp(s->unit, "@number-sign") && s->value[0]) {
+        TRY(row(l, e, b, "eu_word", "number"));
+        return strlen(s->value) >= 5 ? digits(l, e, b, s->value, strlen(s->value))
+                                     : cardinal(l, e, b, s->value, strlen(s->value), EU_ALONE);
     }
     if (s->type == TTF_SEM_PHONE || s->type == TTF_SEM_DIGIT_SEQUENCE)
         return digits(l, e, b, surface, length);

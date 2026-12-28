@@ -418,10 +418,10 @@ static ttf_status_t core_record(const ttf_resource_record_t *r, int *handled,
                            ? 96
                            : 64;
         if (strlen(key) >= limit ||
-            !ttf_validation_enum(value, KIND("boundary_period") ? "0|1|digit|initial" : "0|1"))
+            !ttf_validation_enum(value, KIND("boundary_period") ? "0|1|digit|initial|small|dated|letter" : "0|1"))
             return ttf_validation_error(
                 d, "boundary/continuation flag requires a bounded key and value 0 or 1 "
-                   "(boundary_period also digit or initial)");
+                   "(boundary_period also digit, initial, small, dated or letter)");
     } else if (KIND("context_connector")) {
         uint32_t cp;
         size_t width, n = strlen(key);

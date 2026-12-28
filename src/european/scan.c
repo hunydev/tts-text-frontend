@@ -4,7 +4,8 @@
 #include "../language/latin_language.h"
 
 const char *eu_res(const ttf_european_t *l, const ttf_engine_t *e, const char *kind, const char *key) {
-    return ttf_resource_get(e, kind, l->tag, key, NULL);
+    const char *v = ttf_resource_get(e, kind, l->tag, key, NULL);
+    return v || !l->base ? v : ttf_resource_get(e, kind, l->base, key, NULL);
 }
 int eu_digit(char c) {
     return c >= '0' && c <= '9';
@@ -221,6 +222,26 @@ char eu_gender(const ttf_european_t *l, const ttf_engine_t *e, const char *word)
 char eu_agreement(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t n, size_t p) {
     char w[48], g;
     size_t q = p, k, end;
+    if (l->options & EU_DECIMAL_AGREES) {
+        /* de 2 a 5 colheres, 2 ou 3 pessoas: the noun stands behind the second number */
+        eu_number_t next;
+        size_t space = eu_space(t, n, q);
+        end = space ? eu_word(t, n, q + space, w, sizeof(w)) : q;
+        if (space && end > q + space && (eu_cue_word(l, e, w, "to") || eu_cue_word(l, e, w, "and") || eu_cue_word(l, e, w, "or")) &&
+            (space = eu_space(t, n, end)) != 0 && eu_number(t, n, end + space, &next)) {
+            size_t noun, stop, half = 0;
+            /* 1 e 1/2 xícara */
+            if (next.end + 1 < n && t[next.end] == '/' && eu_digit(t[next.end + 1]))
+                for (half = 1, ++next.end; next.end < n && eu_digit(t[next.end]);)
+                    ++next.end;
+            noun = next.end + eu_space(t, n, next.end);
+            stop = eu_word(t, n, noun, w, sizeof(w));
+            if (noun > next.end && stop > noun && !eu_cue_word(l, e, w, "no_noun") && (half || w[strlen(w) - 1] == 's') &&
+                ((g = eu_gender(l, e, w)) == EU_MASCULINE || g == EU_FEMININE))
+                return g;
+            return EU_ALONE;
+        }
+    }
     for (k = 0; k < 3; ++k) {
         size_t space = eu_space(t, n, q);
         if (!space)
@@ -232,9 +253,14 @@ char eu_agreement(const ttf_european_t *l, const ttf_engine_t *e, const char *t,
         /* 230 de ellas, 1 y 2: a function word is no noun */
         if (eu_cue_word(l, e, w, "no_noun"))
             return k ? EU_MASCULINE : EU_ALONE;
+        /* Sporting 2-1 Benfica: a name is not counted */
+        if (l->options & EU_DECIMAL_AGREES && eu_upper(t, n, q) && w[strlen(w) - 1] != 's')
+            return k ? EU_MASCULINE : EU_ALONE;
         if ((g = eu_gender(l, e, w)) == EU_MASCULINE || g == EU_FEMININE)
             return g;
         /* 31 grandes ciudades: the word after an adjective that shows no gender */
+        if (l->options & EU_DECIMAL_AGREES && w[strlen(w) - 1] != 's')
+            return EU_MASCULINE; /* 1755 destruiu grande parte */
         q = end;
     }
     return EU_MASCULINE;

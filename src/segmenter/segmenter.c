@@ -292,18 +292,35 @@ static int quantity_before_space(const ttf_engine_t *e, const char *s, const ttf
 }
 /* boundary_period value digit: the period is kept only before a number (Rom. 8:28, Matt. 5:9;
    2026-11-24, user feedback), so I met Dan. Then ... still ends there. Value initial: before
-   a number, a small letter (EE. UU. negocian) or another short part (218 a. C., esc. B; 2026-12-28). */
+   a number, a small letter (EE. UU. negocian) or another short part (218 a. C., esc. B; 2026-12-28).
+   Value small: before a number or a small letter (seg. a sex.; 2026-12-29).
+   Value dated: the same, but only behind a number (10 out. 2025, 10 de out. de 2025; he went out. 5 ...).
+   Value letter: before a small letter only (al. b); et al. 1999 stays). */
 static int digit_period(const ttf_engine_t *e, const char *key, const char *s, size_t length, size_t at) {
     size_t pack, p = at + 1;
     const char *value = ttf_resource_get(e, "boundary_period", "*", key, NULL);
-    for (pack = 0; !(value && (!strcmp(value, "digit") || !strcmp(value, "initial"))) && pack < e->pack_count; ++pack)
+    for (pack = 0; !(value && (!strcmp(value, "digit") || !strcmp(value, "initial") || !strcmp(value, "small") || !strcmp(value, "dated") || !strcmp(value, "letter"))) && pack < e->pack_count; ++pack)
         value = ttf_resource_get(e, "boundary_period", e->packs[pack]->language_tag, key, NULL);
-    if (!value || (strcmp(value, "digit") && strcmp(value, "initial")))
+    if (!value || (strcmp(value, "digit") && strcmp(value, "initial") && strcmp(value, "small") && strcmp(value, "dated") && strcmp(value, "letter")))
         return 0;
+    if (!strcmp(value, "dated")) {
+        size_t b = at > strlen(key) ? at - strlen(key) : 0;
+        while (b && s[b - 1] == ' ')
+            --b;
+        if (b > 3 && !memcmp(s + b - 3, " de", 3))
+            b -= 3;
+        while (b && s[b - 1] == ' ')
+            --b;
+        if (!b || s[b - 1] < '0' || s[b - 1] > '9')
+            return 0;
+    }
     while (p < length && s[p] == ' ')
         ++p;
     /* streaming: the number may still be on its way, so the period waits */
     if (p == length)
+        return 1;
+    if ((*value == 's' || *value == 'l' || !strcmp(value, "dated")) && p > at + 1 &&
+        ((s[p] >= 'a' && s[p] <= 'z') || ((unsigned char)s[p] == 0xc3 && p + 1 < length && (unsigned char)s[p + 1] >= 0xa0)))
         return 1;
     if (*value == 'i') {
         size_t letters = 0;
@@ -322,7 +339,7 @@ static int digit_period(const ttf_engine_t *e, const char *key, const char *s, s
                                           (letters == 1 && !((unsigned char)s[p + 1] >= 0x80) &&
                                            !(s[p + 1] >= 'a' && s[p + 1] <= 'z') && !(s[p + 1] >= 'A' && s[p + 1] <= 'Z')));
     }
-    return p > at + 1 && s[p] >= '0' && s[p] <= '9';
+    return *value != 'l' && p > at + 1 && s[p] >= '0' && s[p] <= '9';
 }
 static int protected_period(const ttf_engine_t *e, const char *s, size_t length, size_t at) {
     size_t begin = at, n;

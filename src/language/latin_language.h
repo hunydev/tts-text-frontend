@@ -13,6 +13,7 @@ typedef enum {
    does not (names inside the sentence left out) and the ones English knows and the language does not. */
 typedef struct {
     size_t words, own, english;
+    int weight[TTF_LATIN_COUNT]; /* what its words, endings, letters and signs add for each language */
 } ttf_latin_evidence_t;
 
 /* The language of a text written in Latin letters, from its words, word endings and letters; UNKNOWN

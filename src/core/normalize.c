@@ -1026,6 +1026,15 @@ static const ttf_language_pack_t *european_sentence(const ttf_engine_t *e, const
         if (found && found != declared && !(declared && pack_flag(e, declared, "latin_language", 0)) &&
             !clear_sentence(&evidence))
             return NULL;
+        /* Espere 5-10 minutos antes de ...: near relatives share most words, so the pack's own request keeps
+           a sentence unless the other language leads by a function word (2026-12-29) */
+        if (found && found != declared && declared && pack_flag(e, declared, "latin_language", 0)) {
+            enum { LEAD = 3 };
+            for (j = 0; j < TTF_LATIN_COUNT; ++j)
+                if (!strncmp(ttf_latin_name((ttf_latin_t)j), declared->language_tag, 2) &&
+                    evidence.weight[language] < evidence.weight[j] + LEAD)
+                    found = NULL, language = TTF_LATIN_UNKNOWN;
+        }
         if (found || language == TTF_LATIN_EN || language == TTF_LATIN_VI || !declared ||
             !pack_flag(e, declared, "latin_language", 0))
             return found;

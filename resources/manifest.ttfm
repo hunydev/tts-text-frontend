@@ -64,6 +64,17 @@ languages/es-ES/rules/units.tsv
 languages/es-ES/rules/nouns.tsv
 languages/es-ES/rules/abbreviations.tsv
 languages/es-ES/rules/cues.tsv
+languages/pt-BR/rules/context.tsv
+languages/pt-BR/rules/numbers.tsv
+languages/pt-BR/rules/calendar.tsv
+languages/pt-BR/rules/units.tsv
+languages/pt-BR/rules/nouns.tsv
+languages/pt-BR/rules/abbreviations.tsv
+languages/pt-BR/rules/cues.tsv
+languages/pt-PT/rules/context.tsv
+languages/pt-PT/rules/numbers.tsv
+languages/pt-PT/rules/units.tsv
+languages/pt-PT/rules/abbreviations.tsv
 languages/th-TH/rules/numeric.tsv
 languages/th-TH/rules/units.tsv
 languages/th-TH/rules/speech.tsv

@@ -39,7 +39,8 @@ fr, de, vi 일곱 언어를 가린다.
   읽는다. `Ibid., p. 12.`, `See § 7.`, `OH NO, we lost!`, `Fig. 4`가 그렇다. **대문자로만 된 줄**(`TIGER 200 IT`,
   `5 TRY`, `BIG SALE 40%`)의 수는 기존 결정(라운드 35)대로 요청 언어로 읽는다.
 - **es:** 1단계에서 팩을 넣었다([spanish-pack](spanish-pack.ko.md)). 다른 요청에서는 근거가 뚜렷한 문장만 넘어간다.
-- **pt, it, fr, de:** 판정은 하지만 팩이 없으므로 **출력은 이전과 같다.** 팩을 넣을 때
+- **pt:** 2단계에서 팩을 넣었다([portuguese-pack](portuguese-pack.ko.md)). 다른 요청에서는 pt-BR로 읽는다.
+- **it, fr, de:** 판정은 하지만 팩이 없으므로 **출력은 이전과 같다.** 팩을 넣을 때
   `context <tag> latin_language 1`을 선언하면 그 언어로 판정된 문장을 그 팩이 읽는다. 같은 언어의 팩이 둘이면
   (pt-BR, pt-PT) 요청 언어의 팩이 먼저다.
 - **베트남어:** 기존 규칙(`latin_sentence`)을 그대로 쓴다.
