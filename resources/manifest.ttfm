@@ -1,6 +1,7 @@
 # Deterministic load order; domain/customer overlays are loaded explicitly.
 common/boundaries.tsv
 common/numeric-grouping.tsv
+common/latin-language.tsv
 common/numeric-policy.tsv
 common/protected.tsv
 languages/en-US/dictionaries/pronunciation.tsv

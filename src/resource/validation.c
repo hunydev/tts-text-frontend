@@ -1,3 +1,4 @@
+#include "../language/latin_language.h"
 #include "../core/internal.h"
 #include "validation.h"
 
@@ -354,6 +355,10 @@ static ttf_status_t core_record(const ttf_resource_record_t *r, int *handled,
             ok = (unsigned char)*w >= 32 && *w != 127;
         if (!ok)
             return ttf_validation_error(d, "numeric_suffix_cue requires a suffix and '|'-separated cue words");
+    } else if (KIND("sentence_word") || KIND("sentence_gram") || KIND("sentence_ending") || KIND("sentence_letter") || KIND("sentence_mark")) {
+        if (!*key || strlen(key) >= 48 || !ttf_latin_weights_valid(value))
+            return ttf_validation_error(d, "latin language evidence requires a key under 48 bytes and weights "
+                                           "such as es4,pt4 (en es pt it fr de vi, 1-9)");
     } else if (KIND("numeric_suffix_word")) {
         if (strlen(key) >= 64 || (strcmp(value, "1") && strcmp(value, "spaced")))
             return ttf_validation_error(d, "numeric_suffix_word requires a word under 64 bytes and value 1 or spaced");

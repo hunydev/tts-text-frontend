@@ -198,6 +198,8 @@ const ttf_language_pack_t *ttf_find_pack(const ttf_engine_t *e, const char *tag)
 /* The decided language of the current token's sentence, NULL when undecided
    (normalize.c; cached per request). */
 const ttf_language_pack_t *ttf_sentence_language(const ttf_pack_input_t *in);
+/* Calls emit with the language of each sentence with a word or number (diagnostics). */
+void ttf_sentence_languages(const ttf_pack_input_t *in, void (*emit)(const char *, void *), void *context);
 /* Lookup only, before a source verbalizer can replace the original spelling.
    A NULL hit is a normal miss; a hit remains engine-owned. */
 ttf_status_t ttf_electronic_render(const ttf_engine_t *engine, const ttf_language_pack_t *source,
