@@ -139,11 +139,23 @@ static int alnum(const char *text, size_t length, size_t at) {
 static int digit(unsigned char c) {
     return c >= '0' && c <= '9';
 }
+/* https://example.com/a: every word of an address with a scheme. */
+static int in_url(const char *text, size_t length, size_t begin, size_t end) {
+    size_t p = begin;
+    if (end + 3 <= length && !memcmp(text + end, "://", 3))
+        return 1;
+    while (p && (unsigned char)text[p - 1] > ' ')
+        --p;
+    for (; p + 3 <= begin; ++p)
+        if (!memcmp(text + p, "://", 3))
+            return 1;
+    return 0;
+}
 /* B12, a@b, #tag, report.pdf, 3km: a part of a code, an address or a number is no word. */
 static int joined(const char *text, size_t length, size_t begin, size_t end, size_t letters) {
     unsigned char before = begin ? (unsigned char)text[begin - 1] : 0;
     unsigned char after = end < length ? (unsigned char)text[end] : 0;
-    if (digit(before) || digit(after) || (before && strchr("@_#\\", before)) ||
+    if (in_url(text, length, begin, end) || digit(before) || digit(after) || (before && strchr("@_#\\", before)) ||
         (after && strchr("@_\\", after)))
         return 1;
     if (before == '.' && begin > 1 && alnum(text, begin, begin - 2))

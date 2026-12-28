@@ -229,3 +229,8 @@ zh-CN·ja-JP 요청에서는 그 팩이 한글이 아닌 토큰을 모두 가져
   `b t s의 fans bought two albums.`가 된다.
 - `declared`에 흡수형 언어(ko-KR)를 지정하면 기존 토큰별 라우팅을 그대로 쓴다. 영어로만 된 문장은
   그 라우팅에서도 영어로 읽힌다.
+
+## 라틴 문자 문장의 언어 (2026-12-28)
+
+en, es, pt, it, fr, de, vi를 낱말로 가리는 판정이 더해졌다. 규칙과 측정은
+[european-stage0.ko.md](european-stage0.ko.md)에 있다.

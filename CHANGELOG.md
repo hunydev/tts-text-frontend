@@ -1,5 +1,12 @@
 # Changelog
 
+## European languages, stage 0: sentence language (2026-12-28)
+
+- A sentence in Latin letters is told apart between en, es, pt, it, fr, de and vi (`src/language/latin_language.c`, `resources/common/latin-language.tsv`: `sentence_word`, `sentence_ending`, `sentence_letter`, `sentence_mark`, `sentence_gram`). First run on 700 held-out lines: 98.0% in a Korean request, 98.1% in an English one.
+- A short English line in another language's request is English when its words are English (`Ibid., p. 12.` p. twelve, was p. 십이; `See § 7.`; `OH NO, we lost!`, was o h n o; `Fig. 4`). Names and codes alone (`LG TV 2024`, `NCT 127`) and lines written only in capitals (`BIG SALE 40%`, round 35) stay with the request, and so does any line near Korean, Japanese, Chinese, Thai or Arabic text.
+- es, pt, it, fr and de have no pack yet; a sentence in one of them keeps the reading it had. A pack opts in with `context <tag> latin_language 1`.
+- Reading rules for the five languages: `docs/european/`. Korean benchmark +0/−0, owner sets unchanged. Contract feedback_v185 (12), test `sentence_language`.
+
 ## Remaining items from the integration report (2026-11-24)
 
 - `㈔` reads 사단법인 (was 사), as `㈜` reads 주식회사.

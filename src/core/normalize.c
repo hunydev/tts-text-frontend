@@ -961,6 +961,17 @@ static ttf_latin_t sentence_latin(const ttf_engine_t *e, const ttf_pack_input_t 
     free(around);
     return shared != TTF_LATIN_UNKNOWN ? shared : own;
 }
+/* No small ASCII letter: every word of the sentence is written in capitals. */
+static int capital_line(const ttf_pack_input_t *in, size_t begin, size_t end) {
+    size_t at;
+    int letters = 0;
+    for (at = in->tokens[begin].begin; at < in->tokens[end - 1].end; ++at) {
+        if (in->text[at] >= 'a' && in->text[at] <= 'z')
+            return 0;
+        letters |= in->text[at] >= 'A' && in->text[at] <= 'Z';
+    }
+    return letters;
+}
 /* The pack that reads a language: `context <tag> latin_language 1`, the request's own one first
    (pt-PT before pt-BR). A language without such a pack keeps the reading it had. */
 static const ttf_language_pack_t *latin_pack(const ttf_engine_t *e, ttf_latin_t language) {
@@ -995,8 +1006,9 @@ static const ttf_language_pack_t *european_sentence(const ttf_engine_t *e, const
     }
     return latin_pack(e, language);
 }
-/* The language of each sentence of a text, for `ttf sentence-language`: the decision the routing
-   uses, named also when no pack reads that language yet. */
+/* The language of each sentence of a text (tests/tools/sentence_language.c): the decision behind the
+   routing, named also when no pack reads that language yet, or when a line in capitals keeps the
+   request's reading. */
 void ttf_sentence_languages(const ttf_pack_input_t *in, void (*emit)(const char *, void *), void *context) {
     const ttf_engine_t *e = in->engine;
     size_t begin = 0, end, k;
@@ -1066,10 +1078,11 @@ static void matrix_route(const ttf_engine_t *e, const ttf_pack_input_t *in, size
         snprintf(why, sizeof(why), "matrix=%s(kana)", kana->language_tag);
     /* Ibid., p. 5., OH NO, I forgot!: a short English sentence whose words the vote does not count
        (capitals, one word) is English in another language's request too when its words are English
-       (2026-12-28; a Korean request read p. 오). LG TV 2024 stays with the request. */
+       (2026-12-28; a Korean request read p. 오). LG TV 2024 stays with the request, and so does a line
+       written only in capitals (TIGER 200 IT, 5 TRY, BIG SALE 40%; round 35). */
     if (!kana && e->matrix_policy == TTF_MATRIX_AUTO && strstr(why, "(default") &&
         (owner_pack = script_pack(e, TTF_SCRIPT_LATIN)) != NULL && owner_pack != matrix &&
-        !strcmp(owner_pack->language_tag, "en-US") &&
+        !strcmp(owner_pack->language_tag, "en-US") && !capital_line(in, begin, end) &&
         sentence_latin(e, in, begin, end) == TTF_LATIN_EN) {
         matrix = owner_pack;
         forced = !pack_flag(e, matrix, "absorb_foreign", 1);
