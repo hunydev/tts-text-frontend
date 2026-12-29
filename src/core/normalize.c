@@ -1039,6 +1039,9 @@ static const ttf_language_pack_t *european_sentence(const ttf_engine_t *e, const
            a sentence unless the other language leads by a function word (2026-12-29) */
         if (found && found != declared && declared && pack_flag(e, declared, "latin_language", 0)) {
             enum { LEAD = 3 };
+            /* Marque 2580.: one word of a relative (Spanish and French) says nothing against the request */
+            if (evidence.words < 2)
+                found = NULL, language = TTF_LATIN_UNKNOWN;
             for (j = 0; j < TTF_LATIN_COUNT; ++j)
                 if (!strncmp(ttf_latin_name((ttf_latin_t)j), declared->language_tag, 2) &&
                     evidence.weight[language] < evidence.weight[j] + LEAD)

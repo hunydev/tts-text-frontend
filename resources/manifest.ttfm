@@ -82,6 +82,13 @@ languages/it-IT/rules/units.tsv
 languages/it-IT/rules/nouns.tsv
 languages/it-IT/rules/abbreviations.tsv
 languages/it-IT/rules/cues.tsv
+languages/fr-FR/rules/context.tsv
+languages/fr-FR/rules/numbers.tsv
+languages/fr-FR/rules/calendar.tsv
+languages/fr-FR/rules/units.tsv
+languages/fr-FR/rules/nouns.tsv
+languages/fr-FR/rules/abbreviations.tsv
+languages/fr-FR/rules/cues.tsv
 languages/th-TH/rules/numeric.tsv
 languages/th-TH/rules/units.tsv
 languages/th-TH/rules/speech.tsv

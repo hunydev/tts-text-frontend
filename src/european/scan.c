@@ -101,7 +101,7 @@ int eu_before(const char *t, size_t p, const char *phrases) {
 }
 int eu_cue_before(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t p, const char *cue) {
     const char *phrases = eu_res(l, e, "eu_cue", cue);
-    if (phrases && p > 3 && l->options & EU_SOUND_ARTICLES && !memcmp(t + p - 3, "\xe2\x80\x99", 3)) {
+    if (phrases && p > 3 && l->options & EU_LATER && !memcmp(t + p - 3, "\xe2\x80\x99", 3)) {
         /* all’88: the cues are written with the plain apostrophe */
         char near[40];
         size_t from = p > 36 ? p - 36 : 0, n;
@@ -243,6 +243,15 @@ char eu_one_form(const ttf_european_t *l, char gender, const char *w) {
                ? 'z'
                : EU_MASCULINE;
 }
+int eu_elides(const ttf_european_t *l, const ttf_engine_t *e, const char *word) {
+    char first[32];
+    if (!(l->options & EU_ELIDES))
+        return 0;
+    ttf_latin_word(word, strlen(word), 0, first, sizeof(first));
+    return first[0] && (strchr("aeiouh", first[0]) || !strncmp(first, "\xc5\x93", 2) ||
+                        ((unsigned char)first[0] == 0xc3 && (unsigned char)first[1] != 0xa7)) &&
+           !eu_cue_word(l, e, first, "aspirated");
+}
 /* An exact row, else the longest ending: eu_gender <tag> día m, eu_gender_ending <tag> ción f. */
 char eu_gender(const ttf_european_t *l, const ttf_engine_t *e, const char *word) {
     const char *v = eu_res(l, e, "eu_gender", word), *p;
@@ -256,7 +265,7 @@ char eu_gender(const ttf_european_t *l, const ttf_engine_t *e, const char *word)
 char eu_agreement(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t n, size_t p) {
     char w[48], g;
     size_t q = p, k, end;
-    if (l->options & EU_DECIMAL_AGREES) {
+    if (l->options & (EU_DECIMAL_AGREES | EU_ELIDES)) {
         /* de 2 a 5 colheres, 2 ou 3 pessoas: the noun stands behind the second number */
         eu_number_t next;
         size_t space = eu_space(t, n, q);
@@ -270,7 +279,7 @@ char eu_agreement(const ttf_european_t *l, const ttf_engine_t *e, const char *t,
                     ++next.end;
             noun = next.end + eu_space(t, n, next.end);
             stop = eu_word(t, n, noun, w, sizeof(w));
-            if (noun > next.end && stop > noun && !eu_cue_word(l, e, w, "no_noun") && (half || w[strlen(w) - 1] == 's') &&
+            if (noun > next.end && stop > noun && !eu_cue_word(l, e, w, "no_noun") && (half || w[strlen(w) - 1] == 's' || (l->options & EU_ELIDES && w[strlen(w) - 1] == 'x')) &&
                 ((g = eu_gender(l, e, w)) == EU_MASCULINE || g == EU_FEMININE))
                 return g;
             return EU_ALONE;

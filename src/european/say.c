@@ -56,7 +56,7 @@ static ttf_status_t decimal(const ttf_european_t *l, const ttf_engine_t *e, ttf_
     whole = (size_t)(mark - s);
     part = n - whole - 1;
     TRY(cardinal(l, e, b, s, whole, agreement));
-    TRY(row(l, e, b, "eu_word", "comma"));
+    TRY(row(l, e, b, "eu_word", l->options & EU_ELIDES && *mark == '.' ? "dot" : "comma")); /* tableau 3.2 */
     ++mark;
     if (part > 3)
         return digits(l, e, b, mark, part);
@@ -67,7 +67,7 @@ static ttf_status_t decimal(const ttf_european_t *l, const ttf_engine_t *e, ttf_
     return l->cardinal(e, b, mark, part, EU_ALONE);
 }
 static ttf_status_t noun(const ttf_european_t *l, const ttf_engine_t *e, ttf_buffer_t *b, const char *kind,
-                         const char *item, size_t n) {
+                         const char *item, size_t n, int of) {
     char key[24];
     const char *v, *end;
     int field;
@@ -85,6 +85,9 @@ static ttf_status_t noun(const ttf_european_t *l, const ttf_engine_t *e, ttf_buf
         ++v;
     }
     end = strchr(v, '/');
+    /* un millón de euros, un million d'euros */
+    if (of)
+        TRY(row(l, e, b, "eu_word", eu_elides(l, e, v) ? "of_v" : "of"));
     return put(b, v, end ? (size_t)(end - v) : strlen(v));
 }
 static int millions(const char *s, size_t n) {
@@ -106,6 +109,9 @@ static int vowelless(const char *w, size_t n) {
 /* reservas@hostalmarina.es, www.x.org/ayuda, #MadridEnBici, informe_final.pdf */
 static ttf_status_t net(const ttf_european_t *l, const ttf_engine_t *e, ttf_buffer_t *b, const char *s, size_t n, int tag) {
     size_t i = 0;
+    /* https:// is not said */
+    if (l->options & EU_ELIDES && !tag && n > 8 && !memcmp(s, "http", 4))
+        i = !memcmp(s + 4, "://", 3) ? 7 : !memcmp(s + 4, "s://", 4) ? 8 : 0;
     while (i < n) {
         size_t z = i, w;
         char word[48], sign[2] = {s[i], 0};
@@ -202,10 +208,7 @@ static ttf_status_t say(const ttf_european_t *l, const ttf_engine_t *e, const tt
             break;
         case 'u':
         case 'c':
-            /* un millón de euros */
-            if (of)
-                TRY(row(l, e, b, "eu_word", "of"));
-            TRY(noun(l, e, b, kind == 'u' ? "eu_unit" : "eu_currency", data, n));
+            TRY(noun(l, e, b, kind == 'u' ? "eu_unit" : "eu_currency", data, n, of));
             break;
         case 'k': {
             unsigned hour, minute;
@@ -444,9 +447,9 @@ ttf_status_t ttf_european_validate(const char *tag, const ttf_resource_record_t 
     }
     if (!strcmp(r->kind, "eu_ordinal_mark")) {
         *handled = 1;
-        return strlen(r->key) < 7 && strlen(r->value) == 1 && strchr("mfMpq", *r->value)
+        return strlen(r->key) < 7 && strlen(r->value) == 1 && strchr("mfMpqnN", *r->value)
                    ? TTF_OK
-                   : ttf_validation_error(d, "eu_ordinal_mark needs a mark and m, f, M, p or q");
+                   : ttf_validation_error(d, "eu_ordinal_mark needs a mark and m, f, M, p, q, n or N");
     }
     if (!strcmp(r->kind, "eu_cue")) {
         size_t n = strlen(r->value);

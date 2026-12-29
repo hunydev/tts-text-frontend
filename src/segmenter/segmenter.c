@@ -321,6 +321,9 @@ static int digit_period(const ttf_engine_t *e, const char *key, const char *s, s
     /* streaming: the number may still be on its way, so the period waits */
     if (p == length)
         return 1;
+    /* Tél. : 01 …: no sentence starts with a spaced colon */
+    if (p > at + 1 && s[p] == ':' && (p + 1 == length || s[p + 1] == ' '))
+        return 1;
     if (!strcmp(value, "title"))
         return p > at + 1 && s[p] >= 'A' && s[p] <= 'Z' && ((s[at - strlen(key)] >= 'A' && s[at - strlen(key)] <= 'Z') || (at > strlen(key) && (s[at - strlen(key) - 1] == '\'' || (unsigned char)s[at - strlen(key) - 1] == 0x99)));
     if (!strcmp(value, "phone"))

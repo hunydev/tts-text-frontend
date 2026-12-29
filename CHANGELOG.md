@@ -1,5 +1,14 @@
 # Changelog
 
+## French pack, European stage 4 (2026-12-29)
+
+- New pack fr-FR (in development) on the shared readers (`src/european/`): the numerals of France (`71` soixante et onze, `80 €` quatre-vingts euros but `page 80` quatre-vingt), singular nouns below two (`1,5 litre`), `de` and `d'` by the sound that follows, clock times with h (`7h05`), telephone numbers in pairs, codes in their written groups (`812 407 365`), laws (`L. 121-3`), school marks (`17/20`), centuries and monarchs (`XIXe`, `Louis XIV`, `François Ier`), titles (`M. le maire`, `Me Corbin`), size and height (`1,81 m`).
+- A French sentence in another language's request is read by fr-FR when it is a clear one, as for Spanish, Portuguese and Italian.
+- Language decision: one consonant is a word only next to an apostrophe (`1,82 m`, `s/ glúten`, `n = 120` are no French); `vie` is a Spanish weekday too.
+- No sentence ends before a spaced colon after an abbreviation (`Tél. : 01 …`).
+- A hashtag may start with one letter and an accent (`#Fête`), in every European pack.
+- French symbol names from CLDR (`resources/unicode-fallback/fr.*`). Contract fr_pack1_v189 (83). Docs: `docs/french-pack.ko.md`.
+
 ## Italian pack, European stage 3 (2026-12-29)
 
 - New pack it-IT (in development) on the shared readers (`src/european/`): joined numerals (`14.728` quattordicimilasettecentoventotto), `1` as un, uno, una or un' by the sound that follows, dates without a preposition, ranges with their articles (`12-23 dicembre` dal dodici al ventitré, `9-18` dalle nove alle diciotto), money (`14,50 €` quattordici euro e cinquanta), phones, laws (`D.Lgs. 81/2008`), saints (`S. Anna` Sant'Anna), monarchs and centuries as ordinals.

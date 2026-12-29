@@ -315,6 +315,13 @@ ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t l
             continue;
         }
         end = read_word(text, length, at, &word);
+        /* 1,82 m, s/ glúten, n = 120: only l', d', qu' and the like are words of one consonant (2026-12-29) */
+        if (word.letters == 1 && word.length == 1 && strchr("dlscnjm", *word.bytes) && !apostrophe(text, at) &&
+            !(end < length && (text[end] == '\'' || (end + 3 <= length && !memcmp(text + end, "\xe2\x80\x99", 3))))) {
+            seen = 1;
+            at = end;
+            continue;
+        }
         if (!word.too_long && !joined(text, length, at, end, word.letters) &&
             !(word.upper && word.letters > 1 && capitals * 2 <= letters))
             word_spelling(e, &word, spelling);

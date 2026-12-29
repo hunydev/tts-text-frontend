@@ -904,6 +904,79 @@
       "docs": [
         "docs/italian-pack.ko.md"
       ]
+    },
+    "fr-FR": {
+      "name": "프랑스어",
+      "status": "개발",
+      "activation": "요청 언어 fr-FR, 또는 다른 요청 속 뚜렷한 프랑스어 문장 (자동)",
+      "evidence": [
+        "영어가 모르는 프랑스어 낱말이 둘 이상이고 문장 낱말의 절반 이상일 때 (한글·가나·한자 등이 근처에 없을 때)"
+      ],
+      "scope": [
+        {
+          "area": "숫자",
+          "level": "full",
+          "note": "soixante et onze·quatre-vingt-un, 80 quatre-vingts와 page 80 quatre-vingt, 21 chaises vingt et une, 2 미만은 단수(1,5 litre)"
+        },
+        {
+          "area": "날짜·시간",
+          "level": "full",
+          "note": "09/11/2025, 1er juillet premier, 7h05·13:30, 24h/24, av. J.-C."
+        },
+        {
+          "area": "통화",
+          "level": "full",
+          "note": "14,90 € quatorze euros quatre-vingt-dix, 2€80, 1,8 Md€, €/kg le kilo"
+        },
+        {
+          "area": "단위",
+          "level": "full",
+          "note": "m²·km/h·L/100 km·°C·Go·ha 등, 1,81 m un mètre quatre-vingt-un"
+        },
+        {
+          "area": "전화·식별번호",
+          "level": "full",
+          "note": "두 자리씩, 3919·118 712, SIREN·번호판·우편번호·L. 121-3"
+        },
+        {
+          "area": "범위·분수·비율",
+          "level": "full",
+          "note": "10-15 min dix à quinze, 1/4 de finale, 1/2 citron, 17/20 dix-sept sur vingt, 1/25 000"
+        },
+        {
+          "area": "서수·로마 숫자",
+          "level": "full",
+          "note": "21e, 2nd·2de, XIXe siècle, Louis XIV, François Ier"
+        },
+        {
+          "area": "약어",
+          "level": "full",
+          "note": "M.·Mme·Me·Dr·av.·bd·art.·n°·c.-à-d., SNCF 글자 이름"
+        },
+        {
+          "area": "이메일·URL",
+          "level": "full",
+          "note": "arobase, point, slash, tiret bas"
+        },
+        {
+          "area": "기호·수식",
+          "level": "full",
+          "note": "CLDR 프랑스어 이름, × fois, ≥ supérieur ou égal à"
+        },
+        {
+          "area": "제어",
+          "level": "full",
+          "note": "@cardinal @digits @ordinal(남성형) @date @time @phone @score @range @fraction 등"
+        }
+      ],
+      "gaps": [
+        "원어민 검수와 음성 청취 확인 전",
+        "낱말이 적은 프랑스어 줄은 한국어·영어 요청에서 넘어오지 않음 (fr-FR 요청 권장)",
+        "프랑스 표준만 지원 (벨기에·스위스의 septante, nonante는 없음)"
+      ],
+      "docs": [
+        "docs/french-pack.ko.md"
+      ]
     }
   },
   "planned": [],
