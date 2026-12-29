@@ -9,8 +9,11 @@ void ttf_validation_copy(char *destination, size_t capacity, const char *source)
         return;
     while (at < length) {
         uint32_t cp;
-        size_t width;
-        if (ttf_utf8_decode(source + at, length - at, &cp, &width) != 1 || width >= capacity - at)
+        size_t width = 1;
+        /* ASCII needs no decoding: this runs for every row of every pack. */
+        if (((unsigned char)source[at] >= 0x80 &&
+             ttf_utf8_decode(source + at, length - at, &cp, &width) != 1) ||
+            width >= capacity - at)
             break;
         at += width;
     }
@@ -170,7 +173,7 @@ static int declaration_order(const void *left, const void *right) {
 ttf_status_t ttf_engine_validate_resources(const ttf_engine_t *e,
                                            ttf_resource_validation_report_t *report,
                                            ttf_resource_diagnostic_t *diagnostic) {
-    size_t count = 0, unchecked = 0, bucket, i, table;
+    size_t count = 0, unchecked = 0, validated_rows = 0, bucket, i, table;
     const ttf_entry_t **rows;
     ttf_resource_diagnostic_t local;
     ttf_status_t status = TTF_OK;
@@ -191,8 +194,20 @@ ttf_status_t ttf_engine_validate_resources(const ttf_engine_t *e,
         if ((table == 1 && !e->cjk) || (table == 2 && !e->rule_table))
             break;
         for (entry = table == 2 ? e->rule_table[bucket] : table ? e->cjk->resources[bucket] : e->resources[bucket];
-             entry; entry = entry->next)
+             entry; entry = entry->next) {
             ++count;
+            unchecked += !already_checked(e, entry);
+            validated_rows += entry->checked == 1;
+        }
+    }
+    if (!unchecked) {
+        /* Every row was checked when it was loaded: only the numbers are left. */
+        if (report) {
+            report->records = count;
+            report->validated_records = validated_rows;
+            report->unvalidated_records = count - validated_rows;
+        }
+        count = 0;
     }
     if (count > SIZE_MAX / sizeof(*rows))
         return TTF_ELIMIT;
@@ -200,20 +215,19 @@ ttf_status_t ttf_engine_validate_resources(const ttf_engine_t *e,
     if (count && !rows)
         return TTF_ENOMEM;
     i = 0;
-    for (table = 0; table < 3u; ++table) for (bucket = 0; bucket < (table == 2 ? e->rule_buckets : ttf_buckets(e)); ++bucket) {
+    for (table = 0; count && table < 3u; ++table) for (bucket = 0; bucket < (table == 2 ? e->rule_buckets : ttf_buckets(e)); ++bucket) {
         const ttf_entry_t *entry;
         if ((table == 1 && !e->cjk) || (table == 2 && !e->rule_table))
             break;
         for (entry = table == 2 ? e->rule_table[bucket] : table ? e->cjk->resources[bucket] : e->resources[bucket];
              entry; entry = entry->next) {
             rows[i++] = entry;
-            unchecked += !already_checked(e, entry);
         }
     }
     /* Declaration order only decides which failing record is reported first; when
        every record was checked at load there is nothing to order (2026-10-06:
        sorting all rows twice per start was 40% of engine start-up). */
-    if (count > 1 && unchecked)
+    if (count > 1)
         qsort(rows, count, sizeof(*rows), declaration_order);
     if (setup)
         setup->validating = 1;
@@ -418,10 +432,10 @@ static ttf_status_t core_record(const ttf_resource_record_t *r, int *handled,
                            ? 96
                            : 64;
         if (strlen(key) >= limit ||
-            !ttf_validation_enum(value, KIND("boundary_period") ? "0|1|digit|initial|small|dated|letter" : "0|1"))
+            !ttf_validation_enum(value, KIND("boundary_period") ? "0|1|digit|initial|small|dated|letter|phone|title" : "0|1"))
             return ttf_validation_error(
                 d, "boundary/continuation flag requires a bounded key and value 0 or 1 "
-                   "(boundary_period also digit, initial, small, dated or letter)");
+                   "(boundary_period also digit, initial, small, dated, letter, phone or title)");
     } else if (KIND("context_connector")) {
         uint32_t cp;
         size_t width, n = strlen(key);
@@ -432,10 +446,10 @@ static ttf_status_t core_record(const ttf_resource_record_t *r, int *handled,
             return ttf_validation_error(d, "context_connector requires one punctuation/symbol "
                                            "codepoint and the number marker");
     } else if (KIND("boundary_syntax")) {
-        if (strcmp(key, "dotted_initials"))
+        if (!ttf_validation_enum(key, "dotted_initials|spaced_parts|roman_ordinal|street_ending"))
             *handled = 0;
         else if (!ttf_validation_enum(value, "0|1"))
-            return ttf_validation_error(d, "dotted_initials boundary flag must be 0 or 1");
+            return ttf_validation_error(d, "boundary_syntax flag must be 0 or 1");
     } else if (KIND("protection")) {
         if (!ttf_validation_enum(key, "code|markup|path"))
             *handled = 0;

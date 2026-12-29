@@ -295,14 +295,11 @@ static int quantity_before_space(const ttf_engine_t *e, const char *s, const ttf
    a number, a small letter (EE. UU. negocian) or another short part (218 a. C., esc. B; 2026-12-28).
    Value small: before a number or a small letter (seg. a sex.; 2026-12-29).
    Value dated: the same, but only behind a number (10 out. 2025, 10 de out. de 2025; he went out. 5 ...).
-   Value letter: before a small letter only (al. b); et al. 1999 stays). */
-static int digit_period(const ttf_engine_t *e, const char *key, const char *s, size_t length, size_t at) {
-    size_t pack, p = at + 1;
-    const char *value = ttf_resource_get(e, "boundary_period", "*", key, NULL);
-    for (pack = 0; !(value && (!strcmp(value, "digit") || !strcmp(value, "initial") || !strcmp(value, "small") || !strcmp(value, "dated") || !strcmp(value, "letter"))) && pack < e->pack_count; ++pack)
-        value = ttf_resource_get(e, "boundary_period", e->packs[pack]->language_tag, key, NULL);
-    if (!value || (strcmp(value, "digit") && strcmp(value, "initial") && strcmp(value, "small") && strcmp(value, "dated") && strcmp(value, "letter")))
-        return 0;
+   Value letter: before a small letter only (al. b); et al. 1999 stays.
+   Value phone: before a number of three digits or more, or +39 (cell. 333 5550671; each cell. 10 ... ends).
+   Value title: a capitalized title before a name (On. Rossi, l'on. Verdi; Come on. Rossi ... ends). */
+static int period_kept(const char *value, const char *key, const char *s, size_t length, size_t at) {
+    size_t p = at + 1;
     if (!strcmp(value, "dated")) {
         size_t b = at > strlen(key) ? at - strlen(key) : 0;
         while (b && s[b - 1] == ' ')
@@ -319,6 +316,13 @@ static int digit_period(const ttf_engine_t *e, const char *key, const char *s, s
     /* streaming: the number may still be on its way, so the period waits */
     if (p == length)
         return 1;
+    /* Tél. : 01 …: no sentence starts with a spaced colon */
+    if (p > at + 1 && s[p] == ':' && (p + 1 == length || s[p + 1] == ' '))
+        return 1;
+    if (!strcmp(value, "title"))
+        return p > at + 1 && s[p] >= 'A' && s[p] <= 'Z' && ((s[at - strlen(key)] >= 'A' && s[at - strlen(key)] <= 'Z') || (at > strlen(key) && (s[at - strlen(key) - 1] == '\'' || (unsigned char)s[at - strlen(key) - 1] == 0x99)));
+    if (!strcmp(value, "phone"))
+        return p + 2 < length && p > at + 1 && (s[p] == '+' || (s[p] == '3' && s[p + 1] >= '0' && s[p + 1] <= '9' && s[p + 2] >= '0' && s[p + 2] <= '9'));
     if ((*value == 's' || *value == 'l' || !strcmp(value, "dated")) && p > at + 1 &&
         ((s[p] >= 'a' && s[p] <= 'z') || ((unsigned char)s[p] == 0xc3 && p + 1 < length && (unsigned char)s[p + 1] >= 0xa0)))
         return 1;
@@ -340,6 +344,60 @@ static int digit_period(const ttf_engine_t *e, const char *key, const char *s, s
                                            !(s[p + 1] >= 'a' && s[p + 1] <= 'z') && !(s[p + 1] >= 'A' && s[p + 1] <= 'Z')));
     }
     return *value != 'l' && p > at + 1 && s[p] >= '0' && s[p] <= '9';
+}
+/* Every pack is asked: s. is a century in Spanish and a page in German. */
+static int digit_period(const ttf_engine_t *e, const char *key, const char *s, size_t length, size_t at) {
+    static const char *const values[] = {"digit", "initial", "small", "dated", "letter", "phone", "title"};
+    size_t pack, i;
+    for (pack = 0; pack <= e->pack_count; ++pack) {
+        const char *value = ttf_resource_get(e, "boundary_period", pack ? e->packs[pack - 1]->language_tag : "*", key, NULL);
+        for (i = 0; value && i < sizeof(values) / sizeof(*values); ++i)
+            if (!strcmp(value, values[i]) && period_kept(value, key, s, length, at))
+                return 1;
+    }
+    return 0;
+}
+/* z. B., v. Chr., i. d. R.: one small letter whose next part is short and has its own stop
+   (boundary_syntax spaced_parts; 2026-12-29). */
+static int spaced_part(const ttf_engine_t *e, const char *s, size_t length, size_t begin, size_t at) {
+    size_t p = at + 1, w = 0;
+    /* d. h. wir, v. Chr. geboren: the last part, before a small letter or a number */
+    if (begin >= 4 && s[begin - 1] == ' ' && s[begin - 2] == '.' && s[begin - 3] >= 'a' && s[begin - 3] <= 'z' && (s[begin - 4] == ' ' || s[begin - 4] == '(') &&
+        at - begin <= 3 && p + 1 < length && s[p] == ' ' && ((at - begin == 1 && s[begin - 3] == 'u' && s[begin] == 'a') || (s[p + 1] >= 'a' && s[p + 1] <= 'z') || (s[p + 1] >= '0' && s[p + 1] <= '9')))
+        return boundary_resource(e, "boundary_syntax", "spaced_parts");
+    if (at - begin != 1 || s[begin] < 'a' || s[begin] > 'z' || (begin && s[begin - 1] != ' ' && s[begin - 1] != '(') ||
+        !boundary_resource(e, "boundary_syntax", "spaced_parts"))
+        return 0;
+    if (p < length && s[p] == ' ')
+        ++p;
+    else if (p + 1 < length && (unsigned char)s[p] == 0xc2 && (unsigned char)s[p + 1] == 0xa0)
+        p += 2;
+    else
+        return p == length;
+    while (p + w < length && w < 4 && ((s[p + w] >= 'a' && s[p + w] <= 'z') || (s[p + w] >= 'A' && s[p + w] <= 'Z') || (unsigned char)s[p + w] >= 0x80))
+        ++w;
+    /* streaming: the part may still be on its way */
+    return w < 4 && (p + w == length || (w && s[p + w] == '.'));
+}
+/* im II. Weltkrieg, des XVIII. Jahrhunderts: a Roman numeral behind a German article is an ordinal; World War II.
+   still ends its sentence (boundary_syntax roman_ordinal). */
+static int roman_ordinal_stop(const ttf_engine_t *e, const char *s, size_t length, size_t begin, size_t at) {
+    static const char *const articles[] = {"im", "am", "zum", "vom", "beim", "zur", "der", "des", "dem", "den", "das", "die", NULL};
+    size_t i, w;
+    if (at - begin > 7 || strspn(s + begin, "IVXLC") < at - begin || begin < 3 || s[begin - 1] != ' ' || (at + 1 < length && s[at + 1] != ' '))
+        return 0;
+    /* Ludwig XIV. regierte, in the pack's own request (streaming: the word may still be on its way); James II. was … stays as English has it */
+    if ((at + 2 >= length || (s[at + 2] >= 'a' && s[at + 2] <= 'z')) && e->default_language &&
+        ttf_resource_get(e, "boundary_syntax", e->default_language, "roman_ordinal", NULL))
+        return 1;
+    for (i = 0; articles[i]; ++i) {
+        w = strlen(articles[i]);
+        if (begin > w && !memcmp(s + begin - 1 - w, articles[i], w) && (begin == w + 1 || s[begin - w - 2] == ' '))
+            return boundary_resource(e, "boundary_syntax", "roman_ordinal");
+        if (begin > w && (s[begin - 1 - w] | 0x20) == articles[i][0] && !memcmp(s + begin - w, articles[i] + 1, w - 1) && begin == w + 1)
+            return boundary_resource(e, "boundary_syntax", "roman_ordinal");
+    }
+    return 0;
 }
 static int protected_period(const ttf_engine_t *e, const char *s, size_t length, size_t at) {
     size_t begin = at, n;
@@ -372,6 +430,16 @@ static int protected_period(const ttf_engine_t *e, const char *s, size_t length,
         if (j == n)
             return 1;
     }
+    /* Hauptstr. 12: the number of the house (boundary_syntax street_ending) */
+    if (n > 4 && !memcmp(s + at - 3, "str", 3)) {
+        size_t p = at + 1;
+        while (p < length && s[p] == ' ')
+            ++p;
+        if ((p == length || (s[p] >= '0' && s[p] <= '9')) && boundary_resource(e, "boundary_syntax", "street_ending"))
+            return 1;
+    }
+    if (spaced_part(e, s, length, begin, at) || roman_ordinal_stop(e, s, length, begin, at))
+        return 1;
     memcpy(key, s + begin, n);
     key[n] = 0;
     for (begin = 0; begin < n; begin++)

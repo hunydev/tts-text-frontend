@@ -1,5 +1,33 @@
 # Changelog
 
+## German pack, European stage 5 (2026-12-29)
+
+- New pack de-DE (in development) on the shared readers (`src/european/`), with its own reader for written forms (`languages/de-DE/forms.c`): the units before the tens (`21` einundzwanzig), `1` and ordinals by gender and case (`mit 1 Koffer` einem, `der 3. Tag` dritte, `am 3. Tag` dritten, `ein 3. Tag` dritter), years by hundreds (`1748`), monarchs and wars (`Ludwig XIV.`, `II. Weltkrieg`), compounds (`23-Jähriger`, `3-fach`, `3-Zi.-Whg.`), laws, addresses, prices and clock times.
+- A German sentence in another language's request is read by de-DE when it is a clear one. German nouns have a capital, so a noun the evidence table lists counts as a word of the language and not as a name.
+- A clear Spanish, Portuguese, Italian, French or German sentence next to a Korean one is read in its language (`회의가 끝났다. La reunión empieza a las 9:30.`); it was read in English.
+- `t` is no French word on its own (`1 t de arena` in Spanish).
+- Sentence ends: `boundary_syntax` takes `spaced_parts` (`z. B.`, `v. Chr.`), `roman_ordinal` (`im II. Weltkrieg`) and `street_ending` (`Hauptstr. 12`); a `boundary_period` key is asked in every pack, so one pack's value no longer hides another's.
+- Fixed an out-of-range read in the language decision for a line of one word in a European request.
+- German symbol names from CLDR (`resources/unicode-fallback/de.*`). Contract de_pack1_v190 (103). Docs: `docs/german-pack.ko.md`.
+
+## French pack, European stage 4 (2026-12-29)
+
+- New pack fr-FR (in development) on the shared readers (`src/european/`): the numerals of France (`71` soixante et onze, `80 €` quatre-vingts euros but `page 80` quatre-vingt), singular nouns below two (`1,5 litre`), `de` and `d'` by the sound that follows, clock times with h (`7h05`), telephone numbers in pairs, codes in their written groups (`812 407 365`), laws (`L. 121-3`), school marks (`17/20`), centuries and monarchs (`XIXe`, `Louis XIV`, `François Ier`), titles (`M. le maire`, `Me Corbin`), size and height (`1,81 m`).
+- A French sentence in another language's request is read by fr-FR when it is a clear one, as for Spanish, Portuguese and Italian.
+- Language decision: one consonant is a word only next to an apostrophe (`1,82 m`, `s/ glúten`, `n = 120` are no French); `vie` is a Spanish weekday too.
+- No sentence ends before a spaced colon after an abbreviation (`Tél. : 01 …`).
+- A hashtag may start with one letter and an accent (`#Fête`), in every European pack.
+- French symbol names from CLDR (`resources/unicode-fallback/fr.*`). Contract fr_pack1_v189 (83). Docs: `docs/french-pack.ko.md`.
+
+## Italian pack, European stage 3 (2026-12-29)
+
+- New pack it-IT (in development) on the shared readers (`src/european/`): joined numerals (`14.728` quattordicimilasettecentoventotto), `1` as un, uno, una or un' by the sound that follows, dates without a preposition, ranges with their articles (`12-23 dicembre` dal dodici al ventitré, `9-18` dalle nove alle diciotto), money (`14,50 €` quattordici euro e cinquanta), phones, laws (`D.Lgs. 81/2008`), saints (`S. Anna` Sant'Anna), monarchs and centuries as ordinals.
+- An Italian sentence in another language's request is read by it-IT when it is a clear one, as for Spanish and Portuguese.
+- For Spanish and Portuguese too: a number after a name and a hyphen or letters (`SARS-CoV-2`, `Cat6`) is read in the language of the pack (was English), `5 x 3 = 15` and `4 m x 5 m` read the x as times, the closing mark of `“1984”` is not inches, an English name in a sentence of the request's own language does not move it to English.
+- A sentence is a clear one for another request only with a word the evidence table lists or an accented word; endings alone are a scientific name as often (`Limacina helicina`).
+- `boundary_period` takes `phone` (before a mobile number) and `title` (a capitalized title before a name).
+- Italian symbol names from CLDR (`resources/unicode-fallback/it.*`). Contract it_pack1_v188 (67). Docs: `docs/italian-pack.ko.md`.
+
 ## Portuguese packs, European stage 2 (2026-12-29)
 
 - New packs pt-BR and pt-PT (in development). They use the shared readers (`src/european/`); pt-PT takes every row it does not have from pt-BR and holds only the differences (dezasseis, mil milhões, cêntimos, `1` um, postcodes, `3.º Esq.`). A Portuguese sentence in another language's request is read by pt-BR; pt-PT reads only in its own request.

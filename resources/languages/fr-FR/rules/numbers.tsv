@@ -1,0 +1,169 @@
+# Numerals; the pack makes soixante-dix and quatre-vingt-dix from 60 and 80.
+eu_number	fr-FR	0	zéro
+eu_number	fr-FR	1	un
+eu_number	fr-FR	2	deux
+eu_number	fr-FR	3	trois
+eu_number	fr-FR	4	quatre
+eu_number	fr-FR	5	cinq
+eu_number	fr-FR	6	six
+eu_number	fr-FR	7	sept
+eu_number	fr-FR	8	huit
+eu_number	fr-FR	9	neuf
+eu_number	fr-FR	10	dix
+eu_number	fr-FR	11	onze
+eu_number	fr-FR	12	douze
+eu_number	fr-FR	13	treize
+eu_number	fr-FR	14	quatorze
+eu_number	fr-FR	15	quinze
+eu_number	fr-FR	16	seize
+eu_number	fr-FR	17	dix-sept
+eu_number	fr-FR	18	dix-huit
+eu_number	fr-FR	19	dix-neuf
+eu_number	fr-FR	20	vingt
+eu_number	fr-FR	30	trente
+eu_number	fr-FR	40	quarante
+eu_number	fr-FR	50	cinquante
+eu_number	fr-FR	60	soixante
+eu_number	fr-FR	80	quatre-vingt
+eu_number	fr-FR	100	cent
+eu_number	fr-FR	1000	mille
+# Words between numbers; `-` is nothing, of_v the form before a vowel.
+eu_word	fr-FR	comma	virgule
+eu_word	fr-FR	dot	point
+eu_word	fr-FR	minus	moins
+eu_word	fr-FR	plus	plus
+eu_word	fr-FR	plus_minus	plus ou moins
+eu_word	fr-FR	percent	pour cent
+eu_word	fr-FR	permille	pour mille
+eu_word	fr-FR	hundred_percent	cent pour cent
+eu_word	fr-FR	and	et
+eu_word	fr-FR	or	ou
+eu_word	fr-FR	or_o	ou
+eu_word	fr-FR	to	à
+eu_word	fr-FR	of	de
+eu_word	fr-FR	of_v	d'
+eu_word	fr-FR	by	par
+eu_word	fr-FR	per	par
+eu_word	fr-FR	over	sur
+eu_word	fr-FR	date_of	-
+eu_word	fr-FR	money_and	-
+eu_word	fr-FR	duration_and	-
+eu_word	fr-FR	ratio	pour
+eu_word	fr-FR	hyphen	tiret
+eu_word	fr-FR	half	demi
+eu_word	fr-FR	third	tiers
+eu_word	fr-FR	fourth	quart
+eu_word	fr-FR	quarter	trimestre
+eu_word	fr-FR	million	million
+eu_word	fr-FR	millions	millions
+eu_word	fr-FR	thousand	mille
+eu_word	fr-FR	noon	de l'après-midi
+eu_word	fr-FR	afternoon	de l'après-midi
+eu_word	fr-FR	evening	du soir
+eu_word	fr-FR	night	du soir
+eu_word	fr-FR	small_hours	du matin
+eu_word	fr-FR	morning	du matin
+eu_word	fr-FR	squared	au carré
+eu_word	fr-FR	cubed	au cube
+eu_word	fr-FR	power	puissance
+eu_word	fr-FR	root	racine carrée de
+eu_word	fr-FR	equals	égale
+eu_word	fr-FR	not_equal	différent de
+eu_word	fr-FR	at_most	inférieur ou égal à
+eu_word	fr-FR	at_least	supérieur ou égal à
+eu_word	fr-FR	less	inférieur à
+eu_word	fr-FR	greater	supérieur à
+eu_word	fr-FR	about_equal	environ égal à
+eu_word	fr-FR	times	fois
+eu_word	fr-FR	divided	divisé par
+eu_word	fr-FR	number	numéro
+eu_word	fr-FR	hashtag	hashtag
+eu_word	fr-FR	version	version
+eu_word	fr-FR	slash	slash
+eu_word	fr-FR	sharp	dièse
+eu_word	fr-FR	pi	pi
+eu_word	fr-FR	hundredths	centièmes
+eu_word	fr-FR	tenths	dixièmes
+eu_word	fr-FR	thousandths	millièmes
+eu_word	fr-FR	per_hundred_km	aux cent kilomètres
+eu_word	fr-FR	law_year	-
+eu_word	fr-FR	scale.md	milliard/milliards
+eu_word	fr-FR	scale.mds	milliard/milliards
+eu_word	fr-FR	scale.mrd	milliard/milliards
+eu_word	fr-FR	scale.mio	million/millions
+# Letter names.
+eu_letter	fr-FR	a	a
+eu_letter	fr-FR	b	bé
+eu_letter	fr-FR	c	cé
+eu_letter	fr-FR	d	dé
+eu_letter	fr-FR	e	e
+eu_letter	fr-FR	f	effe
+eu_letter	fr-FR	g	gé
+eu_letter	fr-FR	h	ache
+eu_letter	fr-FR	i	i
+eu_letter	fr-FR	j	ji
+eu_letter	fr-FR	k	ka
+eu_letter	fr-FR	l	elle
+eu_letter	fr-FR	m	emme
+eu_letter	fr-FR	n	enne
+eu_letter	fr-FR	o	o
+eu_letter	fr-FR	p	pé
+eu_letter	fr-FR	q	ku
+eu_letter	fr-FR	r	erre
+eu_letter	fr-FR	s	esse
+eu_letter	fr-FR	t	té
+eu_letter	fr-FR	u	u
+eu_letter	fr-FR	v	vé
+eu_letter	fr-FR	w	double vé
+eu_letter	fr-FR	x	ixe
+eu_letter	fr-FR	y	i grec
+eu_letter	fr-FR	z	zède
+# What follows the digits of an ordinal: m f, p q plural, n N second and seconde.
+eu_ordinal_mark	fr-FR	e	m
+eu_ordinal_mark	fr-FR	ᵉ	m
+eu_ordinal_mark	fr-FR	ème	m
+eu_ordinal_mark	fr-FR	ième	m
+eu_ordinal_mark	fr-FR	eme	m
+eu_ordinal_mark	fr-FR	ieme	m
+eu_ordinal_mark	fr-FR	è	m
+eu_ordinal_mark	fr-FR	es	p
+eu_ordinal_mark	fr-FR	èmes	p
+eu_ordinal_mark	fr-FR	ièmes	p
+eu_ordinal_mark	fr-FR	emes	p
+eu_ordinal_mark	fr-FR	er	m
+eu_ordinal_mark	fr-FR	ᵉʳ	m
+eu_ordinal_mark	fr-FR	re	f
+eu_ordinal_mark	fr-FR	ère	f
+eu_ordinal_mark	fr-FR	ʳᵉ	f
+eu_ordinal_mark	fr-FR	ers	p
+eu_ordinal_mark	fr-FR	res	q
+eu_ordinal_mark	fr-FR	ères	q
+eu_ordinal_mark	fr-FR	nd	n
+eu_ordinal_mark	fr-FR	d	n
+eu_ordinal_mark	fr-FR	nde	N
+eu_ordinal_mark	fr-FR	de	N
+eu_ordinal_mark	fr-FR	º	m
+# Symbols the Unicode names read as card suits or in English.
+speech_symbol	fr-FR	★	étoile
+speech_symbol	fr-FR	☆	étoile
+speech_symbol	fr-FR	♥	cœur
+speech_symbol	fr-FR	♡	cœur
+speech_symbol	fr-FR	❤	cœur
+speech_symbol	fr-FR	✓	coche
+speech_symbol	fr-FR	✔	coche
+speech_symbol	fr-FR	✗	croix
+speech_symbol	fr-FR	✘	croix
+speech_symbol	fr-FR	♫	note de musique
+speech_symbol	fr-FR	♪	note de musique
+speech_symbol	fr-FR	§	paragraphe
+speech_symbol	fr-FR	↑	flèche vers le haut
+speech_symbol	fr-FR	↓	flèche vers le bas
+speech_symbol	fr-FR	→	flèche vers la droite
+speech_symbol	fr-FR	←	flèche vers la gauche
+speech_symbol	fr-FR	∞	infini
+speech_symbol	fr-FR	Ω	ohm
+speech_symbol	fr-FR	∑	somme
+speech_symbol	fr-FR	π	pi
+speech_symbol	fr-FR	©	copyright
+speech_symbol	fr-FR	®	marque déposée
+speech_symbol	fr-FR	™	marque commerciale

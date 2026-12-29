@@ -1,0 +1,362 @@
+# Symbol after a number: singular/plural/gender (m f n).
+eu_unit	de-DE	km	Kilometer/Kilometer/m
+eu_unit	de-DE	Km	Kilometer/Kilometer/m
+eu_unit	de-DE	KM	Kilometer/Kilometer/m
+eu_unit	de-DE	m	Meter/Meter/m
+eu_unit	de-DE	cm	Zentimeter/Zentimeter/m
+eu_unit	de-DE	mm	Millimeter/Millimeter/m
+eu_unit	de-DE	dm	Dezimeter/Dezimeter/m
+eu_unit	de-DE	µm	Mikrometer/Mikrometer/m
+eu_unit	de-DE	μm	Mikrometer/Mikrometer/m
+eu_unit	de-DE	nm	Nanometer/Nanometer/m
+eu_unit	de-DE	km²	Quadratkilometer/Quadratkilometer/m
+eu_unit	de-DE	km2	Quadratkilometer/Quadratkilometer/m
+eu_unit	de-DE	qkm	Quadratkilometer/Quadratkilometer/m
+eu_unit	de-DE	m²	Quadratmeter/Quadratmeter/m
+eu_unit	de-DE	m2	Quadratmeter/Quadratmeter/m
+eu_unit	de-DE	qm	Quadratmeter/Quadratmeter/m
+eu_unit	de-DE	cm²	Quadratzentimeter/Quadratzentimeter/m
+eu_unit	de-DE	cm2	Quadratzentimeter/Quadratzentimeter/m
+eu_unit	de-DE	qcm	Quadratzentimeter/Quadratzentimeter/m
+eu_unit	de-DE	mm²	Quadratmillimeter/Quadratmillimeter/m
+eu_unit	de-DE	mm2	Quadratmillimeter/Quadratmillimeter/m
+eu_unit	de-DE	dm²	Quadratdezimeter/Quadratdezimeter/m
+eu_unit	de-DE	m³	Kubikmeter/Kubikmeter/m
+eu_unit	de-DE	m3	Kubikmeter/Kubikmeter/m
+eu_unit	de-DE	cbm	Kubikmeter/Kubikmeter/m
+eu_unit	de-DE	cm³	Kubikzentimeter/Kubikzentimeter/m
+eu_unit	de-DE	cm3	Kubikzentimeter/Kubikzentimeter/m
+eu_unit	de-DE	ccm	Kubikzentimeter/Kubikzentimeter/m
+eu_unit	de-DE	cc	Kubikzentimeter/Kubikzentimeter/m
+eu_unit	de-DE	km³	Kubikkilometer/Kubikkilometer/m
+eu_unit	de-DE	km3	Kubikkilometer/Kubikkilometer/m
+eu_unit	de-DE	mm³	Kubikmillimeter/Kubikmillimeter/m
+eu_unit	de-DE	dm³	Kubikdezimeter/Kubikdezimeter/m
+eu_unit	de-DE	dm3	Kubikdezimeter/Kubikdezimeter/m
+eu_unit	de-DE	kg	Kilogramm/Kilogramm/n
+eu_unit	de-DE	Kg	Kilogramm/Kilogramm/n
+eu_unit	de-DE	KG	Kilogramm/Kilogramm/n
+eu_unit	de-DE	g	Gramm/Gramm/n
+eu_unit	de-DE	gr.	Gramm/Gramm/n
+eu_unit	de-DE	gr	Gramm/Gramm/n
+eu_unit	de-DE	mg	Milligramm/Milligramm/n
+eu_unit	de-DE	µg	Mikrogramm/Mikrogramm/n
+eu_unit	de-DE	μg	Mikrogramm/Mikrogramm/n
+eu_unit	de-DE	mcg	Mikrogramm/Mikrogramm/n
+eu_unit	de-DE	ng	Nanogramm/Nanogramm/n
+eu_unit	de-DE	t	Tonne/Tonnen/f
+eu_unit	de-DE	Mt	Megatonne/Megatonnen/f
+eu_unit	de-DE	kt	Kilotonne/Kilotonnen/f
+eu_unit	de-DE	Ztr.	Zentner/Zentner/m
+eu_unit	de-DE	Pfd.	Pfund/Pfund/n
+eu_unit	de-DE	lb	Pfund/Pfund/n
+eu_unit	de-DE	lbs	Pfund/Pfund/n
+eu_unit	de-DE	oz	Unze/Unzen/f
+eu_unit	de-DE	dz	Doppelzentner/Doppelzentner/m
+eu_unit	de-DE	l	Liter/Liter/m
+eu_unit	de-DE	L	Liter/Liter/m
+eu_unit	de-DE	ml	Milliliter/Milliliter/m
+eu_unit	de-DE	mL	Milliliter/Milliliter/m
+eu_unit	de-DE	cl	Zentiliter/Zentiliter/m
+eu_unit	de-DE	cL	Zentiliter/Zentiliter/m
+eu_unit	de-DE	dl	Deziliter/Deziliter/m
+eu_unit	de-DE	dL	Deziliter/Deziliter/m
+eu_unit	de-DE	hl	Hektoliter/Hektoliter/m
+eu_unit	de-DE	hL	Hektoliter/Hektoliter/m
+eu_unit	de-DE	µl	Mikroliter/Mikroliter/m
+eu_unit	de-DE	μl	Mikroliter/Mikroliter/m
+eu_unit	de-DE	ltr.	Liter/Liter/m
+eu_unit	de-DE	ha	Hektar/Hektar/n
+eu_unit	de-DE	ft	Fuß/Fuß/m
+eu_unit	de-DE	mph	Meile pro Stunde/Meilen pro Stunde/f
+eu_unit	de-DE	mi	Meile/Meilen/f
+eu_unit	de-DE	"	Zoll/Zoll/m
+eu_unit	de-DE	″	Zoll/Zoll/m
+eu_unit	de-DE	”	Zoll/Zoll/m
+eu_unit	de-DE	kn	Knoten/Knoten/m
+eu_unit	de-DE	sm	Seemeile/Seemeilen/f
+eu_unit	de-DE	h	Stunde/Stunden/f
+eu_unit	de-DE	Std.	Stunde/Stunden/f
+eu_unit	de-DE	Std	Stunde/Stunden/f
+eu_unit	de-DE	min	Minute/Minuten/f
+eu_unit	de-DE	min.	Minute/Minuten/f
+eu_unit	de-DE	Min.	Minute/Minuten/f
+eu_unit	de-DE	Min	Minute/Minuten/f
+eu_unit	de-DE	s	Sekunde/Sekunden/f
+eu_unit	de-DE	sec	Sekunde/Sekunden/f
+eu_unit	de-DE	sec.	Sekunde/Sekunden/f
+eu_unit	de-DE	sek	Sekunde/Sekunden/f
+eu_unit	de-DE	sek.	Sekunde/Sekunden/f
+eu_unit	de-DE	Sek.	Sekunde/Sekunden/f
+eu_unit	de-DE	Sek	Sekunde/Sekunden/f
+eu_unit	de-DE	ms	Millisekunde/Millisekunden/f
+eu_unit	de-DE	µs	Mikrosekunde/Mikrosekunden/f
+eu_unit	de-DE	μs	Mikrosekunde/Mikrosekunden/f
+eu_unit	de-DE	ns	Nanosekunde/Nanosekunden/f
+eu_unit	de-DE	Mon.	Monat/Monate/m
+eu_unit	de-DE	Wo.	Woche/Wochen/f
+eu_unit	de-DE	Tg.	Tag/Tage/m
+eu_unit	de-DE	J.	Jahr/Jahre/n
+eu_unit	de-DE	°C	Grad Celsius/Grad Celsius/n
+eu_unit	de-DE	ºC	Grad Celsius/Grad Celsius/n
+eu_unit	de-DE	° C	Grad Celsius/Grad Celsius/n
+eu_unit	de-DE	º C	Grad Celsius/Grad Celsius/n
+eu_unit	de-DE	℃	Grad Celsius/Grad Celsius/n
+eu_unit	de-DE	°	Grad/Grad/n
+eu_unit	de-DE	º	Grad/Grad/n
+eu_unit	de-DE	°F	Grad Fahrenheit/Grad Fahrenheit/n
+eu_unit	de-DE	ºF	Grad Fahrenheit/Grad Fahrenheit/n
+eu_unit	de-DE	K	Kelvin/Kelvin/n
+eu_unit	de-DE	W	Watt/Watt/n
+eu_unit	de-DE	kW	Kilowatt/Kilowatt/n
+eu_unit	de-DE	KW	Kilowatt/Kilowatt/n
+eu_unit	de-DE	MW	Megawatt/Megawatt/n
+eu_unit	de-DE	GW	Gigawatt/Gigawatt/n
+eu_unit	de-DE	TW	Terawatt/Terawatt/n
+eu_unit	de-DE	mW	Milliwatt/Milliwatt/n
+eu_unit	de-DE	Wh	Wattstunde/Wattstunden/f
+eu_unit	de-DE	kWh	Kilowattstunde/Kilowattstunden/f
+eu_unit	de-DE	KWh	Kilowattstunde/Kilowattstunden/f
+eu_unit	de-DE	KWH	Kilowattstunde/Kilowattstunden/f
+eu_unit	de-DE	kwh	Kilowattstunde/Kilowattstunden/f
+eu_unit	de-DE	MWh	Megawattstunde/Megawattstunden/f
+eu_unit	de-DE	GWh	Gigawattstunde/Gigawattstunden/f
+eu_unit	de-DE	TWh	Terawattstunde/Terawattstunden/f
+eu_unit	de-DE	kWp	Kilowatt Peak/Kilowatt Peak/n
+eu_unit	de-DE	V	Volt/Volt/n
+eu_unit	de-DE	kV	Kilovolt/Kilovolt/n
+eu_unit	de-DE	mV	Millivolt/Millivolt/n
+eu_unit	de-DE	A	Ampere/Ampere/n
+eu_unit	de-DE	mA	Milliampere/Milliampere/n
+eu_unit	de-DE	mAh	Milliamperestunde/Milliamperestunden/f
+eu_unit	de-DE	Ah	Amperestunde/Amperestunden/f
+eu_unit	de-DE	Ω	Ohm/Ohm/n
+eu_unit	de-DE	kΩ	Kiloohm/Kiloohm/n
+eu_unit	de-DE	J	Joule/Joule/n
+eu_unit	de-DE	kJ	Kilojoule/Kilojoule/n
+eu_unit	de-DE	KJ	Kilojoule/Kilojoule/n
+eu_unit	de-DE	MJ	Megajoule/Megajoule/n
+eu_unit	de-DE	N	Newton/Newton/n
+eu_unit	de-DE	kN	Kilonewton/Kilonewton/n
+eu_unit	de-DE	Nm	Newtonmeter/Newtonmeter/m
+eu_unit	de-DE	Hz	Hertz/Hertz/n
+eu_unit	de-DE	kHz	Kilohertz/Kilohertz/n
+eu_unit	de-DE	MHz	Megahertz/Megahertz/n
+eu_unit	de-DE	GHz	Gigahertz/Gigahertz/n
+eu_unit	de-DE	dB	Dezibel/Dezibel/n
+eu_unit	de-DE	dB(A)	Dezibel a/Dezibel a/n
+eu_unit	de-DE	dBA	Dezibel a/Dezibel a/n
+eu_unit	de-DE	Pa	Pascal/Pascal/n
+eu_unit	de-DE	hPa	Hektopascal/Hektopascal/n
+eu_unit	de-DE	kPa	Kilopascal/Kilopascal/n
+eu_unit	de-DE	MPa	Megapascal/Megapascal/n
+eu_unit	de-DE	bar	Bar/Bar/n
+eu_unit	de-DE	mbar	Millibar/Millibar/n
+eu_unit	de-DE	mmHg	Millimeter Quecksilbersäule/Millimeter Quecksilbersäule/m
+eu_unit	de-DE	mm Hg	Millimeter Quecksilbersäule/Millimeter Quecksilbersäule/m
+eu_unit	de-DE	atm	Atmosphäre/Atmosphären/f
+eu_unit	de-DE	psi	psi/psi/n
+eu_unit	de-DE	PS	PS/PS/f
+eu_unit	de-DE	kcal	Kilokalorie/Kilokalorien/f
+eu_unit	de-DE	Kcal	Kilokalorie/Kilokalorien/f
+eu_unit	de-DE	cal	Kalorie/Kalorien/f
+eu_unit	de-DE	IE	Internationale Einheit/Internationale Einheiten/f
+eu_unit	de-DE	I.E.	Internationale Einheit/Internationale Einheiten/f
+eu_unit	de-DE	mol	Mol/Mol/n
+eu_unit	de-DE	mmol	Millimol/Millimol/n
+eu_unit	de-DE	ppm	ppm/ppm/n
+eu_unit	de-DE	lm	Lumen/Lumen/n
+eu_unit	de-DE	lx	Lux/Lux/n
+eu_unit	de-DE	cd	Candela/Candela/f
+eu_unit	de-DE	U/min	Umdrehung pro Minute/Umdrehungen pro Minute/f
+eu_unit	de-DE	U/Min.	Umdrehung pro Minute/Umdrehungen pro Minute/f
+eu_unit	de-DE	UpM	Umdrehung pro Minute/Umdrehungen pro Minute/f
+eu_unit	de-DE	bpm	Schlag pro Minute/Schläge pro Minute/m
+eu_unit	de-DE	KB	Kilobyte/Kilobyte/n
+eu_unit	de-DE	kB	Kilobyte/Kilobyte/n
+eu_unit	de-DE	MB	Megabyte/Megabyte/n
+eu_unit	de-DE	GB	Gigabyte/Gigabyte/n
+eu_unit	de-DE	TB	Terabyte/Terabyte/n
+eu_unit	de-DE	PB	Petabyte/Petabyte/n
+eu_unit	de-DE	Mb	Megabit/Megabit/n
+eu_unit	de-DE	Gb	Gigabit/Gigabit/n
+eu_unit	de-DE	Kbit	Kilobit/Kilobit/n
+eu_unit	de-DE	kbit	Kilobit/Kilobit/n
+eu_unit	de-DE	Mbit	Megabit/Megabit/n
+eu_unit	de-DE	Gbit	Gigabit/Gigabit/n
+eu_unit	de-DE	Mbps	Megabit pro Sekunde/Megabit pro Sekunde/n
+eu_unit	de-DE	Mb/s	Megabit pro Sekunde/Megabit pro Sekunde/n
+eu_unit	de-DE	Mbit/s	Megabit pro Sekunde/Megabit pro Sekunde/n
+eu_unit	de-DE	MBit/s	Megabit pro Sekunde/Megabit pro Sekunde/n
+eu_unit	de-DE	Gbps	Gigabit pro Sekunde/Gigabit pro Sekunde/n
+eu_unit	de-DE	Gb/s	Gigabit pro Sekunde/Gigabit pro Sekunde/n
+eu_unit	de-DE	Gbit/s	Gigabit pro Sekunde/Gigabit pro Sekunde/n
+eu_unit	de-DE	GBit/s	Gigabit pro Sekunde/Gigabit pro Sekunde/n
+eu_unit	de-DE	kbps	Kilobit pro Sekunde/Kilobit pro Sekunde/n
+eu_unit	de-DE	kbit/s	Kilobit pro Sekunde/Kilobit pro Sekunde/n
+eu_unit	de-DE	kb/s	Kilobit pro Sekunde/Kilobit pro Sekunde/n
+eu_unit	de-DE	MB/s	Megabyte pro Sekunde/Megabyte pro Sekunde/n
+eu_unit	de-DE	GB/s	Gigabyte pro Sekunde/Gigabyte pro Sekunde/n
+eu_unit	de-DE	MP	Megapixel/Megapixel/n
+eu_unit	de-DE	Mpx	Megapixel/Megapixel/n
+eu_unit	de-DE	px	Pixel/Pixel/n
+eu_unit	de-DE	fps	Bild pro Sekunde/Bilder pro Sekunde/n
+eu_unit	de-DE	dpi	dpi/dpi/n
+eu_unit	de-DE	EL	Esslöffel/Esslöffel/m
+eu_unit	de-DE	TL	Teelöffel/Teelöffel/m
+eu_unit	de-DE	Pck.	Packung/Packungen/f
+eu_unit	de-DE	Pkg.	Packung/Packungen/f
+eu_unit	de-DE	Päckch.	Packung/Packungen/f
+eu_unit	de-DE	Pkt.	Punkt/Punkte/m
+eu_unit	de-DE	Pkte.	Punkt/Punkte/m
+eu_unit	de-DE	St.	Stück/Stück/n
+eu_unit	de-DE	Stk.	Stück/Stück/n
+eu_unit	de-DE	Stck.	Stück/Stück/n
+eu_unit	de-DE	Stk	Stück/Stück/n
+eu_unit	de-DE	Pers.	Person/Personen/f
+eu_unit	de-DE	Ew.	Einwohner/Einwohner/m
+eu_unit	de-DE	Zi.	Zimmer/Zimmer/n
+eu_unit	de-DE	Pr.	Prise/Prisen/f
+eu_unit	de-DE	Msp.	Messerspitze/Messerspitzen/f
+eu_unit	de-DE	Bd.	Bund/Bund/m
+eu_unit	de-DE	Tr.	Tropfen/Tropfen/m
+eu_unit	de-DE	Tbl.	Tablette/Tabletten/f
+eu_unit	de-DE	Tabl.	Tablette/Tabletten/f
+eu_unit	de-DE	Fl.	Flasche/Flaschen/f
+eu_unit	de-DE	Kpl.	Kapitel/Kapitel/n
+eu_unit	de-DE	S.	Seite/Seiten/f
+eu_unit	de-DE	Bl.	Blatt/Blatt/n
+eu_unit	de-DE	km/h	Kilometer pro Stunde/Kilometer pro Stunde/m
+eu_unit	de-DE	Km/h	Kilometer pro Stunde/Kilometer pro Stunde/m
+eu_unit	de-DE	km/H	Kilometer pro Stunde/Kilometer pro Stunde/m
+eu_unit	de-DE	kmh	Kilometer pro Stunde/Kilometer pro Stunde/m
+eu_unit	de-DE	KM/H	Kilometer pro Stunde/Kilometer pro Stunde/m
+eu_unit	de-DE	m/s	Meter pro Sekunde/Meter pro Sekunde/m
+eu_unit	de-DE	m/s²	Meter pro Quadratsekunde/Meter pro Quadratsekunde/m
+eu_unit	de-DE	m/s2	Meter pro Quadratsekunde/Meter pro Quadratsekunde/m
+eu_unit	de-DE	km/s	Kilometer pro Sekunde/Kilometer pro Sekunde/m
+eu_unit	de-DE	l/min	Liter pro Minute/Liter pro Minute/m
+eu_unit	de-DE	ct	Cent/Cent/m
+eu_unit	de-DE	Ct	Cent/Cent/m
+eu_unit	de-DE	Ct.	Cent/Cent/m
+eu_unit	de-DE	ct.	Cent/Cent/m
+eu_unit	de-DE	Tsd.	Tausend/Tausend/n
+eu_unit	de-DE	%	Prozent/Prozent/n
+# Currency: singular/plural/gender, then its hundredth.
+eu_currency	de-DE	EUR	Euro/Euro/m/Cent/Cent/m
+eu_currency	de-DE	USD	Dollar/Dollar/m/Cent/Cent/m
+eu_currency	de-DE	GBP	Pfund/Pfund/n/Penny/Pence/m
+eu_currency	de-DE	JPY	Yen/Yen/m
+eu_currency	de-DE	CNY	Yuan/Yuan/m
+eu_currency	de-DE	CHF	Schweizer Franken/Schweizer Franken/m/Rappen/Rappen/m
+eu_currency	de-DE	DEM	D-Mark/D-Mark/f/Pfennig/Pfennig/m
+eu_currency	de-DE	ATS	Schilling/Schilling/m/Groschen/Groschen/m
+eu_currency	de-DE	KRW	Won/Won/m
+eu_currency	de-DE	INR	Rupie/Rupien/f
+eu_currency	de-DE	RUB	Rubel/Rubel/m
+eu_currency	de-DE	TRY	Türkische Lira/Türkische Lira/f
+eu_currency	de-DE	SEK	Schwedische Krone/Schwedische Kronen/f
+eu_currency	de-DE	NOK	Norwegische Krone/Norwegische Kronen/f
+eu_currency	de-DE	DKK	Dänische Krone/Dänische Kronen/f
+eu_currency	de-DE	PLN	Złoty/Złoty/m
+eu_currency	de-DE	CZK	Tschechische Krone/Tschechische Kronen/f
+eu_currency	de-DE	HUF	Forint/Forint/m
+eu_currency	de-DE	CAD	Kanadischer Dollar/Kanadische Dollar/m/Cent/Cent/m
+eu_currency	de-DE	AUD	Australischer Dollar/Australische Dollar/m/Cent/Cent/m
+eu_currency	de-DE	BTC	Bitcoin/Bitcoin/m
+eu_currency	de-DE	BRL	Real/Real/m
+eu_currency	de-DE	MXN	Mexikanischer Peso/Mexikanische Peso/m
+eu_currency	de-DE	SFR	Franken/Franken/m/Rappen/Rappen/m
+eu_currency	de-DE	ETH	Ether/Ether/m
+eu_currency_sign	de-DE	€	EUR
+eu_currency_sign	de-DE	EUR	EUR
+eu_currency_sign	de-DE	Euro	EUR
+eu_currency_sign	de-DE	$	USD
+eu_currency_sign	de-DE	US$	USD
+eu_currency_sign	de-DE	USD	USD
+eu_currency_sign	de-DE	Dollar	USD
+eu_currency_sign	de-DE	£	GBP
+eu_currency_sign	de-DE	GBP	GBP
+eu_currency_sign	de-DE	¥	JPY
+eu_currency_sign	de-DE	JPY	JPY
+eu_currency_sign	de-DE	CNY	CNY
+eu_currency_sign	de-DE	CHF	CHF
+eu_currency_sign	de-DE	SFr.	SFR
+eu_currency_sign	de-DE	Fr.	SFR
+eu_currency_sign	de-DE	sFr.	SFR
+eu_currency_sign	de-DE	Franken	SFR
+eu_currency_sign	de-DE	DM	DEM
+eu_currency_sign	de-DE	ATS	ATS
+eu_currency_sign	de-DE	₩	KRW
+eu_currency_sign	de-DE	KRW	KRW
+eu_currency_sign	de-DE	₹	INR
+eu_currency_sign	de-DE	INR	INR
+eu_currency_sign	de-DE	₽	RUB
+eu_currency_sign	de-DE	RUB	RUB
+eu_currency_sign	de-DE	₺	TRY
+eu_currency_sign	de-DE	TRY	TRY
+eu_currency_sign	de-DE	SEK	SEK
+eu_currency_sign	de-DE	NOK	NOK
+eu_currency_sign	de-DE	DKK	DKK
+eu_currency_sign	de-DE	PLN	PLN
+eu_currency_sign	de-DE	zł	PLN
+eu_currency_sign	de-DE	CZK	CZK
+eu_currency_sign	de-DE	Kč	CZK
+eu_currency_sign	de-DE	HUF	HUF
+eu_currency_sign	de-DE	CAD	CAD
+eu_currency_sign	de-DE	C$	CAD
+eu_currency_sign	de-DE	AUD	AUD
+eu_currency_sign	de-DE	A$	AUD
+eu_currency_sign	de-DE	BTC	BTC
+eu_currency_sign	de-DE	₿	BTC
+eu_currency_sign	de-DE	R$	BRL
+eu_currency_sign	de-DE	BRL	BRL
+eu_currency_sign	de-DE	MXN	MXN
+eu_currency_sign	de-DE	ETH	ETH
+# A price per something (1,89 €/l pro Liter).
+eu_per	de-DE	l	Liter
+eu_per	de-DE	L	Liter
+eu_per	de-DE	kg	Kilo
+eu_per	de-DE	Kilo	Kilo
+eu_per	de-DE	100 g	hundert Gramm
+eu_per	de-DE	100g	hundert Gramm
+eu_per	de-DE	100 ml	hundert Milliliter
+eu_per	de-DE	g	Gramm
+eu_per	de-DE	t	Tonne
+eu_per	de-DE	kWh	Kilowattstunde
+eu_per	de-DE	MWh	Megawattstunde
+eu_per	de-DE	m²	Quadratmeter
+eu_per	de-DE	m2	Quadratmeter
+eu_per	de-DE	qm	Quadratmeter
+eu_per	de-DE	m³	Kubikmeter
+eu_per	de-DE	m	Meter
+eu_per	de-DE	km	Kilometer
+eu_per	de-DE	ha	Hektar
+eu_per	de-DE	Monat	Monat
+eu_per	de-DE	Mon.	Monat
+eu_per	de-DE	mtl.	Monat
+eu_per	de-DE	Jahr	Jahr
+eu_per	de-DE	a	Jahr
+eu_per	de-DE	J.	Jahr
+eu_per	de-DE	Tag	Tag
+eu_per	de-DE	d	Tag
+eu_per	de-DE	Std.	Stunde
+eu_per	de-DE	Std	Stunde
+eu_per	de-DE	h	Stunde
+eu_per	de-DE	min	Minute
+eu_per	de-DE	Min.	Minute
+eu_per	de-DE	Woche	Woche
+eu_per	de-DE	Wo.	Woche
+eu_per	de-DE	Nacht	Nacht
+eu_per	de-DE	Person	Person
+eu_per	de-DE	Pers.	Person
+eu_per	de-DE	St.	Stück
+eu_per	de-DE	Stk.	Stück
+eu_per	de-DE	Stück	Stück
+eu_per	de-DE	Stck.	Stück
+eu_per	de-DE	Fl.	Flasche
+eu_per	de-DE	Packung	Packung
+eu_per	de-DE	Pck.	Packung
+eu_per	de-DE	Seite	Seite
+eu_per	de-DE	Zimmer	Zimmer
+eu_per	de-DE	Barrel	Barrel

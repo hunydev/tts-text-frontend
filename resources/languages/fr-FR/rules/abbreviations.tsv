@@ -1,0 +1,668 @@
+# Written forms with their stops, without spaces. # only before a number, ^ only before a capital (the row with a
+# bar otherwise), % written with a capital before a capital (Me Corbin, St-Malo), ~ a street before de or after a word of the cue street.
+eu_abbr	fr-FR	m.	^monsieur
+eu_abbr	fr-FR	mm.	^messieurs
+eu_abbr	fr-FR	mme	madame
+eu_abbr	fr-FR	mme.	madame
+eu_abbr	fr-FR	mmes	mesdames
+eu_abbr	fr-FR	mlle	mademoiselle
+eu_abbr	fr-FR	mlle.	mademoiselle
+eu_abbr	fr-FR	mlles	mesdemoiselles
+eu_abbr	fr-FR	mr	^monsieur
+eu_abbr	fr-FR	mr.	^monsieur
+eu_abbr	fr-FR	dr	^docteur
+eu_abbr	fr-FR	dr.	^docteur
+eu_abbr	fr-FR	drs	^docteurs
+eu_abbr	fr-FR	dre	^docteure
+eu_abbr	fr-FR	pr	%professeur
+eu_abbr	fr-FR	pr.	^professeur
+eu_abbr	fr-FR	prof.	professeur
+eu_abbr	fr-FR	me	%maître
+eu_abbr	fr-FR	mgr	monseigneur
+eu_abbr	fr-FR	mgr.	monseigneur
+eu_abbr	fr-FR	st	%saint
+eu_abbr	fr-FR	ste	%sainte
+eu_abbr	fr-FR	sts	%saints
+eu_abbr	fr-FR	stes	%saintes
+eu_abbr	fr-FR	vve	veuve
+eu_abbr	fr-FR	gén.	^général
+eu_abbr	fr-FR	col.	^colonel
+eu_abbr	fr-FR	cdt	^commandant
+eu_abbr	fr-FR	lt	^lieutenant
+eu_abbr	fr-FR	av.	^avenue
+eu_abbr	fr-FR	bd	^boulevard
+eu_abbr	fr-FR	bd.	^boulevard
+eu_abbr	fr-FR	bld	^boulevard
+eu_abbr	fr-FR	bvd	^boulevard
+eu_abbr	fr-FR	blvd	^boulevard
+eu_abbr	fr-FR	boul.	^boulevard
+eu_abbr	fr-FR	boul	^boulevard
+eu_abbr	fr-FR	r.	~rue
+eu_abbr	fr-FR	pl.	^place
+eu_abbr	fr-FR	rte	^route
+eu_abbr	fr-FR	rte.	^route
+eu_abbr	fr-FR	imp.	^impasse
+eu_abbr	fr-FR	chem.	^chemin
+eu_abbr	fr-FR	ch.	^chemin
+eu_abbr	fr-FR	all.	^allée
+eu_abbr	fr-FR	fg	^faubourg
+eu_abbr	fr-FR	fbg	^faubourg
+eu_abbr	fr-FR	sq.	^square
+eu_abbr	fr-FR	bât.	bâtiment
+eu_abbr	fr-FR	bât	bâtiment
+eu_abbr	fr-FR	bat.	^bâtiment
+eu_abbr	fr-FR	appt	appartement
+eu_abbr	fr-FR	appt.	appartement
+eu_abbr	fr-FR	apt	#appartement
+eu_abbr	fr-FR	apt.	#appartement
+eu_abbr	fr-FR	ét.	étage
+eu_abbr	fr-FR	rdc	rez-de-chaussée
+eu_abbr	fr-FR	esc.	escalier
+eu_abbr	fr-FR	rés.	^résidence
+eu_abbr	fr-FR	résid.	résidence
+eu_abbr	fr-FR	b.p.	#boîte postale
+eu_abbr	fr-FR	c/o	chez
+eu_abbr	fr-FR	dép.	département
+eu_abbr	fr-FR	dépt	département
+eu_abbr	fr-FR	arr.	arrondissement
+eu_abbr	fr-FR	cedex	cédex
+eu_abbr	fr-FR	n°	numéro
+eu_abbr	fr-FR	nº	numéro
+eu_abbr	fr-FR	no.	#numéro
+eu_abbr	fr-FR	no	#numéro
+eu_abbr	fr-FR	nos	#numéros
+eu_abbr	fr-FR	n.	#numéro
+eu_abbr	fr-FR	num.	#numéro
+eu_abbr	fr-FR	p.	#page
+eu_abbr	fr-FR	pp.	#pages
+eu_abbr	fr-FR	pag.	#page
+eu_abbr	fr-FR	art.	#article
+eu_abbr	fr-FR	arts.	#articles
+eu_abbr	fr-FR	al.	#alinéa
+eu_abbr	fr-FR	chap.	chapitre
+eu_abbr	fr-FR	t.	#tome
+eu_abbr	fr-FR	vol.	#volume
+eu_abbr	fr-FR	vol.|	volume
+eu_abbr	fr-FR	éd.	édition
+eu_abbr	fr-FR	fig.	figure
+eu_abbr	fr-FR	tab.	#tableau
+eu_abbr	fr-FR	ann.	#annexe
+eu_abbr	fr-FR	ill.	illustration
+eu_abbr	fr-FR	sect.	section
+eu_abbr	fr-FR	§	#paragraphe
+eu_abbr	fr-FR	§§	#paragraphes
+eu_abbr	fr-FR	coll.	collection
+eu_abbr	fr-FR	réf.	référence
+eu_abbr	fr-FR	ref.	référence
+eu_abbr	fr-FR	réf	référence
+eu_abbr	fr-FR	ibid.	ibidem
+eu_abbr	fr-FR	id.	idem
+eu_abbr	fr-FR	op.cit.	opus citatum
+eu_abbr	fr-FR	cf.	confer
+eu_abbr	fr-FR	cf	confer
+eu_abbr	fr-FR	v.	#vers
+eu_abbr	fr-FR	suiv.	suivantes
+eu_abbr	fr-FR	déc.	décision
+eu_abbr	fr-FR	cass.	cassation
+eu_abbr	fr-FR	civ.	civile
+eu_abbr	fr-FR	crim.	criminelle
+eu_abbr	fr-FR	soc.	sociale
+eu_abbr	fr-FR	trad.	traduction
+eu_abbr	fr-FR	dir.	direction
+eu_abbr	fr-FR	vs	contre
+eu_abbr	fr-FR	vs.	contre
+eu_abbr	fr-FR	ms.	#manuscrit
+eu_abbr	fr-FR	hon.	honoraire
+eu_abbr	fr-FR	etc.	et cetera
+eu_abbr	fr-FR	etc	et cetera
+eu_abbr	fr-FR	c.-à-d.	c'est-à-dire
+eu_abbr	fr-FR	c.à.d.	c'est-à-dire
+eu_abbr	fr-FR	c.-a-d.	c'est-à-dire
+eu_abbr	fr-FR	càd	c'est-à-dire
+eu_abbr	fr-FR	p.ex.	par exemple
+eu_abbr	fr-FR	ex.	exemple
+eu_abbr	fr-FR	ex.|	exemple
+eu_abbr	fr-FR	env.	environ
+eu_abbr	fr-FR	env	#environ
+eu_abbr	fr-FR	max.	maximum
+eu_abbr	fr-FR	max	#maximum
+eu_abbr	fr-FR	min.	minimum
+eu_abbr	fr-FR	moy.	moyenne
+eu_abbr	fr-FR	tél.	téléphone
+eu_abbr	fr-FR	tél	téléphone
+eu_abbr	fr-FR	tel.	téléphone
+eu_abbr	fr-FR	tel	#téléphone
+eu_abbr	fr-FR	port.	#portable
+eu_abbr	fr-FR	mob.	#mobile
+eu_abbr	fr-FR	hab.	habitants
+eu_abbr	fr-FR	pers.	personnes
+eu_abbr	fr-FR	svp	s'il vous plaît
+eu_abbr	fr-FR	s.v.p.	s'il vous plaît
+eu_abbr	fr-FR	stp	s'il te plaît
+eu_abbr	fr-FR	s.t.p.	s'il te plaît
+eu_abbr	fr-FR	rsvp	répondez s'il vous plaît
+eu_abbr	fr-FR	r.s.v.p.	répondez s'il vous plaît
+eu_abbr	fr-FR	n.b.	nota bene
+eu_abbr	fr-FR	nb	^nota bene
+eu_abbr	fr-FR	p.s.	post-scriptum
+eu_abbr	fr-FR	qté	quantité
+eu_abbr	fr-FR	qté.	quantité
+eu_abbr	fr-FR	ttc	toutes taxes comprises
+eu_abbr	fr-FR	t.t.c.	toutes taxes comprises
+eu_abbr	fr-FR	ht	hors taxes
+eu_abbr	fr-FR	h.t.	hors taxes
+eu_abbr	fr-FR	cie	compagnie
+eu_abbr	fr-FR	cie.	compagnie
+eu_abbr	fr-FR	ets	établissements
+eu_abbr	fr-FR	sté	société
+eu_abbr	fr-FR	sté.	société
+eu_abbr	fr-FR	assoc.	association
+eu_abbr	fr-FR	gouv.	gouvernement
+eu_abbr	fr-FR	min	#minimum
+eu_abbr	fr-FR	resp.	respectivement
+eu_abbr	fr-FR	rens.	renseignements
+eu_abbr	fr-FR	inscr.	inscriptions
+eu_abbr	fr-FR	dim.	dimensions
+eu_abbr	fr-FR	long.	#longueur
+eu_abbr	fr-FR	larg.	#largeur
+eu_abbr	fr-FR	haut.	#hauteur
+eu_abbr	fr-FR	diam.	diamètre
+eu_abbr	fr-FR	temp.	température
+eu_abbr	fr-FR	qq.	quelques
+eu_abbr	fr-FR	qqs	quelques
+eu_abbr	fr-FR	qqn	quelqu'un
+eu_abbr	fr-FR	qqch	quelque chose
+eu_abbr	fr-FR	qqch.	quelque chose
+eu_abbr	fr-FR	rdv	rendez-vous
+eu_abbr	fr-FR	bcp	beaucoup
+eu_abbr	fr-FR	tjs	toujours
+eu_abbr	fr-FR	tjrs	toujours
+eu_abbr	fr-FR	pdt	pendant
+eu_abbr	fr-FR	pb	problème
+eu_abbr	fr-FR	pbs	problèmes
+eu_abbr	fr-FR	auj.	aujourd'hui
+eu_abbr	fr-FR	ajd	aujourd'hui
+eu_abbr	fr-FR	slt	salut
+eu_abbr	fr-FR	cdt.	cordialement
+eu_abbr	fr-FR	pcq	parce que
+eu_abbr	fr-FR	av.j.-c.	avant Jésus-Christ
+eu_abbr	fr-FR	av.j.c.	avant Jésus-Christ
+eu_abbr	fr-FR	av.jc	avant Jésus-Christ
+eu_abbr	fr-FR	ap.j.-c.	après Jésus-Christ
+eu_abbr	fr-FR	ap.j.c.	après Jésus-Christ
+eu_abbr	fr-FR	ap.jc	après Jésus-Christ
+eu_abbr	fr-FR	apr.j.-c.	après Jésus-Christ
+eu_abbr	fr-FR	apr.j.c.	après Jésus-Christ
+eu_abbr	fr-FR	j.-c.	Jésus-Christ
+eu_abbr	fr-FR	av.n.è.	avant notre ère
+eu_abbr	fr-FR	s.a.	esse a
+eu_abbr	fr-FR	s.a.r.l.	esse a erre elle
+eu_abbr	fr-FR	sarl	esse a erre elle
+eu_abbr	fr-FR	s.a.s.	esse a esse
+eu_abbr	fr-FR	u.e.	u e
+eu_abbr	fr-FR	u.s.a.	u esse a
+eu_abbr	fr-FR	tle	terminale
+eu_abbr	fr-FR	km.	#kilomètre
+eu_abbr	fr-FR	janv.	janvier
+eu_abbr	fr-FR	févr.	février
+eu_abbr	fr-FR	juil.	juillet
+eu_abbr	fr-FR	t.a.b.	tirs au but
+eu_abbr	fr-FR	a.p.	après prolongation
+eu_abbr	fr-FR	w.-c.	vé cé
+eu_abbr	fr-FR	wc	vé cé
+eu_abbr	fr-FR	kms	kilomètres
+# Capitals read otherwise than their shape says: word as written, letters by name, or a reading.
+eu_acronym	fr-FR	sncf	letters
+eu_acronym	fr-FR	ratp	letters
+eu_acronym	fr-FR	tgv	letters
+eu_acronym	fr-FR	ter	letters
+eu_acronym	fr-FR	rer	letters
+eu_acronym	fr-FR	tva	letters
+eu_acronym	fr-FR	csg	letters
+eu_acronym	fr-FR	rsa	letters
+eu_acronym	fr-FR	rtt	letters
+eu_acronym	fr-FR	hlm	letters
+eu_acronym	fr-FR	bac	word
+eu_acronym	fr-FR	cap	letters
+eu_acronym	fr-FR	bep	letters
+eu_acronym	fr-FR	bts	letters
+eu_acronym	fr-FR	dut	letters
+eu_acronym	fr-FR	pme	letters
+eu_acronym	fr-FR	pmi	letters
+eu_acronym	fr-FR	tpe	letters
+eu_acronym	fr-FR	pdg	letters
+eu_acronym	fr-FR	drh	letters
+eu_acronym	fr-FR	cdi	letters
+eu_acronym	fr-FR	cdd	letters
+eu_acronym	fr-FR	smic	word
+eu_acronym	fr-FR	insee	word
+eu_acronym	fr-FR	inserm	word
+eu_acronym	fr-FR	cnrs	letters
+eu_acronym	fr-FR	cnes	word
+eu_acronym	fr-FR	cea	letters
+eu_acronym	fr-FR	ona	word
+eu_acronym	fr-FR	onu	word
+eu_acronym	fr-FR	otan	word
+eu_acronym	fr-FR	oms	letters
+eu_acronym	fr-FR	unesco	word
+eu_acronym	fr-FR	unicef	word
+eu_acronym	fr-FR	fmi	letters
+eu_acronym	fr-FR	bce	letters
+eu_acronym	fr-FR	ue	letters
+eu_acronym	fr-FR	usa	letters
+eu_acronym	fr-FR	uk	letters
+eu_acronym	fr-FR	ocde	letters
+eu_acronym	fr-FR	opep	word
+eu_acronym	fr-FR	omc	letters
+eu_acronym	fr-FR	oit	letters
+eu_acronym	fr-FR	cfdt	letters
+eu_acronym	fr-FR	cgt	letters
+eu_acronym	fr-FR	fo	letters
+eu_acronym	fr-FR	medef	word
+eu_acronym	fr-FR	afp	letters
+eu_acronym	fr-FR	csa	letters
+eu_acronym	fr-FR	arcom	word
+eu_acronym	fr-FR	cnil	word
+eu_acronym	fr-FR	acpr	letters
+eu_acronym	fr-FR	amf	letters
+eu_acronym	fr-FR	edf	letters
+eu_acronym	fr-FR	gdf	letters
+eu_acronym	fr-FR	enedis	word
+eu_acronym	fr-FR	engie	word
+eu_acronym	fr-FR	rte	letters
+eu_acronym	fr-FR	sfr	letters
+eu_acronym	fr-FR	tf	letters
+eu_acronym	fr-FR	rtl	letters
+eu_acronym	fr-FR	rmc	letters
+eu_acronym	fr-FR	bfm	letters
+eu_acronym	fr-FR	ina	word
+eu_acronym	fr-FR	ens	letters
+eu_acronym	fr-FR	ena	word
+eu_acronym	fr-FR	hec	letters
+eu_acronym	fr-FR	enarque	word
+eu_acronym	fr-FR	iut	letters
+eu_acronym	fr-FR	ufr	letters
+eu_acronym	fr-FR	crous	word
+eu_acronym	fr-FR	caf	word
+eu_acronym	fr-FR	cpam	word
+eu_acronym	fr-FR	urssaf	word
+eu_acronym	fr-FR	samu	word
+eu_acronym	fr-FR	smur	word
+eu_acronym	fr-FR	chu	letters
+eu_acronym	fr-FR	chru	letters
+eu_acronym	fr-FR	ehpad	word
+eu_acronym	fr-FR	esat	word
+eu_acronym	fr-FR	ars	letters
+eu_acronym	fr-FR	has	letters
+eu_acronym	fr-FR	ansm	letters
+eu_acronym	fr-FR	anses	word
+eu_acronym	fr-FR	ademe	word
+eu_acronym	fr-FR	onf	letters
+eu_acronym	fr-FR	lpo	letters
+eu_acronym	fr-FR	ong	letters
+eu_acronym	fr-FR	uefa	word
+eu_acronym	fr-FR	fifa	word
+eu_acronym	fr-FR	cio	letters
+eu_acronym	fr-FR	fff	letters
+eu_acronym	fr-FR	om	letters
+eu_acronym	fr-FR	psg	letters
+eu_acronym	fr-FR	ol	letters
+eu_acronym	fr-FR	losc	word
+eu_acronym	fr-FR	asse	word
+eu_acronym	fr-FR	adn	letters
+eu_acronym	fr-FR	arn	letters
+eu_acronym	fr-FR	irm	letters
+eu_acronym	fr-FR	ivg	letters
+eu_acronym	fr-FR	pma	letters
+eu_acronym	fr-FR	gpa	letters
+eu_acronym	fr-FR	vih	letters
+eu_acronym	fr-FR	sida	word
+eu_acronym	fr-FR	covid	word
+eu_acronym	fr-FR	sras	word
+eu_acronym	fr-FR	ovni	word
+eu_acronym	fr-FR	cv	letters
+eu_acronym	fr-FR	rib	word
+eu_acronym	fr-FR	iban	word
+eu_acronym	fr-FR	bic	word
+eu_acronym	fr-FR	pin	word
+eu_acronym	fr-FR	sim	word
+eu_acronym	fr-FR	sms	letters
+eu_acronym	fr-FR	mms	letters
+eu_acronym	fr-FR	gps	letters
+eu_acronym	fr-FR	usb	letters
+eu_acronym	fr-FR	wifi	word
+eu_acronym	fr-FR	pdf	letters
+eu_acronym	fr-FR	ia	letters
+eu_acronym	fr-FR	it	letters
+eu_acronym	fr-FR	isbn	letters
+eu_acronym	fr-FR	ibm	letters
+eu_acronym	fr-FR	bmw	letters
+eu_acronym	fr-FR	gpl	letters
+eu_acronym	fr-FR	suv	letters
+eu_acronym	fr-FR	led	word
+eu_acronym	fr-FR	lcd	letters
+eu_acronym	fr-FR	dvd	letters
+eu_acronym	fr-FR	cd	letters
+eu_acronym	fr-FR	pc	letters
+eu_acronym	fr-FR	tv	letters
+eu_acronym	fr-FR	hd	letters
+eu_acronym	fr-FR	vip	letters
+eu_acronym	fr-FR	ok	okay
+eu_acronym	fr-FR	asap	word
+eu_acronym	fr-FR	ceo	letters
+eu_acronym	fr-FR	nba	letters
+eu_acronym	fr-FR	nasa	word
+eu_acronym	fr-FR	esa	letters
+eu_acronym	fr-FR	cern	word
+eu_acronym	fr-FR	radar	word
+eu_acronym	fr-FR	laser	word
+eu_acronym	fr-FR	pib	letters
+eu_acronym	fr-FR	pnb	letters
+eu_acronym	fr-FR	ps	letters
+eu_acronym	fr-FR	pcf	letters
+eu_acronym	fr-FR	lr	letters
+eu_acronym	fr-FR	lfi	letters
+eu_acronym	fr-FR	rn	letters
+eu_acronym	fr-FR	rpr	letters
+eu_acronym	fr-FR	ump	letters
+eu_acronym	fr-FR	udi	letters
+eu_acronym	fr-FR	zac	word
+eu_acronym	fr-FR	zad	word
+eu_acronym	fr-FR	zep	word
+eu_acronym	fr-FR	zfe	letters
+eu_acronym	fr-FR	plu	letters
+eu_acronym	fr-FR	scot	word
+eu_acronym	fr-FR	epci	letters
+eu_acronym	fr-FR	dom	word
+eu_acronym	fr-FR	tom	word
+eu_acronym	fr-FR	aoc	letters
+eu_acronym	fr-FR	aop	letters
+eu_acronym	fr-FR	igp	letters
+eu_acronym	fr-FR	bio	word
+eu_acronym	fr-FR	bcbg	letters
+eu_acronym	fr-FR	bd	letters
+eu_acronym	fr-FR	jo	letters
+eu_acronym	fr-FR	gr	letters
+eu_acronym	fr-FR	vtt	letters
+eu_acronym	fr-FR	vtc	letters
+eu_acronym	fr-FR	ulm	letters
+eu_acronym	fr-FR	crs	letters
+eu_acronym	fr-FR	gign	letters
+eu_acronym	fr-FR	bri	letters
+eu_acronym	fr-FR	dgse	letters
+eu_acronym	fr-FR	dgsi	letters
+eu_acronym	fr-FR	opj	letters
+eu_acronym	fr-FR	tgi	letters
+eu_acronym	fr-FR	qpc	letters
+eu_acronym	fr-FR	cedh	letters
+eu_acronym	fr-FR	cjue	letters
+eu_acronym	fr-FR	rgpd	letters
+eu_acronym	fr-FR	ccas	letters
+eu_acronym	fr-FR	epad	word
+eu_acronym	fr-FR	cm	letters
+eu_acronym	fr-FR	cp	letters
+eu_acronym	fr-FR	sas	letters
+eu_acronym	fr-FR	sci	letters
+eu_acronym	fr-FR	sarl	letters
+eu_acronym	fr-FR	scop	word
+eu_acronym	fr-FR	tnt	letters
+eu_acronym	fr-FR	fm	letters
+eu_acronym	fr-FR	am	letters
+eu_acronym	fr-FR	eps	letters
+eu_acronym	fr-FR	svt	letters
+eu_acronym	fr-FR	ttc	letters
+eu_acronym	fr-FR	ht	letters
+eu_acronym	fr-FR	kpi	letters
+eu_acronym	fr-FR	qr	letters
+eu_acronym	fr-FR	url	letters
+eu_acronym	fr-FR	vpn	letters
+eu_acronym	fr-FR	api	letters
+eu_acronym	fr-FR	sav	letters
+eu_acronym	fr-FR	faq	letters
+eu_acronym	fr-FR	dpe	letters
+eu_acronym	fr-FR	ddt	letters
+eu_acronym	fr-FR	ddass	word
+eu_acronym	fr-FR	pacs	word
+eu_acronym	fr-FR	pel	letters
+eu_acronym	fr-FR	ldd	letters
+eu_acronym	fr-FR	assedic	word
+eu_acronym	fr-FR	unedic	word
+eu_acronym	fr-FR	tic	word
+eu_acronym	fr-FR	ntic	word
+eu_acronym	fr-FR	euro	word
+eu_acronym	fr-FR	le	word
+eu_acronym	fr-FR	la	word
+eu_acronym	fr-FR	les	word
+eu_acronym	fr-FR	un	word
+eu_acronym	fr-FR	une	word
+eu_acronym	fr-FR	des	word
+eu_acronym	fr-FR	du	word
+eu_acronym	fr-FR	de	word
+eu_acronym	fr-FR	et	word
+eu_acronym	fr-FR	ou	word
+eu_acronym	fr-FR	où	word
+eu_acronym	fr-FR	en	word
+eu_acronym	fr-FR	au	word
+eu_acronym	fr-FR	aux	word
+eu_acronym	fr-FR	par	word
+eu_acronym	fr-FR	pour	word
+eu_acronym	fr-FR	sur	word
+eu_acronym	fr-FR	sous	word
+eu_acronym	fr-FR	avec	word
+eu_acronym	fr-FR	dans	word
+eu_acronym	fr-FR	mais	word
+eu_acronym	fr-FR	donc	word
+eu_acronym	fr-FR	car	word
+eu_acronym	fr-FR	ne	word
+eu_acronym	fr-FR	pas	word
+eu_acronym	fr-FR	que	word
+eu_acronym	fr-FR	qui	word
+eu_acronym	fr-FR	il	word
+eu_acronym	fr-FR	elle	word
+eu_acronym	fr-FR	on	word
+eu_acronym	fr-FR	nous	word
+eu_acronym	fr-FR	vous	word
+eu_acronym	fr-FR	ils	word
+eu_acronym	fr-FR	je	word
+eu_acronym	fr-FR	tu	word
+eu_acronym	fr-FR	ce	word
+eu_acronym	fr-FR	ces	word
+eu_acronym	fr-FR	sa	letters
+eu_acronym	fr-FR	son	word
+eu_acronym	fr-FR	ses	word
+eu_acronym	fr-FR	mon	word
+eu_acronym	fr-FR	ma	word
+eu_acronym	fr-FR	mes	word
+eu_acronym	fr-FR	est	word
+eu_acronym	fr-FR	sont	word
+eu_acronym	fr-FR	non	word
+eu_acronym	fr-FR	oui	word
+eu_acronym	fr-FR	si	word
+eu_acronym	fr-FR	ici	word
+eu_acronym	fr-FR	tout	word
+eu_acronym	fr-FR	tous	word
+eu_acronym	fr-FR	vos	word
+eu_acronym	fr-FR	nos	word
+eu_acronym	fr-FR	bon	word
+eu_acronym	fr-FR	fin	word
+eu_acronym	fr-FR	vie	word
+eu_acronym	fr-FR	ouvert	word
+eu_acronym	fr-FR	stop	word
+eu_acronym	fr-FR	menu	word
+eu_acronym	fr-FR	info	word
+eu_acronym	fr-FR	infos	word
+eu_acronym	fr-FR	paris	word
+eu_acronym	fr-FR	lyon	word
+eu_acronym	fr-FR	nice	word
+eu_acronym	fr-FR	lille	word
+eu_acronym	fr-FR	metz	word
+eu_acronym	fr-FR	brest	word
+# Last label of an address.
+eu_tld	fr-FR	fr	1
+eu_tld	fr-FR	com	1
+eu_tld	fr-FR	org	1
+eu_tld	fr-FR	net	1
+eu_tld	fr-FR	edu	1
+eu_tld	fr-FR	gouv	1
+eu_tld	fr-FR	gov	1
+eu_tld	fr-FR	info	1
+eu_tld	fr-FR	eu	1
+eu_tld	fr-FR	io	1
+eu_tld	fr-FR	app	1
+eu_tld	fr-FR	dev	1
+eu_tld	fr-FR	es	1
+eu_tld	fr-FR	de	1
+eu_tld	fr-FR	pt	1
+eu_tld	fr-FR	it	1
+eu_tld	fr-FR	uk	1
+eu_tld	fr-FR	us	1
+eu_tld	fr-FR	ch	1
+eu_tld	fr-FR	be	1
+eu_tld	fr-FR	lu	1
+eu_tld	fr-FR	ca	1
+eu_tld	fr-FR	tv	1
+eu_tld	fr-FR	me	1
+eu_tld	fr-FR	co	1
+eu_tld	fr-FR	biz	1
+eu_tld	fr-FR	online	1
+eu_tld	fr-FR	shop	1
+eu_tld	fr-FR	store	1
+eu_tld	fr-FR	site	1
+eu_tld	fr-FR	web	1
+eu_tld	fr-FR	news	1
+eu_tld	fr-FR	blog	1
+eu_tld	fr-FR	ly	1
+eu_tld	fr-FR	ai	1
+eu_tld	fr-FR	pro	1
+eu_tld	fr-FR	xyz	1
+eu_tld	fr-FR	paris	1
+eu_tld	fr-FR	bzh	1
+eu_tld	fr-FR	re	1
+# File endings.
+eu_file	fr-FR	pdf	1
+eu_file	fr-FR	doc	1
+eu_file	fr-FR	docx	1
+eu_file	fr-FR	xls	1
+eu_file	fr-FR	xlsx	1
+eu_file	fr-FR	ppt	1
+eu_file	fr-FR	pptx	1
+eu_file	fr-FR	txt	1
+eu_file	fr-FR	csv	1
+eu_file	fr-FR	jpg	1
+eu_file	fr-FR	jpeg	1
+eu_file	fr-FR	png	1
+eu_file	fr-FR	gif	1
+eu_file	fr-FR	svg	1
+eu_file	fr-FR	mp3	1
+eu_file	fr-FR	mp4	1
+eu_file	fr-FR	avi	1
+eu_file	fr-FR	mov	1
+eu_file	fr-FR	wav	1
+eu_file	fr-FR	zip	1
+eu_file	fr-FR	rar	1
+eu_file	fr-FR	html	1
+eu_file	fr-FR	htm	1
+eu_file	fr-FR	xml	1
+eu_file	fr-FR	json	1
+eu_file	fr-FR	exe	1
+eu_file	fr-FR	apk	1
+eu_file	fr-FR	epub	1
+eu_file	fr-FR	odt	1
+eu_file	fr-FR	ods	1
+eu_file	fr-FR	py	1
+eu_file	fr-FR	js	1
+eu_file	fr-FR	css	1
+# Signs of an address.
+eu_net_sign	fr-FR	@	arobase
+eu_net_sign	fr-FR	.	point
+eu_net_sign	fr-FR	/	slash
+eu_net_sign	fr-FR	-	tiret
+eu_net_sign	fr-FR	_	tiret bas
+eu_net_sign	fr-FR	:	deux points
+eu_net_sign	fr-FR	#	dièse
+eu_net_sign	fr-FR	%	pour cent
+eu_net_sign	fr-FR	+	plus
+eu_net_sign	fr-FR	&	et
+eu_net_sign	fr-FR	?	point d'interrogation
+eu_net_sign	fr-FR	~	tilde
+eu_net_sign	fr-FR	=	égale
+# Words of an address said otherwise than written, mostly for an accent the address cannot have.
+eu_net_word	fr-FR	www	trois double vé
+eu_net_word	fr-FR	fr	effe erre
+eu_net_word	fr-FR	eu	e u
+eu_net_word	fr-FR	uk	u ka
+eu_net_word	fr-FR	us	u esse
+eu_net_word	fr-FR	tv	té vé
+eu_net_word	fr-FR	io	i o
+eu_net_word	fr-FR	be	bé e
+eu_net_word	fr-FR	ch	cé ache
+eu_net_word	fr-FR	lu	elle u
+eu_net_word	fr-FR	ca	cé a
+eu_net_word	fr-FR	de	de
+eu_net_word	fr-FR	es	es
+eu_net_word	fr-FR	it	it
+eu_net_word	fr-FR	docx	docx
+eu_net_word	fr-FR	xlsx	ixe elle esse ixe
+eu_net_word	fr-FR	jpeg	jipègue
+eu_net_word	fr-FR	jpg	ji pé gé
+eu_net_word	fr-FR	png	pé enne gé
+eu_net_word	fr-FR	gif	gif
+eu_net_word	fr-FR	zip	zip
+eu_net_word	fr-FR	pdf	pé dé effe
+eu_net_word	fr-FR	csv	cé esse vé
+eu_net_word	fr-FR	mp	emme pé
+eu_net_word	fr-FR	sncf	esse enne cé effe
+eu_net_word	fr-FR	bzh	bé zède ache
+eu_net_word	fr-FR	rh	erre ache
+eu_net_word	fr-FR	sav	esse a vé
+eu_net_word	fr-FR	ia	i a
+eu_net_word	fr-FR	ai	a i
+eu_net_word	fr-FR	ecole	école
+eu_net_word	fr-FR	ecoles	écoles
+eu_net_word	fr-FR	universite	université
+eu_net_word	fr-FR	societe	société
+eu_net_word	fr-FR	sante	santé
+eu_net_word	fr-FR	securite	sécurité
+eu_net_word	fr-FR	qualite	qualité
+eu_net_word	fr-FR	actualite	actualité
+eu_net_word	fr-FR	actualites	actualités
+eu_net_word	fr-FR	activites	activités
+eu_net_word	fr-FR	cafe	café
+eu_net_word	fr-FR	musee	musée
+eu_net_word	fr-FR	theatre	théâtre
+eu_net_word	fr-FR	cinema	cinéma
+eu_net_word	fr-FR	medecin	médecin
+eu_net_word	fr-FR	pharmacie	pharmacie
+eu_net_word	fr-FR	reservation	réservation
+eu_net_word	fr-FR	reservations	réservations
+eu_net_word	fr-FR	reglement	règlement
+eu_net_word	fr-FR	evenement	événement
+eu_net_word	fr-FR	evenements	événements
+eu_net_word	fr-FR	telephone	téléphone
+eu_net_word	fr-FR	tele	télé
+eu_net_word	fr-FR	velo	vélo
+eu_net_word	fr-FR	metro	métro
+eu_net_word	fr-FR	meteo	météo
+eu_net_word	fr-FR	numero	numéro
+eu_net_word	fr-FR	resultats	résultats
+eu_net_word	fr-FR	depart	départ
+eu_net_word	fr-FR	departement	département
+eu_net_word	fr-FR	region	région
+eu_net_word	fr-FR	prefecture	préfecture
+eu_net_word	fr-FR	hotel	hôtel
+eu_net_word	fr-FR	ete	été
+eu_net_word	fr-FR	etudiant	étudiant
+eu_net_word	fr-FR	etudiants	étudiants
+eu_net_word	fr-FR	etude	étude
+eu_net_word	fr-FR	etudes	études
+eu_net_word	fr-FR	francais	français
+eu_net_word	fr-FR	francaise	française
+eu_net_word	fr-FR	france	france
+eu_net_word	fr-FR	republique	république
+eu_net_word	fr-FR	energie	énergie
+eu_net_word	fr-FR	immobilier	immobilier
+eu_net_word	fr-FR	federation	fédération
+eu_net_word	fr-FR	bibliotheque	bibliothèque
+eu_net_word	fr-FR	mediatheque	médiathèque
+eu_net_word	fr-FR	fete	fête
+eu_net_word	fr-FR	foret	forêt

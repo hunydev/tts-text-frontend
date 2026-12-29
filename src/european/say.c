@@ -16,7 +16,7 @@
 static ttf_status_t put(ttf_buffer_t *b, const char *s, size_t n) {
     if (n == 1 && *s == '-')
         return TTF_OK;
-    if (b->length && b->data[b->length - 1] != ' ')
+    if (b->length && b->data[b->length - 1] != ' ' && b->data[b->length - 1] != '\'')
         TRY(ttf_buffer_puts(b, " "));
     return ttf_buffer_append(b, s, n);
 }
@@ -56,9 +56,9 @@ static ttf_status_t decimal(const ttf_european_t *l, const ttf_engine_t *e, ttf_
     whole = (size_t)(mark - s);
     part = n - whole - 1;
     TRY(cardinal(l, e, b, s, whole, agreement));
-    TRY(row(l, e, b, "eu_word", "comma"));
+    TRY(row(l, e, b, "eu_word", l->options & (EU_ELIDES | EU_GERMAN) && *mark == '.' ? "dot" : "comma")); /* tableau 3.2 */
     ++mark;
-    if (part > 3)
+    if (part > 3 || l->options & EU_GERMAN)
         return digits(l, e, b, mark, part);
     while (part > 1 && *mark == '0') {
         TRY(l->cardinal(e, b, "0", 1, EU_ALONE));
@@ -67,7 +67,7 @@ static ttf_status_t decimal(const ttf_european_t *l, const ttf_engine_t *e, ttf_
     return l->cardinal(e, b, mark, part, EU_ALONE);
 }
 static ttf_status_t noun(const ttf_european_t *l, const ttf_engine_t *e, ttf_buffer_t *b, const char *kind,
-                         const char *item, size_t n) {
+                         const char *item, size_t n, int of) {
     char key[24];
     const char *v, *end;
     int field;
@@ -85,6 +85,9 @@ static ttf_status_t noun(const ttf_european_t *l, const ttf_engine_t *e, ttf_buf
         ++v;
     }
     end = strchr(v, '/');
+    /* un millón de euros, un million d'euros */
+    if (of)
+        TRY(row(l, e, b, "eu_word", eu_elides(l, e, v) ? "of_v" : "of"));
     return put(b, v, end ? (size_t)(end - v) : strlen(v));
 }
 static int millions(const char *s, size_t n) {
@@ -106,6 +109,9 @@ static int vowelless(const char *w, size_t n) {
 /* reservas@hostalmarina.es, www.x.org/ayuda, #MadridEnBici, informe_final.pdf */
 static ttf_status_t net(const ttf_european_t *l, const ttf_engine_t *e, ttf_buffer_t *b, const char *s, size_t n, int tag) {
     size_t i = 0;
+    /* https:// is not said */
+    if (l->options & (EU_ELIDES | EU_GERMAN) && !tag && n > 8 && !memcmp(s, "http", 4))
+        i = !memcmp(s + 4, "://", 3) ? 7 : !memcmp(s + 4, "s://", 4) ? 8 : 0;
     while (i < n) {
         size_t z = i, w;
         char word[48], sign[2] = {s[i], 0};
@@ -202,10 +208,7 @@ static ttf_status_t say(const ttf_european_t *l, const ttf_engine_t *e, const tt
             break;
         case 'u':
         case 'c':
-            /* un millón de euros */
-            if (of)
-                TRY(row(l, e, b, "eu_word", "of"));
-            TRY(noun(l, e, b, kind == 'u' ? "eu_unit" : "eu_currency", data, n));
+            TRY(noun(l, e, b, kind == 'u' ? "eu_unit" : "eu_currency", data, n, of));
             break;
         case 'k': {
             unsigned hour, minute;
@@ -229,6 +232,11 @@ static ttf_status_t say(const ttf_european_t *l, const ttf_engine_t *e, const tt
             break;
         }
         case '=':
+            /* the hashtag #x: the word for the sign stands before it */
+            if (n && length) {
+                TRY(net(l, e, b, surface + 1, length - 1, 1));
+                break;
+            }
             TRY(net(l, e, b, surface, length, !strcmp(s->unit + strlen(s->unit) - 4, "-tag")));
             break;
         case '.':
@@ -280,10 +288,10 @@ static ttf_status_t control(const ttf_european_t *l, const ttf_engine_t *e, cons
         return digits(l, e, b, v, strlen(v));
     case TTF_SEM_DATE:
         if (!strcmp(s->unit, "year"))
-            return cardinal(l, e, b, v, strlen(v), EU_ALONE);
+            return cardinal(l, e, b, v, strlen(v), l->options & EU_GERMAN ? 'y' : EU_ALONE);
         if (strlen(v) != 10)
             return TTF_EINVAL;
-        snprintf(text, sizeof(text), "%d/%d/%.4s", atoi(v + 8), atoi(v + 5), v);
+        snprintf(text, sizeof(text), l->options & EU_GERMAN ? "%d.%d.%.4s" : "%d/%d/%.4s", atoi(v + 8), atoi(v + 5), v);
         break;
     case TTF_SEM_FRACTION:
         snprintf(text, sizeof(text), "%s/%s", v, s->secondary);
@@ -381,7 +389,7 @@ static int noun_value(const char *v, int minor) {
     for (;;) {
         const char *slash = strchr(p, '/');
         size_t n = slash ? (size_t)(slash - p) : strlen(p);
-        if (!n || n >= 40 || (fields % 3 == 2 && (n != 1 || (*p != 'm' && *p != 'f'))))
+        if (!n || n >= 40 || (fields % 3 == 2 && (n != 1 || (*p != 'm' && *p != 'f' && *p != 'n'))))
             return 0;
         ++fields;
         if (!slash)
@@ -433,15 +441,15 @@ ttf_status_t ttf_european_validate(const char *tag, const ttf_resource_record_t 
     }
     if (!strcmp(r->kind, "eu_gender") || !strcmp(r->kind, "eu_gender_ending")) {
         *handled = 1;
-        return !strcmp(r->value, "m") || !strcmp(r->value, "f") || !strcmp(r->value, "-")
+        return !strcmp(r->value, "m") || !strcmp(r->value, "f") || !strcmp(r->value, "n") || !strcmp(r->value, "p") || !strcmp(r->value, "-")
                    ? TTF_OK
-                   : ttf_validation_error(d, "eu_gender needs m, f or - (undecided)");
+                   : ttf_validation_error(d, "eu_gender needs m, f, n, p (plural) or - (undecided)");
     }
     if (!strcmp(r->kind, "eu_ordinal_mark")) {
         *handled = 1;
-        return strlen(r->key) < 7 && strlen(r->value) == 1 && strchr("mfMpq", *r->value)
+        return strlen(r->key) < 7 && strlen(r->value) == 1 && strchr("mfMpqnN", *r->value)
                    ? TTF_OK
-                   : ttf_validation_error(d, "eu_ordinal_mark needs a mark and m, f, M, p or q");
+                   : ttf_validation_error(d, "eu_ordinal_mark needs a mark and m, f, M, p, q, n or N");
     }
     if (!strcmp(r->kind, "eu_cue")) {
         size_t n = strlen(r->value);

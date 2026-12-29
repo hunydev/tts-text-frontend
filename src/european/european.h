@@ -22,6 +22,8 @@
 #define EU_ALONE 's'
 #define EU_MASCULINE 'm'
 #define EU_FEMININE 'f'
+/* The number of a page, a year or a decade (page quatre-vingt); only with EU_ELIDES. */
+#define EU_RANK 'r'
 
 /* What a language does and its relatives do not. */
 enum {
@@ -33,15 +35,27 @@ enum {
     EU_BRAZIL_NUMBERS = 32,  /* (11) 3555-0142, 0800, CEP 01310-100, CPF */
     EU_PORTUGAL_NUMBERS = 64, /* 210 555 014, 4050-313, 45-TX-08 */
     EU_STRICT_SYLLABLES = 128, /* IBGE is no word: bg does not join two syllables */
-    EU_MONTH_YEAR = 256      /* 05/2028 maio de 2028 */
+    EU_MONTH_YEAR = 256,     /* 05/2028 maio de 2028 */
+    EU_SOUND_ARTICLES = 512, /* un, uno, una, un' before the noun of 1; al, all', alla before a unit */
+    EU_BARE_DATES = 1024,    /* 1 maggio: day, month and year without a word between them */
+    EU_FROM_TO = 2048,       /* 10-15 giorni da dieci a quindici, 9:00-12:30 dalle nove alle dodici e trenta */
+    EU_ITALY_NUMBERS = 4096, /* 06 5550 1287, 347 555 0192, 800 555 340 */
+    EU_ORDINAL_SIGN = 8192,  /* 3° piano: the degree sign is first an ordinal; monarchs always take one */
+    EU_BELOW_TWO = 16384,    /* 1,5 kilomètre, 0 degré: the plural starts at two */
+    EU_ELIDES = 32768,       /* deux millions d'euros, une demi-heure; page quatre-vingt without its s */
+    EU_FRANCE_NUMBERS = 65536, /* 01 99 00 45 17, 3919, 06400, 5€50, 21 h 08, 7j/7: numbers in pairs */
+    EU_GERMAN = 131072,      /* numbers, dates, units and Roman numerals are read by the pack (forms); decimals by digits */
+    EU_LATER = EU_SOUND_ARTICLES | EU_ELIDES /* what Italian and the packs after it do in one way */
 };
-typedef struct {
+typedef struct ttf_european ttf_european_t;
+struct ttf_european {
     const char *tag;    /* es-ES */
     const char *base;   /* the tag whose rows it takes when it has none of its own (pt-PT: pt-BR), or NULL */
     unsigned options;   /* EU_* above */
     const char *prefix; /* es: rules es.*, units @es-* */
     ttf_status_t (*cardinal)(const ttf_engine_t *e, ttf_buffer_t *b, const char *digits, size_t n, char agreement);
-    /* agreement: m, f, M (before a masculine noun: primer), p (masculine plural), q (feminine plural) */
+    /* agreement: m, f, M (before a masculine noun: primer), p (masculine plural), q (feminine plural),
+       n and N the second of two (2nd second, 2de seconde) */
     ttf_status_t (*ordinal)(const ttf_engine_t *e, ttf_buffer_t *b, unsigned value, char agreement);
     /* before_unit: 1 before a unit or noun (medio kilo), 2 before the word for parts (tres quintas partes),
        3 a share of something (metade da herança), 0 on its own */
@@ -54,7 +68,10 @@ typedef struct {
     /* n.º 1 after a masculine noun form: how an ordinal of a monarch, chapter or event is said */
     unsigned roman_ordinal_most; /* up to here an ordinal (Felipe VI sexto), above a cardinal (Alfonso XIII) */
     int (*joins_changed)(const char *next); /* the word for and takes its other form before this word (e Hijos) */
-} ttf_european_t;
+    /* The pack's own readers, asked first (German: case, compounds, the stop of an ordinal). Writes a program
+       and the reader's name; returns the end of the form, or 0. */
+    size_t (*forms)(const ttf_european_t *l, const ttf_pack_input_t *in, char *program, size_t cap, const char **mode);
+};
 
 size_t ttf_european_classify(const ttf_european_t *l, const ttf_pack_input_t *in, ttf_semantic_t *s);
 ttf_status_t ttf_european_verbalize(const ttf_european_t *l, const ttf_engine_t *e, const ttf_semantic_t *s,
@@ -95,7 +112,11 @@ int eu_number(const char *t, size_t n, size_t p, eu_number_t *out);
 unsigned eu_value(const char *digits, size_t n);
 unsigned eu_roman(const char *t, size_t n, size_t p, size_t *end);
 int eu_date_ok(unsigned day, unsigned month);
+/* With EU_SOUND_ARTICLES the form of 1 before a word: m un limone, z uno studente, f una firma, v un'ora. */
+char eu_one_form(const ttf_european_t *l, char gender, const char *word);
 /* The gender of the noun a number counts: m, f, or s when no noun follows. */
 char eu_agreement(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t n, size_t p);
 char eu_gender(const ttf_european_t *l, const ttf_engine_t *e, const char *word);
+/* de becomes d' before this word (euros, heures; not huit, haricots: the cue aspirated). */
+int eu_elides(const ttf_european_t *l, const ttf_engine_t *e, const char *word);
 #endif

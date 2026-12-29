@@ -1,0 +1,186 @@
+# Numerals; the pack joins them into one word. 2000 is the form of mille after another number.
+eu_number	it-IT	0	zero
+eu_number	it-IT	1	uno
+eu_number	it-IT	2	due
+eu_number	it-IT	3	tre
+eu_number	it-IT	4	quattro
+eu_number	it-IT	5	cinque
+eu_number	it-IT	6	sei
+eu_number	it-IT	7	sette
+eu_number	it-IT	8	otto
+eu_number	it-IT	9	nove
+eu_number	it-IT	10	dieci
+eu_number	it-IT	11	undici
+eu_number	it-IT	12	dodici
+eu_number	it-IT	13	tredici
+eu_number	it-IT	14	quattordici
+eu_number	it-IT	15	quindici
+eu_number	it-IT	16	sedici
+eu_number	it-IT	17	diciassette
+eu_number	it-IT	18	diciotto
+eu_number	it-IT	19	diciannove
+eu_number	it-IT	20	venti
+eu_number	it-IT	30	trenta
+eu_number	it-IT	40	quaranta
+eu_number	it-IT	50	cinquanta
+eu_number	it-IT	60	sessanta
+eu_number	it-IT	70	settanta
+eu_number	it-IT	80	ottanta
+eu_number	it-IT	90	novanta
+eu_number	it-IT	100	cento
+eu_number	it-IT	1000	mille
+eu_number	it-IT	2000	mila
+# Ordinals to ten; the others are made with -esimo.
+eu_number	it-IT	o1	primo
+eu_number	it-IT	o2	secondo
+eu_number	it-IT	o3	terzo
+eu_number	it-IT	o4	quarto
+eu_number	it-IT	o5	quinto
+eu_number	it-IT	o6	sesto
+eu_number	it-IT	o7	settimo
+eu_number	it-IT	o8	ottavo
+eu_number	it-IT	o9	nono
+eu_number	it-IT	o10	decimo
+# Words between numbers; `-` is nothing, _v the form before a vowel.
+eu_word	it-IT	comma	virgola
+eu_word	it-IT	dot	punto
+eu_word	it-IT	minus	meno
+eu_word	it-IT	plus	più
+eu_word	it-IT	plus_minus	più o meno
+eu_word	it-IT	percent	per cento
+eu_word	it-IT	permille	per mille
+eu_word	it-IT	hundred_percent	cento per cento
+eu_word	it-IT	and	e
+eu_word	it-IT	or	o
+eu_word	it-IT	or_o	o
+eu_word	it-IT	to	a
+eu_word	it-IT	of	di
+eu_word	it-IT	of_v	d'
+eu_word	it-IT	by	per
+eu_word	it-IT	per	al
+eu_word	it-IT	per_m	al
+eu_word	it-IT	per_v	all'
+eu_word	it-IT	per_f	alla
+eu_word	it-IT	date_of	-
+eu_word	it-IT	money_and	e
+eu_word	it-IT	duration_and	e
+eu_word	it-IT	clock_to	alle
+eu_word	it-IT	clock_to_one	all'
+eu_word	it-IT	from	da
+eu_word	it-IT	from_day	dal
+eu_word	it-IT	from_day_v	dall'
+eu_word	it-IT	to_day	al
+eu_word	it-IT	to_day_v	all'
+eu_word	it-IT	from_hours	dalle
+eu_word	it-IT	from_hours_v	dall'
+eu_word	it-IT	to_many	ai
+eu_word	it-IT	to_many_v	agli
+eu_word	it-IT	score_to	a
+eu_word	it-IT	law_year	del
+eu_word	it-IT	quarter	trimestre
+eu_word	it-IT	one.alle	all'
+eu_word	it-IT	one.dalle	dall'
+eu_word	it-IT	one.le	l'
+eu_word	it-IT	one.delle	dell'
+eu_word	it-IT	one.nelle	nell'
+eu_word	it-IT	one.sulle	sull'
+eu_word	it-IT	million	milione
+eu_word	it-IT	millions	milioni
+eu_word	it-IT	thousand	mila
+eu_word	it-IT	noon	di mezzogiorno
+eu_word	it-IT	afternoon	del pomeriggio
+eu_word	it-IT	evening	di sera
+eu_word	it-IT	night	di sera
+eu_word	it-IT	small_hours	di notte
+eu_word	it-IT	morning	di mattina
+eu_word	it-IT	squared	al quadrato
+eu_word	it-IT	cubed	al cubo
+eu_word	it-IT	power	alla
+eu_word	it-IT	root	radice quadrata di
+eu_word	it-IT	equals	uguale a
+eu_word	it-IT	not_equal	diverso da
+eu_word	it-IT	at_most	minore o uguale a
+eu_word	it-IT	at_least	maggiore o uguale a
+eu_word	it-IT	less	minore di
+eu_word	it-IT	greater	maggiore di
+eu_word	it-IT	about_equal	circa uguale a
+eu_word	it-IT	times	per
+eu_word	it-IT	divided	diviso
+eu_word	it-IT	number	numero
+eu_word	it-IT	hashtag	hashtag
+eu_word	it-IT	version	versione
+eu_word	it-IT	slash	barra
+eu_word	it-IT	over	su
+eu_word	it-IT	sharp	sharp
+eu_word	it-IT	pi	pi greco
+eu_word	it-IT	hundredths	centesimi
+eu_word	it-IT	tenths	decimi
+eu_word	it-IT	thousandths	millesimi
+eu_word	it-IT	round_clock	ventiquattro ore su ventiquattro
+eu_word	it-IT	scale.mln	milione/milioni
+eu_word	it-IT	scale.mil	milione/milioni
+eu_word	it-IT	scale.mld	miliardo/miliardi
+eu_word	it-IT	scale.mrd	miliardo/miliardi
+# Letter names.
+eu_letter	it-IT	a	a
+eu_letter	it-IT	b	bi
+eu_letter	it-IT	c	ci
+eu_letter	it-IT	d	di
+eu_letter	it-IT	e	e
+eu_letter	it-IT	f	effe
+eu_letter	it-IT	g	gi
+eu_letter	it-IT	h	acca
+eu_letter	it-IT	i	i
+eu_letter	it-IT	j	i lunga
+eu_letter	it-IT	k	cappa
+eu_letter	it-IT	l	elle
+eu_letter	it-IT	m	emme
+eu_letter	it-IT	n	enne
+eu_letter	it-IT	o	o
+eu_letter	it-IT	p	pi
+eu_letter	it-IT	q	cu
+eu_letter	it-IT	r	erre
+eu_letter	it-IT	s	esse
+eu_letter	it-IT	t	ti
+eu_letter	it-IT	u	u
+eu_letter	it-IT	v	vu
+eu_letter	it-IT	w	doppia vu
+eu_letter	it-IT	x	ics
+eu_letter	it-IT	y	ipsilon
+eu_letter	it-IT	z	zeta
+# What follows the digits of an ordinal: m f, p plural (1i).
+eu_ordinal_mark	it-IT	º	m
+eu_ordinal_mark	it-IT	ª	f
+eu_ordinal_mark	it-IT	°	m
+eu_ordinal_mark	it-IT	.º	m
+eu_ordinal_mark	it-IT	.ª	f
+eu_ordinal_mark	it-IT	.°	m
+eu_ordinal_mark	it-IT	a	f
+eu_ordinal_mark	it-IT	o	m
+eu_ordinal_mark	it-IT	.a	f
+eu_ordinal_mark	it-IT	.o	m
+eu_ordinal_mark	it-IT	ᵃ	f
+eu_ordinal_mark	it-IT	ᵒ	m
+eu_ordinal_mark	it-IT	i	p
+eu_word	it-IT	per_hundred_km	ogni cento chilometri
+# Symbols the Unicode names read as card suits or in English.
+speech_symbol	it-IT	★	stella
+speech_symbol	it-IT	☆	stella
+speech_symbol	it-IT	♥	cuore
+speech_symbol	it-IT	♡	cuore
+speech_symbol	it-IT	❤	cuore
+speech_symbol	it-IT	✓	segno di spunta
+speech_symbol	it-IT	✔	segno di spunta
+speech_symbol	it-IT	✗	croce
+speech_symbol	it-IT	✘	croce
+speech_symbol	it-IT	♫	nota musicale
+speech_symbol	it-IT	♪	nota musicale
+speech_symbol	it-IT	§	paragrafo
+speech_symbol	it-IT	↑	freccia in alto
+speech_symbol	it-IT	↓	freccia in basso
+speech_symbol	it-IT	→	freccia a destra
+speech_symbol	it-IT	←	freccia a sinistra
+speech_symbol	it-IT	∞	infinito
+speech_symbol	it-IT	Ω	ohm
+speech_symbol	it-IT	∑	sommatoria
+speech_symbol	it-IT	π	pi greco

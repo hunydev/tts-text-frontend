@@ -1,0 +1,394 @@
+# Symbol after a number: singular/plural/gender.
+eu_unit	fr-FR	km	kilomètre/kilomètres/m
+eu_unit	fr-FR	Km	kilomètre/kilomètres/m
+eu_unit	fr-FR	m	mètre/mètres/m
+eu_unit	fr-FR	cm	centimètre/centimètres/m
+eu_unit	fr-FR	mm	millimètre/millimètres/m
+eu_unit	fr-FR	dm	décimètre/décimètres/m
+eu_unit	fr-FR	µm	micromètre/micromètres/m
+eu_unit	fr-FR	μm	micromètre/micromètres/m
+eu_unit	fr-FR	nm	nanomètre/nanomètres/m
+eu_unit	fr-FR	km²	kilomètre carré/kilomètres carrés/m
+eu_unit	fr-FR	km2	kilomètre carré/kilomètres carrés/m
+eu_unit	fr-FR	m²	mètre carré/mètres carrés/m
+eu_unit	fr-FR	m2	mètre carré/mètres carrés/m
+eu_unit	fr-FR	cm²	centimètre carré/centimètres carrés/m
+eu_unit	fr-FR	cm2	centimètre carré/centimètres carrés/m
+eu_unit	fr-FR	mm²	millimètre carré/millimètres carrés/m
+eu_unit	fr-FR	mm2	millimètre carré/millimètres carrés/m
+eu_unit	fr-FR	m³	mètre cube/mètres cubes/m
+eu_unit	fr-FR	m3	mètre cube/mètres cubes/m
+eu_unit	fr-FR	cm³	centimètre cube/centimètres cubes/m
+eu_unit	fr-FR	cm3	centimètre cube/centimètres cubes/m
+eu_unit	fr-FR	cc	centimètre cube/centimètres cubes/m
+eu_unit	fr-FR	km³	kilomètre cube/kilomètres cubes/m
+eu_unit	fr-FR	km3	kilomètre cube/kilomètres cubes/m
+eu_unit	fr-FR	mm³	millimètre cube/millimètres cubes/m
+eu_unit	fr-FR	dm³	décimètre cube/décimètres cubes/m
+eu_unit	fr-FR	dm3	décimètre cube/décimètres cubes/m
+eu_unit	fr-FR	hm³	hectomètre cube/hectomètres cubes/m
+eu_unit	fr-FR	kg	kilo/kilos/m
+eu_unit	fr-FR	Kg	kilo/kilos/m
+eu_unit	fr-FR	kg.	kilo/kilos/m
+eu_unit	fr-FR	g	gramme/grammes/m
+eu_unit	fr-FR	gr	gramme/grammes/m
+eu_unit	fr-FR	gr.	gramme/grammes/m
+eu_unit	fr-FR	hg	hectogramme/hectogrammes/m
+eu_unit	fr-FR	mg	milligramme/milligrammes/m
+eu_unit	fr-FR	µg	microgramme/microgrammes/m
+eu_unit	fr-FR	μg	microgramme/microgrammes/m
+eu_unit	fr-FR	mcg	microgramme/microgrammes/m
+eu_unit	fr-FR	t	tonne/tonnes/f
+eu_unit	fr-FR	Mt	mégatonne/mégatonnes/f
+eu_unit	fr-FR	kt	kilotonne/kilotonnes/f
+eu_unit	fr-FR	lb	livre/livres/f
+eu_unit	fr-FR	lbs	livre/livres/f
+eu_unit	fr-FR	oz	once/onces/f
+eu_unit	fr-FR	ct	carat/carats/m
+eu_unit	fr-FR	l	litre/litres/m
+eu_unit	fr-FR	L	litre/litres/m
+eu_unit	fr-FR	ml	millilitre/millilitres/m
+eu_unit	fr-FR	mL	millilitre/millilitres/m
+eu_unit	fr-FR	cl	centilitre/centilitres/m
+eu_unit	fr-FR	cL	centilitre/centilitres/m
+eu_unit	fr-FR	dl	décilitre/décilitres/m
+eu_unit	fr-FR	dL	décilitre/décilitres/m
+eu_unit	fr-FR	hl	hectolitre/hectolitres/m
+eu_unit	fr-FR	hL	hectolitre/hectolitres/m
+eu_unit	fr-FR	ha	hectare/hectares/m
+eu_unit	fr-FR	ft	pied/pieds/m
+eu_unit	fr-FR	mph	mile par heure/miles par heure/m
+eu_unit	fr-FR	mi	mile/miles/m
+eu_unit	fr-FR	"	pouce/pouces/m
+eu_unit	fr-FR	″	pouce/pouces/m
+eu_unit	fr-FR	”	pouce/pouces/m
+eu_unit	fr-FR	po	pouce/pouces/m
+eu_unit	fr-FR	kn	nœud/nœuds/m
+eu_unit	fr-FR	nds	nœud/nœuds/m
+eu_unit	fr-FR	h	heure/heures/f
+eu_unit	fr-FR	min	minute/minutes/f
+eu_unit	fr-FR	min.	minute/minutes/f
+eu_unit	fr-FR	mn	minute/minutes/f
+eu_unit	fr-FR	s	seconde/secondes/f
+eu_unit	fr-FR	sec	seconde/secondes/f
+eu_unit	fr-FR	sec.	seconde/secondes/f
+eu_unit	fr-FR	ms	milliseconde/millisecondes/f
+eu_unit	fr-FR	j	jour/jours/m
+eu_unit	fr-FR	j.	jour/jours/m
+eu_unit	fr-FR	sem.	semaine/semaines/f
+eu_unit	fr-FR	°C	degré/degrés/m
+eu_unit	fr-FR	ºC	degré/degrés/m
+eu_unit	fr-FR	° C	degré/degrés/m
+eu_unit	fr-FR	º C	degré/degrés/m
+eu_unit	fr-FR	℃	degré/degrés/m
+eu_unit	fr-FR	°	degré/degrés/m
+eu_unit	fr-FR	°F	degré Fahrenheit/degrés Fahrenheit/m
+eu_unit	fr-FR	ºF	degré Fahrenheit/degrés Fahrenheit/m
+eu_unit	fr-FR	K	kelvin/kelvins/m
+eu_unit	fr-FR	W	watt/watts/m
+eu_unit	fr-FR	kW	kilowatt/kilowatts/m
+eu_unit	fr-FR	KW	kilowatt/kilowatts/m
+eu_unit	fr-FR	MW	mégawatt/mégawatts/m
+eu_unit	fr-FR	GW	gigawatt/gigawatts/m
+eu_unit	fr-FR	TW	térawatt/térawatts/m
+eu_unit	fr-FR	Wh	wattheure/wattheures/m
+eu_unit	fr-FR	kWh	kilowattheure/kilowattheures/m
+eu_unit	fr-FR	KWh	kilowattheure/kilowattheures/m
+eu_unit	fr-FR	kwh	kilowattheure/kilowattheures/m
+eu_unit	fr-FR	KWH	kilowattheure/kilowattheures/m
+eu_unit	fr-FR	MWh	mégawattheure/mégawattheures/m
+eu_unit	fr-FR	GWh	gigawattheure/gigawattheures/m
+eu_unit	fr-FR	TWh	térawattheure/térawattheures/m
+eu_unit	fr-FR	kWc	kilowatt-crête/kilowatts-crête/m
+eu_unit	fr-FR	Wc	watt-crête/watts-crête/m
+eu_unit	fr-FR	V	volt/volts/m
+eu_unit	fr-FR	kV	kilovolt/kilovolts/m
+eu_unit	fr-FR	mV	millivolt/millivolts/m
+eu_unit	fr-FR	A	ampère/ampères/m
+eu_unit	fr-FR	mA	milliampère/milliampères/m
+eu_unit	fr-FR	mAh	milliampère-heure/milliampères-heure/m
+eu_unit	fr-FR	Ah	ampère-heure/ampères-heure/m
+eu_unit	fr-FR	Ω	ohm/ohms/m
+eu_unit	fr-FR	J	joule/joules/m
+eu_unit	fr-FR	kJ	kilojoule/kilojoules/m
+eu_unit	fr-FR	KJ	kilojoule/kilojoules/m
+eu_unit	fr-FR	N	newton/newtons/m
+eu_unit	fr-FR	Nm	newton-mètre/newtons-mètres/m
+eu_unit	fr-FR	N·m	newton-mètre/newtons-mètres/m
+eu_unit	fr-FR	Hz	hertz/hertz/m
+eu_unit	fr-FR	kHz	kilohertz/kilohertz/m
+eu_unit	fr-FR	MHz	mégahertz/mégahertz/m
+eu_unit	fr-FR	GHz	gigahertz/gigahertz/m
+eu_unit	fr-FR	dB	décibel/décibels/m
+eu_unit	fr-FR	dBA	décibel a/décibels a/m
+eu_unit	fr-FR	Pa	pascal/pascals/m
+eu_unit	fr-FR	hPa	hectopascal/hectopascals/m
+eu_unit	fr-FR	kPa	kilopascal/kilopascals/m
+eu_unit	fr-FR	MPa	mégapascal/mégapascals/m
+eu_unit	fr-FR	bar	bar/bars/m
+eu_unit	fr-FR	bars	bar/bars/m
+eu_unit	fr-FR	mbar	millibar/millibars/m
+eu_unit	fr-FR	atm	atmosphère/atmosphères/f
+eu_unit	fr-FR	mmHg	millimètre de mercure/millimètres de mercure/m
+eu_unit	fr-FR	mm Hg	millimètre de mercure/millimètres de mercure/m
+eu_unit	fr-FR	psi	psi/psi/m
+eu_unit	fr-FR	p.	page/pages/f
+eu_unit	fr-FR	pp.	page/pages/f
+eu_unit	fr-FR	kcal	kilocalorie/kilocalories/f
+eu_unit	fr-FR	Kcal	kilocalorie/kilocalories/f
+eu_unit	fr-FR	cal	calorie/calories/f
+eu_unit	fr-FR	UI	unité internationale/unités internationales/f
+eu_unit	fr-FR	mol	mole/moles/f
+eu_unit	fr-FR	mmol	millimole/millimoles/f
+eu_unit	fr-FR	ppm	partie par million/parties par million/f
+eu_unit	fr-FR	lm	lumen/lumens/m
+eu_unit	fr-FR	lx	lux/lux/m
+eu_unit	fr-FR	tr/min	tour par minute/tours par minute/m
+eu_unit	fr-FR	trs/min	tour par minute/tours par minute/m
+eu_unit	fr-FR	tr/mn	tour par minute/tours par minute/m
+eu_unit	fr-FR	bpm	battement par minute/battements par minute/m
+eu_unit	fr-FR	Ko	kilooctet/kilooctets/m
+eu_unit	fr-FR	ko	kilooctet/kilooctets/m
+eu_unit	fr-FR	Kio	kilooctet/kilooctets/m
+eu_unit	fr-FR	Mo	mégaoctet/mégaoctets/m
+eu_unit	fr-FR	mo	mégaoctet/mégaoctets/m
+eu_unit	fr-FR	Go	gigaoctet/gigaoctets/m
+eu_unit	fr-FR	go	gigaoctet/gigaoctets/m
+eu_unit	fr-FR	To	téraoctet/téraoctets/m
+eu_unit	fr-FR	Po	pétaoctet/pétaoctets/m
+eu_unit	fr-FR	KB	kilooctet/kilooctets/m
+eu_unit	fr-FR	kB	kilooctet/kilooctets/m
+eu_unit	fr-FR	MB	mégaoctet/mégaoctets/m
+eu_unit	fr-FR	GB	gigaoctet/gigaoctets/m
+eu_unit	fr-FR	TB	téraoctet/téraoctets/m
+eu_unit	fr-FR	Mb	mégabit/mégabits/m
+eu_unit	fr-FR	Gb	gigabit/gigabits/m
+eu_unit	fr-FR	Mbps	mégabit par seconde/mégabits par seconde/m
+eu_unit	fr-FR	Mb/s	mégabit par seconde/mégabits par seconde/m
+eu_unit	fr-FR	Mbit/s	mégabit par seconde/mégabits par seconde/m
+eu_unit	fr-FR	Mbits/s	mégabit par seconde/mégabits par seconde/m
+eu_unit	fr-FR	Gbps	gigabit par seconde/gigabits par seconde/m
+eu_unit	fr-FR	Gb/s	gigabit par seconde/gigabits par seconde/m
+eu_unit	fr-FR	Gbit/s	gigabit par seconde/gigabits par seconde/m
+eu_unit	fr-FR	Gbits/s	gigabit par seconde/gigabits par seconde/m
+eu_unit	fr-FR	kbps	kilobit par seconde/kilobits par seconde/m
+eu_unit	fr-FR	kbit/s	kilobit par seconde/kilobits par seconde/m
+eu_unit	fr-FR	kb/s	kilobit par seconde/kilobits par seconde/m
+eu_unit	fr-FR	Mo/s	mégaoctet par seconde/mégaoctets par seconde/m
+eu_unit	fr-FR	Go/s	gigaoctet par seconde/gigaoctets par seconde/m
+eu_unit	fr-FR	MP	mégapixel/mégapixels/m
+eu_unit	fr-FR	Mpx	mégapixel/mégapixels/m
+eu_unit	fr-FR	Mpix	mégapixel/mégapixels/m
+eu_unit	fr-FR	px	pixel/pixels/m
+eu_unit	fr-FR	ips	image par seconde/images par seconde/f
+eu_unit	fr-FR	fps	image par seconde/images par seconde/f
+eu_unit	fr-FR	ch	cheval/chevaux/m
+eu_unit	fr-FR	cv	cheval/chevaux/m
+eu_unit	fr-FR	CV	cheval/chevaux/m
+eu_unit	fr-FR	pt	point/points/m
+eu_unit	fr-FR	pts	point/points/m
+eu_unit	fr-FR	pt.	point/points/m
+eu_unit	fr-FR	pts.	point/points/m
+eu_unit	fr-FR	pb	point de base/points de base/m
+eu_unit	fr-FR	hab.	habitant/habitants/m
+eu_unit	fr-FR	hab	habitant/habitants/m
+eu_unit	fr-FR	pers.	personne/personnes/f
+eu_unit	fr-FR	cp	comprimé/comprimés/m
+eu_unit	fr-FR	cp.	comprimé/comprimés/m
+eu_unit	fr-FR	c. à soupe	cuillère à soupe/cuillères à soupe/f
+eu_unit	fr-FR	c. à s.	cuillère à soupe/cuillères à soupe/f
+eu_unit	fr-FR	c.à.s.	cuillère à soupe/cuillères à soupe/f
+eu_unit	fr-FR	càs	cuillère à soupe/cuillères à soupe/f
+eu_unit	fr-FR	c. à café	cuillère à café/cuillères à café/f
+eu_unit	fr-FR	c. à c.	cuillère à café/cuillères à café/f
+eu_unit	fr-FR	c.à.c.	cuillère à café/cuillères à café/f
+eu_unit	fr-FR	càc	cuillère à café/cuillères à café/f
+eu_unit	fr-FR	dpi	point par pouce/points par pouce/m
+eu_unit	fr-FR	ppp	point par pouce/points par pouce/m
+eu_unit	fr-FR	km/h	kilomètre à l'heure/kilomètres à l'heure/m
+eu_unit	fr-FR	Km/h	kilomètre à l'heure/kilomètres à l'heure/m
+eu_unit	fr-FR	km/H	kilomètre à l'heure/kilomètres à l'heure/m
+eu_unit	fr-FR	kmh	kilomètre à l'heure/kilomètres à l'heure/m
+eu_unit	fr-FR	km/heure	kilomètre à l'heure/kilomètres à l'heure/m
+eu_unit	fr-FR	m/s	mètre par seconde/mètres par seconde/m
+eu_unit	fr-FR	m/s²	mètre par seconde carrée/mètres par seconde carrée/m
+eu_unit	fr-FR	km/s	kilomètre par seconde/kilomètres par seconde/m
+eu_unit	fr-FR	x/jour	fois par jour/fois par jour/f
+eu_unit	fr-FR	x/j	fois par jour/fois par jour/f
+eu_unit	fr-FR	X/jour	fois par jour/fois par jour/f
+eu_unit	fr-FR	fois/jour	fois par jour/fois par jour/f
+eu_unit	fr-FR	fois/j	fois par jour/fois par jour/f
+eu_unit	fr-FR	x/semaine	fois par semaine/fois par semaine/f
+eu_unit	fr-FR	fois/sem.	fois par semaine/fois par semaine/f
+eu_unit	fr-FR	x/mois	fois par mois/fois par mois/f
+eu_unit	fr-FR	fois/mois	fois par mois/fois par mois/f
+eu_unit	fr-FR	x/an	fois par an/fois par an/f
+eu_unit	fr-FR	fois/an	fois par an/fois par an/f
+eu_unit	fr-FR	l/100 km	litre aux cent kilomètres/litres aux cent kilomètres/m
+eu_unit	fr-FR	L/100 km	litre aux cent kilomètres/litres aux cent kilomètres/m
+eu_unit	fr-FR	l/100km	litre aux cent kilomètres/litres aux cent kilomètres/m
+eu_unit	fr-FR	L/100km	litre aux cent kilomètres/litres aux cent kilomètres/m
+eu_unit	fr-FR	l/100	litre aux cent/litres aux cent/m
+eu_unit	fr-FR	L/100	litre aux cent/litres aux cent/m
+eu_unit	fr-FR	hab./km²	habitant au kilomètre carré/habitants au kilomètre carré/m
+eu_unit	fr-FR	hab/km²	habitant au kilomètre carré/habitants au kilomètre carré/m
+eu_unit	fr-FR	hab./km2	habitant au kilomètre carré/habitants au kilomètre carré/m
+eu_unit	fr-FR	hab/km2	habitant au kilomètre carré/habitants au kilomètre carré/m
+# Currency: singular/plural/gender, then its hundredth.
+eu_currency	fr-FR	EUR	euro/euros/m/centime/centimes/m
+eu_currency	fr-FR	USD	dollar/dollars/m/cent/cents/m
+eu_currency	fr-FR	GBP	livre/livres/f/penny/pence/m
+eu_currency	fr-FR	JPY	yen/yens/m
+eu_currency	fr-FR	CNY	yuan/yuans/m
+eu_currency	fr-FR	CHF	franc suisse/francs suisses/m/centime/centimes/m
+eu_currency	fr-FR	FRF	franc/francs/m/centime/centimes/m
+eu_currency	fr-FR	XOF	franc CFA/francs CFA/m
+eu_currency	fr-FR	XPF	franc Pacifique/francs Pacifique/m
+eu_currency	fr-FR	MXN	peso mexicain/pesos mexicains/m
+eu_currency	fr-FR	ARS	peso argentin/pesos argentins/m
+eu_currency	fr-FR	BRL	réal/réaux/m
+eu_currency	fr-FR	KRW	won/wons/m
+eu_currency	fr-FR	INR	roupie/roupies/f
+eu_currency	fr-FR	RUB	rouble/roubles/m
+eu_currency	fr-FR	TRY	livre turque/livres turques/f
+eu_currency	fr-FR	SEK	couronne suédoise/couronnes suédoises/f
+eu_currency	fr-FR	NOK	couronne norvégienne/couronnes norvégiennes/f
+eu_currency	fr-FR	DKK	couronne danoise/couronnes danoises/f
+eu_currency	fr-FR	PLN	zloty/zlotys/m
+eu_currency	fr-FR	CZK	couronne tchèque/couronnes tchèques/f
+eu_currency	fr-FR	HUF	forint/forints/m
+eu_currency	fr-FR	RON	leu/lei/m
+eu_currency	fr-FR	CAD	dollar canadien/dollars canadiens/m/cent/cents/m
+eu_currency	fr-FR	AUD	dollar australien/dollars australiens/m/cent/cents/m
+eu_currency	fr-FR	BTC	bitcoin/bitcoins/m
+eu_currency	fr-FR	MAD	dirham/dirhams/m
+eu_currency	fr-FR	TND	dinar/dinars/m
+eu_currency	fr-FR	DZD	dinar algérien/dinars algériens/m
+eu_currency	fr-FR	ILS	shekel/shekels/m
+eu_currency	fr-FR	UAH	hryvnia/hryvnias/f
+eu_currency_sign	fr-FR	€	EUR
+eu_currency_sign	fr-FR	EUR	EUR
+eu_currency_sign	fr-FR	Eur	EUR
+eu_currency_sign	fr-FR	$	USD
+eu_currency_sign	fr-FR	US$	USD
+eu_currency_sign	fr-FR	USD	USD
+eu_currency_sign	fr-FR	$US	USD
+eu_currency_sign	fr-FR	£	GBP
+eu_currency_sign	fr-FR	GBP	GBP
+eu_currency_sign	fr-FR	¥	JPY
+eu_currency_sign	fr-FR	JPY	JPY
+eu_currency_sign	fr-FR	CNY	CNY
+eu_currency_sign	fr-FR	CHF	CHF
+eu_currency_sign	fr-FR	Fr.	CHF
+eu_currency_sign	fr-FR	FS	CHF
+eu_currency_sign	fr-FR	F	FRF
+eu_currency_sign	fr-FR	FF	FRF
+eu_currency_sign	fr-FR	FRF	FRF
+eu_currency_sign	fr-FR	FCFA	XOF
+eu_currency_sign	fr-FR	F CFA	XOF
+eu_currency_sign	fr-FR	XOF	XOF
+eu_currency_sign	fr-FR	XPF	XPF
+eu_currency_sign	fr-FR	F CFP	XPF
+eu_currency_sign	fr-FR	MXN	MXN
+eu_currency_sign	fr-FR	ARS	ARS
+eu_currency_sign	fr-FR	R$	BRL
+eu_currency_sign	fr-FR	BRL	BRL
+eu_currency_sign	fr-FR	₩	KRW
+eu_currency_sign	fr-FR	KRW	KRW
+eu_currency_sign	fr-FR	₹	INR
+eu_currency_sign	fr-FR	INR	INR
+eu_currency_sign	fr-FR	₽	RUB
+eu_currency_sign	fr-FR	RUB	RUB
+eu_currency_sign	fr-FR	₺	TRY
+eu_currency_sign	fr-FR	TRY	TRY
+eu_currency_sign	fr-FR	SEK	SEK
+eu_currency_sign	fr-FR	NOK	NOK
+eu_currency_sign	fr-FR	DKK	DKK
+eu_currency_sign	fr-FR	PLN	PLN
+eu_currency_sign	fr-FR	CZK	CZK
+eu_currency_sign	fr-FR	HUF	HUF
+eu_currency_sign	fr-FR	RON	RON
+eu_currency_sign	fr-FR	CAD	CAD
+eu_currency_sign	fr-FR	C$	CAD
+eu_currency_sign	fr-FR	$CA	CAD
+eu_currency_sign	fr-FR	$ CA	CAD
+eu_currency_sign	fr-FR	AUD	AUD
+eu_currency_sign	fr-FR	BTC	BTC
+eu_currency_sign	fr-FR	₿	BTC
+eu_currency_sign	fr-FR	MAD	MAD
+eu_currency_sign	fr-FR	TND	TND
+eu_currency_sign	fr-FR	DZD	DZD
+eu_currency_sign	fr-FR	₪	ILS
+eu_currency_sign	fr-FR	₴	UAH
+eu_currency_sign	fr-FR	₣	FRF
+# A price per something (2,40 €/kg deux euros quarante le kilo).
+eu_per	fr-FR	kg	le kilo
+eu_per	fr-FR	Kg	le kilo
+eu_per	fr-FR	KG	le kilo
+eu_per	fr-FR	kilo	le kilo
+eu_per	fr-FR	g	le gramme
+eu_per	fr-FR	100 g	les cent grammes
+eu_per	fr-FR	100g	les cent grammes
+eu_per	fr-FR	l	le litre
+eu_per	fr-FR	L	le litre
+eu_per	fr-FR	litre	le litre
+eu_per	fr-FR	t	la tonne
+eu_per	fr-FR	tonne	la tonne
+eu_per	fr-FR	MWh	le mégawattheure
+eu_per	fr-FR	kWh	le kilowattheure
+eu_per	fr-FR	baril	le baril
+eu_per	fr-FR	m²	le mètre carré
+eu_per	fr-FR	m2	le mètre carré
+eu_per	fr-FR	m³	le mètre cube
+eu_per	fr-FR	m3	le mètre cube
+eu_per	fr-FR	m	le mètre
+eu_per	fr-FR	km	le kilomètre
+eu_per	fr-FR	ha	l'hectare
+eu_per	fr-FR	hectare	l'hectare
+eu_per	fr-FR	mois	par mois
+eu_per	fr-FR	an	par an
+eu_per	fr-FR	année	par an
+eu_per	fr-FR	jour	par jour
+eu_per	fr-FR	j	par jour
+eu_per	fr-FR	h	de l'heure
+eu_per	fr-FR	heure	de l'heure
+eu_per	fr-FR	min	la minute
+eu_per	fr-FR	minute	la minute
+eu_per	fr-FR	s	par seconde
+eu_per	fr-FR	semaine	par semaine
+eu_per	fr-FR	sem.	par semaine
+eu_per	fr-FR	sem	par semaine
+eu_per	fr-FR	nuit	la nuit
+eu_per	fr-FR	nuitée	la nuitée
+eu_per	fr-FR	personne	par personne
+eu_per	fr-FR	pers.	par personne
+eu_per	fr-FR	pers	par personne
+eu_per	fr-FR	pièce	pièce
+eu_per	fr-FR	unité	l'unité
+eu_per	fr-FR	lot	le lot
+eu_per	fr-FR	bouteille	la bouteille
+eu_per	fr-FR	élève	par élève
+eu_per	fr-FR	enfant	par enfant
+eu_per	fr-FR	étudiant	par étudiant
+eu_per	fr-FR	séance	la séance
+eu_per	fr-FR	cours	le cours
+eu_per	fr-FR	once	l'once
+eu_per	fr-FR	couple	par couple
+eu_per	fr-FR	chambre	la chambre
+eu_per	fr-FR	SMS	par sms
+eu_per	fr-FR	trimestre	par trimestre
+eu_per	fr-FR	semestre	par semestre
+eu_per	fr-FR	dose	la dose
+eu_per	fr-FR	trajet	le trajet
+eu_per	fr-FR	foyer	par foyer
+eu_per	fr-FR	habitant	par habitant
+eu_per	fr-FR	hab.	par habitant
+eu_per	fr-FR	hab	par habitant
+eu_per	fr-FR	part	par part
+eu_per	fr-FR	action	par action
+eu_per	fr-FR	page	la page
+eu_per	fr-FR	mot	le mot
+eu_per	fr-FR	colis	par colis
+eu_per	fr-FR	véhicule	par véhicule
+eu_per	fr-FR	adulte	par adulte
+eu_per	fr-FR	équipe	par équipe

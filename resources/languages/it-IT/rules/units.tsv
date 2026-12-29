@@ -1,0 +1,333 @@
+# Symbol after a number: singular/plural/gender.
+eu_unit	it-IT	km	chilometro/chilometri/m
+eu_unit	it-IT	Km	chilometro/chilometri/m
+eu_unit	it-IT	m	metro/metri/m
+eu_unit	it-IT	mt	metro/metri/m
+eu_unit	it-IT	mt.	metro/metri/m
+eu_unit	it-IT	cm	centimetro/centimetri/m
+eu_unit	it-IT	mm	millimetro/millimetri/m
+eu_unit	it-IT	dm	decimetro/decimetri/m
+eu_unit	it-IT	hm	ettometro/ettometri/m
+eu_unit	it-IT	µm	micrometro/micrometri/m
+eu_unit	it-IT	μm	micrometro/micrometri/m
+eu_unit	it-IT	nm	nanometro/nanometri/m
+eu_unit	it-IT	km²	chilometro quadrato/chilometri quadrati/m
+eu_unit	it-IT	km2	chilometro quadrato/chilometri quadrati/m
+eu_unit	it-IT	kmq	chilometro quadrato/chilometri quadrati/m
+eu_unit	it-IT	m²	metro quadrato/metri quadrati/m
+eu_unit	it-IT	m2	metro quadrato/metri quadrati/m
+eu_unit	it-IT	mq	metro quadrato/metri quadrati/m
+eu_unit	it-IT	mq.	metro quadrato/metri quadrati/m
+eu_unit	it-IT	cm²	centimetro quadrato/centimetri quadrati/m
+eu_unit	it-IT	cm2	centimetro quadrato/centimetri quadrati/m
+eu_unit	it-IT	cmq	centimetro quadrato/centimetri quadrati/m
+eu_unit	it-IT	mm²	millimetro quadrato/millimetri quadrati/m
+eu_unit	it-IT	mm2	millimetro quadrato/millimetri quadrati/m
+eu_unit	it-IT	mmq	millimetro quadrato/millimetri quadrati/m
+eu_unit	it-IT	m³	metro cubo/metri cubi/m
+eu_unit	it-IT	m3	metro cubo/metri cubi/m
+eu_unit	it-IT	mc	metro cubo/metri cubi/m
+eu_unit	it-IT	cm³	centimetro cubo/centimetri cubi/m
+eu_unit	it-IT	cm3	centimetro cubo/centimetri cubi/m
+eu_unit	it-IT	cc	centimetro cubo/centimetri cubi/m
+eu_unit	it-IT	km³	chilometro cubo/chilometri cubi/m
+eu_unit	it-IT	km3	chilometro cubo/chilometri cubi/m
+eu_unit	it-IT	mm³	millimetro cubo/millimetri cubi/m
+eu_unit	it-IT	dm³	decimetro cubo/decimetri cubi/m
+eu_unit	it-IT	hm³	ettometro cubo/ettometri cubi/m
+eu_unit	it-IT	kg	chilo/chili/m
+eu_unit	it-IT	Kg	chilo/chili/m
+eu_unit	it-IT	kg.	chilo/chili/m
+eu_unit	it-IT	g	grammo/grammi/m
+eu_unit	it-IT	gr	grammo/grammi/m
+eu_unit	it-IT	gr.	grammo/grammi/m
+eu_unit	it-IT	hg	etto/etti/m
+eu_unit	it-IT	mg	milligrammo/milligrammi/m
+eu_unit	it-IT	µg	microgrammo/microgrammi/m
+eu_unit	it-IT	μg	microgrammo/microgrammi/m
+eu_unit	it-IT	mcg	microgrammo/microgrammi/m
+eu_unit	it-IT	q	quintale/quintali/m
+eu_unit	it-IT	q.li	quintale/quintali/m
+eu_unit	it-IT	t	tonnellata/tonnellate/f
+eu_unit	it-IT	ton	tonnellata/tonnellate/f
+eu_unit	it-IT	Mt	megatonnellata/megatonnellate/f
+eu_unit	it-IT	lb	libbra/libbre/f
+eu_unit	it-IT	lbs	libbra/libbre/f
+eu_unit	it-IT	oz	oncia/once/f
+eu_unit	it-IT	l	litro/litri/m
+eu_unit	it-IT	L	litro/litri/m
+eu_unit	it-IT	lt	litro/litri/m
+eu_unit	it-IT	ml	millilitro/millilitri/m
+eu_unit	it-IT	mL	millilitro/millilitri/m
+eu_unit	it-IT	cl	centilitro/centilitri/m
+eu_unit	it-IT	cL	centilitro/centilitri/m
+eu_unit	it-IT	dl	decilitro/decilitri/m
+eu_unit	it-IT	dL	decilitro/decilitri/m
+eu_unit	it-IT	hl	ettolitro/ettolitri/m
+eu_unit	it-IT	ha	ettaro/ettari/m
+eu_unit	it-IT	ft	piede/piedi/m
+eu_unit	it-IT	mph	miglio orario/miglia orarie/m
+eu_unit	it-IT	"	pollice/pollici/m
+eu_unit	it-IT	″	pollice/pollici/m
+eu_unit	it-IT	”	pollice/pollici/m
+eu_unit	it-IT	kn	nodo/nodi/m
+eu_unit	it-IT	h	ora/ore/f
+eu_unit	it-IT	min	minuto/minuti/m
+eu_unit	it-IT	min.	minuto/minuti/m
+eu_unit	it-IT	s	secondo/secondi/m
+eu_unit	it-IT	sec	secondo/secondi/m
+eu_unit	it-IT	sec.	secondo/secondi/m
+eu_unit	it-IT	s.	secondo/secondi/m
+eu_unit	it-IT	ms	millisecondo/millisecondi/m
+eu_unit	it-IT	gg	giorno/giorni/m
+eu_unit	it-IT	gg.	giorno/giorni/m
+eu_unit	it-IT	°C	grado/gradi/m
+eu_unit	it-IT	ºC	grado/gradi/m
+eu_unit	it-IT	° C	grado/gradi/m
+eu_unit	it-IT	º C	grado/gradi/m
+eu_unit	it-IT	℃	grado/gradi/m
+eu_unit	it-IT	°	grado/gradi/m
+eu_unit	it-IT	°F	grado Fahrenheit/gradi Fahrenheit/m
+eu_unit	it-IT	ºF	grado Fahrenheit/gradi Fahrenheit/m
+eu_unit	it-IT	K	kelvin/kelvin/m
+eu_unit	it-IT	W	watt/watt/m
+eu_unit	it-IT	kW	chilowatt/chilowatt/m
+eu_unit	it-IT	KW	chilowatt/chilowatt/m
+eu_unit	it-IT	MW	megawatt/megawatt/m
+eu_unit	it-IT	GW	gigawatt/gigawatt/m
+eu_unit	it-IT	TW	terawatt/terawatt/m
+eu_unit	it-IT	Wh	wattora/wattora/m
+eu_unit	it-IT	kWh	chilowattora/chilowattora/m
+eu_unit	it-IT	KWh	chilowattora/chilowattora/m
+eu_unit	it-IT	kwh	chilowattora/chilowattora/m
+eu_unit	it-IT	MWh	megawattora/megawattora/m
+eu_unit	it-IT	GWh	gigawattora/gigawattora/m
+eu_unit	it-IT	TWh	terawattora/terawattora/m
+eu_unit	it-IT	kWp	chilowatt di picco/chilowatt di picco/m
+eu_unit	it-IT	V	volt/volt/m
+eu_unit	it-IT	kV	chilovolt/chilovolt/m
+eu_unit	it-IT	mV	millivolt/millivolt/m
+eu_unit	it-IT	A	ampere/ampere/m
+eu_unit	it-IT	mA	milliampere/milliampere/m
+eu_unit	it-IT	mAh	milliampereora/milliampereora/m
+eu_unit	it-IT	Ah	amperora/amperora/m
+eu_unit	it-IT	Ω	ohm/ohm/m
+eu_unit	it-IT	J	joule/joule/m
+eu_unit	it-IT	kJ	chilojoule/chilojoule/m
+eu_unit	it-IT	KJ	chilojoule/chilojoule/m
+eu_unit	it-IT	N	newton/newton/m
+eu_unit	it-IT	Nm	newton metro/newton metro/m
+eu_unit	it-IT	Hz	hertz/hertz/m
+eu_unit	it-IT	kHz	chilohertz/chilohertz/m
+eu_unit	it-IT	MHz	megahertz/megahertz/m
+eu_unit	it-IT	GHz	gigahertz/gigahertz/m
+eu_unit	it-IT	dB	decibel/decibel/m
+eu_unit	it-IT	dBA	decibel a/decibel a/m
+eu_unit	it-IT	Pa	pascal/pascal/m
+eu_unit	it-IT	hPa	ettopascal/ettopascal/m
+eu_unit	it-IT	kPa	chilopascal/chilopascal/m
+eu_unit	it-IT	MPa	megapascal/megapascal/m
+eu_unit	it-IT	bar	bar/bar/m
+eu_unit	it-IT	mbar	millibar/millibar/m
+eu_unit	it-IT	atm	atmosfera/atmosfere/f
+eu_unit	it-IT	mmHg	millimetro di mercurio/millimetri di mercurio/m
+eu_unit	it-IT	mm Hg	millimetro di mercurio/millimetri di mercurio/m
+eu_unit	it-IT	psi	psi/psi/m
+eu_unit	it-IT	kcal	chilocaloria/chilocalorie/f
+eu_unit	it-IT	Kcal	chilocaloria/chilocalorie/f
+eu_unit	it-IT	cal	caloria/calorie/f
+eu_unit	it-IT	UI	unità internazionale/unità internazionali/f
+eu_unit	it-IT	mol	mole/moli/f
+eu_unit	it-IT	mmol	millimole/millimoli/f
+eu_unit	it-IT	ppm	parte per milione/parti per milione/f
+eu_unit	it-IT	lm	lumen/lumen/m
+eu_unit	it-IT	lx	lux/lux/m
+eu_unit	it-IT	rpm	giro al minuto/giri al minuto/m
+eu_unit	it-IT	giri/min	giro al minuto/giri al minuto/m
+eu_unit	it-IT	g/min	giro al minuto/giri al minuto/m
+eu_unit	it-IT	bpm	battito al minuto/battiti al minuto/m
+eu_unit	it-IT	KB	kilobyte/kilobyte/m
+eu_unit	it-IT	kB	kilobyte/kilobyte/m
+eu_unit	it-IT	MB	megabyte/megabyte/m
+eu_unit	it-IT	GB	gigabyte/gigabyte/m
+eu_unit	it-IT	Gb	gigabyte/gigabyte/m
+eu_unit	it-IT	TB	terabyte/terabyte/m
+eu_unit	it-IT	Mb	megabit/megabit/m
+eu_unit	it-IT	Mbps	megabit al secondo/megabit al secondo/m
+eu_unit	it-IT	Mb/s	megabit al secondo/megabit al secondo/m
+eu_unit	it-IT	Mbit/s	megabit al secondo/megabit al secondo/m
+eu_unit	it-IT	Gbps	gigabit al secondo/gigabit al secondo/m
+eu_unit	it-IT	Gb/s	gigabit al secondo/gigabit al secondo/m
+eu_unit	it-IT	Gbit/s	gigabit al secondo/gigabit al secondo/m
+eu_unit	it-IT	kbps	kilobit al secondo/kilobit al secondo/m
+eu_unit	it-IT	MB/s	megabyte al secondo/megabyte al secondo/m
+eu_unit	it-IT	MP	megapixel/megapixel/m
+eu_unit	it-IT	Mpx	megapixel/megapixel/m
+eu_unit	it-IT	px	pixel/pixel/m
+eu_unit	it-IT	fps	fotogramma al secondo/fotogrammi al secondo/m
+eu_unit	it-IT	CV	cavallo/cavalli/m
+eu_unit	it-IT	cv	cavallo/cavalli/m
+eu_unit	it-IT	p.p.	punto percentuale/punti percentuali/m
+eu_unit	it-IT	pp	punto percentuale/punti percentuali/m
+eu_unit	it-IT	p. p.	punto percentuale/punti percentuali/m
+eu_unit	it-IT	p.p	punto percentuale/punti percentuali/m
+eu_unit	it-IT	pb	punto base/punti base/m
+eu_unit	it-IT	pz	pezzo/pezzi/m
+eu_unit	it-IT	pz.	pezzo/pezzi/m
+eu_unit	it-IT	cps	compressa/compresse/f
+eu_unit	it-IT	cps.	compressa/compresse/f
+eu_unit	it-IT	cpr	compressa/compresse/f
+eu_unit	it-IT	cpr.	compressa/compresse/f
+eu_unit	it-IT	cp	compressa/compresse/f
+eu_unit	it-IT	gtt	goccia/gocce/f
+eu_unit	it-IT	gtt.	goccia/gocce/f
+eu_unit	it-IT	ab.	abitante/abitanti/m
+eu_unit	it-IT	pag.	pagina/pagine/f
+eu_unit	it-IT	pagg.	pagina/pagine/f
+eu_unit	it-IT	pt	punto/punti/m
+eu_unit	it-IT	pt.	punto/punti/m
+eu_unit	it-IT	pti	punto/punti/m
+eu_unit	it-IT	cent	centesimo/centesimi/m
+eu_unit	it-IT	cent.	centesimo/centesimi/m
+eu_unit	it-IT	km/h	chilometro orario/chilometri orari/m
+eu_unit	it-IT	Km/h	chilometro orario/chilometri orari/m
+eu_unit	it-IT	kmh	chilometro orario/chilometri orari/m
+eu_unit	it-IT	km/ora	chilometro orario/chilometri orari/m
+eu_unit	it-IT	m/s	metro al secondo/metri al secondo/m
+eu_unit	it-IT	m/s²	metro al secondo quadrato/metri al secondo quadrato/m
+eu_unit	it-IT	km/s	chilometro al secondo/chilometri al secondo/m
+eu_unit	it-IT	ab./km²	abitante per chilometro quadrato/abitanti per chilometro quadrato/m
+eu_unit	it-IT	ab/km²	abitante per chilometro quadrato/abitanti per chilometro quadrato/m
+eu_unit	it-IT	ab./kmq	abitante per chilometro quadrato/abitanti per chilometro quadrato/m
+eu_unit	it-IT	ab/kmq	abitante per chilometro quadrato/abitanti per chilometro quadrato/m
+# Currency: singular/plural/gender, then its hundredth.
+eu_currency	it-IT	EUR	euro/euro/m/centesimo/centesimi/m
+eu_currency	it-IT	USD	dollaro/dollari/m/centesimo/centesimi/m
+eu_currency	it-IT	GBP	sterlina/sterline/f/penny/penny/m
+eu_currency	it-IT	JPY	yen/yen/m
+eu_currency	it-IT	CNY	yuan/yuan/m
+eu_currency	it-IT	CHF	franco svizzero/franchi svizzeri/m/centesimo/centesimi/m
+eu_currency	it-IT	PESO	peso/pesos/m
+eu_currency	it-IT	MXN	peso messicano/pesos messicani/m
+eu_currency	it-IT	ARS	peso argentino/pesos argentini/m
+eu_currency	it-IT	BRL	real brasiliano/real brasiliani/m
+eu_currency	it-IT	KRW	won/won/m
+eu_currency	it-IT	INR	rupia/rupie/f
+eu_currency	it-IT	RUB	rublo/rubli/m
+eu_currency	it-IT	TRY	lira turca/lire turche/f
+eu_currency	it-IT	SEK	corona svedese/corone svedesi/f
+eu_currency	it-IT	NOK	corona norvegese/corone norvegesi/f
+eu_currency	it-IT	DKK	corona danese/corone danesi/f
+eu_currency	it-IT	PLN	zloty/zloty/m
+eu_currency	it-IT	CZK	corona ceca/corone ceche/f
+eu_currency	it-IT	HUF	fiorino ungherese/fiorini ungheresi/m
+eu_currency	it-IT	RON	leu rumeno/lei rumeni/m
+eu_currency	it-IT	CAD	dollaro canadese/dollari canadesi/m/centesimo/centesimi/m
+eu_currency	it-IT	AUD	dollaro australiano/dollari australiani/m/centesimo/centesimi/m
+eu_currency	it-IT	BTC	bitcoin/bitcoin/m
+eu_currency	it-IT	ITL	lira/lire/f
+eu_currency_sign	it-IT	€	EUR
+eu_currency_sign	it-IT	EUR	EUR
+eu_currency_sign	it-IT	Eur	EUR
+eu_currency_sign	it-IT	euro	EUR
+eu_currency_sign	it-IT	Euro	EUR
+eu_currency_sign	it-IT	$	USD
+eu_currency_sign	it-IT	US$	USD
+eu_currency_sign	it-IT	USD	USD
+eu_currency_sign	it-IT	£	GBP
+eu_currency_sign	it-IT	GBP	GBP
+eu_currency_sign	it-IT	¥	JPY
+eu_currency_sign	it-IT	JPY	JPY
+eu_currency_sign	it-IT	CNY	CNY
+eu_currency_sign	it-IT	CHF	CHF
+eu_currency_sign	it-IT	fr.	CHF
+eu_currency_sign	it-IT	MXN	MXN
+eu_currency_sign	it-IT	ARS	ARS
+eu_currency_sign	it-IT	R$	BRL
+eu_currency_sign	it-IT	BRL	BRL
+eu_currency_sign	it-IT	₩	KRW
+eu_currency_sign	it-IT	KRW	KRW
+eu_currency_sign	it-IT	₹	INR
+eu_currency_sign	it-IT	INR	INR
+eu_currency_sign	it-IT	₽	RUB
+eu_currency_sign	it-IT	RUB	RUB
+eu_currency_sign	it-IT	₺	TRY
+eu_currency_sign	it-IT	TRY	TRY
+eu_currency_sign	it-IT	SEK	SEK
+eu_currency_sign	it-IT	NOK	NOK
+eu_currency_sign	it-IT	DKK	DKK
+eu_currency_sign	it-IT	PLN	PLN
+eu_currency_sign	it-IT	CZK	CZK
+eu_currency_sign	it-IT	HUF	HUF
+eu_currency_sign	it-IT	RON	RON
+eu_currency_sign	it-IT	CAD	CAD
+eu_currency_sign	it-IT	AUD	AUD
+eu_currency_sign	it-IT	BTC	BTC
+eu_currency_sign	it-IT	₿	BTC
+eu_currency_sign	it-IT	₤	ITL
+# A price per something (2,40 €/kg due euro e quaranta al chilo).
+eu_per	it-IT	kg	al chilo
+eu_per	it-IT	Kg	al chilo
+eu_per	it-IT	KG	al chilo
+eu_per	it-IT	chilo	al chilo
+eu_per	it-IT	g	al grammo
+eu_per	it-IT	hg	all'etto
+eu_per	it-IT	etto	all'etto
+eu_per	it-IT	100 g	ogni cento grammi
+eu_per	it-IT	100g	ogni cento grammi
+eu_per	it-IT	l	al litro
+eu_per	it-IT	L	al litro
+eu_per	it-IT	lt	al litro
+eu_per	it-IT	litro	al litro
+eu_per	it-IT	q	al quintale
+eu_per	it-IT	t	alla tonnellata
+eu_per	it-IT	ton	alla tonnellata
+eu_per	it-IT	m²	al metro quadrato
+eu_per	it-IT	m2	al metro quadrato
+eu_per	it-IT	mq	al metro quadrato
+eu_per	it-IT	m³	al metro cubo
+eu_per	it-IT	m3	al metro cubo
+eu_per	it-IT	mc	al metro cubo
+eu_per	it-IT	m	al metro
+eu_per	it-IT	km	al chilometro
+eu_per	it-IT	ha	all'ettaro
+eu_per	it-IT	mese	al mese
+eu_per	it-IT	anno	all'anno
+eu_per	it-IT	giorno	al giorno
+eu_per	it-IT	gg	al giorno
+eu_per	it-IT	h	all'ora
+eu_per	it-IT	ora	all'ora
+eu_per	it-IT	min	al minuto
+eu_per	it-IT	minuto	al minuto
+eu_per	it-IT	s	al secondo
+eu_per	it-IT	sec	al secondo
+eu_per	it-IT	settimana	alla settimana
+eu_per	it-IT	notte	a notte
+eu_per	it-IT	persona	a persona
+eu_per	it-IT	pers.	a persona
+eu_per	it-IT	pax	a persona
+eu_per	it-IT	pezzo	al pezzo
+eu_per	it-IT	pz	al pezzo
+eu_per	it-IT	pz.	al pezzo
+eu_per	it-IT	cad.	cadauno
+eu_per	it-IT	cadauno	cadauno
+eu_per	it-IT	kWh	al chilowattora
+eu_per	it-IT	MWh	al megawattora
+eu_per	it-IT	barile	al barile
+eu_per	it-IT	confezione	a confezione
+eu_per	it-IT	bottiglia	a bottiglia
+eu_per	it-IT	studente	a studente
+eu_per	it-IT	bambino	a bambino
+eu_per	it-IT	alunno	ad alunno
+eu_per	it-IT	lezione	a lezione
+eu_per	it-IT	oncia	all'oncia
+eu_per	it-IT	ettaro	all'ettaro
+eu_per	it-IT	coppia	a coppia
+eu_per	it-IT	camera	a camera
+eu_per	it-IT	SMS	a sms
+eu_per	it-IT	trimestre	al trimestre
+eu_per	it-IT	semestre	al semestre
+eu_per	it-IT	dose	a dose
+eu_per	it-IT	tonnellata	alla tonnellata
+eu_per	it-IT	viaggio	a viaggio
+eu_per	it-IT	corsa	a corsa

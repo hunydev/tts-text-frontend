@@ -1,0 +1,633 @@
+# Written forms with their stops, without spaces. # only before a number, ^ only before a capital (the row with a
+# bar otherwise), ! San, Santo, Santa or Sant' by the name behind, ~ a street before del or after a word of the cue street.
+eu_abbr	it-IT	sig.	^signor
+eu_abbr	it-IT	sig.|	signore
+eu_abbr	it-IT	sigg.	signori
+eu_abbr	it-IT	sig.ra	signora
+eu_abbr	it-IT	sig.na	signorina
+eu_abbr	it-IT	sig.re	signore
+eu_abbr	it-IT	sig.r	signor
+eu_abbr	it-IT	dott.	^dottor
+eu_abbr	it-IT	dott.|	dottore
+eu_abbr	it-IT	dr.	^dottor
+eu_abbr	it-IT	dr.|	dottore
+eu_abbr	it-IT	dott.ssa	dottoressa
+eu_abbr	it-IT	dr.ssa	dottoressa
+eu_abbr	it-IT	dottssa	dottoressa
+eu_abbr	it-IT	dott.ri	dottori
+eu_abbr	it-IT	prof.	^professor
+eu_abbr	it-IT	prof.|	professore
+eu_abbr	it-IT	prof.ssa	professoressa
+eu_abbr	it-IT	proff.	professori
+eu_abbr	it-IT	ing.	^ingegner
+eu_abbr	it-IT	ing.|	ingegnere
+eu_abbr	it-IT	avv.	avvocato
+eu_abbr	it-IT	avv.ti	avvocati
+eu_abbr	it-IT	arch.	architetto
+eu_abbr	it-IT	geom.	geometra
+eu_abbr	it-IT	rag.	ragioniere
+eu_abbr	it-IT	on.	onorevole
+eu_abbr	it-IT	sen.	^senatore
+eu_abbr	it-IT	cav.	^cavalier
+eu_abbr	it-IT	comm.	^commendator
+eu_abbr	it-IT	gen.	^generale
+eu_abbr	it-IT	col.	^colonnello
+eu_abbr	it-IT	cap.	^capitano
+eu_abbr	it-IT	cap.|	capitolo
+eu_abbr	it-IT	ten.	^tenente
+eu_abbr	it-IT	magg.	^maggiore
+eu_abbr	it-IT	m.llo	maresciallo
+eu_abbr	it-IT	mons.	monsignor
+eu_abbr	it-IT	card.	^cardinale
+eu_abbr	it-IT	ill.mo	illustrissimo
+eu_abbr	it-IT	ill.ma	illustrissima
+eu_abbr	it-IT	egr.	egregio
+eu_abbr	it-IT	gent.	gentile
+eu_abbr	it-IT	gent.mo	gentilissimo
+eu_abbr	it-IT	gent.ma	gentilissima
+eu_abbr	it-IT	gent.le	gentile
+eu_abbr	it-IT	gent.mi	gentilissimi
+eu_abbr	it-IT	spett.le	spettabile
+eu_abbr	it-IT	spett.	spettabile
+eu_abbr	it-IT	f.lli	fratelli
+eu_abbr	it-IT	f.llo	fratello
+eu_abbr	it-IT	jr.	junior
+eu_abbr	it-IT	pres.	^presidente
+eu_abbr	it-IT	dir.	^direttore
+eu_abbr	it-IT	dir.|	direttiva
+eu_abbr	it-IT	min.	^ministro
+eu_abbr	it-IT	min.|	minimo
+eu_abbr	it-IT	segr.	segreteria
+eu_abbr	it-IT	dep.	^deputato
+eu_abbr	it-IT	s.	!San
+eu_abbr	it-IT	ss.	^santi
+eu_abbr	it-IT	ss.annunziata	Santissima Annunziata
+eu_abbr	it-IT	ss.trinità	Santissima Trinità
+eu_abbr	it-IT	ss.trinita	Santissima Trinità
+eu_abbr	it-IT	ss.sacramento	Santissimo Sacramento
+eu_abbr	it-IT	ss.salvatore	Santissimo Salvatore
+eu_abbr	it-IT	ss.crocifisso	Santissimo Crocifisso
+eu_abbr	it-IT	ss.redentore	Santissimo Redentore
+eu_abbr	it-IT	b.v.	beata vergine
+eu_abbr	it-IT	p.zza	piazza
+eu_abbr	it-IT	p.za	piazza
+eu_abbr	it-IT	pzza	piazza
+eu_abbr	it-IT	piazz.	piazza
+eu_abbr	it-IT	p.le	piazzale
+eu_abbr	it-IT	p.tta	piazzetta
+eu_abbr	it-IT	v.le	viale
+eu_abbr	it-IT	vle	^viale
+eu_abbr	it-IT	c.so	corso
+eu_abbr	it-IT	cso	^corso
+eu_abbr	it-IT	l.go	largo
+eu_abbr	it-IT	l.mare	lungomare
+eu_abbr	it-IT	v.	~via
+eu_abbr	it-IT	v.lo	vicolo
+eu_abbr	it-IT	vic.	vicolo
+eu_abbr	it-IT	str.	strada
+eu_abbr	it-IT	loc.	località
+eu_abbr	it-IT	fraz.	frazione
+eu_abbr	it-IT	prov.	provincia
+eu_abbr	it-IT	int.	interno
+eu_abbr	it-IT	sc.	scala
+eu_abbr	it-IT	p.no	piano
+eu_abbr	it-IT	s.n.c.	senza numero civico
+eu_abbr	it-IT	snc	senza numero civico
+eu_abbr	it-IT	c/o	presso
+eu_abbr	it-IT	c.p.	#casella postale
+eu_abbr	it-IT	c.p.|	codice penale
+eu_abbr	it-IT	staz.	stazione
+eu_abbr	it-IT	ist.	istituto
+eu_abbr	it-IT	univ.	università
+eu_abbr	it-IT	osp.	ospedale
+eu_abbr	it-IT	b.go	borgo
+eu_abbr	it-IT	q.re	quartiere
+eu_abbr	it-IT	n.	#numero
+eu_abbr	it-IT	n°	numero
+eu_abbr	it-IT	nº	numero
+eu_abbr	it-IT	n.°	numero
+eu_abbr	it-IT	n.º	numero
+eu_abbr	it-IT	nr.	numero
+eu_abbr	it-IT	nr	#numero
+eu_abbr	it-IT	num.	numero
+eu_abbr	it-IT	nn.	#numeri
+eu_abbr	it-IT	pag.	pagina
+eu_abbr	it-IT	pagg.	pagine
+eu_abbr	it-IT	pg.	#pagina
+eu_abbr	it-IT	p.	#pagina
+eu_abbr	it-IT	pp.	#pagine
+eu_abbr	it-IT	art.	articolo
+eu_abbr	it-IT	artt.	articoli
+eu_abbr	it-IT	co.	#comma
+eu_abbr	it-IT	c.	#comma
+eu_abbr	it-IT	lett.	lettera
+eu_abbr	it-IT	all.	#allegato
+eu_abbr	it-IT	fig.	figura
+eu_abbr	it-IT	figg.	figure
+eu_abbr	it-IT	tab.	tabella
+eu_abbr	it-IT	tabb.	tabelle
+eu_abbr	it-IT	vol.	volume
+eu_abbr	it-IT	voll.	volumi
+eu_abbr	it-IT	par.	#paragrafo
+eu_abbr	it-IT	§	#paragrafo
+eu_abbr	it-IT	§§	#paragrafi
+eu_abbr	it-IT	sez.	sezione
+eu_abbr	it-IT	tit.	titolo
+eu_abbr	it-IT	ed.	edizione
+eu_abbr	it-IT	cit.	citato
+eu_abbr	it-IT	op.	#opera
+eu_abbr	it-IT	s.l.m.	sul livello del mare
+eu_abbr	it-IT	slm	sul livello del mare
+eu_abbr	it-IT	op.cit.	opera citata
+eu_abbr	it-IT	cfr.	confronta
+eu_abbr	it-IT	cfr	confronta
+eu_abbr	it-IT	cf.	confronta
+eu_abbr	it-IT	rif.	riferimento
+eu_abbr	it-IT	v.di	vedi
+eu_abbr	it-IT	vd.	vedi
+eu_abbr	it-IT	prot.	protocollo
+eu_abbr	it-IT	sent.	sentenza
+eu_abbr	it-IT	ord.	ordinanza
+eu_abbr	it-IT	circ.	circolare
+eu_abbr	it-IT	reg.	regolamento
+eu_abbr	it-IT	ddl	disegno di legge
+eu_abbr	it-IT	d.d.l.	disegno di legge
+eu_abbr	it-IT	cass.	cassazione
+eu_abbr	it-IT	dl	#decreto legge
+eu_abbr	it-IT	d.l.	decreto legge
+eu_abbr	it-IT	d.lgs.	decreto legislativo
+eu_abbr	it-IT	d.lgs	decreto legislativo
+eu_abbr	it-IT	dlgs	decreto legislativo
+eu_abbr	it-IT	d.lg.	decreto legislativo
+eu_abbr	it-IT	l.	#legge
+eu_abbr	it-IT	l.n.	legge numero
+eu_abbr	it-IT	l.r.	#legge regionale
+eu_abbr	it-IT	d.m.	#decreto ministeriale
+eu_abbr	it-IT	d.p.r.	di pi erre
+eu_abbr	it-IT	dpr	di pi erre
+eu_abbr	it-IT	d.p.c.m.	di pi ci emme
+eu_abbr	it-IT	dpcm	di pi ci emme
+eu_abbr	it-IT	c.c.	codice civile
+eu_abbr	it-IT	c.p.c.	codice di procedura civile
+eu_abbr	it-IT	c.p.p.	codice di procedura penale
+eu_abbr	it-IT	t.u.	testo unico
+eu_abbr	it-IT	ss.mm.ii.	successive modifiche e integrazioni
+eu_abbr	it-IT	s.m.i.	successive modifiche e integrazioni
+eu_abbr	it-IT	ecc.	eccetera
+eu_abbr	it-IT	ecc	eccetera
+eu_abbr	it-IT	etc.	eccetera
+eu_abbr	it-IT	es.	esempio
+eu_abbr	it-IT	ades.	ad esempio
+eu_abbr	it-IT	p.es.	per esempio
+eu_abbr	it-IT	p.e.	per esempio
+eu_abbr	it-IT	i.e.	cioè
+eu_abbr	it-IT	ca.	circa
+eu_abbr	it-IT	ca	#circa
+eu_abbr	it-IT	circ	circa
+eu_abbr	it-IT	tel.	telefono
+eu_abbr	it-IT	tel	#telefono
+eu_abbr	it-IT	cell.	cellulare
+eu_abbr	it-IT	cell	#cellulare
+eu_abbr	it-IT	max	massimo
+eu_abbr	it-IT	max.	massimo
+eu_abbr	it-IT	mass.	massimo
+eu_abbr	it-IT	min	minimo
+eu_abbr	it-IT	mitt.	mittente
+eu_abbr	it-IT	dest.	destinatario
+eu_abbr	it-IT	gg.	giorni
+eu_abbr	it-IT	gg	giorni
+eu_abbr	it-IT	n.b.	nota bene
+eu_abbr	it-IT	nb	^nota bene
+eu_abbr	it-IT	p.s.	post scriptum
+eu_abbr	it-IT	ps	^post scriptum
+eu_abbr	it-IT	u.s.	ultimo scorso
+eu_abbr	it-IT	p.v.	prossimo venturo
+eu_abbr	it-IT	c.m.	corrente mese
+eu_abbr	it-IT	c.a.	corrente anno
+eu_abbr	it-IT	a.a.	#anno accademico
+eu_abbr	it-IT	a.s.	#anno scolastico
+eu_abbr	it-IT	dim.	dimensioni
+eu_abbr	it-IT	mis.	misura
+eu_abbr	it-IT	lungh.	lunghezza
+eu_abbr	it-IT	largh.	larghezza
+eu_abbr	it-IT	alt.	altezza
+eu_abbr	it-IT	prof.tà	profondità
+eu_abbr	it-IT	pers.	persone
+eu_abbr	it-IT	q.b.	quanto basta
+eu_abbr	it-IT	qb	quanto basta
+eu_abbr	it-IT	qta	quantità
+eu_abbr	it-IT	q.tà	quantità
+eu_abbr	it-IT	qtà	quantità
+eu_abbr	it-IT	cad.	cadauno
+eu_abbr	it-IT	cod.	codice
+eu_abbr	it-IT	conf.	confezione
+eu_abbr	it-IT	tot.	totale
+eu_abbr	it-IT	escl.	escluso
+eu_abbr	it-IT	incl.	incluso
+eu_abbr	it-IT	compr.	compreso
+eu_abbr	it-IT	scad.	scadenza
+eu_abbr	it-IT	approx.	circa
+eu_abbr	it-IT	abb.	abbonamento
+eu_abbr	it-IT	risp.	rispettivamente
+eu_abbr	it-IT	racc.	raccomandata
+eu_abbr	it-IT	fatt.	fattura
+eu_abbr	it-IT	fatt	#fattura
+eu_abbr	it-IT	pross.	prossimo
+eu_abbr	it-IT	u.d.m.	unità di misura
+eu_abbr	it-IT	vs.	contro
+eu_abbr	it-IT	vs	contro
+eu_abbr	it-IT	sec.	secolo
+eu_abbr	it-IT	secc.	secoli
+eu_abbr	it-IT	a.c.	avanti Cristo
+eu_abbr	it-IT	d.c.	dopo Cristo
+eu_abbr	it-IT	e.v.	era volgare
+eu_abbr	it-IT	s.p.a.	esse pi a
+eu_abbr	it-IT	spa	@esse pi a
+eu_abbr	it-IT	s.r.l.	esse erre elle
+eu_abbr	it-IT	srl	esse erre elle
+eu_abbr	it-IT	s.r.l.s.	esse erre elle esse
+eu_abbr	it-IT	s.a.s.	esse a esse
+eu_abbr	it-IT	sas	^sas
+eu_abbr	it-IT	soc.coop.	società cooperativa
+eu_abbr	it-IT	soc.	società
+eu_abbr	it-IT	coop.	cooperativa
+eu_abbr	it-IT	p.iva	partita iva
+eu_abbr	it-IT	p.i.	#partita iva
+eu_abbr	it-IT	c.f.	codice fiscale
+eu_abbr	it-IT	cod.fisc.	codice fiscale
+eu_abbr	it-IT	c/c	conto corrente
+eu_abbr	it-IT	c.c.p.	conto corrente postale
+eu_abbr	it-IT	ccp	conto corrente postale
+eu_abbr	it-IT	u.s.a.	Stati Uniti
+eu_abbr	it-IT	u.e.	u e
+eu_abbr	it-IT	s.o.s.	esse o esse
+eu_abbr	it-IT	h	#ore
+eu_abbr	it-IT	h.	#ore
+eu_abbr	it-IT	hh	#ore
+eu_abbr	it-IT	cmq	comunque
+eu_abbr	it-IT	tvb	ti voglio bene
+eu_abbr	it-IT	xké	perché
+eu_abbr	it-IT	xchè	perché
+eu_abbr	it-IT	km.	#chilometro
+eu_abbr	it-IT	feb.	febbraio
+eu_abbr	it-IT	febb.	febbraio
+eu_abbr	it-IT	r.s.v.p.	erre esse vu pi
+eu_abbr	it-IT	w.c.	vu ci
+eu_abbr	it-IT	wc	vu ci
+eu_abbr	it-IT	tbc.	tubercolosi
+eu_abbr	it-IT	dx	destra
+eu_abbr	it-IT	sx	sinistra
+eu_abbr	it-IT	dx.	destra
+eu_abbr	it-IT	sx.	sinistra
+# Capitals read otherwise than their shape says: word as written, letters by name, or a reading.
+eu_acronym	it-IT	inps	word
+eu_acronym	it-IT	inail	word
+eu_acronym	it-IT	istat	word
+eu_acronym	it-IT	ansa	word
+eu_acronym	it-IT	asl	word
+eu_acronym	it-IT	ausl	word
+eu_acronym	it-IT	usl	word
+eu_acronym	it-IT	ats	letters
+eu_acronym	it-IT	fiat	word
+eu_acronym	it-IT	iva	word
+eu_acronym	it-IT	pin	word
+eu_acronym	it-IT	cap	word
+eu_acronym	it-IT	pil	word
+eu_acronym	it-IT	ires	word
+eu_acronym	it-IT	irpef	word
+eu_acronym	it-IT	irap	word
+eu_acronym	it-IT	imu	word
+eu_acronym	it-IT	tari	word
+eu_acronym	it-IT	tasi	word
+eu_acronym	it-IT	isee	word
+eu_acronym	it-IT	spid	word
+eu_acronym	it-IT	cud	word
+eu_acronym	it-IT	cup	word
+eu_acronym	it-IT	rai	word
+eu_acronym	it-IT	enel	word
+eu_acronym	it-IT	eni	word
+eu_acronym	it-IT	nato	word
+eu_acronym	it-IT	onu	word
+eu_acronym	it-IT	ong	letters
+eu_acronym	it-IT	onlus	word
+eu_acronym	it-IT	unesco	word
+eu_acronym	it-IT	unicef	word
+eu_acronym	it-IT	oms	letters
+eu_acronym	it-IT	fmi	letters
+eu_acronym	it-IT	bce	letters
+eu_acronym	it-IT	ue	letters
+eu_acronym	it-IT	usa	word
+eu_acronym	it-IT	uk	letters
+eu_acronym	it-IT	ama	word
+eu_acronym	it-IT	atac	word
+eu_acronym	it-IT	atm	letters
+eu_acronym	it-IT	aci	word
+eu_acronym	it-IT	coni	word
+eu_acronym	it-IT	figc	letters
+eu_acronym	it-IT	uefa	word
+eu_acronym	it-IT	fifa	word
+eu_acronym	it-IT	var	word
+eu_acronym	it-IT	cgil	letters
+eu_acronym	it-IT	cisl	word
+eu_acronym	it-IT	uil	word
+eu_acronym	it-IT	cei	word
+eu_acronym	it-IT	cia	word
+eu_acronym	it-IT	fbi	letters
+eu_acronym	it-IT	kgb	letters
+eu_acronym	it-IT	hiv	letters
+eu_acronym	it-IT	aids	word
+eu_acronym	it-IT	dna	letters
+eu_acronym	it-IT	rna	letters
+eu_acronym	it-IT	tac	word
+eu_acronym	it-IT	ecg	letters
+eu_acronym	it-IT	pet	word
+eu_acronym	it-IT	sars	word
+eu_acronym	it-IT	covid	word
+eu_acronym	it-IT	led	word
+eu_acronym	it-IT	lcd	letters
+eu_acronym	it-IT	dvd	letters
+eu_acronym	it-IT	cd	letters
+eu_acronym	it-IT	pc	letters
+eu_acronym	it-IT	tv	letters
+eu_acronym	it-IT	sms	letters
+eu_acronym	it-IT	gps	letters
+eu_acronym	it-IT	usb	letters
+eu_acronym	it-IT	wifi	word
+eu_acronym	it-IT	pdf	letters
+eu_acronym	it-IT	ia	letters
+eu_acronym	it-IT	it	letters
+eu_acronym	it-IT	isbn	letters
+eu_acronym	it-IT	iban	word
+eu_acronym	it-IT	bic	word
+eu_acronym	it-IT	ibm	letters
+eu_acronym	it-IT	bmw	letters
+eu_acronym	it-IT	gpl	letters
+eu_acronym	it-IT	ape	word
+eu_acronym	it-IT	suv	word
+eu_acronym	it-IT	tir	word
+eu_acronym	it-IT	tav	word
+eu_acronym	it-IT	ztl	letters
+eu_acronym	it-IT	dop	word
+eu_acronym	it-IT	doc	word
+eu_acronym	it-IT	docg	letters
+eu_acronym	it-IT	igp	letters
+eu_acronym	it-IT	igt	letters
+eu_acronym	it-IT	bio	word
+eu_acronym	it-IT	vip	word
+eu_acronym	it-IT	ok	okay
+eu_acronym	it-IT	asap	word
+eu_acronym	it-IT	ceo	letters
+eu_acronym	it-IT	nba	letters
+eu_acronym	it-IT	nasa	word
+eu_acronym	it-IT	esa	word
+eu_acronym	it-IT	cern	word
+eu_acronym	it-IT	cnr	letters
+eu_acronym	it-IT	enea	word
+eu_acronym	it-IT	ispra	word
+eu_acronym	it-IT	ingv	letters
+eu_acronym	it-IT	arpa	word
+eu_acronym	it-IT	anas	word
+eu_acronym	it-IT	anac	word
+eu_acronym	it-IT	agcom	word
+eu_acronym	it-IT	consob	word
+eu_acronym	it-IT	ivass	word
+eu_acronym	it-IT	mef	word
+eu_acronym	it-IT	miur	word
+eu_acronym	it-IT	mim	word
+eu_acronym	it-IT	invalsi	word
+eu_acronym	it-IT	rsa	letters
+eu_acronym	it-IT	pos	word
+eu_acronym	it-IT	atp	letters
+eu_acronym	it-IT	wta	letters
+eu_acronym	it-IT	gp	letters
+eu_acronym	it-IT	ko	kappa o
+eu_acronym	it-IT	sos	letters
+eu_acronym	it-IT	ufo	word
+eu_acronym	it-IT	rock	word
+eu_acronym	it-IT	pop	word
+eu_acronym	it-IT	rap	word
+eu_acronym	it-IT	no	word
+eu_acronym	it-IT	si	word
+eu_acronym	it-IT	sì	word
+eu_acronym	it-IT	in	word
+eu_acronym	it-IT	il	word
+eu_acronym	it-IT	lo	word
+eu_acronym	it-IT	la	word
+eu_acronym	it-IT	le	word
+eu_acronym	it-IT	gli	word
+eu_acronym	it-IT	un	word
+eu_acronym	it-IT	una	word
+eu_acronym	it-IT	di	word
+eu_acronym	it-IT	da	word
+eu_acronym	it-IT	con	word
+eu_acronym	it-IT	su	word
+eu_acronym	it-IT	per	word
+eu_acronym	it-IT	tra	word
+eu_acronym	it-IT	fra	word
+eu_acronym	it-IT	che	word
+eu_acronym	it-IT	chi	word
+eu_acronym	it-IT	non	word
+eu_acronym	it-IT	ma	word
+eu_acronym	it-IT	ed	word
+eu_acronym	it-IT	ad	word
+eu_acronym	it-IT	al	word
+eu_acronym	it-IT	ai	letters
+eu_acronym	it-IT	del	word
+eu_acronym	it-IT	dal	word
+eu_acronym	it-IT	nel	word
+eu_acronym	it-IT	sul	word
+eu_acronym	it-IT	dei	word
+eu_acronym	it-IT	ho	word
+eu_acronym	it-IT	ha	word
+eu_acronym	it-IT	è	word
+eu_acronym	it-IT	mi	word
+eu_acronym	it-IT	ti	word
+eu_acronym	it-IT	ci	word
+eu_acronym	it-IT	vi	word
+eu_acronym	it-IT	ne	word
+eu_acronym	it-IT	se	word
+eu_acronym	it-IT	me	word
+eu_acronym	it-IT	te	word
+eu_acronym	it-IT	noi	word
+eu_acronym	it-IT	voi	word
+eu_acronym	it-IT	lui	word
+eu_acronym	it-IT	lei	word
+eu_acronym	it-IT	io	word
+eu_acronym	it-IT	tu	word
+eu_acronym	it-IT	due	word
+eu_acronym	it-IT	tre	word
+eu_acronym	it-IT	sei	word
+eu_acronym	it-IT	sono	word
+eu_acronym	it-IT	ciao	word
+eu_acronym	it-IT	via	word
+eu_acronym	it-IT	ore	word
+eu_acronym	it-IT	fa	word
+eu_acronym	it-IT	sa	word
+eu_acronym	it-IT	va	word
+eu_acronym	it-IT	sta	word
+eu_acronym	it-IT	gas	word
+eu_acronym	it-IT	tim	word
+eu_acronym	it-IT	tigre	word
+eu_acronym	it-IT	acea	word
+eu_acronym	it-IT	snam	word
+eu_acronym	it-IT	leonardo	word
+eu_acronym	it-IT	ferrari	word
+eu_acronym	it-IT	psg	letters
+eu_acronym	it-IT	inter	word
+eu_acronym	it-IT	milan	word
+eu_acronym	it-IT	roma	word
+eu_acronym	it-IT	spal	word
+eu_acronym	it-IT	juve	word
+eu_acronym	it-IT	dc	letters
+eu_acronym	it-IT	psi	word
+eu_acronym	it-IT	pci	letters
+eu_acronym	it-IT	pd	letters
+eu_acronym	it-IT	fdi	letters
+eu_acronym	it-IT	pnrr	letters
+eu_acronym	it-IT	mes	word
+eu_acronym	it-IT	bot	word
+eu_acronym	it-IT	btp	letters
+eu_acronym	it-IT	cct	letters
+eu_acronym	it-IT	etf	letters
+eu_acronym	it-IT	ipo	word
+eu_acronym	it-IT	opa	word
+eu_acronym	it-IT	spread	word
+eu_acronym	it-IT	bpm	letters
+eu_acronym	it-IT	unipol	word
+eu_acronym	it-IT	tfr	letters
+eu_acronym	it-IT	tan	word
+eu_acronym	it-IT	taeg	word
+eu_acronym	it-IT	rc	letters
+eu_acronym	it-IT	rca	letters
+eu_acronym	it-IT	cig	word
+eu_acronym	it-IT	naspi	word
+eu_acronym	it-IT	dad	word
+eu_acronym	it-IT	ata	word
+eu_acronym	it-IT	its	letters
+eu_acronym	it-IT	wwf	letters
+eu_acronym	it-IT	lipu	word
+eu_acronym	it-IT	fai	word
+eu_acronym	it-IT	arci	word
+eu_acronym	it-IT	cai	word
+eu_acronym	it-IT	avis	word
+eu_acronym	it-IT	aido	word
+eu_acronym	it-IT	ail	word
+eu_acronym	it-IT	airc	word
+eu_acronym	it-IT	telethon	word
+# Last label of an address.
+eu_tld	it-IT	it	1
+eu_tld	it-IT	com	1
+eu_tld	it-IT	org	1
+eu_tld	it-IT	net	1
+eu_tld	it-IT	edu	1
+eu_tld	it-IT	gov	1
+eu_tld	it-IT	info	1
+eu_tld	it-IT	eu	1
+eu_tld	it-IT	io	1
+eu_tld	it-IT	app	1
+eu_tld	it-IT	dev	1
+eu_tld	it-IT	es	1
+eu_tld	it-IT	fr	1
+eu_tld	it-IT	de	1
+eu_tld	it-IT	pt	1
+eu_tld	it-IT	uk	1
+eu_tld	it-IT	us	1
+eu_tld	it-IT	ch	1
+eu_tld	it-IT	tv	1
+eu_tld	it-IT	me	1
+eu_tld	it-IT	co	1
+eu_tld	it-IT	biz	1
+eu_tld	it-IT	online	1
+eu_tld	it-IT	shop	1
+eu_tld	it-IT	store	1
+eu_tld	it-IT	site	1
+eu_tld	it-IT	web	1
+eu_tld	it-IT	news	1
+eu_tld	it-IT	blog	1
+eu_tld	it-IT	ly	1
+eu_tld	it-IT	gg	1
+eu_tld	it-IT	ai	1
+eu_tld	it-IT	pro	1
+eu_tld	it-IT	xyz	1
+# File endings.
+eu_file	it-IT	pdf	1
+eu_file	it-IT	doc	1
+eu_file	it-IT	docx	1
+eu_file	it-IT	xls	1
+eu_file	it-IT	xlsx	1
+eu_file	it-IT	ppt	1
+eu_file	it-IT	pptx	1
+eu_file	it-IT	txt	1
+eu_file	it-IT	csv	1
+eu_file	it-IT	jpg	1
+eu_file	it-IT	jpeg	1
+eu_file	it-IT	png	1
+eu_file	it-IT	gif	1
+eu_file	it-IT	svg	1
+eu_file	it-IT	mp3	1
+eu_file	it-IT	mp4	1
+eu_file	it-IT	avi	1
+eu_file	it-IT	mov	1
+eu_file	it-IT	wav	1
+eu_file	it-IT	zip	1
+eu_file	it-IT	rar	1
+eu_file	it-IT	html	1
+eu_file	it-IT	htm	1
+eu_file	it-IT	xml	1
+eu_file	it-IT	json	1
+eu_file	it-IT	exe	1
+eu_file	it-IT	apk	1
+eu_file	it-IT	epub	1
+eu_file	it-IT	odt	1
+eu_file	it-IT	py	1
+eu_file	it-IT	js	1
+eu_file	it-IT	css	1
+eu_file	it-IT	p7m	1
+# Signs of an address.
+eu_net_sign	it-IT	@	chiocciola
+eu_net_sign	it-IT	.	punto
+eu_net_sign	it-IT	/	barra
+eu_net_sign	it-IT	-	trattino
+eu_net_sign	it-IT	_	trattino basso
+eu_net_sign	it-IT	:	due punti
+eu_net_sign	it-IT	#	cancelletto
+eu_net_sign	it-IT	%	per cento
+eu_net_sign	it-IT	+	più
+eu_net_sign	it-IT	&	e commerciale
+eu_net_sign	it-IT	?	punto interrogativo
+eu_net_sign	it-IT	~	tilde
+eu_net_sign	it-IT	=	uguale
+# Words of an address said otherwise than written, mostly for an accent the address cannot have.
+eu_net_word	it-IT	www	vu vu vu
+eu_net_word	it-IT	http	acca ti ti pi
+eu_net_word	it-IT	https	acca ti ti pi esse
+eu_net_word	it-IT	it	it
+eu_net_word	it-IT	eu	eu
+eu_net_word	it-IT	uk	u cappa
+eu_net_word	it-IT	us	u esse
+eu_net_word	it-IT	tv	ti vu
+eu_net_word	it-IT	io	i o
+eu_net_word	it-IT	docx	doc ics
+eu_net_word	it-IT	xlsx	ics elle esse ics
+eu_net_word	it-IT	jpeg	jpeg
+eu_net_word	it-IT	jpg	jpg
+eu_net_word	it-IT	mp	emme pi
+eu_net_word	it-IT	pec	pec
+eu_net_word	it-IT	srl	esse erre elle
+eu_net_word	it-IT	spa	spa
+eu_net_word	it-IT	ch	ci acca
+eu_net_word	it-IT	citta	città
+eu_net_word	it-IT	universita	università
+eu_net_word	it-IT	attivita	attività
+eu_net_word	it-IT	novita	novità
+eu_net_word	it-IT	qualita	qualità
+eu_net_word	it-IT	pubblicita	pubblicità
+eu_net_word	it-IT	societa	società
+eu_net_word	it-IT	comunita	comunità
+eu_net_word	it-IT	caffe	caffè
+eu_net_word	it-IT	perche	perché
+eu_net_word	it-IT	piu	più
+eu_net_word	it-IT	disponibilita	disponibilità
+eu_net_word	it-IT	liberta	libertà
+eu_net_word	it-IT	sanita	sanità
+eu_net_word	it-IT	mobilita	mobilità

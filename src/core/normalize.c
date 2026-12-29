@@ -922,15 +922,48 @@ static int other_letters(const char *s, size_t n) {
    text is full of names, titles and dates that look Spanish or Dutch (Jeon Su mi (2015), Retrieved
    7 Mar 2016, Van den Berg 1996): words of the language's own must carry the sentence. */
 static int clear_sentence(const ttf_latin_evidence_t *evidence) {
+    /* Limacina helicina (Phipps, 1774): endings alone are a scientific name as often as a sentence */
+    if (!evidence->listed)
+        return 0;
     if (!evidence->english && evidence->own * 2 >= evidence->words && evidence->own >= 2)
         return 1;
     return evidence->own >= 3 && evidence->own * 3 >= evidence->words && evidence->english * 4 <= evidence->own;
+}
+/* A sentence beside text of another script counts when it is a clear one. A piece of up to three words
+   (. Mai um 9:30 Uhr. behind am 3) is judged with the Latin text it stands in, up to the next letter of
+   another script. */
+static ttf_latin_t clear_beside_script(const ttf_engine_t *e, const ttf_pack_input_t *in, size_t from, size_t to,
+                                       size_t left, size_t right, ttf_latin_t own, size_t words,
+                                       ttf_latin_evidence_t *evidence) {
+    const char *s = in->text;
+    size_t begin = from, end = to, w;
+    uint32_t cp;
+    if (other_letters(s + from, to - from))
+        return TTF_LATIN_UNKNOWN;
+    if (words <= 3 || !clear_sentence(evidence)) {
+        while (begin > left) {
+            size_t p = begin - 1;
+            while (p > left && ((unsigned char)s[p] & 0xc0) == 0x80)
+                --p;
+            if (other_letters(s + p, begin - p) || s[p] == '\n')
+                break;
+            begin = p;
+        }
+        while (end < right && s[end] != '\n' && ttf_utf8_decode(s + end, right - end, &cp, &w) == 1 && !other_letters(s + end, w))
+            end += w;
+        own = ttf_latin_language(e, s + begin, end - begin, evidence);
+        if (evidence->words <= 3)
+            return TTF_LATIN_UNKNOWN;
+    }
+    return own != TTF_LATIN_EN && own != TTF_LATIN_VI && own != TTF_LATIN_UNKNOWN && clear_sentence(evidence)
+               ? own
+               : TTF_LATIN_UNKNOWN;
 }
 /* The language of a sentence in Latin letters (src/language/latin_language.c), told apart between
    en, es, pt, it, fr, de and vi (2026-12-28). A sentence of up to three words (Fig. 2., Ok., the piece
    before the stop of Das 7. Kapitel) or without evidence of its own takes the language of the text
    around it: the paragraph read before and the rest of the view.
-   Text with letters of another script anywhere around decides nothing. */
+   Letters of another script inside the sentence decide nothing; around it, only a clear sentence counts. */
 static ttf_latin_t sentence_latin(const ttf_engine_t *e, const ttf_pack_input_t *in, size_t begin,
                                   size_t end, ttf_latin_evidence_t *evidence) {
     ttf_latin_evidence_t around_evidence;
@@ -956,9 +989,10 @@ static ttf_latin_t sentence_latin(const ttf_engine_t *e, const ttf_pack_input_t 
     while (right < in->length && ((unsigned char)in->text[right] & 0xc0) == 0x80)
         --right;
     memset(evidence, 0, sizeof(*evidence));
-    if (other_letters(in->text + left, right - left) || (prefix && other_letters(before, prefix)))
-        return TTF_LATIN_UNKNOWN;
     own = ttf_latin_language(e, in->text + from, to - from, evidence);
+    /* a clear sentence next to a Korean one (회의가 있다. Der Kurs beginnt um 9 Uhr.) is still in its language */
+    if (other_letters(in->text + left, right - left) || (prefix && other_letters(before, prefix)))
+        return clear_beside_script(e, in, from, to, left, right, own, words, evidence);
     if ((own != TTF_LATIN_UNKNOWN && words > 3 && (own == TTF_LATIN_EN || clear_sentence(evidence))) || (!prefix && from == 0 && to == in->length))
         return own;
     if (!(around = (char *)malloc(prefix + 1 + right - left)))
@@ -1023,6 +1057,12 @@ static const ttf_language_pack_t *european_sentence(const ttf_engine_t *e, const
         /* Boeing 737-800, Fig. 3: a few names or words in the pack's own request stay with it */
         if (language == TTF_LATIN_EN && evidence.words < 4 && declared && pack_flag(e, declared, "latin_language", 0))
             language = TTF_LATIN_UNKNOWN;
+        /* Volo AZ610 per New York: English names do not outweigh words of the request's language (2026-12-29) */
+        if (language == TTF_LATIN_EN && declared && pack_flag(e, declared, "latin_language", 0))
+            for (j = 0; j < TTF_LATIN_COUNT; ++j)
+                if (!strncmp(ttf_latin_name((ttf_latin_t)j), declared->language_tag, 2) && evidence.weight[j] > 0 &&
+                    evidence.weight[TTF_LATIN_EN] < evidence.weight[j] + 3)
+                    language = TTF_LATIN_UNKNOWN;
         if (found && found != declared && !(declared && pack_flag(e, declared, "latin_language", 0)) &&
             !clear_sentence(&evidence))
             return NULL;
@@ -1030,7 +1070,10 @@ static const ttf_language_pack_t *european_sentence(const ttf_engine_t *e, const
            a sentence unless the other language leads by a function word (2026-12-29) */
         if (found && found != declared && declared && pack_flag(e, declared, "latin_language", 0)) {
             enum { LEAD = 3 };
-            for (j = 0; j < TTF_LATIN_COUNT; ++j)
+            /* Marque 2580.: one word of a relative (Spanish and French) says nothing against the request */
+            if (evidence.words < 2)
+                found = NULL, language = TTF_LATIN_UNKNOWN;
+            for (j = 0; found && j < TTF_LATIN_COUNT; ++j)
                 if (!strncmp(ttf_latin_name((ttf_latin_t)j), declared->language_tag, 2) &&
                     evidence.weight[language] < evidence.weight[j] + LEAD)
                     found = NULL, language = TTF_LATIN_UNKNOWN;

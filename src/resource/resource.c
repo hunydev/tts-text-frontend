@@ -293,11 +293,13 @@ static ttf_status_t parse_tsv(ttf_engine_t *e, const ttf_engine_t *owner, char *
     size_t pos = 0, i, w, line = 1;
     uint32_t cp;
     for (i = 0; i < n; i += w) {
-        if (!data[i] || ttf_utf8_decode(data + i, n - i, &cp, &w) != 1) {
+        w = 1;
+        if (!data[i] ||
+            ((unsigned char)data[i] >= 0x80 && ttf_utf8_decode(data + i, n - i, &cp, &w) != 1)) {
             d->line = line;
             return ttf_validation_error(d, "Resource must be valid UTF-8 without embedded NUL");
         }
-        if (cp == '\n')
+        if (data[i] == '\n')
             ++line;
     }
     line = 0;
@@ -328,16 +330,18 @@ static ttf_status_t parse_tsv(ttf_engine_t *e, const ttf_engine_t *owner, char *
                 data[i] = '\0';
                 f[++k] = data + i + 1;
             }
-        if (f[0])
-            ttf_validation_copy(d->kind, sizeof(d->kind), f[0]);
-        if (f[1])
-            ttf_validation_copy(d->language, sizeof(d->language), f[1]);
-        if (f[2])
-            ttf_validation_copy(d->key, sizeof(d->key), f[2]);
         if (extra_field || k != 3 || !f[0][0] || !f[1][0] || !f[2][0] || !f[3][0] ||
-            strlen(f[1]) >= TTF_LANGUAGE_TAG_SIZE)
+            strlen(f[1]) >= TTF_LANGUAGE_TAG_SIZE) {
+            /* A complete row is copied by the record validation below. */
+            if (f[0])
+                ttf_validation_copy(d->kind, sizeof(d->kind), f[0]);
+            if (f[1])
+                ttf_validation_copy(d->language, sizeof(d->language), f[1]);
+            if (f[2])
+                ttf_validation_copy(d->key, sizeof(d->key), f[2]);
             return ttf_validation_error(d,
                                         "Expected four nonempty fields and a bounded language tag");
+        }
         {
             ttf_resource_record_t row = {sizeof(row), f[0], f[1], f[2], f[3], layer};
             int validated;

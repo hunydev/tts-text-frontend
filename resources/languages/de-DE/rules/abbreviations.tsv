@@ -1,0 +1,694 @@
+# Written forms with their stops, without spaces. # only before a number, ^ only before a capital (the row with a
+# bar otherwise), % written with a capital before a capital.
+eu_abbr	de-DE	z.b.	zum Beispiel
+eu_abbr	de-DE	z.hd.	zu Händen
+eu_abbr	de-DE	fa.	Firma
+eu_abbr	de-DE	freundl.	freundlichen
+eu_abbr	de-DE	erw.	erweiterte
+eu_abbr	de-DE	u.a.	unter anderem
+eu_abbr	de-DE	d.h.	das heißt
+eu_abbr	de-DE	d.i.	das ist
+eu_abbr	de-DE	i.d.r.	in der Regel
+eu_abbr	de-DE	u.u.	unter Umständen
+eu_abbr	de-DE	v.a.	vor allem
+eu_abbr	de-DE	o.ä.	oder ähnliche
+eu_abbr	de-DE	u.ä.	und ähnliche
+eu_abbr	de-DE	s.o.	siehe oben
+eu_abbr	de-DE	s.u.	siehe unten
+eu_abbr	de-DE	z.t.	zum Teil
+eu_abbr	de-DE	z.zt.	zurzeit
+eu_abbr	de-DE	z.z.	zurzeit
+eu_abbr	de-DE	zz.	zurzeit
+eu_abbr	de-DE	zzt.	zurzeit
+eu_abbr	de-DE	m.e.	meines Erachtens
+eu_abbr	de-DE	i.a.	im Auftrag
+eu_abbr	de-DE	i.v.	in Vertretung
+eu_abbr	de-DE	i.allg.	im Allgemeinen
+eu_abbr	de-DE	u.v.m.	und vieles mehr
+eu_abbr	de-DE	u.v.a.	und viele andere
+eu_abbr	de-DE	u.v.a.m.	und viele andere mehr
+eu_abbr	de-DE	u.a.m.	und andere mehr
+eu_abbr	de-DE	o.g.	oben genannte
+eu_abbr	de-DE	a.d.	an der
+eu_abbr	de-DE	a.m.	am Main
+eu_abbr	de-DE	a.a.o.	am angegebenen Ort
+eu_abbr	de-DE	u.dgl.	und dergleichen
+eu_abbr	de-DE	o.dgl.	oder dergleichen
+eu_abbr	de-DE	i.s.v.	im Sinne von
+eu_abbr	de-DE	i.h.v.	in Höhe von
+eu_abbr	de-DE	i.e.s.	im engeren Sinne
+eu_abbr	de-DE	i.w.s.	im weiteren Sinne
+eu_abbr	de-DE	s.a.	siehe auch
+eu_abbr	de-DE	n.v.	nach Verlängerung
+eu_abbr	de-DE	i.e.	im Einzelnen
+eu_abbr	de-DE	e.v.	e vau
+eu_abbr	de-DE	b.z.w.	beziehungsweise
+eu_abbr	de-DE	w.o.	wie oben
+eu_abbr	de-DE	p.a.	pro Jahr
+eu_abbr	de-DE	p.p.	pro Person
+eu_abbr	de-DE	p.m.	pro Monat
+eu_abbr	de-DE	öpnv	ö pe en vau
+eu_abbr	de-DE	ppa.	per Prokura
+eu_abbr	de-DE	i.o.	in Ordnung
+eu_abbr	de-DE	n.a.	nicht angegeben
+eu_abbr	de-DE	k.a.	keine Angabe
+eu_abbr	de-DE	o.a.	oben angegeben
+eu_abbr	de-DE	a.g.	auf Gegenseitigkeit
+eu_abbr	de-DE	b.w.	bitte wenden
+eu_abbr	de-DE	m.w.	meines Wissens
+eu_abbr	de-DE	u.s.w.	und so weiter
+eu_abbr	de-DE	v.l.n.r.	von links nach rechts
+eu_abbr	de-DE	d.j.	dieses Jahres
+eu_abbr	de-DE	d.m.	dieses Monats
+eu_abbr	de-DE	v.h.	vom Hundert
+eu_abbr	de-DE	s.t.	sine tempore
+eu_abbr	de-DE	c.t.	cum tempore
+eu_abbr	de-DE	o.b.d.a.	ohne Beschränkung der Allgemeinheit
+eu_abbr	de-DE	usw.	und so weiter
+eu_abbr	de-DE	usf.	und so fort
+eu_abbr	de-DE	bzw.	beziehungsweise
+eu_abbr	de-DE	bzw	beziehungsweise
+eu_abbr	de-DE	etc.	et cetera
+eu_abbr	de-DE	etc	et cetera
+eu_abbr	de-DE	ca.	circa
+eu_abbr	de-DE	ca	circa
+eu_abbr	de-DE	ggf.	gegebenenfalls
+eu_abbr	de-DE	ggfs.	gegebenenfalls
+eu_abbr	de-DE	evtl.	eventuell
+eu_abbr	de-DE	evt.	eventuell
+eu_abbr	de-DE	inkl.	inklusive
+eu_abbr	de-DE	exkl.	exklusive
+eu_abbr	de-DE	einschl.	einschließlich
+eu_abbr	de-DE	ausschl.	ausschließlich
+eu_abbr	de-DE	zzgl.	zuzüglich
+eu_abbr	de-DE	abzgl.	abzüglich
+eu_abbr	de-DE	vgl.	vergleiche
+eu_abbr	de-DE	sog.	sogenannte
+eu_abbr	de-DE	insb.	insbesondere
+eu_abbr	de-DE	insbes.	insbesondere
+eu_abbr	de-DE	bes.	besonders
+eu_abbr	de-DE	allg.	allgemein
+eu_abbr	de-DE	mind.	mindestens
+eu_abbr	de-DE	max.	maximal
+eu_abbr	de-DE	min.	^minimal
+eu_abbr	de-DE	durchschn.	durchschnittlich
+eu_abbr	de-DE	tägl.	täglich
+eu_abbr	de-DE	wöchentl.	wöchentlich
+eu_abbr	de-DE	monatl.	monatlich
+eu_abbr	de-DE	mtl.	monatlich
+eu_abbr	de-DE	jährl.	jährlich
+eu_abbr	de-DE	stdl.	stündlich
+eu_abbr	de-DE	geb.	geboren
+eu_abbr	de-DE	gest.	gestorben
+eu_abbr	de-DE	verh.	verheiratet
+eu_abbr	de-DE	gesch.	geschieden
+eu_abbr	de-DE	verw.	verwitwet
+eu_abbr	de-DE	led.	ledig
+eu_abbr	de-DE	bspw.	beispielsweise
+eu_abbr	de-DE	resp.	respektive
+eu_abbr	de-DE	ugs.	umgangssprachlich
+eu_abbr	de-DE	urspr.	ursprünglich
+eu_abbr	de-DE	entspr.	entsprechend
+eu_abbr	de-DE	gem.	gemäß
+eu_abbr	de-DE	lt.	laut
+eu_abbr	de-DE	wg.	wegen
+eu_abbr	de-DE	zw.	zwischen
+eu_abbr	de-DE	ehem.	ehemalige
+eu_abbr	de-DE	einz.	einzige
+eu_abbr	de-DE	vorauss.	voraussichtlich
+eu_abbr	de-DE	gegr.	gegründet
+eu_abbr	de-DE	hrsg.	herausgegeben
+eu_abbr	de-DE	übers.	übersetzt
+eu_abbr	de-DE	überarb.	überarbeitete
+eu_abbr	de-DE	versch.	verschiedene
+eu_abbr	de-DE	zus.	zusammen
+eu_abbr	de-DE	möbl.	möbliert
+eu_abbr	de-DE	ren.	renoviert
+eu_abbr	de-DE	gepfl.	gepflegt
+eu_abbr	de-DE	kompl.	komplett
+eu_abbr	de-DE	exkl	exklusive
+eu_abbr	de-DE	inkl	inklusive
+eu_abbr	de-DE	zzgl	zuzüglich
+eu_abbr	de-DE	evtl	eventuell
+eu_abbr	de-DE	ggf	gegebenenfalls
+eu_abbr	de-DE	mind	#mindestens
+eu_abbr	de-DE	max	#maximal
+eu_abbr	de-DE	dr.	Doktor
+eu_abbr	de-DE	prof.	Professor
+eu_abbr	de-DE	dres.	Doktores
+eu_abbr	de-DE	dipl.-ing.	Diplomingenieur
+eu_abbr	de-DE	dipl.-kfm.	Diplomkaufmann
+eu_abbr	de-DE	dipl.	Diplom
+eu_abbr	de-DE	ing.	Ingenieur
+eu_abbr	de-DE	mag.	^Magister
+eu_abbr	de-DE	med.	medizinae
+eu_abbr	de-DE	phil.	philosophiae
+eu_abbr	de-DE	jur.	juris
+eu_abbr	de-DE	rer.	rerum
+eu_abbr	de-DE	nat.	naturalium
+eu_abbr	de-DE	hr.	Herr
+eu_abbr	de-DE	hrn.	Herrn
+eu_abbr	de-DE	fr.	^Frau
+eu_abbr	de-DE	frl.	Fräulein
+eu_abbr	de-DE	st.	^Sankt
+eu_abbr	de-DE	gebr.	^Gebrüder
+eu_abbr	de-DE	fam.	^Familie
+eu_abbr	de-DE	kfm.	Kaufmann
+eu_abbr	de-DE	jr.	junior
+eu_abbr	de-DE	jun.	junior
+eu_abbr	de-DE	sen.	senior
+eu_abbr	de-DE	sr.	^Schwester
+eu_abbr	de-DE	pfr.	^Pfarrer
+eu_abbr	de-DE	hl.	^heilige
+eu_abbr	de-DE	gen.	^General
+eu_abbr	de-DE	hptm.	^Hauptmann
+eu_abbr	de-DE	ltd.	limited
+eu_abbr	de-DE	priv.-doz.	Privatdozent
+eu_abbr	de-DE	pd	Privatdozent
+eu_abbr	de-DE	h.c.	honoris causa
+eu_abbr	de-DE	ra	^Rechtsanwalt
+eu_abbr	de-DE	stv.	stellvertretender
+eu_abbr	de-DE	stellv.	stellvertretender
+eu_abbr	de-DE	str.	Straße
+eu_abbr	de-DE	pl.	#Platz
+eu_abbr	de-DE	hbf.	Hauptbahnhof
+eu_abbr	de-DE	hbf	Hauptbahnhof
+eu_abbr	de-DE	bhf.	Bahnhof
+eu_abbr	de-DE	bhf	Bahnhof
+eu_abbr	de-DE	eg	Erdgeschoss
+eu_abbr	de-DE	og	Obergeschoss
+eu_abbr	de-DE	ug	Untergeschoss
+eu_abbr	de-DE	dg	Dachgeschoss
+eu_abbr	de-DE	whg.	Wohnung
+eu_abbr	de-DE	zi.	Zimmer
+eu_abbr	de-DE	whgn.	Wohnungen
+eu_abbr	de-DE	qm	Quadratmeter
+eu_abbr	de-DE	nr.	Nummer
+eu_abbr	de-DE	nr	Nummer
+eu_abbr	de-DE	nrn.	Nummern
+eu_abbr	de-DE	abs.	#Absatz
+eu_abbr	de-DE	art.	#Artikel
+eu_abbr	de-DE	art.|	Art
+eu_abbr	de-DE	kap.	Kapitel
+eu_abbr	de-DE	bd.	#Band
+eu_abbr	de-DE	bde.	Bände
+eu_abbr	de-DE	ziff.	#Ziffer
+eu_abbr	de-DE	lit.	Litera
+eu_abbr	de-DE	buchst.	Buchstabe
+eu_abbr	de-DE	anm.	Anmerkung
+eu_abbr	de-DE	anl.	Anlage
+eu_abbr	de-DE	abb.	Abbildung
+eu_abbr	de-DE	tab.	Tabelle
+eu_abbr	de-DE	aufl.	Auflage
+eu_abbr	de-DE	ausg.	Ausgabe
+eu_abbr	de-DE	jg.	#Jahrgang
+eu_abbr	de-DE	jg.|	Jahrgang
+eu_abbr	de-DE	jh.	Jahrhundert
+eu_abbr	de-DE	jhd.	Jahrhundert
+eu_abbr	de-DE	jhs.	Jahrhunderts
+eu_abbr	de-DE	jt.	Jahrtausend
+eu_abbr	de-DE	jhdt.	Jahrhundert
+eu_abbr	de-DE	tel.	Telefon
+eu_abbr	de-DE	tel	#Telefon
+eu_abbr	de-DE	az.	Aktenzeichen
+eu_abbr	de-DE	pos.	Position
+eu_abbr	de-DE	bsp.	Beispiel
+eu_abbr	de-DE	beisp.	Beispiel
+eu_abbr	de-DE	verz.	Verzeichnis
+eu_abbr	de-DE	bgbl.	Bundesgesetzblatt
+eu_abbr	de-DE	blk.	Balkon
+eu_abbr	de-DE	zkb	Zimmer, Küche, Bad
+eu_abbr	de-DE	zit.	zitiert
+eu_abbr	de-DE	ff.	folgende
+eu_abbr	de-DE	f.	folgende
+eu_abbr	de-DE	mwst.	Mehrwertsteuer
+eu_abbr	de-DE	mwst	Mehrwertsteuer
+eu_abbr	de-DE	ust.	Umsatzsteuer
+eu_abbr	de-DE	ust	Umsatzsteuer
+eu_abbr	de-DE	mw.-st.	Mehrwertsteuer
+eu_abbr	de-DE	gmbh	ge em be ha
+eu_abbr	de-DE	kg	^ka ge
+eu_abbr	de-DE	ag	a ge
+eu_abbr	de-DE	se	^es e
+eu_abbr	de-DE	kgaa	ka ge a a
+eu_abbr	de-DE	ohg	o ha ge
+eu_abbr	de-DE	gbr	ge be er
+eu_abbr	de-DE	ug.	Untergeschoss
+eu_abbr	de-DE	co.	Co
+eu_abbr	de-DE	cie.	Compagnie
+eu_abbr	de-DE	stk.	Stück
+eu_abbr	de-DE	std.	Stunden
+eu_abbr	de-DE	min	#Minuten
+eu_abbr	de-DE	tsd.	Tausend
+eu_abbr	de-DE	mio.	Millionen
+eu_abbr	de-DE	mrd.	Milliarden
+eu_abbr	de-DE	temp.	Temperatur
+eu_abbr	de-DE	geschw.	Geschwindigkeit
+eu_abbr	de-DE	öffn.	Öffnung
+eu_abbr	de-DE	abt.	Abteilung
+eu_abbr	de-DE	ltg.	Leitung
+eu_abbr	de-DE	red.	Redaktion
+eu_abbr	de-DE	verf.	Verfasser
+eu_abbr	de-DE	hg.	Herausgeber
+eu_abbr	de-DE	hrsg	Herausgeber
+eu_abbr	de-DE	tn	^Teilnehmer
+eu_abbr	de-DE	vors.	Vorsitzender
+eu_abbr	de-DE	bev.	Bevölkerung
+eu_abbr	de-DE	einw.	Einwohner
+eu_abbr	de-DE	ew.	Einwohner
+eu_abbr	de-DE	pers.	Personen
+eu_abbr	de-DE	stck.	Stück
+eu_abbr	de-DE	pck.	Packung
+eu_abbr	de-DE	pkg.	Packung
+eu_abbr	de-DE	el	^Esslöffel
+eu_abbr	de-DE	ggü.	gegenüber
+eu_abbr	de-DE	ggb.	gegeben
+eu_abbr	de-DE	südl.	südlich
+eu_abbr	de-DE	nördl.	nördlich
+eu_abbr	de-DE	östl.	östlich
+eu_abbr	de-DE	westl.	westlich
+eu_abbr	de-DE	dt.	deutsche
+eu_abbr	de-DE	engl.	englisch
+eu_abbr	de-DE	frz.	französisch
+eu_abbr	de-DE	lat.	lateinisch
+eu_abbr	de-DE	griech.	griechisch
+eu_abbr	de-DE	ital.	italienisch
+eu_abbr	de-DE	span.	spanisch
+eu_abbr	de-DE	kath.	katholisch
+eu_abbr	de-DE	ev.	evangelisch
+eu_abbr	de-DE	evang.	evangelisch
+eu_abbr	de-DE	v.chr.	vor Christus
+eu_abbr	de-DE	n.chr.	nach Christus
+eu_abbr	de-DE	v.chr	vor Christus
+eu_abbr	de-DE	n.chr	nach Christus
+eu_abbr	de-DE	v.u.z.	vor unserer Zeitrechnung
+eu_abbr	de-DE	n.u.z.	nach unserer Zeitrechnung
+eu_abbr	de-DE	bgb	be ge be
+eu_abbr	de-DE	stgb	es te ge be
+eu_abbr	de-DE	stvo	es te vau o
+eu_abbr	de-DE	estg	e es te ge
+eu_abbr	de-DE	hgb	ha ge be
+eu_abbr	de-DE	ustg	u es te ge
+eu_abbr	de-DE	stpo	es te pe o
+eu_abbr	de-DE	zpo	zett pe o
+eu_abbr	de-DE	dsgvo	de es ge vau o
+eu_abbr	de-DE	gg	ge ge
+eu_abbr	de-DE	u.s.a.	u es a
+eu_abbr	de-DE	e.u.	e u
+eu_abbr	de-DE	d.c.	de ce
+eu_abbr	de-DE	ph	pe ha
+eu_abbr	de-DE	u.k.	u ka
+eu_abbr	de-DE	a.d.r.	außer der Reihe
+eu_abbr	de-DE	tl	^Teelöffel
+eu_abbr	de-DE	b.sc.	Bachelor of Science
+eu_abbr	de-DE	m.sc.	Master of Science
+eu_abbr	de-DE	b.a.	Bachelor of Arts
+eu_abbr	de-DE	m.a.	Master of Arts
+eu_abbr	de-DE	ph.d.	pe ha de
+eu_abbr	de-DE	std	#Stunden
+eu_abbr	de-DE	r.i.p.	er i pe
+eu_abbr	de-DE	m.d.	em de
+eu_abbr	de-DE	n.n.	en en
+eu_abbr	de-DE	strg	Steuerung
+eu_abbr	de-DE	entf	Entfernen
+eu_abbr	de-DE	s.	^siehe
+# Capitals read otherwise than their shape says: word as written, letters by name, or a reading.
+eu_acronym	de-DE	nato	word
+eu_acronym	de-DE	unesco	word
+eu_acronym	de-DE	unicef	word
+eu_acronym	de-DE	nasa	word
+eu_acronym	de-DE	esa	word
+eu_acronym	de-DE	aids	word
+eu_acronym	de-DE	pisa	word
+eu_acronym	de-DE	edeka	word
+eu_acronym	de-DE	ikea	word
+eu_acronym	de-DE	rewe	word
+eu_acronym	de-DE	aldi	word
+eu_acronym	de-DE	lidl	word
+eu_acronym	de-DE	haribo	word
+eu_acronym	de-DE	adac	letters
+eu_acronym	de-DE	tüv	word
+eu_acronym	de-DE	dax	word
+eu_acronym	de-DE	mdax	word
+eu_acronym	de-DE	sdax	word
+eu_acronym	de-DE	tecdax	word
+eu_acronym	de-DE	bafög	word
+eu_acronym	de-DE	opec	word
+eu_acronym	de-DE	covid	word
+eu_acronym	de-DE	sars	word
+eu_acronym	de-DE	fifa	word
+eu_acronym	de-DE	uefa	word
+eu_acronym	de-DE	din	word
+eu_acronym	de-DE	iso	word
+eu_acronym	de-DE	schufa	word
+eu_acronym	de-DE	elster	word
+eu_acronym	de-DE	pin	word
+eu_acronym	de-DE	tan	word
+eu_acronym	de-DE	iban	word
+eu_acronym	de-DE	bic	word
+eu_acronym	de-DE	sim	word
+eu_acronym	de-DE	ram	word
+eu_acronym	de-DE	rom	word
+eu_acronym	de-DE	led	letters
+eu_acronym	de-DE	lkw	letters
+eu_acronym	de-DE	pkw	letters
+eu_acronym	de-DE	kfz	letters
+eu_acronym	de-DE	eu	letters
+eu_acronym	de-DE	usa	letters
+eu_acronym	de-DE	uno	word
+eu_acronym	de-DE	un	letters
+eu_acronym	de-DE	ard	letters
+eu_acronym	de-DE	zdf	letters
+eu_acronym	de-DE	wdr	letters
+eu_acronym	de-DE	ndr	letters
+eu_acronym	de-DE	mdr	letters
+eu_acronym	de-DE	swr	letters
+eu_acronym	de-DE	rbb	letters
+eu_acronym	de-DE	br	letters
+eu_acronym	de-DE	cdu	letters
+eu_acronym	de-DE	csu	letters
+eu_acronym	de-DE	spd	letters
+eu_acronym	de-DE	fdp	letters
+eu_acronym	de-DE	afd	letters
+eu_acronym	de-DE	ddr	letters
+eu_acronym	de-DE	brd	letters
+eu_acronym	de-DE	bmw	letters
+eu_acronym	de-DE	vw	letters
+eu_acronym	de-DE	aok	letters
+eu_acronym	de-DE	tk	letters
+eu_acronym	de-DE	ice	letters
+eu_acronym	de-DE	ic	letters
+eu_acronym	de-DE	re	letters
+eu_acronym	de-DE	rb	letters
+eu_acronym	de-DE	db	letters
+eu_acronym	de-DE	hiv	letters
+eu_acronym	de-DE	dna	letters
+eu_acronym	de-DE	dns	letters
+eu_acronym	de-DE	it	letters
+eu_acronym	de-DE	ki	letters
+eu_acronym	de-DE	edv	letters
+eu_acronym	de-DE	tv	letters
+eu_acronym	de-DE	pc	letters
+eu_acronym	de-DE	usb	letters
+eu_acronym	de-DE	wlan	word
+eu_acronym	de-DE	lan	word
+eu_acronym	de-DE	gps	letters
+eu_acronym	de-DE	sms	letters
+eu_acronym	de-DE	url	letters
+eu_acronym	de-DE	pdf	letters
+eu_acronym	de-DE	html	letters
+eu_acronym	de-DE	faq	letters
+eu_acronym	de-DE	ok	letters
+eu_acronym	de-DE	wg	letters
+eu_acronym	de-DE	kw	letters
+eu_acronym	de-DE	ob	letters
+eu_acronym	de-DE	wm	letters
+eu_acronym	de-DE	em	letters
+eu_acronym	de-DE	ag	letters
+eu_acronym	de-DE	ev	letters
+eu_acronym	de-DE	bnd	letters
+eu_acronym	de-DE	bka	letters
+eu_acronym	de-DE	thw	letters
+eu_acronym	de-DE	drk	letters
+eu_acronym	de-DE	dlrg	letters
+eu_acronym	de-DE	dgb	letters
+eu_acronym	de-DE	ihk	letters
+eu_acronym	de-DE	hwk	letters
+eu_acronym	de-DE	tu	letters
+eu_acronym	de-DE	fh	letters
+eu_acronym	de-DE	lmu	letters
+eu_acronym	de-DE	eth	letters
+eu_acronym	de-DE	rwth	letters
+eu_acronym	de-DE	ekg	letters
+eu_acronym	de-DE	mrt	letters
+eu_acronym	de-DE	ct	letters
+eu_acronym	de-DE	ezb	letters
+eu_acronym	de-DE	iwf	letters
+eu_acronym	de-DE	who	letters
+eu_acronym	de-DE	oecd	letters
+eu_acronym	de-DE	osze	letters
+eu_acronym	de-DE	strg	Steuerung
+eu_acronym	de-DE	entf	Entfernen
+eu_acronym	de-DE	einfg	Einfügen
+eu_acronym	de-DE	nabu	word
+eu_acronym	de-DE	peta	word
+eu_acronym	de-DE	bund	word
+eu_acronym	de-DE	gema	word
+eu_acronym	de-DE	verdi	word
+eu_acronym	de-DE	igmetall	word
+eu_acronym	de-DE	hartz	word
+eu_acronym	de-DE	nrw	letters
+eu_acronym	de-DE	bip	letters
+eu_acronym	de-DE	kita	word
+eu_acronym	de-DE	abs	letters
+eu_acronym	de-DE	asap	letters
+eu_acronym	de-DE	lol	word
+eu_acronym	de-DE	vip	letters
+eu_acronym	de-DE	dj	letters
+eu_acronym	de-DE	ufo	word
+eu_acronym	de-DE	radar	word
+eu_acronym	de-DE	laser	word
+eu_acronym	de-DE	modem	word
+eu_acronym	de-DE	gau	word
+eu_acronym	de-DE	azubi	word
+eu_acronym	de-DE	sos	letters
+eu_acronym	de-DE	zob	letters
+eu_acronym	de-DE	öpnv	letters
+eu_acronym	de-DE	s	letters
+eu_acronym	de-DE	u	letters
+eu_acronym	de-DE	plz	letters
+eu_acronym	de-DE	uv	letters
+eu_acronym	de-DE	sat	word
+eu_acronym	de-DE	arte	word
+eu_acronym	de-DE	oled	word
+eu_acronym	de-DE	jpeg	word
+eu_acronym	de-DE	gif	word
+eu_acronym	de-DE	bahncard	word
+eu_acronym	de-DE	akw	letters
+eu_acronym	de-DE	kkw	letters
+eu_acronym	de-DE	esg	letters
+eu_acronym	de-DE	asb	letters
+eu_acronym	de-DE	hsv	letters
+eu_acronym	de-DE	bvb	letters
+eu_acronym	de-DE	fc	letters
+eu_acronym	de-DE	fsv	letters
+eu_acronym	de-DE	tsv	letters
+eu_acronym	de-DE	tsg	letters
+eu_acronym	de-DE	vfb	letters
+eu_acronym	de-DE	vfl	letters
+eu_acronym	de-DE	sv	letters
+eu_acronym	de-DE	sc	letters
+eu_acronym	de-DE	dfb	letters
+eu_acronym	de-DE	dfl	letters
+eu_acronym	de-DE	dhl	letters
+eu_acronym	de-DE	ups	letters
+eu_acronym	de-DE	dpd	letters
+eu_acronym	de-DE	gls	letters
+eu_acronym	de-DE	hno	letters
+eu_acronym	de-DE	aua	word
+eu_acronym	de-DE	kpmg	letters
+eu_acronym	de-DE	sap	letters
+eu_acronym	de-DE	basf	letters
+eu_acronym	de-DE	eon	word
+eu_acronym	de-DE	rki	letters
+eu_acronym	de-DE	stiko	word
+eu_acronym	de-DE	bmi	letters
+eu_acronym	de-DE	abc	letters
+eu_acronym	de-DE	csd	letters
+eu_acronym	de-DE	oh	word
+eu_acronym	de-DE	ja	word
+eu_acronym	de-DE	nein	word
+eu_acronym	de-DE	wc	letters
+eu_acronym	de-DE	bh	letters
+eu_acronym	de-DE	ph	letters
+eu_acronym	de-DE	az	letters
+eu_acronym	de-DE	lh	letters
+# Last label of an address.
+eu_tld	de-DE	de	1
+eu_tld	de-DE	com	1
+eu_tld	de-DE	org	1
+eu_tld	de-DE	net	1
+eu_tld	de-DE	edu	1
+eu_tld	de-DE	gov	1
+eu_tld	de-DE	info	1
+eu_tld	de-DE	eu	1
+eu_tld	de-DE	io	1
+eu_tld	de-DE	app	1
+eu_tld	de-DE	dev	1
+eu_tld	de-DE	at	1
+eu_tld	de-DE	ch	1
+eu_tld	de-DE	es	1
+eu_tld	de-DE	fr	1
+eu_tld	de-DE	it	1
+eu_tld	de-DE	uk	1
+eu_tld	de-DE	us	1
+eu_tld	de-DE	be	1
+eu_tld	de-DE	nl	1
+eu_tld	de-DE	pl	1
+eu_tld	de-DE	lu	1
+eu_tld	de-DE	li	1
+eu_tld	de-DE	tv	1
+eu_tld	de-DE	me	1
+eu_tld	de-DE	co	1
+eu_tld	de-DE	biz	1
+eu_tld	de-DE	online	1
+eu_tld	de-DE	shop	1
+eu_tld	de-DE	store	1
+eu_tld	de-DE	site	1
+eu_tld	de-DE	web	1
+eu_tld	de-DE	news	1
+eu_tld	de-DE	blog	1
+eu_tld	de-DE	ly	1
+eu_tld	de-DE	ai	1
+eu_tld	de-DE	pro	1
+eu_tld	de-DE	xyz	1
+eu_tld	de-DE	berlin	1
+eu_tld	de-DE	hamburg	1
+eu_tld	de-DE	koeln	1
+eu_tld	de-DE	cologne	1
+eu_tld	de-DE	bayern	1
+eu_tld	de-DE	nrw	1
+eu_tld	de-DE	saarland	1
+eu_tld	de-DE	ruhr	1
+eu_tld	de-DE	wien	1
+eu_tld	de-DE	tirol	1
+# File endings.
+eu_file	de-DE	pdf	1
+eu_file	de-DE	doc	1
+eu_file	de-DE	docx	1
+eu_file	de-DE	xls	1
+eu_file	de-DE	xlsx	1
+eu_file	de-DE	ppt	1
+eu_file	de-DE	pptx	1
+eu_file	de-DE	txt	1
+eu_file	de-DE	csv	1
+eu_file	de-DE	jpg	1
+eu_file	de-DE	jpeg	1
+eu_file	de-DE	png	1
+eu_file	de-DE	gif	1
+eu_file	de-DE	svg	1
+eu_file	de-DE	mp3	1
+eu_file	de-DE	mp4	1
+eu_file	de-DE	avi	1
+eu_file	de-DE	mov	1
+eu_file	de-DE	wav	1
+eu_file	de-DE	zip	1
+eu_file	de-DE	rar	1
+eu_file	de-DE	html	1
+eu_file	de-DE	htm	1
+eu_file	de-DE	xml	1
+eu_file	de-DE	json	1
+eu_file	de-DE	exe	1
+eu_file	de-DE	apk	1
+eu_file	de-DE	epub	1
+eu_file	de-DE	odt	1
+eu_file	de-DE	ods	1
+eu_file	de-DE	py	1
+eu_file	de-DE	js	1
+eu_file	de-DE	css	1
+# Signs of an address.
+eu_net_sign	de-DE	@	at
+eu_net_sign	de-DE	.	Punkt
+eu_net_sign	de-DE	/	Slash
+eu_net_sign	de-DE	-	minus
+eu_net_sign	de-DE	_	Unterstrich
+eu_net_sign	de-DE	:	Doppelpunkt
+eu_net_sign	de-DE	#	Raute
+eu_net_sign	de-DE	%	Prozent
+eu_net_sign	de-DE	+	plus
+eu_net_sign	de-DE	&	und
+eu_net_sign	de-DE	?	Fragezeichen
+eu_net_sign	de-DE	~	Tilde
+eu_net_sign	de-DE	=	gleich
+# Words of an address said otherwise than written, mostly for an umlaut the address cannot have.
+eu_net_word	de-DE	www	we we we
+eu_net_word	de-DE	de	de e
+eu_net_word	de-DE	eu	e u
+eu_net_word	de-DE	uk	u ka
+eu_net_word	de-DE	us	u es
+eu_net_word	de-DE	tv	te vau
+eu_net_word	de-DE	io	i o
+eu_net_word	de-DE	at	a te
+eu_net_word	de-DE	ch	ce ha
+eu_net_word	de-DE	fr	ef er
+eu_net_word	de-DE	it	i te
+eu_net_word	de-DE	nl	en el
+eu_net_word	de-DE	pl	pe el
+eu_net_word	de-DE	be	be e
+eu_net_word	de-DE	lu	el u
+eu_net_word	de-DE	li	el i
+eu_net_word	de-DE	ly	el ypsilon
+eu_net_word	de-DE	ai	a i
+eu_net_word	de-DE	co	ce o
+eu_net_word	de-DE	docx	docx
+eu_net_word	de-DE	xlsx	ix el es ix
+eu_net_word	de-DE	jpeg	jpeg
+eu_net_word	de-DE	jpg	jot pe ge
+eu_net_word	de-DE	png	pe en ge
+eu_net_word	de-DE	gif	gif
+eu_net_word	de-DE	zip	zip
+eu_net_word	de-DE	pdf	pe de ef
+eu_net_word	de-DE	csv	ce es vau
+eu_net_word	de-DE	gmx	ge em ix
+eu_net_word	de-DE	gmbh	ge em be ha
+eu_net_word	de-DE	ag	a ge
+eu_net_word	de-DE	kfz	ka ef zett
+eu_net_word	de-DE	hr	ha er
+eu_net_word	de-DE	pr	pe er
+eu_net_word	de-DE	ki	ka i
+eu_net_word	de-DE	bmw	be em we
+eu_net_word	de-DE	zdf	zett de ef
+eu_net_word	de-DE	ard	a er de
+eu_net_word	de-DE	ndr	en de er
+eu_net_word	de-DE	html	ha te em el
+eu_net_word	de-DE	xml	ix em el
+eu_net_word	de-DE	exe	exe
+eu_net_word	de-DE	mp	em pe
+eu_net_word	de-DE	nrw	en er we
+eu_net_word	de-DE	mfg	em ef ge
+eu_net_word	de-DE	tu	te u
+eu_net_word	de-DE	fh	ef ha
+eu_net_word	de-DE	lmu	el em u
+eu_net_word	de-DE	vhs	vau ha es
+eu_net_word	de-DE	buero	büro
+eu_net_word	de-DE	muenchen	münchen
+eu_net_word	de-DE	koeln	köln
+eu_net_word	de-DE	duesseldorf	düsseldorf
+eu_net_word	de-DE	nuernberg	nürnberg
+eu_net_word	de-DE	zuerich	zürich
+eu_net_word	de-DE	osnabrueck	osnabrück
+eu_net_word	de-DE	saarbruecken	saarbrücken
+eu_net_word	de-DE	wuerzburg	würzburg
+eu_net_word	de-DE	tuebingen	tübingen
+eu_net_word	de-DE	luebeck	lübeck
+eu_net_word	de-DE	goettingen	göttingen
+eu_net_word	de-DE	mueller	müller
+eu_net_word	de-DE	schroeder	schröder
+eu_net_word	de-DE	krueger	krüger
+eu_net_word	de-DE	koenig	könig
+eu_net_word	de-DE	boehm	böhm
+eu_net_word	de-DE	baecker	bäcker
+eu_net_word	de-DE	baeckerei	bäckerei
+eu_net_word	de-DE	jaeger	jäger
+eu_net_word	de-DE	schaefer	schäfer
+eu_net_word	de-DE	kuechen	küchen
+eu_net_word	de-DE	fuer	für
+eu_net_word	de-DE	ueber	über
+eu_net_word	de-DE	moebel	möbel
+eu_net_word	de-DE	gruen	grün
+eu_net_word	de-DE	gruene	grüne
+eu_net_word	de-DE	gaeste	gäste
+eu_net_word	de-DE	gaestehaus	gästehaus
+eu_net_word	de-DE	maerkte	märkte
+eu_net_word	de-DE	aerzte	ärzte
+eu_net_word	de-DE	schoen	schön
+eu_net_word	de-DE	buecher	bücher
+eu_net_word	de-DE	buecherei	bücherei
+eu_net_word	de-DE	tueren	türen
+eu_net_word	de-DE	fruehstueck	frühstück
+eu_net_word	de-DE	universitaet	universität
+eu_net_word	de-DE	gebaeude	gebäude
+eu_net_word	de-DE	kuehl	kühl
+eu_net_word	de-DE	huette	hütte
+eu_net_word	de-DE	muehle	mühle
+eu_net_word	de-DE	blumenlaedchen	blumenlädchen
