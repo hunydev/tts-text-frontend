@@ -56,9 +56,9 @@ static ttf_status_t decimal(const ttf_european_t *l, const ttf_engine_t *e, ttf_
     whole = (size_t)(mark - s);
     part = n - whole - 1;
     TRY(cardinal(l, e, b, s, whole, agreement));
-    TRY(row(l, e, b, "eu_word", l->options & EU_ELIDES && *mark == '.' ? "dot" : "comma")); /* tableau 3.2 */
+    TRY(row(l, e, b, "eu_word", l->options & (EU_ELIDES | EU_GERMAN) && *mark == '.' ? "dot" : "comma")); /* tableau 3.2 */
     ++mark;
-    if (part > 3)
+    if (part > 3 || l->options & EU_GERMAN)
         return digits(l, e, b, mark, part);
     while (part > 1 && *mark == '0') {
         TRY(l->cardinal(e, b, "0", 1, EU_ALONE));
@@ -110,7 +110,7 @@ static int vowelless(const char *w, size_t n) {
 static ttf_status_t net(const ttf_european_t *l, const ttf_engine_t *e, ttf_buffer_t *b, const char *s, size_t n, int tag) {
     size_t i = 0;
     /* https:// is not said */
-    if (l->options & EU_ELIDES && !tag && n > 8 && !memcmp(s, "http", 4))
+    if (l->options & (EU_ELIDES | EU_GERMAN) && !tag && n > 8 && !memcmp(s, "http", 4))
         i = !memcmp(s + 4, "://", 3) ? 7 : !memcmp(s + 4, "s://", 4) ? 8 : 0;
     while (i < n) {
         size_t z = i, w;
@@ -288,10 +288,10 @@ static ttf_status_t control(const ttf_european_t *l, const ttf_engine_t *e, cons
         return digits(l, e, b, v, strlen(v));
     case TTF_SEM_DATE:
         if (!strcmp(s->unit, "year"))
-            return cardinal(l, e, b, v, strlen(v), EU_ALONE);
+            return cardinal(l, e, b, v, strlen(v), l->options & EU_GERMAN ? 'y' : EU_ALONE);
         if (strlen(v) != 10)
             return TTF_EINVAL;
-        snprintf(text, sizeof(text), "%d/%d/%.4s", atoi(v + 8), atoi(v + 5), v);
+        snprintf(text, sizeof(text), l->options & EU_GERMAN ? "%d.%d.%.4s" : "%d/%d/%.4s", atoi(v + 8), atoi(v + 5), v);
         break;
     case TTF_SEM_FRACTION:
         snprintf(text, sizeof(text), "%s/%s", v, s->secondary);
@@ -389,7 +389,7 @@ static int noun_value(const char *v, int minor) {
     for (;;) {
         const char *slash = strchr(p, '/');
         size_t n = slash ? (size_t)(slash - p) : strlen(p);
-        if (!n || n >= 40 || (fields % 3 == 2 && (n != 1 || (*p != 'm' && *p != 'f'))))
+        if (!n || n >= 40 || (fields % 3 == 2 && (n != 1 || (*p != 'm' && *p != 'f' && *p != 'n'))))
             return 0;
         ++fields;
         if (!slash)
@@ -441,9 +441,9 @@ ttf_status_t ttf_european_validate(const char *tag, const ttf_resource_record_t 
     }
     if (!strcmp(r->kind, "eu_gender") || !strcmp(r->kind, "eu_gender_ending")) {
         *handled = 1;
-        return !strcmp(r->value, "m") || !strcmp(r->value, "f") || !strcmp(r->value, "-")
+        return !strcmp(r->value, "m") || !strcmp(r->value, "f") || !strcmp(r->value, "n") || !strcmp(r->value, "p") || !strcmp(r->value, "-")
                    ? TTF_OK
-                   : ttf_validation_error(d, "eu_gender needs m, f or - (undecided)");
+                   : ttf_validation_error(d, "eu_gender needs m, f, n, p (plural) or - (undecided)");
     }
     if (!strcmp(r->kind, "eu_ordinal_mark")) {
         *handled = 1;

@@ -1,5 +1,15 @@
 # Changelog
 
+## German pack, European stage 5 (2026-12-29)
+
+- New pack de-DE (in development) on the shared readers (`src/european/`), with its own reader for written forms (`languages/de-DE/forms.c`): the units before the tens (`21` einundzwanzig), `1` and ordinals by gender and case (`mit 1 Koffer` einem, `der 3. Tag` dritte, `am 3. Tag` dritten, `ein 3. Tag` dritter), years by hundreds (`1748`), monarchs and wars (`Ludwig XIV.`, `II. Weltkrieg`), compounds (`23-Jähriger`, `3-fach`, `3-Zi.-Whg.`), laws, addresses, prices and clock times.
+- A German sentence in another language's request is read by de-DE when it is a clear one. German nouns have a capital, so a noun the evidence table lists counts as a word of the language and not as a name.
+- A clear Spanish, Portuguese, Italian, French or German sentence next to a Korean one is read in its language (`회의가 끝났다. La reunión empieza a las 9:30.`); it was read in English.
+- `t` is no French word on its own (`1 t de arena` in Spanish).
+- Sentence ends: `boundary_syntax` takes `spaced_parts` (`z. B.`, `v. Chr.`), `roman_ordinal` (`im II. Weltkrieg`) and `street_ending` (`Hauptstr. 12`); a `boundary_period` key is asked in every pack, so one pack's value no longer hides another's.
+- Fixed an out-of-range read in the language decision for a line of one word in a European request.
+- German symbol names from CLDR (`resources/unicode-fallback/de.*`). Contract de_pack1_v190 (103). Docs: `docs/german-pack.ko.md`.
+
 ## French pack, European stage 4 (2026-12-29)
 
 - New pack fr-FR (in development) on the shared readers (`src/european/`): the numerals of France (`71` soixante et onze, `80 €` quatre-vingts euros but `page 80` quatre-vingt), singular nouns below two (`1,5 litre`), `de` and `d'` by the sound that follows, clock times with h (`7h05`), telephone numbers in pairs, codes in their written groups (`812 407 365`), laws (`L. 121-3`), school marks (`17/20`), centuries and monarchs (`XIXe`, `Louis XIV`, `François Ier`), titles (`M. le maire`, `Me Corbin`), size and height (`1,81 m`).

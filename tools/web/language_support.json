@@ -977,6 +977,85 @@
       "docs": [
         "docs/french-pack.ko.md"
       ]
+    },
+    "de-DE": {
+      "name": "독일어",
+      "status": "개발",
+      "activation": "요청 언어 de-DE, 또는 다른 요청 속 뚜렷한 독일어 문장 (자동)",
+      "evidence": [
+        "영어가 모르는 독일어 낱말이 둘 이상이고 문장 낱말의 절반 이상일 때. 대문자로 쓴 명사도 표가 알면 센다"
+      ],
+      "scope": [
+        {
+          "area": "숫자",
+          "level": "full",
+          "note": "einundzwanzig 어순, 1은 뒤 명사의 성과 격(ein, eine, einen, einem), 1100~1999년은 hundert 단위"
+        },
+        {
+          "area": "날짜·시간",
+          "level": "full",
+          "note": "am 09.11.2025, der 1. Juli, 7:05 Uhr, Mo–Fr, v. Chr."
+        },
+        {
+          "area": "통화",
+          "level": "full",
+          "note": "14,90 € vierzehn Euro neunzig, 85,- €, 1,8 Mrd. €, €/kg"
+        },
+        {
+          "area": "단위",
+          "level": "full",
+          "note": "m²·km/h·l/100 km·°C·EL·TL 등, 1,5-l-Flasche"
+        },
+        {
+          "area": "전화·식별번호",
+          "level": "full",
+          "note": "한 자리씩, 112·우편번호·IBAN·Aktenzeichen"
+        },
+        {
+          "area": "범위·분수·비율",
+          "level": "full",
+          "note": "10–15 zehn bis fünfzehn, 1/2 eine halbe, 2 1/2 zweieinhalb, 3:1, 1:25.000"
+        },
+        {
+          "area": "서수·로마 숫자",
+          "level": "full",
+          "note": "관사와 명사로 정한 격(der dritte, am dritten, ein drittes), Ludwig XIV., II. Weltkrieg"
+        },
+        {
+          "area": "약어",
+          "level": "full",
+          "note": "z. B.·d. h.·u. a.·usw.·Dr.·Nr.·Hauptstr.·Abs., ADAC 글자 이름"
+        },
+        {
+          "area": "합성어",
+          "level": "full",
+          "note": "23-Jähriger, 3-fach, 10-stündig, 5-Prozent-Hürde, 3-Zi.-Whg."
+        },
+        {
+          "area": "이메일·URL",
+          "level": "full",
+          "note": "at, Punkt, Slash"
+        },
+        {
+          "area": "기호·수식",
+          "level": "full",
+          "note": "CLDR 독일어 이름, × mal, ≥ größer oder gleich"
+        },
+        {
+          "area": "제어",
+          "level": "full",
+          "note": "@cardinal @digits @ordinal @date @time @phone @spell @fraction 등"
+        }
+      ],
+      "gaps": [
+        "원어민 검수와 음성 청취 확인 전",
+        "낱말이 적은 독일어 줄은 한국어·영어 요청에서 넘어오지 않음 (de-DE 요청 권장)",
+        "표에 없는 명사는 성을 몰라 관사 없는 서수와 1의 형태가 틀릴 수 있음",
+        "독일 표준만 지원 (오스트리아·스위스 표기 차이는 없음)"
+      ],
+      "docs": [
+        "docs/german-pack.ko.md"
+      ]
     }
   },
   "planned": [],

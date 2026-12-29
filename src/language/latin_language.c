@@ -271,8 +271,17 @@ static void word_evidence(const ttf_engine_t *e, const word_t *word, int name, i
 /* Counts the words of the sentence: `words` the names and the ones some language knows, `own` the ones a language knows and
    English does not (he, has and a are Spanish too), names inside the sentence left out, and `english` the ones English knows and the language does not. */
 static void count_word(const int before[TTF_LATIN_COUNT], const int after[TTF_LATIN_COUNT], int name, int known,
-                       ttf_latin_evidence_t *evidence, size_t own[], size_t english[], size_t listed[]) {
+                       ttf_latin_evidence_t *evidence, size_t own[], size_t english[], size_t listed[],
+                       size_t *foreign_names) {
     size_t j;
+    /* German nouns are written with a capital, so one it knows is a word of its own and not a name; the other
+       capitals (Pi, Leipzig) say nothing for or against it (2026-12-29) */
+    if (name) {
+        int german = after[TTF_LATIN_DE] > before[TTF_LATIN_DE] && after[TTF_LATIN_EN] == before[TTF_LATIN_EN];
+        own[TTF_LATIN_DE] += (size_t)german;
+        listed[TTF_LATIN_DE] += (size_t)(german && known);
+        *foreign_names += (size_t)!german;
+    }
     evidence->words += name || memcmp(before, after, TTF_LATIN_COUNT * sizeof(*before)) != 0;
     for (j = 0; j < TTF_LATIN_COUNT; ++j) {
         own[j] += !name && after[j] > before[j] && after[TTF_LATIN_EN] == before[TTF_LATIN_EN];
@@ -285,6 +294,7 @@ ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t l
     size_t own[TTF_LATIN_COUNT] = {0}, english[TTF_LATIN_COUNT] = {0}, listed[TTF_LATIN_COUNT] = {0};
     int score[TTF_LATIN_COUNT] = {0}, spelling[TTF_LATIN_COUNT] = {0}, mark[TTF_LATIN_COUNT];
     int accented = 0, seen = 0;
+    size_t foreign_names = 0;
     size_t at, w, j, top = 0, letters = 0, capitals = 0;
     uint32_t cp;
     word_t word;
@@ -316,7 +326,7 @@ ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t l
         }
         end = read_word(text, length, at, &word);
         /* 1,82 m, s/ glúten, n = 120: only l', d', qu' and the like are words of one consonant (2026-12-29) */
-        if (word.letters == 1 && word.length == 1 && strchr("dlscnjm", *word.bytes) && !apostrophe(text, at) &&
+        if (word.letters == 1 && word.length == 1 && strchr("dlscnjmt", *word.bytes) && !apostrophe(text, at) &&
             !(end < length && (text[end] == '\'' || (end + 3 <= length && !memcmp(text + end, "\xe2\x80\x99", 3))))) {
             seen = 1;
             at = end;
@@ -337,7 +347,7 @@ ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t l
                 memcpy(before, score, sizeof(before));
                 word_evidence(e, &word, word.capital && seen && capitals * 3 <= letters, score);
                 count_word(before, score, word.capital && (seen || before_initial(text, length, end)),
-                           word.length > word.letters || row(e, "sentence_word", word.bytes, mark), evidence, own, english, listed);
+                           word.length > word.letters || row(e, "sentence_word", word.bytes, mark), evidence, own, english, listed, &foreign_names);
             }
         }
         seen = 1;
@@ -357,6 +367,8 @@ ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t l
         if (j != top && spelling[j] == spelling[top])
             return TTF_LATIN_UNKNOWN;
     evidence->own = own[top];
+    if (top == TTF_LATIN_DE)
+        evidence->words -= foreign_names;
     evidence->english = english[top];
     evidence->listed = listed[top];
     return (ttf_latin_t)top;

@@ -42,9 +42,11 @@ fr, de, vi 일곱 언어를 가린다.
 - **pt:** 2단계에서 팩을 넣었다([portuguese-pack](portuguese-pack.ko.md)). 다른 요청에서는 pt-BR로 읽는다.
 - **it:** 3단계에서 팩을 넣었다([italian-pack](italian-pack.ko.md)). 다른 요청에서는 근거가 뚜렷한 문장만 넘어간다.
 - **fr:** 4단계에서 팩을 넣었다([french-pack](french-pack.ko.md)). 다른 요청에서는 근거가 뚜렷한 문장만 넘어간다.
-- **de:** 판정은 하지만 팩이 없으므로 **출력은 이전과 같다.** 팩을 넣을 때
-  `context <tag> latin_language 1`을 선언하면 그 언어로 판정된 문장을 그 팩이 읽는다. 같은 언어의 팩이 둘이면
-  (pt-BR, pt-PT) 요청 언어의 팩이 먼저다.
+- **de:** 5단계에서 팩을 넣었다([german-pack](german-pack.ko.md)). 독일어는 명사를 대문자로 쓰므로, 표가 아는 명사는 이름이 아니라
+  독일어 낱말로 센다.
+- **팩을 더할 때:** `context <tag> latin_language 1`을 선언하면 그 언어로 판정된 문장을 그 팩이 읽는다. 같은 언어의 팩이
+  둘이면(pt-BR, pt-PT) 요청 언어의 팩이 먼저다.
+- **다른 문자 옆:** 한국어 문장 바로 옆의 문장도 근거가 뚜렷하면 제 언어로 읽는다(2026-12-29, 다섯 팩 공통). 전에는 영어로 읽었다.
 - **베트남어:** 기존 규칙(`latin_sentence`)을 그대로 쓴다.
 
 확인 도구: `ttf_sentence_language RESOURCES 요청언어 < 문장파일`(테스트 빌드)은 줄마다 문장별 판정을 보여준다.

@@ -193,7 +193,7 @@ static const ttf_european_t french = {
     FR, NULL,
     EU_FIRST_ORDINAL | EU_HOUR_LETTER | EU_STRICT_SYLLABLES | EU_MONTH_YEAR | EU_BARE_DATES | EU_BELOW_TWO | EU_ELIDES |
         EU_FRANCE_NUMBERS,
-    "fr", cardinal, ordinal, fraction, clock, 1, NULL};
+    "fr", cardinal, ordinal, fraction, clock, 1, NULL, NULL};
 
 static int script_score(ttf_script_t script) {
     return script == TTF_SCRIPT_LATIN ? 1 : 0;

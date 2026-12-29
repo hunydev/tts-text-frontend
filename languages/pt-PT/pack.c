@@ -17,7 +17,7 @@ static const ttf_european_t portuguese = {
     TAG, PT_BR,
     EU_CENTS_SAID | EU_DECIMAL_AGREES | EU_HOUR_LETTER | EU_WEEKDAY_ORDINAL | EU_PORTUGAL_NUMBERS |
         EU_STRICT_SYLLABLES | EU_MONTH_YEAR,
-    "ptpt", cardinal, pt_ordinal, fraction, clock, 10, NULL};
+    "ptpt", cardinal, pt_ordinal, fraction, clock, 10, NULL, NULL};
 
 static int script_score(ttf_script_t script) {
     return script == TTF_SCRIPT_LATIN ? 1 : 0;

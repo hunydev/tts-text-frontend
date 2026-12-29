@@ -2419,7 +2419,7 @@ sentence_word	*	exterior	es3,pt3
 sentence_word	*	extravergine	it3
 sentence_word	*	exército	pt3
 sentence_word	*	eye	en3
-sentence_word	*	fa	it3
+sentence_word	*	fa	it3,de3
 sentence_word	*	fabrik	de3
 sentence_word	*	faccia	it3
 sentence_word	*	face	en3
@@ -3919,7 +3919,7 @@ sentence_word	*	marido	es3,pt3
 sentence_word	*	marinara	it3
 sentence_word	*	marine	fr3
 sentence_word	*	marito	it3
-sentence_word	*	mark	de3
+sentence_word	*	mark	en3,de3
 sentence_word	*	market	en3
 sentence_word	*	marketing	en3,it3
 sentence_word	*	markt	de3
@@ -8034,7 +8034,7 @@ sentence_gram	*	are	en5,es2,pt3,it6,fr2,de4
 sentence_gram	*	arf	en1,es1,de5,vi3
 sentence_gram	*	arg	en5,es7,pt7,it6,fr6,vi3
 sentence_gram	*	ari	en1,es7,pt7,it8,fr6,vi3
-sentence_gram	*	ark	en6,it3,fr3,de6,vi3
+sentence_gram	*	ark	en7,it3,fr3,de6,vi3
 sentence_gram	*	arm	en5,pt4,it4,fr5,de4,vi3
 sentence_gram	*	arn	en5,es4,pt3,it4,de3,vi3
 sentence_gram	*	aro	es3,pt4,it6,fr4,de4,vi3
@@ -8680,7 +8680,7 @@ sentence_gram	*	eçã	en1,es1,pt5,vi3
 sentence_gram	*	eíc	en1,es1,pt5,vi3
 sentence_gram	*	eña	en1,es5,vi3
 sentence_gram	*	eño	en1,es7,vi3
-sentence_gram	*	fa$	en1,es1,pt5,it4,vi3
+sentence_gram	*	fa$	en1,es1,pt5,it4,de3,vi3
 sentence_gram	*	fac	en6,es5,it5,fr5,de4,vi3
 sentence_gram	*	fah	en1,es1,de9,vi3
 sentence_gram	*	fai	en1,pt3,fr6,vi3
@@ -9410,7 +9410,7 @@ sentence_gram	*	mai	en5,pt6,it4,fr8,de4,vi6
 sentence_gram	*	maj	en5,fr3,vi3
 sentence_gram	*	mal	en2,es3,pt3,it2,fr3,de3
 sentence_gram	*	man	en4,es5,pt5,it5,fr4,de4
-sentence_gram	*	mar	en2,es4,pt4,it4,fr4,de1
+sentence_gram	*	mar	en3,es4,pt4,it4,fr4,de1
 sentence_gram	*	mas	es6,pt7,it4,fr4,de4,vi3
 sentence_gram	*	mat	en3,es3,pt2,it3,fr4,de2
 sentence_gram	*	mau	en1,fr5,de3,vi3
@@ -10085,7 +10085,7 @@ sentence_gram	*	rix	en4,fr3,de3,vi3
 sentence_gram	*	riz	en1,es4,pt3,it6,fr3,vi3
 sentence_gram	*	riç	en1,es1,pt5,vi3
 sentence_gram	*	rié	en1,fr4,vi3
-sentence_gram	*	rk$	en6,es1,de6,vi3
+sentence_gram	*	rk$	en7,es1,de6,vi3
 sentence_gram	*	rka	en1,es1,de6,vi3
 sentence_gram	*	rke	en6,es1,it4,de5,vi3
 sentence_gram	*	rki	en4,fr3,vi3

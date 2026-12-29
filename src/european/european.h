@@ -44,9 +44,11 @@ enum {
     EU_BELOW_TWO = 16384,    /* 1,5 kilomètre, 0 degré: the plural starts at two */
     EU_ELIDES = 32768,       /* deux millions d'euros, une demi-heure; page quatre-vingt without its s */
     EU_FRANCE_NUMBERS = 65536, /* 01 99 00 45 17, 3919, 06400, 5€50, 21 h 08, 7j/7: numbers in pairs */
+    EU_GERMAN = 131072,      /* numbers, dates, units and Roman numerals are read by the pack (forms); decimals by digits */
     EU_LATER = EU_SOUND_ARTICLES | EU_ELIDES /* what Italian and the packs after it do in one way */
 };
-typedef struct {
+typedef struct ttf_european ttf_european_t;
+struct ttf_european {
     const char *tag;    /* es-ES */
     const char *base;   /* the tag whose rows it takes when it has none of its own (pt-PT: pt-BR), or NULL */
     unsigned options;   /* EU_* above */
@@ -66,7 +68,10 @@ typedef struct {
     /* n.º 1 after a masculine noun form: how an ordinal of a monarch, chapter or event is said */
     unsigned roman_ordinal_most; /* up to here an ordinal (Felipe VI sexto), above a cardinal (Alfonso XIII) */
     int (*joins_changed)(const char *next); /* the word for and takes its other form before this word (e Hijos) */
-} ttf_european_t;
+    /* The pack's own readers, asked first (German: case, compounds, the stop of an ordinal). Writes a program
+       and the reader's name; returns the end of the form, or 0. */
+    size_t (*forms)(const ttf_european_t *l, const ttf_pack_input_t *in, char *program, size_t cap, const char **mode);
+};
 
 size_t ttf_european_classify(const ttf_european_t *l, const ttf_pack_input_t *in, ttf_semantic_t *s);
 ttf_status_t ttf_european_verbalize(const ttf_european_t *l, const ttf_engine_t *e, const ttf_semantic_t *s,

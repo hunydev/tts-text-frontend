@@ -242,7 +242,7 @@ static int joins_changed(const char *next) {
     return (next[at] == 'i' && next[at + 1] != 'e' && next[at + 1] != 'a' && next[at + 1] != 'o') ||
            !strncmp(next + at, "\xc3\xad", 2);
 }
-static const ttf_european_t spanish = {ES, NULL, 0, "es", cardinal, ordinal, fraction, clock, 10, joins_changed};
+static const ttf_european_t spanish = {ES, NULL, 0, "es", cardinal, ordinal, fraction, clock, 10, joins_changed, NULL};
 
 static int script_score(ttf_script_t script) {
     return script == TTF_SCRIPT_LATIN ? 1 : 0;

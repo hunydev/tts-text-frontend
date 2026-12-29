@@ -206,7 +206,7 @@ static const ttf_european_t italian = {
     IT, NULL,
     EU_FIRST_ORDINAL | EU_HOUR_LETTER | EU_STRICT_SYLLABLES | EU_MONTH_YEAR | EU_SOUND_ARTICLES | EU_BARE_DATES | EU_FROM_TO |
         EU_ITALY_NUMBERS | EU_ORDINAL_SIGN,
-    "it", cardinal, ordinal, fraction, clock, 1999, NULL};
+    "it", cardinal, ordinal, fraction, clock, 1999, NULL, NULL};
 
 static int script_score(ttf_script_t script) {
     return script == TTF_SCRIPT_LATIN ? 1 : 0;

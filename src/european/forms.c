@@ -2841,7 +2841,7 @@ static size_t abbreviation_at(reader_t *r) {
             if (!used || key[used - 1] == '.' || key[used - 1] == '/')
                 break;
             key[used++] = r->t[q++];
-        } else if (r->l->options & EU_ELIDES && r->t[q] == '-' && used && (key[used - 1] == '.' || memchr(key, '-', used)) && is_word(r, q + 1)) {
+        } else if (r->l->options & (EU_ELIDES | EU_GERMAN) && r->t[q] == '-' && used && (key[used - 1] == '.' || memchr(key, '-', used)) && is_word(r, q + 1)) {
             key[used++] = r->t[q++]; /* J.-C., c.-à-d. */
             continue;
         } else if (starts(r, q, "\xc2\xaa") || starts(r, q, "\xc2\xba") || (r->l->options & EU_ELIDES && starts(r, q, "\xc2\xb0") && r->t[r->p] != 'C')) {
@@ -2881,7 +2881,7 @@ static size_t abbreviation_at(reader_t *r) {
         }
         if ((!is_digit(r, s) && !code_letter) || (r->p && eu_digit(r->t[r->p - 1])) ||
             (r->p >= 2 && r->t[r->p - 1] == ' ' && eu_digit(r->t[r->p - 2]) &&
-             !(r->l->options & EU_BARE_DATES && (best[0] == 'h' || !strcmp(best, "n."))))) {
+             !(r->l->options & EU_BARE_DATES && (best[0] == 'h' || !strcmp(best, "n."))) && !(r->l->options & EU_GERMAN))) { /* § 433 Abs. 1 */
             /* art. 640 c.p. codice penale, C.P. 123 casella postale */
             char bar[28];
             snprintf(bar, sizeof(bar), "%s|", best);
@@ -3507,6 +3507,7 @@ static size_t code_at(reader_t *r) {
     size_t q = r->p, letters, z, s, turns = 0, i;
     char low[16], w[24];
     if (r->p && (eu_letter_before(r->t, r->p) || eu_digit(r->t[r->p - 1]) || strchr("-_@/.", r->t[r->p - 1])) &&
+        !(r->l->options & EU_GERMAN && r->p > 1 && r->t[r->p - 1] == '/' && eu_digit(r->t[r->p - 2])) && /* A7/A1 */
         !(r->l->options & EU_ELIDES && r->t[r->p - 1] == '-' && eu_letter_before(r->t, r->p - 1) && capitals_at(r, r->p, &z) && z - r->p > 1)) /* PSG-OM */
         return 0;
     if (starts(r, q, "pH") && !is_word(r, q + 2)) {
@@ -4226,6 +4227,22 @@ size_t ttf_european_classify(const ttf_european_t *l, const ttf_pack_input_t *in
     if ((end = net_at(&r, &mode)) != 0) {
         add(&r, r.t[r.p] == '#' && eu_cue_before(l, r.e, r.t, r.p, "hashtag") ? "=-" : "=");
         return finish(l, in, s, &r, end, mode);
+    }
+    if (l->forms) {
+        static const struct { form_t form; const char *mode; } own[] = {
+            {version_at, "version"}, {abbreviation_at, "abbr"}, {name_number, "code"}, {letters_at, "code"}, {code_at, "code"}};
+        if ((end = l->forms(l, in, r.g.v, sizeof(r.g.v), &mode)) != 0) {
+            r.g.n = strlen(r.g.v);
+            return finish(l, in, s, &r, end, mode);
+        }
+        if (!is_word(&r, r.p))
+            return 0;
+        for (i = 0; i < sizeof(own) / sizeof(*own); ++i) {
+            memset(&r.g, 0, sizeof(r.g));
+            if ((end = own[i].form(&r)) != 0 && !r.g.bad)
+                return finish(l, in, s, &r, end, own[i].mode);
+        }
+        return 0;
     }
     if (eu_digit(r.t[r.p])) {
         /* inside a number or a word: another reader had its chance at the start */
