@@ -10,9 +10,10 @@ typedef enum {
 } ttf_latin_t;
 
 /* How much of the text speaks for the decision: its names and known words, the ones the language knows and English
-   does not (names inside the sentence left out) and the ones English knows and the language does not. */
+   does not (names inside the sentence left out) and the ones English knows and the language does not; of its own
+   words, `listed` are rows of sentence_word or carry an accent, not only a likely ending. */
 typedef struct {
-    size_t words, own, english;
+    size_t words, own, english, listed;
     int weight[TTF_LATIN_COUNT]; /* what its words, endings, letters and signs add for each language */
 } ttf_latin_evidence_t;
 

@@ -16,7 +16,7 @@
 static ttf_status_t put(ttf_buffer_t *b, const char *s, size_t n) {
     if (n == 1 && *s == '-')
         return TTF_OK;
-    if (b->length && b->data[b->length - 1] != ' ')
+    if (b->length && b->data[b->length - 1] != ' ' && b->data[b->length - 1] != '\'')
         TRY(ttf_buffer_puts(b, " "));
     return ttf_buffer_append(b, s, n);
 }
@@ -229,6 +229,11 @@ static ttf_status_t say(const ttf_european_t *l, const ttf_engine_t *e, const tt
             break;
         }
         case '=':
+            /* the hashtag #x: the word for the sign stands before it */
+            if (n && length) {
+                TRY(net(l, e, b, surface + 1, length - 1, 1));
+                break;
+            }
             TRY(net(l, e, b, surface, length, !strcmp(s->unit + strlen(s->unit) - 4, "-tag")));
             break;
         case '.':

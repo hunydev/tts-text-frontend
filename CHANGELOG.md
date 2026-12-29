@@ -1,5 +1,14 @@
 # Changelog
 
+## Italian pack, European stage 3 (2026-12-29)
+
+- New pack it-IT (in development) on the shared readers (`src/european/`): joined numerals (`14.728` quattordicimilasettecentoventotto), `1` as un, uno, una or un' by the sound that follows, dates without a preposition, ranges with their articles (`12-23 dicembre` dal dodici al ventitré, `9-18` dalle nove alle diciotto), money (`14,50 €` quattordici euro e cinquanta), phones, laws (`D.Lgs. 81/2008`), saints (`S. Anna` Sant'Anna), monarchs and centuries as ordinals.
+- An Italian sentence in another language's request is read by it-IT when it is a clear one, as for Spanish and Portuguese.
+- For Spanish and Portuguese too: a number after a name and a hyphen or letters (`SARS-CoV-2`, `Cat6`) is read in the language of the pack (was English), `5 x 3 = 15` and `4 m x 5 m` read the x as times, the closing mark of `“1984”` is not inches, an English name in a sentence of the request's own language does not move it to English.
+- A sentence is a clear one for another request only with a word the evidence table lists or an accented word; endings alone are a scientific name as often (`Limacina helicina`).
+- `boundary_period` takes `phone` (before a mobile number) and `title` (a capitalized title before a name).
+- Italian symbol names from CLDR (`resources/unicode-fallback/it.*`). Contract it_pack1_v188 (67). Docs: `docs/italian-pack.ko.md`.
+
 ## Portuguese packs, European stage 2 (2026-12-29)
 
 - New packs pt-BR and pt-PT (in development). They use the shared readers (`src/european/`); pt-PT takes every row it does not have from pt-BR and holds only the differences (dezasseis, mil milhões, cêntimos, `1` um, postcodes, `3.º Esq.`). A Portuguese sentence in another language's request is read by pt-BR; pt-PT reads only in its own request.

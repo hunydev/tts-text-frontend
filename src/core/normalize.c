@@ -922,6 +922,9 @@ static int other_letters(const char *s, size_t n) {
    text is full of names, titles and dates that look Spanish or Dutch (Jeon Su mi (2015), Retrieved
    7 Mar 2016, Van den Berg 1996): words of the language's own must carry the sentence. */
 static int clear_sentence(const ttf_latin_evidence_t *evidence) {
+    /* Limacina helicina (Phipps, 1774): endings alone are a scientific name as often as a sentence */
+    if (!evidence->listed)
+        return 0;
     if (!evidence->english && evidence->own * 2 >= evidence->words && evidence->own >= 2)
         return 1;
     return evidence->own >= 3 && evidence->own * 3 >= evidence->words && evidence->english * 4 <= evidence->own;
@@ -1023,6 +1026,12 @@ static const ttf_language_pack_t *european_sentence(const ttf_engine_t *e, const
         /* Boeing 737-800, Fig. 3: a few names or words in the pack's own request stay with it */
         if (language == TTF_LATIN_EN && evidence.words < 4 && declared && pack_flag(e, declared, "latin_language", 0))
             language = TTF_LATIN_UNKNOWN;
+        /* Volo AZ610 per New York: English names do not outweigh words of the request's language (2026-12-29) */
+        if (language == TTF_LATIN_EN && declared && pack_flag(e, declared, "latin_language", 0))
+            for (j = 0; j < TTF_LATIN_COUNT; ++j)
+                if (!strncmp(ttf_latin_name((ttf_latin_t)j), declared->language_tag, 2) && evidence.weight[j] > 0 &&
+                    evidence.weight[TTF_LATIN_EN] < evidence.weight[j] + 3)
+                    language = TTF_LATIN_UNKNOWN;
         if (found && found != declared && !(declared && pack_flag(e, declared, "latin_language", 0)) &&
             !clear_sentence(&evidence))
             return NULL;

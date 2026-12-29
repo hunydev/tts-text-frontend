@@ -101,6 +101,18 @@ int eu_before(const char *t, size_t p, const char *phrases) {
 }
 int eu_cue_before(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t p, const char *cue) {
     const char *phrases = eu_res(l, e, "eu_cue", cue);
+    if (phrases && p > 3 && l->options & EU_SOUND_ARTICLES && !memcmp(t + p - 3, "\xe2\x80\x99", 3)) {
+        /* all’88: the cues are written with the plain apostrophe */
+        char near[40];
+        size_t from = p > 36 ? p - 36 : 0, n;
+        while (from < p && ((unsigned char)t[from] & 0xc0) == 0x80)
+            ++from;
+        n = p - 3 - from;
+        memcpy(near, t + from, n);
+        near[n] = '\'';
+        near[n + 1] = 0;
+        return eu_before(near, n + 1, phrases);
+    }
     return phrases && eu_before(t, p, phrases);
 }
 int eu_cue_word(const ttf_european_t *l, const ttf_engine_t *e, const char *word, const char *cue) {
@@ -148,11 +160,11 @@ int eu_number(const char *t, size_t n, size_t p, eu_number_t *out) {
     if (head <= 3 && t[p] != '0')
         for (;;) {
             char mark = q < n ? t[q] : 0;
-            w = mark == '.' ? 1 : eu_space(t, n, q);
-            if (!w || digits_at(t, n, q + w) != 3 || (group && group != (mark == '.' ? '.' : ' ')))
+            w = mark == '.' || mark == '\'' ? 1 : eu_space(t, n, q);
+            if (!w || digits_at(t, n, q + w) != 3 || (group && group != (mark == '.' || mark == '\'' ? mark : ' ')))
                 break;
             /* a space groups only before the end of the digits: 16 000 familias, not 2 100 mg tablets */
-            group = mark == '.' ? '.' : ' ';
+            group = mark == '.' || mark == '\'' ? mark : ' ';
             if (!add_digits(out->whole, sizeof(out->whole), t + q + w, 3))
                 return 0;
             q += w + 3;
@@ -172,6 +184,14 @@ int eu_number(const char *t, size_t n, size_t p, eu_number_t *out) {
             out->mark = t[q] == '.' ? '.' : ',';
             add_digits(out->part, sizeof(out->part), t + q + 1, part);
             q += 1 + part;
+        }
+    }
+    /* 100mila, 3 mila: Italian writes the thousands as a word */
+    if (!out->mark && !out->zero_led && out->whole[0] != '0') {
+        size_t s = q + eu_space(t, n, q);
+        if (s + 4 <= n && !memcmp(t + s, "mila", 4) && !eu_letter(t, n, s + 4) && add_digits(out->whole, sizeof(out->whole), "000", 3)) {
+            out->grouped = 1;
+            q = s + 4;
         }
     }
     out->end = q;
@@ -208,6 +228,20 @@ unsigned eu_roman(const char *t, size_t n, size_t p, size_t *end) {
 int eu_date_ok(unsigned day, unsigned month) {
     static const unsigned char most[] = {31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
     return month >= 1 && month <= 12 && day >= 1 && day <= most[month - 1];
+}
+static int sounds_open(const char *w) {
+    w += *w == 'h';
+    return (*w && strchr("aeiou", *w)) || (unsigned char)*w == 0xc3;
+}
+char eu_one_form(const ttf_european_t *l, char gender, const char *w) {
+    if (!(l->options & EU_SOUND_ARTICLES) || (gender != EU_MASCULINE && gender != EU_FEMININE))
+        return gender;
+    if (gender == EU_FEMININE)
+        return sounds_open(w) ? 'v' : EU_FEMININE;
+    return (*w == 's' && w[1] && !strchr("aeiou", w[1]) && (unsigned char)w[1] < 0x80) || *w == 'z' || *w == 'x' || *w == 'y' ||
+                   !strncmp(w, "gn", 2) || !strncmp(w, "ps", 2) || !strncmp(w, "pn", 2)
+               ? 'z'
+               : EU_MASCULINE;
 }
 /* An exact row, else the longest ending: eu_gender <tag> día m, eu_gender_ending <tag> ción f. */
 char eu_gender(const ttf_european_t *l, const ttf_engine_t *e, const char *word) {

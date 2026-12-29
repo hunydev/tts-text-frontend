@@ -33,7 +33,12 @@ enum {
     EU_BRAZIL_NUMBERS = 32,  /* (11) 3555-0142, 0800, CEP 01310-100, CPF */
     EU_PORTUGAL_NUMBERS = 64, /* 210 555 014, 4050-313, 45-TX-08 */
     EU_STRICT_SYLLABLES = 128, /* IBGE is no word: bg does not join two syllables */
-    EU_MONTH_YEAR = 256      /* 05/2028 maio de 2028 */
+    EU_MONTH_YEAR = 256,     /* 05/2028 maio de 2028 */
+    EU_SOUND_ARTICLES = 512, /* un, uno, una, un' before the noun of 1; al, all', alla before a unit */
+    EU_BARE_DATES = 1024,    /* 1 maggio: day, month and year without a word between them */
+    EU_FROM_TO = 2048,       /* 10-15 giorni da dieci a quindici, 9:00-12:30 dalle nove alle dodici e trenta */
+    EU_ITALY_NUMBERS = 4096, /* 06 5550 1287, 347 555 0192, 800 555 340 */
+    EU_ORDINAL_SIGN = 8192   /* 3° piano: the degree sign is first an ordinal; monarchs always take one */
 };
 typedef struct {
     const char *tag;    /* es-ES */
@@ -95,6 +100,8 @@ int eu_number(const char *t, size_t n, size_t p, eu_number_t *out);
 unsigned eu_value(const char *digits, size_t n);
 unsigned eu_roman(const char *t, size_t n, size_t p, size_t *end);
 int eu_date_ok(unsigned day, unsigned month);
+/* With EU_SOUND_ARTICLES the form of 1 before a word: m un limone, z uno studente, f una firma, v un'ora. */
+char eu_one_form(const ttf_european_t *l, char gender, const char *word);
 /* The gender of the noun a number counts: m, f, or s when no noun follows. */
 char eu_agreement(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t n, size_t p);
 char eu_gender(const ttf_european_t *l, const ttf_engine_t *e, const char *word);

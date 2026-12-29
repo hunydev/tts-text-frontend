@@ -313,6 +313,12 @@ sentence_ending	*	ñas	es2
 sentence_ending	*	ño	es1
 sentence_ending	*	ños	es2
 sentence_ending	*	ões	pt2
+sentence_word	*	siga	es3,pt3
+sentence_word	*	contato	pt3
+sentence_word	*	veja	pt4
+sentence_word	*	inciso	pt3
+sentence_word	*	ecco	it4
+sentence_word	*	spedire	it3
 sentence_word	*	a	en4,es4,pt4,it4,fr4
 sentence_word	*	ab	de3
 sentence_word	*	abbastanza	it3
@@ -441,7 +447,7 @@ sentence_word	*	aktie	de3
 sentence_word	*	aktien	de3
 sentence_word	*	aktualisierung	de3
 sentence_word	*	akzeptieren	de3
-sentence_word	*	al	en3,es4,it4
+sentence_word	*	al	en3,es4,it4,pt3
 sentence_word	*	albergo	it3
 sentence_word	*	albero	it3
 sentence_word	*	alcalde	es3
@@ -675,7 +681,7 @@ sentence_word	*	arrivée	fr3
 sentence_word	*	arroz	es3,pt3
 sentence_word	*	arrêt	fr3
 sentence_word	*	arrêté	fr3
-sentence_word	*	art	en3,it3,fr3,de3
+sentence_word	*	art	en3,it3,fr3,de3,es3,pt3
 sentence_word	*	arte	es3,pt3,it3
 sentence_word	*	article	en3,fr3
 sentence_word	*	articles	en3,fr3
@@ -3621,7 +3627,7 @@ sentence_word	*	legno	it3
 sentence_word	*	legumes	pt3
 sentence_word	*	lehrer	de3
 sentence_word	*	lehrerin	de3
-sentence_word	*	lei	pt3,it4
+sentence_word	*	lei	pt4,it4
 sentence_word	*	leicht	de3
 sentence_word	*	leid	de3
 sentence_word	*	leistung	de3
@@ -7045,7 +7051,7 @@ sentence_word	*	visible	en3,fr3
 sentence_word	*	visit	en3
 sentence_word	*	visita	es3,pt3,it3
 sentence_word	*	visitas	es3,pt3
-sentence_word	*	visite	en3,it3,fr3
+sentence_word	*	visite	en3,it3,fr3,es3,pt3
 sentence_word	*	visiteurs	fr3
 sentence_word	*	vista	es3,pt3,it3
 sentence_word	*	vistas	es3,pt3
@@ -7657,7 +7663,7 @@ sentence_gram	*	^dé	en1,fr9,vi3
 sentence_gram	*	^dí	en1,es5,pt3,vi3
 sentence_gram	*	^dó	en1,es4,pt5,vi3
 sentence_gram	*	^ea	en6,fr4,vi3
-sentence_gram	*	^ec	en5,es5,pt5,it4,de3,vi3
+sentence_gram	*	^ec	en5,es5,pt5,it5,de3,vi3
 sentence_gram	*	^ed	en7,es7,pt6,it6,fr3,vi3
 sentence_gram	*	^ef	en5,es4,pt3,it3,fr3,vi3
 sentence_gram	*	^eh	en1,es1,de5,vi3
@@ -7941,7 +7947,7 @@ sentence_gram	*	ahm	en1,es1,de6,vi3
 sentence_gram	*	ahn	en1,es1,de6,vi3
 sentence_gram	*	aho	en1,es5,vi3
 sentence_gram	*	ahr	en1,es1,de9,vi3
-sentence_gram	*	ai$	pt6,it6,fr6,de3,vi8
+sentence_gram	*	ai$	pt5,it6,fr6,de3,vi8
 sentence_gram	*	aia	en1,es1,pt5,vi3
 sentence_gram	*	aid	en5,fr3,vi3
 sentence_gram	*	aie	en1,fr6,vi3
@@ -7999,7 +8005,7 @@ sentence_gram	*	anj	en1,es4,pt5,vi3
 sentence_gram	*	ank	en6,es1,de8,vi3
 sentence_gram	*	anl	en1,fr3,de3,vi3
 sentence_gram	*	anm	en1,es1,de5,vi3
-sentence_gram	*	ann	en5,it8,fr7,de7,vi3
+sentence_gram	*	ann	en5,it8,fr7,de8,vi3
 sentence_gram	*	ano	en5,es7,pt7,it8,vi3
 sentence_gram	*	anq	en1,fr5,vi3
 sentence_gram	*	ans	en6,pt3,fr6,de6,vi3
@@ -8058,7 +8064,7 @@ sentence_gram	*	atc	en5,fr3,vi3
 sentence_gram	*	ate	en6,es4,pt2,it4,fr4,de4
 sentence_gram	*	ath	en5,es1,de3,vi3
 sentence_gram	*	ati	en7,es2,pt1,it3,fr7,de4
-sentence_gram	*	ato	en1,es8,pt7,it9,vi3
+sentence_gram	*	ato	en1,es8,pt8,it9,vi3
 sentence_gram	*	atr	en1,es6,pt7,it7,fr4,vi3
 sentence_gram	*	ats	en4,fr5,vi3
 sentence_gram	*	att	en6,it9,fr6,de7,vi3
@@ -8261,7 +8267,7 @@ sentence_gram	*	cin	en1,es7,pt6,it7,fr6,vi3
 sentence_gram	*	cio	en4,es9,pt9,it7,vi3
 sentence_gram	*	cip	en5,es5,pt5,it5,fr4,vi3
 sentence_gram	*	cir	en1,it5,fr3,vi3
-sentence_gram	*	cis	en4,es4,pt3,it3,fr3,vi3
+sentence_gram	*	cis	en4,es4,pt5,it3,fr3,vi3
 sentence_gram	*	cit	en5,es6,pt3,it8,fr6,vi3
 sentence_gram	*	ciu	en1,es4,it4,vi3
 sentence_gram	*	cié	en1,es4,fr3,vi3
@@ -8365,13 +8371,13 @@ sentence_gram	*	di$	en1,it8,fr7,de3,vi3
 sentence_gram	*	dia	en4,es5,pt5,it6,fr4,vi3
 sentence_gram	*	dic	es4,pt3,it4,fr2,de2
 sentence_gram	*	did	en6,es7,pt6,it4,vi3
-sentence_gram	*	die	en6,es5,it5,fr5,de7,vi3
+sentence_gram	*	die	en6,es5,it5,fr5,de8,vi3
 sentence_gram	*	dif	en5,es5,pt5,it3,fr5,vi3
 sentence_gram	*	dig	en4,es5,pt5,de5,vi3
 sentence_gram	*	dim	en1,pt6,fr3,vi3
 sentence_gram	*	din	en3,it3,fr1,de2
 sentence_gram	*	dio	en3,es5,pt4,it3,de1
-sentence_gram	*	dir	en2,es2,pt3,it2,fr2
+sentence_gram	*	dir	en2,es2,pt3,it3,fr2
 sentence_gram	*	dis	en3,es3,pt3,it2,fr2
 sentence_gram	*	dit	en6,es4,pt3,it7,fr7,vi3
 sentence_gram	*	dix	en4,fr3,vi3
@@ -8458,7 +8464,7 @@ sentence_gram	*	ed$	en9,es5,it3,fr3,de5,vi3
 sentence_gram	*	eda	en1,es7,pt6,it5,de5,vi3
 sentence_gram	*	ede	en4,es6,pt5,it8,de8,vi3
 sentence_gram	*	edg	en5,es1,vi3
-sentence_gram	*	edi	en2,es5,pt4,it4,fr2,de3
+sentence_gram	*	edi	en2,es5,pt4,it5,fr2,de3
 sentence_gram	*	edo	en1,es6,pt6,it4,vi3
 sentence_gram	*	edr	en1,es4,pt3,vi3
 sentence_gram	*	eds	en4,fr3,vi3
@@ -9043,7 +9049,7 @@ sentence_gram	*	ike	en5,es1,de5,vi3
 sentence_gram	*	il$	en3,es4,pt4,it1,fr5,de4
 sentence_gram	*	ila	en5,es4,pt5,it6,vi3
 sentence_gram	*	ild	en7,es1,de7,vi3
-sentence_gram	*	ile	en7,pt6,it6,fr8,de5,vi3
+sentence_gram	*	ile	en7,pt5,it6,fr8,de5,vi3
 sentence_gram	*	ilh	en1,es1,pt9,vi3
 sentence_gram	*	ili	en3,it4,fr2,de1
 sentence_gram	*	ill	en8,es7,it5,fr9,de7,vi3
@@ -9103,7 +9109,7 @@ sentence_gram	*	iqu	en1,pt3,fr8,vi3
 sentence_gram	*	ir$	en6,es7,pt6,fr8,de5,vi3
 sentence_gram	*	ira	en1,es5,pt9,it4,vi3
 sentence_gram	*	irc	en1,it3,fr3,de3,vi3
-sentence_gram	*	ire	en5,es6,pt6,it5,fr9,vi3
+sentence_gram	*	ire	en5,es6,pt6,it6,fr9,vi3
 sentence_gram	*	iri	en4,it7,fr4,vi3
 sentence_gram	*	irn	en1,es1,de5,vi3
 sentence_gram	*	iro	en4,pt9,it5,fr4,vi3
@@ -9115,10 +9121,10 @@ sentence_gram	*	isa	en1,es5,pt6,fr6,vi3
 sentence_gram	*	isc	en2,es3,pt3,it3,fr1,de4
 sentence_gram	*	ise	en1,fr6,de4
 sentence_gram	*	ish	en5,es1,de3,vi3
-sentence_gram	*	isi	en4,es3,pt1,it4,fr5
+sentence_gram	*	isi	en4,es4,pt2,it4,fr5
 sentence_gram	*	isk	en4,es1,de3,vi3
 sentence_gram	*	ism	en1,es6,pt3,it3,fr3,vi3
-sentence_gram	*	iso	es4,pt5,it5,fr6,de3,vi3
+sentence_gram	*	iso	es4,pt6,it5,fr6,de3,vi3
 sentence_gram	*	isp	en1,it5,fr3,de3,vi3
 sentence_gram	*	iss	en5,pt4,it3,fr8,de6,vi3
 sentence_gram	*	ist	en5,es5,pt6,it6,fr4,de4
@@ -9126,7 +9132,7 @@ sentence_gram	*	isu	en1,es1,it6,vi3
 sentence_gram	*	isã	en1,es1,pt5,vi3
 sentence_gram	*	it$	en7,fr9,de9,vi3
 sentence_gram	*	ita	en3,es5,pt5,it6,fr3,de2
-sentence_gram	*	ite	en5,es1,pt3,it4,fr5,de5
+sentence_gram	*	ite	en5,es2,pt3,it4,fr5,de5
 sentence_gram	*	itg	en1,es1,de5,vi3
 sentence_gram	*	ith	en6,es1,vi3
 sentence_gram	*	iti	en7,es3,it5,fr7,de4,vi3
@@ -9177,7 +9183,7 @@ sentence_gram	*	iên	en1,es1,pt3,vi7
 sentence_gram	*	ión	en1,es9,vi3
 sentence_gram	*	iều	en1,es1,vi9
 sentence_gram	*	iện	en1,es1,vi8
-sentence_gram	*	ja$	en1,es8,pt6,de3,vi3
+sentence_gram	*	ja$	en1,es8,pt7,de3,vi3
 sentence_gram	*	jad	en1,es6,pt3,vi3
 sentence_gram	*	jah	en1,es1,de6,vi3
 sentence_gram	*	jam	en1,es5,fr5,vi3
@@ -9638,7 +9644,7 @@ sentence_gram	*	nso	en1,it5,fr6,vi3
 sentence_gram	*	nsp	en4,fr4,de4,vi3
 sentence_gram	*	nst	en6,es5,fr6,de7,vi3
 sentence_gram	*	nsu	en4,es5,pt6,it3,fr5,vi3
-sentence_gram	*	nt$	en9,it3,fr9,de7,vi3
+sentence_gram	*	nt$	en9,it3,fr9,de8,vi3
 sentence_gram	*	nta	en2,es7,pt6,it5,fr4,de1
 sentence_gram	*	nte	en4,es7,pt6,it6,fr5,de6
 sentence_gram	*	nth	en6,es1,vi3
@@ -9898,7 +9904,7 @@ sentence_gram	*	pda	en5,es1,vi3
 sentence_gram	*	pe$	en2,fr4,de3
 sentence_gram	*	pea	en7,es4,fr4,vi3
 sentence_gram	*	pec	en4,es6,pt5,it3,fr3,vi3
-sentence_gram	*	ped	en1,es5,pt6,it5,vi3
+sentence_gram	*	ped	en1,es5,pt6,it6,vi3
 sentence_gram	*	pei	pt4,fr4,de3,vi3
 sentence_gram	*	pel	es6,pt6,it5,fr5,de3,vi3
 sentence_gram	*	pem	en1,fr4,vi3
@@ -9992,7 +9998,7 @@ sentence_gram	*	rac	en7,es6,it3,fr5,de3,vi3
 sentence_gram	*	rad	en2,es4,pt5,it4,fr1,de2
 sentence_gram	*	raf	en1,es1,pt6,it4,de5,vi3
 sentence_gram	*	rag	en7,pt3,it6,fr5,de7,vi3
-sentence_gram	*	rai	en5,pt6,it4,fr8,de3,vi3
+sentence_gram	*	rai	en5,pt5,it4,fr8,de3,vi3
 sentence_gram	*	raj	en1,es4,pt3,vi3
 sentence_gram	*	ral	en7,es7,pt5,fr4,de5,vi3
 sentence_gram	*	ram	es3,pt5,it1,fr3,de2
@@ -10136,7 +10142,7 @@ sentence_gram	*	rse	en4,fr6,vi3
 sentence_gram	*	rsi	en3,es1,it2,fr2,de3
 sentence_gram	*	rso	en2,es3,pt1,it3,fr1,de1
 sentence_gram	*	rst	en5,es1,de8,vi3
-sentence_gram	*	rt$	en6,pt1,it1,fr6,de6
+sentence_gram	*	rt$	en6,es1,pt2,it1,fr6,de6
 sentence_gram	*	rta	en3,es4,pt4,it4,fr3
 sentence_gram	*	rte	es7,pt7,it8,fr7,de8,vi3
 sentence_gram	*	rth	en5,es1,vi3
@@ -10206,7 +10212,7 @@ sentence_gram	*	sab	en1,es6,pt5,it5,fr4,vi3
 sentence_gram	*	sac	es3,pt4,fr3,de5,vi3
 sentence_gram	*	sad	en1,es1,pt5,vi3
 sentence_gram	*	saf	en4,es1,de3,vi3
-sentence_gram	*	sag	en5,pt6,it3,fr7,de6,vi3
+sentence_gram	*	sag	en5,pt5,it3,fr7,de6,vi3
 sentence_gram	*	sai	en4,pt4,fr6,de3,vi3
 sentence_gram	*	sal	en2,es5,pt4,it4
 sentence_gram	*	sam	en5,pt3,it3,fr3,de6,vi3
@@ -10262,14 +10268,14 @@ sentence_gram	*	sib	en6,fr4,vi3
 sentence_gram	*	sic	en3,es3,it2,de5
 sentence_gram	*	sid	en2,es3,pt3
 sentence_gram	*	sie	en1,es5,it5,fr6,de6,vi3
-sentence_gram	*	sig	en3,es2,it2,fr1
+sentence_gram	*	sig	en3,es2,pt1,it2,fr1
 sentence_gram	*	sil	en1,es1,pt4,it2
 sentence_gram	*	sim	en5,es5,pt5,it6,fr3,vi3
 sentence_gram	*	sin	en4,es1,it3,fr3,de2,vi3
 sentence_gram	*	sio	en8,it8,fr7,de5,vi3
 sentence_gram	*	sir	en1,pt3,fr4,vi3
 sentence_gram	*	sis	en6,es5,pt3,it3,fr3,vi3
-sentence_gram	*	sit	en4,es3,pt2,it3,fr4,de3
+sentence_gram	*	sit	en4,es3,pt3,it3,fr4,de3
 sentence_gram	*	siç	en1,es1,pt5,vi3
 sentence_gram	*	siè	en1,fr6,vi3
 sentence_gram	*	sió	en1,es7,vi3
@@ -10295,7 +10301,7 @@ sentence_gram	*	sos	en1,es6,pt5,vi3
 sentence_gram	*	sot	en1,es5,vi3
 sentence_gram	*	sou	en6,pt5,fr7,vi3
 sentence_gram	*	spa	en2,es3,de1
-sentence_gram	*	spe	en2,es4,pt3,it4,de1
+sentence_gram	*	spe	en2,es4,pt3,it5,de1
 sentence_gram	*	spi	en2,es2,it3,de4
 sentence_gram	*	spo	en3,es1,pt3,it4,fr3,de1
 sentence_gram	*	spr	en4,es1,de5,vi3
@@ -10369,7 +10375,7 @@ sentence_gram	*	tan	en4,es5,pt4,it5,fr4,de3
 sentence_gram	*	tap	en4,es6,pt5,fr4,vi3
 sentence_gram	*	tar	en2,es4,pt4,it2,fr2,de2
 sentence_gram	*	tas	en1,es5,pt5,it2,de1
-sentence_gram	*	tat	en3,es1,pt2,it4,fr4,de2
+sentence_gram	*	tat	en3,es1,pt3,it4,fr4,de2
 sentence_gram	*	tau	en5,fr6,de5,vi3
 sentence_gram	*	tav	en1,es4,pt5,it5,vi3
 sentence_gram	*	tax	en5,es3,pt4,fr4,de3,vi3
@@ -10694,7 +10700,7 @@ sentence_gram	*	vea	en1,fr6,vi3
 sentence_gram	*	vec	en1,es6,it3,fr3,vi3
 sentence_gram	*	ved	en4,es1,it7,vi3
 sentence_gram	*	vei	en1,pt3,fr3,vi3
-sentence_gram	*	vej	en1,es4,pt3,vi3
+sentence_gram	*	vej	en1,es4,pt5,vi3
 sentence_gram	*	vel	en6,es6,pt7,it6,fr5,vi3
 sentence_gram	*	vem	en2,pt3,fr1
 sentence_gram	*	ven	en6,es8,pt8,it7,fr8,vi3

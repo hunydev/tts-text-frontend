@@ -270,18 +270,19 @@ static void word_evidence(const ttf_engine_t *e, const word_t *word, int name, i
 }
 /* Counts the words of the sentence: `words` the names and the ones some language knows, `own` the ones a language knows and
    English does not (he, has and a are Spanish too), names inside the sentence left out, and `english` the ones English knows and the language does not. */
-static void count_word(const int before[TTF_LATIN_COUNT], const int after[TTF_LATIN_COUNT], int name,
-                       ttf_latin_evidence_t *evidence, size_t own[], size_t english[]) {
+static void count_word(const int before[TTF_LATIN_COUNT], const int after[TTF_LATIN_COUNT], int name, int known,
+                       ttf_latin_evidence_t *evidence, size_t own[], size_t english[], size_t listed[]) {
     size_t j;
     evidence->words += name || memcmp(before, after, TTF_LATIN_COUNT * sizeof(*before)) != 0;
     for (j = 0; j < TTF_LATIN_COUNT; ++j) {
         own[j] += !name && after[j] > before[j] && after[TTF_LATIN_EN] == before[TTF_LATIN_EN];
+        listed[j] += known && !name && after[j] > before[j] && after[TTF_LATIN_EN] == before[TTF_LATIN_EN];
         english[j] += after[TTF_LATIN_EN] > before[TTF_LATIN_EN] && after[j] == before[j];
     }
 }
 ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t length,
                                ttf_latin_evidence_t *evidence) {
-    size_t own[TTF_LATIN_COUNT] = {0}, english[TTF_LATIN_COUNT] = {0};
+    size_t own[TTF_LATIN_COUNT] = {0}, english[TTF_LATIN_COUNT] = {0}, listed[TTF_LATIN_COUNT] = {0};
     int score[TTF_LATIN_COUNT] = {0}, spelling[TTF_LATIN_COUNT] = {0}, mark[TTF_LATIN_COUNT];
     int accented = 0, seen = 0;
     size_t at, w, j, top = 0, letters = 0, capitals = 0;
@@ -307,6 +308,7 @@ ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t l
                     for (j = 0; j < TTF_LATIN_COUNT; ++j) {
                         score[j] += mark[j];
                         own[j] += mark[j] > 0;
+                        listed[j] += mark[j] > 0;
                     }
             }
             at += n;
@@ -327,7 +329,8 @@ ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t l
                 int before[TTF_LATIN_COUNT];
                 memcpy(before, score, sizeof(before));
                 word_evidence(e, &word, word.capital && seen && capitals * 3 <= letters, score);
-                count_word(before, score, word.capital && (seen || before_initial(text, length, end)), evidence, own, english);
+                count_word(before, score, word.capital && (seen || before_initial(text, length, end)),
+                           word.length > word.letters || row(e, "sentence_word", word.bytes, mark), evidence, own, english, listed);
             }
         }
         seen = 1;
@@ -348,5 +351,6 @@ ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t l
             return TTF_LATIN_UNKNOWN;
     evidence->own = own[top];
     evidence->english = english[top];
+    evidence->listed = listed[top];
     return (ttf_latin_t)top;
 }

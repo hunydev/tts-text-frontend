@@ -832,6 +832,78 @@
       "docs": [
         "docs/portuguese-pack.ko.md"
       ]
+    },
+    "it-IT": {
+      "name": "이탈리아어",
+      "status": "개발",
+      "activation": "요청 언어 it-IT, 또는 다른 요청 속 뚜렷한 이탈리아어 문장 (자동)",
+      "evidence": [
+        "영어가 모르는 이탈리아어 낱말이 둘 이상이고 문장 낱말의 절반 이상일 때 (한글·가나·한자 등이 근처에 없을 때)"
+      ],
+      "scope": [
+        {
+          "area": "숫자",
+          "level": "full",
+          "note": "붙여 쓰는 기수(quattordicimila…, ventotto, ventitré), 1의 관사 un·uno·una·un', 소수 virgola, 80mila"
+        },
+        {
+          "area": "날짜·시간",
+          "level": "full",
+          "note": "09/11/2025, 1° luglio primo, 12-23 dicembre dal dodici al ventitré, anni '80, 8.45·13:00, dalle 9 alle 18"
+        },
+        {
+          "area": "통화",
+          "level": "full",
+          "note": "14,50 € quattordici euro e cinquanta, 0,15 € centesimi, 1,8 mld €, €/kg al chilo"
+        },
+        {
+          "area": "단위",
+          "level": "full",
+          "note": "m²·km/h·°C·GB·ha 등, 단수·복수"
+        },
+        {
+          "area": "전화·식별번호",
+          "level": "full",
+          "note": "06 5550 1287 한 자리씩, 112 centododici, 번호판·CAP·코드"
+        },
+        {
+          "area": "범위·분수·비율",
+          "level": "full",
+          "note": "10-15 giorni da dieci a quindici, 3/4 tre quarti, 점수 3-1 tre a uno"
+        },
+        {
+          "area": "서수·로마 숫자",
+          "level": "full",
+          "note": "23ª ventitreesima, Vittorio Emanuele II secondo, XV secolo quindicesimo, Rocky IV quattro"
+        },
+        {
+          "area": "약어",
+          "level": "full",
+          "note": "dott.·sig.ra·on.·art.·D.Lgs.·n., S. Anna Sant'Anna, 글자 이름으로 읽는 약자"
+        },
+        {
+          "area": "이메일·URL",
+          "level": "full",
+          "note": "chiocciola, punto, barra, trattino basso"
+        },
+        {
+          "area": "기호·수식",
+          "level": "full",
+          "note": "CLDR 이탈리아어 이름, m² metri quadrati, 10⁹ dieci alla nona"
+        },
+        {
+          "area": "제어",
+          "level": "full",
+          "note": "@cardinal @digits @ordinal(남성형) @date @time @phone @score @range @fraction 등"
+        }
+      ],
+      "gaps": [
+        "원어민 검수와 음성 청취 확인 전",
+        "낱말이 적은 이탈리아어 줄은 한국어·영어 요청에서 넘어오지 않음 (it-IT 요청 권장)"
+      ],
+      "docs": [
+        "docs/italian-pack.ko.md"
+      ]
     }
   },
   "planned": [],
