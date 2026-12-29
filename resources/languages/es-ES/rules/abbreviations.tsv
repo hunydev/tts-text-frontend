@@ -1,0 +1,493 @@
+# Written forms with their stops, without spaces (ee.uu. stands for EE. UU. too). # only before a
+# number, ^ only before a capital.
+eu_abbr	es-ES	ver.	#versión
+eu_abbr	es-ES	dto.	de descuento
+eu_abbr	es-ES	pl.	plaza
+eu_abbr	es-ES	ntro.	nuestro
+eu_abbr	es-ES	sr.	señor
+eu_abbr	es-ES	sra.	señora
+eu_abbr	es-ES	srta.	señorita
+eu_abbr	es-ES	sres.	señores
+eu_abbr	es-ES	sras.	señoras
+eu_abbr	es-ES	d.	^don
+eu_abbr	es-ES	d.ª	doña
+eu_abbr	es-ES	dª	^doña
+eu_abbr	es-ES	dña.	doña
+eu_abbr	es-ES	dr.	doctor
+eu_abbr	es-ES	dra.	doctora
+eu_abbr	es-ES	dres.	doctores
+eu_abbr	es-ES	prof.	profesor
+eu_abbr	es-ES	profa.	profesora
+eu_abbr	es-ES	ing.	^ingeniero
+eu_abbr	es-ES	lic.	^licenciado
+eu_abbr	es-ES	arq.	^arquitecto
+eu_abbr	es-ES	excmo.	excelentísimo
+eu_abbr	es-ES	excma.	excelentísima
+eu_abbr	es-ES	ilmo.	ilustrísimo
+eu_abbr	es-ES	ilma.	ilustrísima
+eu_abbr	es-ES	ud.	usted
+eu_abbr	es-ES	uds.	ustedes
+eu_abbr	es-ES	vd.	usted
+eu_abbr	es-ES	vds.	ustedes
+eu_abbr	es-ES	dtor.	director
+eu_abbr	es-ES	pdte.	presidente
+eu_abbr	es-ES	s.	&siglo
+eu_abbr	es-ES	ss.	&siglos
+eu_abbr	es-ES	gral.	general
+eu_abbr	es-ES	cap.	capítulo
+eu_abbr	es-ES	sto.	^santo
+eu_abbr	es-ES	sta.	^santa
+eu_abbr	es-ES	hnos.	hermanos
+eu_abbr	es-ES	hno.	hermano
+eu_abbr	es-ES	fdo.	firmado
+eu_abbr	es-ES	c/	calle
+eu_abbr	es-ES	avda.	avenida
+eu_abbr	es-ES	av.	avenida
+eu_abbr	es-ES	avd.	avenida
+eu_abbr	es-ES	pza.	plaza
+eu_abbr	es-ES	plza.	plaza
+eu_abbr	es-ES	p.º	paseo
+eu_abbr	es-ES	pº	^paseo
+eu_abbr	es-ES	ctra.	carretera
+eu_abbr	es-ES	crta.	carretera
+eu_abbr	es-ES	urb.	urbanización
+eu_abbr	es-ES	pol.	^polígono
+eu_abbr	es-ES	pol.ind.	polígono industrial
+eu_abbr	es-ES	edif.	edificio
+eu_abbr	es-ES	esc.	escalera
+eu_abbr	es-ES	izda.	izquierda
+eu_abbr	es-ES	izqda.	izquierda
+eu_abbr	es-ES	izq.	izquierda
+eu_abbr	es-ES	dcha.	derecha
+eu_abbr	es-ES	ptal.	portal
+eu_abbr	es-ES	pta.	puerta
+eu_abbr	es-ES	bº	^barrio
+eu_abbr	es-ES	s/n	sin número
+eu_abbr	es-ES	c.p.	código postal
+eu_abbr	es-ES	cp	#código postal
+eu_abbr	es-ES	apdo.	apartado
+eu_abbr	es-ES	prov.	provincia
+eu_abbr	es-ES	km	#kilómetro
+eu_abbr	es-ES	pág.	página
+eu_abbr	es-ES	págs.	páginas
+eu_abbr	es-ES	pag.	página
+eu_abbr	es-ES	pags.	páginas
+eu_abbr	es-ES	p.	#página
+eu_abbr	es-ES	pp.	#páginas
+eu_abbr	es-ES	art.	artículo
+eu_abbr	es-ES	arts.	artículos
+eu_abbr	es-ES	caps.	capítulos
+eu_abbr	es-ES	vol.	volumen
+eu_abbr	es-ES	vols.	volúmenes
+eu_abbr	es-ES	ed.	edición
+eu_abbr	es-ES	núm.	número
+eu_abbr	es-ES	num.	número
+eu_abbr	es-ES	núms.	números
+eu_abbr	es-ES	n.º	número
+eu_abbr	es-ES	nº	número
+eu_abbr	es-ES	n°	número
+eu_abbr	es-ES	n.°	número
+eu_abbr	es-ES	nro.	número
+eu_abbr	es-ES	fig.	figura
+eu_abbr	es-ES	figs.	figuras
+eu_abbr	es-ES	tít.	título
+eu_abbr	es-ES	párr.	párrafo
+eu_abbr	es-ES	y ss.	y siguientes
+eu_abbr	es-ES	p.ej.	por ejemplo
+eu_abbr	es-ES	etc.	etcétera
+eu_abbr	es-ES	cf.	confróntese
+eu_abbr	es-ES	cfr.	confróntese
+eu_abbr	es-ES	vid.	véase
+eu_abbr	es-ES	ref.	referencia
+eu_abbr	es-ES	exp.	expediente
+eu_abbr	es-ES	expte.	expediente
+eu_abbr	es-ES	exptes.	expedientes
+eu_abbr	es-ES	c.v.	ce uve
+eu_abbr	es-ES	apart.	apartado
+eu_abbr	es-ES	bibl.	biblioteca
+eu_abbr	es-ES	cit.	citado
+eu_abbr	es-ES	coord.	coordinador
+eu_abbr	es-ES	trad.	traducción
+eu_abbr	es-ES	ee.uu.	Estados Unidos
+eu_abbr	es-ES	eeuu	Estados Unidos
+eu_abbr	es-ES	ee.uu	Estados Unidos
+eu_abbr	es-ES	jj.oo.	Juegos Olímpicos
+eu_abbr	es-ES	jjoo	Juegos Olímpicos
+eu_abbr	es-ES	rr.hh.	recursos humanos
+eu_abbr	es-ES	rrhh	recursos humanos
+eu_abbr	es-ES	cc.aa.	comunidades autónomas
+eu_abbr	es-ES	ccaa	comunidades autónomas
+eu_abbr	es-ES	ff.aa.	Fuerzas Armadas
+eu_abbr	es-ES	ffaa	Fuerzas Armadas
+eu_abbr	es-ES	ffcc	ferrocarriles
+eu_abbr	es-ES	ff.cc.	ferrocarriles
+eu_abbr	es-ES	aa.vv.	autores varios
+eu_abbr	es-ES	aa.vv	autores varios
+eu_abbr	es-ES	rr.ss.	redes sociales
+eu_abbr	es-ES	rrss	redes sociales
+eu_abbr	es-ES	ss.mm.	Sus Majestades
+eu_abbr	es-ES	s.m.	Su Majestad
+eu_abbr	es-ES	ccoo	Comisiones Obreras
+eu_abbr	es-ES	cc.oo.	Comisiones Obreras
+eu_abbr	es-ES	pp.gg.	presupuestos generales
+eu_abbr	es-ES	aapp	administraciones públicas
+eu_abbr	es-ES	aa.pp.	administraciones públicas
+eu_abbr	es-ES	s.a.	ese a
+eu_abbr	es-ES	s.l.	ese ele
+eu_abbr	es-ES	s.l.u.	ese ele u
+eu_abbr	es-ES	s.a.u.	ese a u
+eu_abbr	es-ES	s.coop.	sociedad cooperativa
+eu_abbr	es-ES	cía.	compañía
+eu_abbr	es-ES	cia.	compañía
+eu_abbr	es-ES	dpto.	departamento
+eu_abbr	es-ES	depto.	departamento
+eu_abbr	es-ES	admón.	administración
+eu_abbr	es-ES	dir.	director
+eu_abbr	es-ES	gob.	gobierno
+eu_abbr	es-ES	min.	mínimo
+eu_abbr	es-ES	mín.	mínimo
+eu_abbr	es-ES	máx.	máximo
+eu_abbr	es-ES	max.	máximo
+eu_abbr	es-ES	aprox.	aproximadamente
+eu_abbr	es-ES	tel.	teléfono
+eu_abbr	es-ES	tfno.	teléfono
+eu_abbr	es-ES	tlf.	teléfono
+eu_abbr	es-ES	tlfno.	teléfono
+eu_abbr	es-ES	telf.	teléfono
+eu_abbr	es-ES	tfnos.	teléfonos
+eu_abbr	es-ES	móv.	móvil
+eu_abbr	es-ES	ext.	extensión
+eu_abbr	es-ES	atte.	atentamente
+eu_abbr	es-ES	ej.	ejemplo
+eu_abbr	es-ES	adj.	adjunto
+eu_abbr	es-ES	imp.	importe
+eu_abbr	es-ES	pvp	pe uve pe
+eu_abbr	es-ES	p.v.p.	pe uve pe
+eu_abbr	es-ES	iva	IVA
+eu_abbr	es-ES	i+d	i más de
+eu_abbr	es-ES	incl.	incluido
+eu_abbr	es-ES	cta.	cuenta
+eu_abbr	es-ES	cte.	corriente
+eu_abbr	es-ES	c/c	cuenta corriente
+eu_abbr	es-ES	vto.	vencimiento
+eu_abbr	es-ES	fra.	factura
+eu_abbr	es-ES	fras.	facturas
+eu_abbr	es-ES	ud	#unidad
+eu_abbr	es-ES	uds	#unidades
+eu_abbr	es-ES	desc.	descuento
+eu_abbr	es-ES	tpte.	transporte
+eu_abbr	es-ES	gtos.	gastos
+eu_abbr	es-ES	env.	envío
+eu_abbr	es-ES	a.c.	antes de Cristo
+eu_abbr	es-ES	d.c.	después de Cristo
+eu_abbr	es-ES	a.e.c.	antes de la era común
+eu_abbr	es-ES	e.c.	era común
+eu_abbr	es-ES	a.m.	a eme
+eu_abbr	es-ES	p.m.	pe eme
+eu_abbr	es-ES	r.i.p.	descanse en paz
+eu_abbr	es-ES	q.e.p.d.	que en paz descanse
+eu_abbr	es-ES	p.d.	posdata
+eu_abbr	es-ES	pd.	posdata
+eu_abbr	es-ES	v.gr.	verbigracia
+eu_abbr	es-ES	i.e.	es decir
+eu_abbr	es-ES	c.i.f.	ce i efe
+eu_abbr	es-ES	d.n.i.	de ene i
+eu_abbr	es-ES	r.d.	real decreto
+eu_abbr	es-ES	b.o.e.	BOE
+eu_abbr	es-ES	s.s.	Su Santidad
+eu_abbr	es-ES	vs.	contra
+eu_abbr	es-ES	s/m	según mercado
+eu_abbr	es-ES	nac.	nacional
+eu_abbr	es-ES	int.	interior
+eu_abbr	es-ES	ext.ª	exterior
+eu_abbr	es-ES	hab.	habitación
+eu_abbr	es-ES	dorm.	dormitorios
+eu_abbr	es-ES	hs.	horas
+eu_abbr	es-ES	hrs.	horas
+eu_abbr	es-ES	ntra.	nuestra
+eu_abbr	es-ES	sr	señor
+eu_abbr	es-ES	sra	señora
+eu_abbr	es-ES	dña	doña
+eu_abbr	es-ES	kg.	kilos
+# Capitals read otherwise than their shape says: word as written, letters by name, or a reading.
+eu_acronym	es-ES	psoe	pesoe
+eu_acronym	es-ES	csic	cesic
+eu_acronym	es-ES	vih	letters
+eu_acronym	es-ES	ia	letters
+eu_acronym	es-ES	ok	okey
+eu_acronym	es-ES	sos	ese o ese
+eu_acronym	es-ES	uvi	word
+eu_acronym	es-ES	rae	word
+eu_acronym	es-ES	ere	word
+eu_acronym	es-ES	ue	letters
+eu_acronym	es-ES	tve	letters
+eu_acronym	es-ES	pdf	letters
+eu_acronym	es-ES	mir	word
+eu_acronym	es-ES	opep	word
+eu_acronym	es-ES	aemet	word
+eu_acronym	es-ES	adif	word
+eu_acronym	es-ES	aena	word
+eu_acronym	es-ES	dgt	letters
+eu_acronym	es-ES	bic	word
+eu_acronym	es-ES	sim	word
+eu_acronym	es-ES	spa	word
+eu_acronym	es-ES	vip	word
+eu_acronym	es-ES	rem	word
+eu_acronym	es-ES	renfe	word
+eu_acronym	es-ES	wifi	word
+eu_acronym	es-ES	san	word
+eu_acronym	es-ES	sin	word
+eu_acronym	es-ES	con	word
+eu_acronym	es-ES	por	word
+eu_acronym	es-ES	los	word
+eu_acronym	es-ES	las	word
+eu_acronym	es-ES	una	word
+eu_acronym	es-ES	del	word
+eu_acronym	es-ES	que	word
+eu_acronym	es-ES	no	word
+eu_acronym	es-ES	si	word
+eu_acronym	es-ES	sí	word
+eu_acronym	es-ES	ya	word
+eu_acronym	es-ES	el	word
+eu_acronym	es-ES	la	word
+eu_acronym	es-ES	de	word
+eu_acronym	es-ES	en	word
+eu_acronym	es-ES	un	word
+eu_acronym	es-ES	al	word
+eu_acronym	es-ES	es	word
+eu_acronym	es-ES	se	word
+eu_acronym	es-ES	su	word
+eu_acronym	es-ES	mi	word
+eu_acronym	es-ES	tu	word
+eu_acronym	es-ES	yo	word
+eu_acronym	es-ES	lo	word
+eu_acronym	es-ES	le	word
+eu_acronym	es-ES	te	word
+eu_acronym	es-ES	me	word
+eu_acronym	es-ES	ha	word
+eu_acronym	es-ES	he	word
+eu_acronym	es-ES	ir	word
+eu_acronym	es-ES	ay	word
+eu_acronym	es-ES	oh	word
+eu_acronym	es-ES	eh	word
+# Last label of an address.
+eu_tld	es-ES	com	1
+eu_tld	es-ES	es	1
+eu_tld	es-ES	org	1
+eu_tld	es-ES	net	1
+eu_tld	es-ES	edu	1
+eu_tld	es-ES	gob	1
+eu_tld	es-ES	gov	1
+eu_tld	es-ES	info	1
+eu_tld	es-ES	eu	1
+eu_tld	es-ES	io	1
+eu_tld	es-ES	app	1
+eu_tld	es-ES	dev	1
+eu_tld	es-ES	cat	1
+eu_tld	es-ES	gal	1
+eu_tld	es-ES	eus	1
+eu_tld	es-ES	mx	1
+eu_tld	es-ES	ar	1
+eu_tld	es-ES	cl	1
+eu_tld	es-ES	co	1
+eu_tld	es-ES	pe	1
+eu_tld	es-ES	uy	1
+eu_tld	es-ES	ve	1
+eu_tld	es-ES	ec	1
+eu_tld	es-ES	bo	1
+eu_tld	es-ES	cu	1
+eu_tld	es-ES	cr	1
+eu_tld	es-ES	pa	1
+eu_tld	es-ES	do	1
+eu_tld	es-ES	gt	1
+eu_tld	es-ES	sv	1
+eu_tld	es-ES	hn	1
+eu_tld	es-ES	ni	1
+eu_tld	es-ES	py	1
+eu_tld	es-ES	pr	1
+eu_tld	es-ES	us	1
+eu_tld	es-ES	uk	1
+eu_tld	es-ES	fr	1
+eu_tld	es-ES	it	1
+eu_tld	es-ES	pt	1
+eu_tld	es-ES	br	1
+eu_tld	es-ES	tv	1
+eu_tld	es-ES	biz	1
+eu_tld	es-ES	online	1
+eu_tld	es-ES	tienda	1
+eu_tld	es-ES	blog	1
+eu_tld	es-ES	shop	1
+eu_tld	es-ES	store	1
+eu_tld	es-ES	site	1
+eu_tld	es-ES	web	1
+# File endings.
+eu_file	es-ES	pdf	1
+eu_file	es-ES	doc	1
+eu_file	es-ES	docx	1
+eu_file	es-ES	xls	1
+eu_file	es-ES	xlsx	1
+eu_file	es-ES	ppt	1
+eu_file	es-ES	pptx	1
+eu_file	es-ES	txt	1
+eu_file	es-ES	csv	1
+eu_file	es-ES	jpg	1
+eu_file	es-ES	jpeg	1
+eu_file	es-ES	png	1
+eu_file	es-ES	gif	1
+eu_file	es-ES	svg	1
+eu_file	es-ES	mp3	1
+eu_file	es-ES	mp4	1
+eu_file	es-ES	avi	1
+eu_file	es-ES	mov	1
+eu_file	es-ES	wav	1
+eu_file	es-ES	zip	1
+eu_file	es-ES	rar	1
+eu_file	es-ES	html	1
+eu_file	es-ES	htm	1
+eu_file	es-ES	xml	1
+eu_file	es-ES	json	1
+eu_file	es-ES	exe	1
+eu_file	es-ES	apk	1
+eu_file	es-ES	epub	1
+eu_file	es-ES	odt	1
+eu_file	es-ES	py	1
+eu_file	es-ES	js	1
+eu_file	es-ES	css	1
+# Signs of an address.
+eu_net_sign	es-ES	@	arroba
+eu_net_sign	es-ES	.	punto
+eu_net_sign	es-ES	/	barra
+eu_net_sign	es-ES	-	guion
+eu_net_sign	es-ES	_	guion bajo
+eu_net_sign	es-ES	:	dos puntos
+eu_net_sign	es-ES	#	almohadilla
+eu_net_sign	es-ES	%	por ciento
+eu_net_sign	es-ES	+	más
+eu_net_sign	es-ES	&	y
+eu_net_sign	es-ES	=	igual
+eu_net_sign	es-ES	?	interrogación
+eu_net_sign	es-ES	~	virgulilla
+# Words of an address said otherwise than written, mostly for an accent the address cannot have.
+eu_net_word	es-ES	www	uve doble uve doble uve doble
+eu_net_word	es-ES	http	hache te te pe
+eu_net_word	es-ES	https	hache te te pe ese
+eu_net_word	es-ES	docx	doc equis
+eu_net_word	es-ES	jpeg	jota peg
+eu_net_word	es-ES	ftp	efe te pe
+eu_net_word	es-ES	uk	u ca
+eu_net_word	es-ES	us	u ese
+eu_net_word	es-ES	eu	e u
+eu_net_word	es-ES	io	i o
+eu_net_word	es-ES	tv	te uve
+eu_net_word	es-ES	xlsx	equis ele ese equis
+eu_net_word	es-ES	exe	exe
+eu_net_word	es-ES	id	i de
+eu_net_word	es-ES	tramites	trámites
+eu_net_word	es-ES	informacion	información
+eu_net_word	es-ES	atencion	atención
+eu_net_word	es-ES	contratacion	contratación
+eu_net_word	es-ES	administracion	administración
+eu_net_word	es-ES	educacion	educación
+eu_net_word	es-ES	formacion	formación
+eu_net_word	es-ES	inscripcion	inscripción
+eu_net_word	es-ES	inscripciones	inscripciones
+eu_net_word	es-ES	direccion	dirección
+eu_net_word	es-ES	gestion	gestión
+eu_net_word	es-ES	facturacion	facturación
+eu_net_word	es-ES	suscripcion	suscripción
+eu_net_word	es-ES	asociacion	asociación
+eu_net_word	es-ES	fundacion	fundación
+eu_net_word	es-ES	federacion	federación
+eu_net_word	es-ES	comunicacion	comunicación
+eu_net_word	es-ES	organizacion	organización
+eu_net_word	es-ES	reclamacion	reclamación
+eu_net_word	es-ES	devolucion	devolución
+eu_net_word	es-ES	promocion	promoción
+eu_net_word	es-ES	participacion	participación
+eu_net_word	es-ES	recepcion	recepción
+eu_net_word	es-ES	poblacion	población
+eu_net_word	es-ES	estacion	estación
+eu_net_word	es-ES	edicion	edición
+eu_net_word	es-ES	musica	música
+eu_net_word	es-ES	medico	médico
+eu_net_word	es-ES	medicos	médicos
+eu_net_word	es-ES	tecnico	técnico
+eu_net_word	es-ES	tecnica	técnica
+eu_net_word	es-ES	publico	público
+eu_net_word	es-ES	publica	pública
+eu_net_word	es-ES	telefono	teléfono
+eu_net_word	es-ES	telefonica	telefónica
+eu_net_word	es-ES	clinica	clínica
+eu_net_word	es-ES	practicas	prácticas
+eu_net_word	es-ES	turistico	turístico
+eu_net_word	es-ES	academico	académico
+eu_net_word	es-ES	academia	academia
+eu_net_word	es-ES	matricula	matrícula
+eu_net_word	es-ES	poliza	póliza
+eu_net_word	es-ES	nomina	nómina
+eu_net_word	es-ES	nominas	nóminas
+eu_net_word	es-ES	calendario	calendario
+eu_net_word	es-ES	cafe	café
+eu_net_word	es-ES	menu	menú
+eu_net_word	es-ES	jardin	jardín
+eu_net_word	es-ES	panaderia	panadería
+eu_net_word	es-ES	libreria	librería
+eu_net_word	es-ES	peluqueria	peluquería
+eu_net_word	es-ES	ferreteria	ferretería
+eu_net_word	es-ES	opinion	opinión
+eu_net_word	es-ES	lideres	líderes
+eu_net_word	es-ES	paginas	páginas
+eu_net_word	es-ES	pagina	página
+eu_net_word	es-ES	catalogo	catálogo
+eu_net_word	es-ES	busqueda	búsqueda
+eu_net_word	es-ES	articulo	artículo
+eu_net_word	es-ES	articulos	artículos
+eu_net_word	es-ES	politica	política
+eu_net_word	es-ES	economia	economía
+eu_net_word	es-ES	tecnologia	tecnología
+eu_net_word	es-ES	energia	energía
+eu_net_word	es-ES	guia	guía
+eu_net_word	es-ES	categoria	categoría
+eu_net_word	es-ES	ano	año
+eu_net_word	es-ES	espana	España
+eu_net_word	es-ES	malaga	Málaga
+eu_net_word	es-ES	cordoba	Córdoba
+eu_net_word	es-ES	caceres	Cáceres
+eu_net_word	es-ES	cadiz	Cádiz
+eu_net_word	es-ES	jaen	Jaén
+eu_net_word	es-ES	leon	León
+eu_net_word	es-ES	avila	Ávila
+eu_net_word	es-ES	aragon	Aragón
+eu_net_word	es-ES	andalucia	Andalucía
+eu_net_word	es-ES	maria	maría
+eu_net_word	es-ES	jose	josé
+eu_net_word	es-ES	garcia	garcía
+eu_net_word	es-ES	lopez	lópez
+eu_net_word	es-ES	perez	pérez
+eu_net_word	es-ES	martinez	martínez
+eu_net_word	es-ES	rodriguez	rodríguez
+eu_net_word	es-ES	sanchez	sánchez
+eu_net_word	es-ES	gomez	gómez
+eu_net_word	es-ES	fernandez	fernández
+eu_net_word	es-ES	gonzalez	gonzález
+eu_net_word	es-ES	hernandez	hernández
+eu_net_word	es-ES	diaz	díaz
+eu_net_word	es-ES	jimenez	jiménez
+eu_net_word	es-ES	alvarez	álvarez
+eu_net_word	es-ES	ramirez	ramírez
+eu_net_word	es-ES	nunez	núñez
+eu_net_word	es-ES	sofia	sofía
+eu_net_word	es-ES	lucia	lucía
+eu_net_word	es-ES	ines	inés
+eu_net_word	es-ES	andres	andrés
+eu_net_word	es-ES	monica	mónica
+eu_net_word	es-ES	veronica	verónica
+eu_net_word	es-ES	angel	ángel
+eu_net_word	es-ES	raul	raúl
+eu_net_word	es-ES	ivan	iván
+eu_net_word	es-ES	oscar	óscar
+eu_net_word	es-ES	hector	héctor
+eu_net_word	es-ES	adrian	adrián
+eu_net_word	es-ES	martin	martín
+eu_net_word	es-ES	ruben	rubén
+eu_net_word	es-ES	jesus	jesús

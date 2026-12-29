@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-28",
+  "updated": "2026-12-28",
   "note": "판별 근거·범위·한계는 사람이 정리한 내용입니다(tools/web/language_support.json). 팩·리소스·계약 수와 예시 출력은 페이지를 열 때 저장소와 빌드된 엔진에서 직접 읽습니다.",
   "routing": [
     {
@@ -613,6 +613,224 @@
         "아랍어 로마자 고유명사(alwatan 등)는 목록에 있을 때만",
         "수와 셀 명사의 성: 사전에 없는 불규칙 복수는 끝 글자로 추정",
         "라틴 변수식(E = mc²), 왕 이름 서수(لويس 14), US$ 통화"
+      ]
+    },
+    "es-ES": {
+      "name": "스페인어",
+      "status": "개발",
+      "activation": "요청 언어 es-ES, 또는 다른 요청 속 뚜렷한 스페인어 문장 (자동)",
+      "evidence": [
+        "영어가 모르는 스페인어 낱말이 둘 이상이고 문장 낱말의 절반 이상일 때 (한글·가나·한자 등이 근처에 없을 때)"
+      ],
+      "scope": [
+        {
+          "area": "숫자",
+          "level": "full",
+          "note": "세는 명사의 성(201 libras doscientas una, 21 discos veintiún), 소수 7,25 coma, 점·공백 천 단위"
+        },
+        {
+          "area": "날짜·시간",
+          "level": "full",
+          "note": "09/11/2025·4 dic. 2025·1.º de junio, 8:15 y cuarto, 18:40 24시간제, p. m., 2 h 5 min"
+        },
+        {
+          "area": "통화",
+          "level": "full",
+          "note": "14,50 € euros con cincuenta, 0,75 € céntimos, 3 M€, 95 €/mes al mes, £·$·MXN"
+        },
+        {
+          "area": "단위",
+          "level": "full",
+          "note": "m²·km/h·°C·GB·kWh 등, 단수·복수"
+        },
+        {
+          "area": "전화·식별번호",
+          "level": "full",
+          "note": "전화 한 자리씩, B12·A-92·IBAN·DNI, Ley 7/2012"
+        },
+        {
+          "area": "범위·분수·비율",
+          "level": "full",
+          "note": "7-8 días siete u ocho, 10-15 %, 3/4 tres cuartos, 점수 3-1"
+        },
+        {
+          "area": "서수·로마 숫자",
+          "level": "full",
+          "note": "3.er tercer, 2.ª segunda, Carlos III tercero, siglo XVIII dieciocho"
+        },
+        {
+          "area": "약어",
+          "level": "full",
+          "note": "Sr.·Dra.·C/·n.º·EE. UU.·p. ej., 글자 이름으로 읽는 약자"
+        },
+        {
+          "area": "이메일·URL",
+          "level": "full",
+          "note": "arroba, punto, barra, guion bajo"
+        },
+        {
+          "area": "기호·수식",
+          "level": "full",
+          "note": "CLDR 스페인어 이름, x² al cuadrado, ≤ menor o igual que"
+        },
+        {
+          "area": "제어",
+          "level": "full",
+          "note": "@cardinal @digits @ordinal(남성형) @date @time @year @phone @score @range @fraction @version 등"
+        }
+      ],
+      "gaps": [
+        "원어민 검수와 음성 청취 확인 전",
+        "낱말이 적은 스페인어 줄은 한국어·영어 요청에서 넘어오지 않음 (es-ES 요청 권장)",
+        "중남미 읽기는 통화 단서 외 미지원"
+      ],
+      "docs": [
+        "docs/spanish-pack.ko.md"
+      ]
+    },
+    "pt-BR": {
+      "name": "포르투갈어(브라질)",
+      "status": "개발",
+      "activation": "요청 언어 pt-BR, 또는 다른 요청 속 뚜렷한 포르투갈어 문장 (자동)",
+      "evidence": [
+        "영어가 모르는 포르투갈어 낱말이 둘 이상이고 문장 낱말의 절반 이상일 때 (한글·가나·한자 등이 근처에 없을 때)"
+      ],
+      "scope": [
+        {
+          "area": "숫자",
+          "level": "full",
+          "note": "세는 명사의 성(200 vagas duzentas, 21 discos vinte e um), 소수 7,25 vírgula, bilhão 짧은 자릿수"
+        },
+        {
+          "area": "날짜·시간",
+          "level": "full",
+          "note": "09/11/2025·05/2028·1º primeiro·2ª a 6ª, 8h15·19h·das 9 às 18h, 2h05min"
+        },
+        {
+          "area": "통화",
+          "level": "full",
+          "note": "R$ 14,50 reais e centavos, R$ 3 mi·bi, R$ 1.800/mês"
+        },
+        {
+          "area": "단위",
+          "level": "full",
+          "note": "m²·km/h·°C·GB·kWh/mês 등, 단수·복수"
+        },
+        {
+          "area": "전화·식별번호",
+          "level": "full",
+          "note": "(11) 3456-0168 6은 meia, 0800, CEP·CPF·CNPJ·번호판"
+        },
+        {
+          "area": "범위·분수·비율",
+          "level": "full",
+          "note": "2 a 3 colheres duas a três, 3/4 três quartos, 점수 3 x 1"
+        },
+        {
+          "area": "서수·로마 숫자",
+          "level": "full",
+          "note": "21º vigésimo primeiro, Pedro II segundo, século XIX dezenove, XV Bienal décima quinta"
+        },
+        {
+          "area": "약어",
+          "level": "full",
+          "note": "Sr.·Dra.·Av.·nº·art. 5º, 글자 이름으로 읽는 약자"
+        },
+        {
+          "area": "이메일·URL",
+          "level": "full",
+          "note": "arroba, ponto, barra, underline"
+        },
+        {
+          "area": "기호·수식",
+          "level": "full",
+          "note": "CLDR 포르투갈어 이름, x² ao quadrado, CO₂"
+        },
+        {
+          "area": "제어",
+          "level": "full",
+          "note": "@cardinal @digits @ordinal(남성형) @date @time @phone @score @range @fraction 등"
+        }
+      ],
+      "gaps": [
+        "원어민 검수와 음성 청취 확인 전",
+        "낱말이 적은 포르투갈어 줄은 한국어·영어 요청에서 넘어오지 않음 (pt-BR 요청 권장)",
+        "문장만 보고 pt-BR과 pt-PT를 가르지 않음"
+      ],
+      "docs": [
+        "docs/portuguese-pack.ko.md"
+      ]
+    },
+    "pt-PT": {
+      "name": "포르투갈어(포르투갈)",
+      "status": "개발",
+      "activation": "요청 언어 pt-PT일 때만",
+      "evidence": [
+        "요청 언어가 정함. 다른 요청의 포르투갈어 문장은 pt-BR로 읽음"
+      ],
+      "scope": [
+        {
+          "area": "숫자",
+          "level": "full",
+          "note": "세는 명사의 성(200 vagas duzentas, 21 discos vinte e um), 소수 7,25 vírgula, mil milhões 긴 자릿수, dezasseis"
+        },
+        {
+          "area": "날짜·시간",
+          "level": "full",
+          "note": "09/11/2025·05/2028·1 um·3.ª a sáb., 8h15·19h·das 9 às 18h, 2h05min"
+        },
+        {
+          "area": "통화",
+          "level": "full",
+          "note": "3,05 € euros e cêntimos, 1,5 mil milhões, 5 M€"
+        },
+        {
+          "area": "단위",
+          "level": "full",
+          "note": "m²·km/h·°C·GB·kWh/mês 등, 단수·복수"
+        },
+        {
+          "area": "전화·식별번호",
+          "level": "full",
+          "note": "253 555 016 한 자리씩, 4050-313 우편번호, NIF·번호판"
+        },
+        {
+          "area": "범위·분수·비율",
+          "level": "full",
+          "note": "2 a 3 colheres duas a três, 3/4 três quartos, 점수 3 x 1"
+        },
+        {
+          "area": "서수·로마 숫자",
+          "level": "full",
+          "note": "21º vigésimo primeiro, Pedro II segundo, século XIX dezenove, XV Bienal décima quinta"
+        },
+        {
+          "area": "약어",
+          "level": "full",
+          "note": "Sr.·Dra.·Av.·nº·art. 5º, 글자 이름으로 읽는 약자"
+        },
+        {
+          "area": "이메일·URL",
+          "level": "full",
+          "note": "arroba, ponto, barra, underscore"
+        },
+        {
+          "area": "기호·수식",
+          "level": "full",
+          "note": "CLDR 포르투갈어 이름, x² ao quadrado, CO₂"
+        },
+        {
+          "area": "제어",
+          "level": "full",
+          "note": "@cardinal @digits @ordinal(남성형) @date @time @phone @score @range @fraction 등"
+        }
+      ],
+      "gaps": [
+        "원어민 검수와 음성 청취 확인 전",
+        "pt-BR 표를 물려받고 다른 낱말만 따로 둠"
+      ],
+      "docs": [
+        "docs/portuguese-pack.ko.md"
       ]
     }
   },

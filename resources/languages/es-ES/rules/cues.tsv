@@ -1,0 +1,28 @@
+# Words around a number that decide its reading, lower case.
+eu_cue	es-ES	clock	cierre|apertura|salida|llegada|inicio|horario|las|la|a las|desde las|hasta las|sobre las|horas|hora
+eu_cue	es-ES	between	entre
+eu_cue	es-ES	from	de|del|desde|de entre
+eu_cue	es-ES	to	a|al|hasta
+eu_cue	es-ES	and	y|e
+eu_cue	es-ES	of	de|del
+eu_cue	es-ES	date	el|al|del|día|días|fecha|hoy|ayer|mañana|lunes|martes|miércoles|jueves|viernes|sábado|domingo|lun.|mar.|mié.|jue.|vie.|sáb.|sab.|dom.|antes del|hasta el|desde el|caduca|caducidad|vence|límite
+eu_cue	es-ES	no_noun	de|del|y|e|o|u|ni|en|a|al|con|por|para|que|se|es|son|era|eran|fue|fueron|ha|han|hay|había|no|sin|sobre|entre|hasta|desde|como|si|pero|más|menos|cuando|donde|porque|ya|muy|tan|su|sus|lo|la|el|los|las|un|una|unos|unas|me|te|le|nos|les|está|están|será|serán|sido|según|contra|tras|ante|bajo|durante|mediante|hace|hacen|van|va|cada|otro|otra|otros|otras|se|vs|dcha|izda|izq|bis|puede|pueden|tiene|tienen|desean|aproximadamente|aprox|sigue|siguen|quedan|pasa|pasan
+eu_cue	es-ES	label	bus|autobús|página|páginas|pág.|págs.|capítulo|capítulos|habitación|habitaciones|fila|filas|aula|sala|puerta|planta|número|números|n.º|nº|núm.|artículo|artículos|art.|arts.|apartado|apartados|línea|líneas|km|kilómetro|kilómetros|vía|andén|coche|vagón|butaca|butacas|asiento|asientos|mesa|piso|portal|expediente|ley|decreto|orden|sección|secciones|tabla|tablas|figura|figuras|ejercicio|ejercicios|tema|temas|unidad|unidades|lección|lecciones|versículo|versículos|canal|grupo|zona|distrito|talla|tallas|nivel|niveles|fase|punto|puntos|minuto|minutos|año|años|opción|código|extensión|ext.|dorsal|parada|parcela|bloque|cláusula|cláusulas|columna|columnas|pregunta|preguntas|problema|problemas|versión|omega|calle|avenida|mayor
+eu_cue	es-ES	roman_label	capítulo|capítulos|cap|tomo|tomos|título|títulos|volumen|vol|parte|partes|acto|actos|escena|escenas|libro|libros|anexo|anexos|apéndice|fase|fases|nivel|niveles|tema|temas|sección|artículo|cuadro|tabla|tablas|lámina|grado|tipo|factor|grupo|grupos|clase|serie|episodio|temporada|bloque|unidad|figura|estadio|categoría|escuela|punto|nota
+eu_cue	es-ES	century	siglo|siglos|s.|ss.|sig.
+eu_cue	es-ES	phone	teléfono|teléfonos|tel.|tel|tfno.|tlf.|tlfno.|telf.|móvil|móviles|fax|llame al|llama al|llamar al|llamando al|marque el|marca el|marcando el|whatsapp|whatsapp en el|whatsapp al|avisa al|avise al|escribe al|escriba al|gratis al|gratuito|gratuita|contacto|número|número nuevo|nuestro número|en el|al
+eu_cue	es-ES	version	ver.|versión|version|v.|android|windows|ios|macos|firmware|python|java|php|linux|ubuntu|word|excel|bluetooth|usb|chrome|firefox
+eu_cue	es-ES	code	isbn|issn|ean|apartado de correos|apdo.|código|código postal|c. p.|c.p.|cp|pin|clave|contraseña|referencia|ref.|expediente|exp.|localizador|matrícula|código de verificación|código es|clave es|pin es
+eu_cue	es-ES	school_year	curso|curso escolar|curso académico|temporada|campaña|año académico|bienio|la temporada
+eu_cue	es-ES	peso	argentina|argentino|argentinos|buenos aires|méxico|mexicano|mexicanos|guadalajara|monterrey|chile|chileno|chilenos|colombia|bogotá|medellín|uruguay|montevideo|cdmx|córdoba argentina|pesos
+eu_cue	es-ES	degree	temperatura|temperaturas|termómetro|termómetros|calor|frío|mínima|mínimas|máxima|máximas|sombra|fiebre|ángulo|ángulos|horno|grados|rotación|inclinación|giro|gira|gire|hornee|precalentar|precalienta
+eu_cue	es-ES	scale	mil|millón|millones|billón|billones|trillón|trillones
+eu_cue	es-ES	abbr_final	etc.|ee.uu.|rr.hh.|jj.oo.|cc.aa.|ff.aa.|rr.ss.|s.a.|s.l.|a.c.|d.c.|aa.vv.
+eu_cue	es-ES	offset	utc|gmt
+eu_cue	es-ES	mark	nota|puntuación|valoración|calificación|media|nota:|valorado con|con un
+eu_cue	es-ES	account	iban|cuenta|c/c|ccc|cuenta corriente|nº de cuenta
+eu_cue	es-ES	part	parte|partes
+eu_cue	es-ES	article	un
+eu_cue	es-ES	unit_before	en|por|de|los|las|cuántos
+eu_cue	es-ES	event	edición|congreso|jornada|jornadas|certamen|concurso|premio|premios|trofeo|copa|festival|feria|semana|encuentro|encuentros|torneo|campeonato|gala|aniversario|convenio|plan|república|guerra|milenio|legislatura|dinastía|internacional|maratón|carrera|simposio|foro|cumbre|asamblea|concilio|olimpiada
+eu_cue	es-ES	letter	plan|vitamina|vitaminas|grupo|hepatitis|talla|tallas|bloque|puerta|portal|escalera|sala|letra|opción|tipo|clase|módulo|anexo|categoría|línea|zona|sector|planta|serie|modelo|nivel|punto|apartado|equipo|factor|gripe|influenza

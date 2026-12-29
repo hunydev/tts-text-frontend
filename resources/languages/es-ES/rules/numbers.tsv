@@ -1,0 +1,220 @@
+# Numerals; 100 stands alone, 101 is the form before another number (ciento uno).
+eu_number	es-ES	0	cero
+eu_number	es-ES	1	uno
+eu_number	es-ES	2	dos
+eu_number	es-ES	3	tres
+eu_number	es-ES	4	cuatro
+eu_number	es-ES	5	cinco
+eu_number	es-ES	6	seis
+eu_number	es-ES	7	siete
+eu_number	es-ES	8	ocho
+eu_number	es-ES	9	nueve
+eu_number	es-ES	10	diez
+eu_number	es-ES	11	once
+eu_number	es-ES	12	doce
+eu_number	es-ES	13	trece
+eu_number	es-ES	14	catorce
+eu_number	es-ES	15	quince
+eu_number	es-ES	16	dieciséis
+eu_number	es-ES	17	diecisiete
+eu_number	es-ES	18	dieciocho
+eu_number	es-ES	19	diecinueve
+eu_number	es-ES	20	veinte
+eu_number	es-ES	21	veintiuno
+eu_number	es-ES	22	veintidós
+eu_number	es-ES	23	veintitrés
+eu_number	es-ES	24	veinticuatro
+eu_number	es-ES	25	veinticinco
+eu_number	es-ES	26	veintiséis
+eu_number	es-ES	27	veintisiete
+eu_number	es-ES	28	veintiocho
+eu_number	es-ES	29	veintinueve
+eu_number	es-ES	30	treinta
+eu_number	es-ES	40	cuarenta
+eu_number	es-ES	50	cincuenta
+eu_number	es-ES	60	sesenta
+eu_number	es-ES	70	setenta
+eu_number	es-ES	80	ochenta
+eu_number	es-ES	90	noventa
+eu_number	es-ES	100	cien
+eu_number	es-ES	101	ciento
+eu_number	es-ES	200	doscientos
+eu_number	es-ES	300	trescientos
+eu_number	es-ES	400	cuatrocientos
+eu_number	es-ES	500	quinientos
+eu_number	es-ES	600	seiscientos
+eu_number	es-ES	700	setecientos
+eu_number	es-ES	800	ochocientos
+eu_number	es-ES	900	novecientos
+# Ordinals, masculine singular; the pack makes the other forms.
+eu_number	es-ES	o1	primero
+eu_number	es-ES	o2	segundo
+eu_number	es-ES	o3	tercero
+eu_number	es-ES	o4	cuarto
+eu_number	es-ES	o5	quinto
+eu_number	es-ES	o6	sexto
+eu_number	es-ES	o7	séptimo
+eu_number	es-ES	o8	octavo
+eu_number	es-ES	o9	noveno
+eu_number	es-ES	o10	décimo
+eu_number	es-ES	o11	undécimo
+eu_number	es-ES	o12	duodécimo
+eu_number	es-ES	o13	decimotercero
+eu_number	es-ES	o14	decimocuarto
+eu_number	es-ES	o15	decimoquinto
+eu_number	es-ES	o16	decimosexto
+eu_number	es-ES	o17	decimoséptimo
+eu_number	es-ES	o18	decimoctavo
+eu_number	es-ES	o19	decimonoveno
+eu_number	es-ES	o20	vigésimo
+eu_number	es-ES	o30	trigésimo
+eu_number	es-ES	o40	cuadragésimo
+eu_number	es-ES	o50	quincuagésimo
+eu_number	es-ES	o60	sexagésimo
+eu_number	es-ES	o70	septuagésimo
+eu_number	es-ES	o80	octogésimo
+eu_number	es-ES	o90	nonagésimo
+eu_number	es-ES	o100	centésimo
+eu_number	es-ES	o200	ducentésimo
+eu_number	es-ES	o300	tricentésimo
+eu_number	es-ES	o400	cuadringentésimo
+eu_number	es-ES	o500	quingentésimo
+eu_number	es-ES	o600	sexcentésimo
+eu_number	es-ES	o700	septingentésimo
+eu_number	es-ES	o800	octingentésimo
+eu_number	es-ES	o900	noningentésimo
+eu_number	es-ES	o1000	milésimo
+# Denominators; the others take -avo.
+eu_number	es-ES	f2	medio
+eu_number	es-ES	f3	tercio
+eu_number	es-ES	f4	cuarto
+eu_number	es-ES	f5	quinto
+eu_number	es-ES	f6	sexto
+eu_number	es-ES	f7	séptimo
+eu_number	es-ES	f8	octavo
+eu_number	es-ES	f9	noveno
+eu_number	es-ES	f10	décimo
+eu_number	es-ES	f100	centésimo
+eu_number	es-ES	f1000	milésimo
+# Words between numbers.
+eu_word	es-ES	comma	coma
+eu_word	es-ES	dot	punto
+eu_word	es-ES	minus	menos
+eu_word	es-ES	plus	más
+eu_word	es-ES	plus_minus	más menos
+eu_word	es-ES	percent	por ciento
+eu_word	es-ES	permille	por mil
+eu_word	es-ES	hundred_percent	cien por cien
+eu_word	es-ES	and	y
+eu_word	es-ES	or	o
+eu_word	es-ES	or_o	u
+eu_word	es-ES	to	a
+eu_word	es-ES	of	de
+eu_word	es-ES	by	por
+eu_word	es-ES	per	por
+eu_word	es-ES	per_hundred_km	a los cien kilómetros
+eu_word	es-ES	date_of	de
+eu_word	es-ES	money_and	con
+eu_word	es-ES	duration_and	y
+eu_word	es-ES	million	millón
+eu_word	es-ES	millions	millones
+eu_word	es-ES	thousand	mil
+eu_word	es-ES	noon	del mediodía
+eu_word	es-ES	afternoon	de la tarde
+eu_word	es-ES	evening	de la tarde
+eu_word	es-ES	night	de la noche
+eu_word	es-ES	small_hours	de la madrugada
+eu_word	es-ES	morning	de la mañana
+eu_word	es-ES	squared	al cuadrado
+eu_word	es-ES	cubed	al cubo
+eu_word	es-ES	power	elevado a
+eu_word	es-ES	root	raíz cuadrada de
+eu_word	es-ES	equals	igual a
+eu_word	es-ES	not_equal	distinto de
+eu_word	es-ES	at_most	menor o igual que
+eu_word	es-ES	at_least	mayor o igual que
+eu_word	es-ES	less	menor que
+eu_word	es-ES	greater	mayor que
+eu_word	es-ES	about_equal	aproximadamente igual a
+eu_word	es-ES	times	por
+eu_word	es-ES	divided	entre
+eu_word	es-ES	number	número
+eu_word	es-ES	hashtag	hashtag
+eu_word	es-ES	version	versión
+eu_word	es-ES	slash	barra
+eu_word	es-ES	over	sobre
+eu_word	es-ES	sharp	sharp
+eu_word	es-ES	and_before	e
+# Letter names (Spain).
+eu_letter	es-ES	a	a
+eu_letter	es-ES	b	be
+eu_letter	es-ES	c	ce
+eu_letter	es-ES	d	de
+eu_letter	es-ES	e	e
+eu_letter	es-ES	f	efe
+eu_letter	es-ES	g	ge
+eu_letter	es-ES	h	hache
+eu_letter	es-ES	i	i
+eu_letter	es-ES	j	jota
+eu_letter	es-ES	k	ca
+eu_letter	es-ES	l	ele
+eu_letter	es-ES	m	eme
+eu_letter	es-ES	n	ene
+eu_letter	es-ES	o	o
+eu_letter	es-ES	p	pe
+eu_letter	es-ES	q	cu
+eu_letter	es-ES	r	erre
+eu_letter	es-ES	s	ese
+eu_letter	es-ES	t	te
+eu_letter	es-ES	u	u
+eu_letter	es-ES	v	uve
+eu_letter	es-ES	w	uve doble
+eu_letter	es-ES	x	equis
+eu_letter	es-ES	y	i griega
+eu_letter	es-ES	z	zeta
+# What follows the digits of an ordinal: m f, M shortened before its noun, p q plural.
+eu_ordinal_mark	es-ES	.º	m
+eu_ordinal_mark	es-ES	.ª	f
+eu_ordinal_mark	es-ES	º	m
+eu_ordinal_mark	es-ES	ª	f
+eu_ordinal_mark	es-ES	°	m
+eu_ordinal_mark	es-ES	.er	M
+eu_ordinal_mark	es-ES	er	M
+eu_ordinal_mark	es-ES	.ᵉʳ	M
+eu_ordinal_mark	es-ES	.o	m
+eu_ordinal_mark	es-ES	.a	f
+eu_ordinal_mark	es-ES	.os	p
+eu_ordinal_mark	es-ES	.as	q
+eu_ordinal_mark	es-ES	.ºs	p
+eu_ordinal_mark	es-ES	.ªs	q
+eu_ordinal_mark	es-ES	ero	m
+eu_ordinal_mark	es-ES	era	f
+eu_ordinal_mark	es-ES	do	m
+eu_ordinal_mark	es-ES	da	f
+eu_ordinal_mark	es-ES	ro	m
+eu_ordinal_mark	es-ES	ra	f
+eu_ordinal_mark	es-ES	to	m
+eu_ordinal_mark	es-ES	ta	f
+eu_ordinal_mark	es-ES	vo	m
+eu_ordinal_mark	es-ES	va	f
+# Symbols the Unicode names read as card suits or in English.
+speech_symbol	es-ES	★	estrella
+speech_symbol	es-ES	☆	estrella
+speech_symbol	es-ES	♥	corazón
+speech_symbol	es-ES	♡	corazón
+speech_symbol	es-ES	❤	corazón
+speech_symbol	es-ES	✓	marca de verificación
+speech_symbol	es-ES	✔	marca de verificación
+speech_symbol	es-ES	✗	equis
+speech_symbol	es-ES	✘	equis
+speech_symbol	es-ES	♫	nota musical
+speech_symbol	es-ES	♪	nota musical
+speech_symbol	es-ES	§	sección
+speech_symbol	es-ES	↑	flecha hacia arriba
+speech_symbol	es-ES	↓	flecha hacia abajo
+speech_symbol	es-ES	→	flecha a la derecha
+speech_symbol	es-ES	←	flecha a la izquierda
+speech_symbol	es-ES	∞	infinito
+speech_symbol	es-ES	Ω	ohmios
+speech_symbol	es-ES	∑	sumatorio
+speech_symbol	es-ES	π	pi

@@ -1,5 +1,29 @@
 # Changelog
 
+## Portuguese packs, European stage 2 (2026-12-29)
+
+- New packs pt-BR and pt-PT (in development). They use the shared readers (`src/european/`); pt-PT takes every row it does not have from pt-BR and holds only the differences (dezasseis, mil milhões, cêntimos, `1` um, postcodes, `3.º Esq.`). A Portuguese sentence in another language's request is read by pt-BR; pt-PT reads only in its own request.
+- Shared readers, for the packs that opt in: hours with their letter (`8h15`, `das 9 às 18h`), month and year (`05/2028`, `abril/2027`, `dez/26`), weekdays by ordinal (`2ª a 6ª`), Brazilian phones and codes (CEP, CPF, CNPJ, `0800`), plates, scale letters (`R$ 3 mi`), a decimal agreeing with its noun (`2,5 toneladas` duas), a number whose noun was counted before (`e 300 para cozinheiras` trezentas), items of a law.
+- For Spanish too: `85m²` ochenta y cinco metros cuadrados (was eme al cuadrado), a quotation mark after a number is not inches (`"1984"`), `#7` número siete (the sign was left), `CO₂`, `mc²`, `€ 100-200`.
+- In the request of es, pt-BR or pt-PT a sentence goes to another European language only when that one leads by a function word, as Spanish and Portuguese share most words. A first word before initials is a name (`Thomé J. W., …`).
+- `boundary_period` takes `small` (before a number or a small letter), `dated` (the same, only behind a number: `10 out. 2025`) and `letter` (before a small letter).
+- Portuguese symbol names from CLDR (`resources/unicode-fallback/pt.*`, `pt-PT.*`). Contract pt_pack1_v187 (64). Docs: `docs/portuguese-pack.ko.md`.
+
+## Spanish pack, European stage 1 (2026-12-28)
+
+- New pack es-ES (Peninsular Spanish, in development): numbers agreeing with the counted noun, dates, times, money, units, ranges, fractions, ordinals, Roman numerals, phone numbers, codes, abbreviations, maths and addresses. The readers of written forms are shared (`src/european/`); the pack holds only the Spanish grammar and tables, so pt, it and fr can reuse them.
+- A sentence decided for Spanish is read by the pack. In another language's request only a clear one is (`clear_sentence`): at least two words Spanish knows and English does not, carrying half of the sentence. English citations (`Retrieved 9 Mar 2018.`, `Van den Heuvel 1994`) keep the English reading.
+- In an es-ES request a sentence in a language without a pack (pt, it, fr, de) is read by es-ES.
+- Segmenter: an accented letter belongs to the word before a period; `boundary_period` takes `initial` (before a number, a small letter, a Roman numeral or another short part: `EE. UU.`, `218 a. C.`, `s. XIX`).
+- Spanish symbol names from CLDR (`resources/unicode-fallback/es.*`). Contract es_pack1_v186 (55). Docs: `docs/spanish-pack.ko.md`.
+
+## European languages, stage 0: sentence language (2026-12-28)
+
+- A sentence in Latin letters is told apart between en, es, pt, it, fr, de and vi (`src/language/latin_language.c`, `resources/common/latin-language.tsv`: `sentence_word`, `sentence_ending`, `sentence_letter`, `sentence_mark`, `sentence_gram`). First run on 700 held-out lines: 98.0% in a Korean request, 98.1% in an English one.
+- A short English line in another language's request is English when its words are English (`Ibid., p. 12.` p. twelve, was p. 십이; `See § 7.`; `OH NO, we lost!`, was o h n o; `Fig. 4`). Names and codes alone (`LG TV 2024`, `NCT 127`) and lines written only in capitals (`BIG SALE 40%`, round 35) stay with the request, and so does any line near Korean, Japanese, Chinese, Thai or Arabic text.
+- es, pt, it, fr and de have no pack yet; a sentence in one of them keeps the reading it had. A pack opts in with `context <tag> latin_language 1`.
+- Reading rules for the five languages: `docs/european/`. Korean benchmark +0/−0, owner sets unchanged. Contract feedback_v185 (12), test `sentence_language`.
+
 ## Remaining items from the integration report (2026-11-24)
 
 - `㈔` reads 사단법인 (was 사), as `㈜` reads 주식회사.

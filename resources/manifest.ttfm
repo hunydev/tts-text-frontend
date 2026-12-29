@@ -1,6 +1,7 @@
 # Deterministic load order; domain/customer overlays are loaded explicitly.
 common/boundaries.tsv
 common/numeric-grouping.tsv
+common/latin-language.tsv
 common/numeric-policy.tsv
 common/protected.tsv
 languages/en-US/dictionaries/pronunciation.tsv
@@ -56,6 +57,24 @@ languages/vi-VN/rules/context.tsv
 languages/vi-VN/rules/numeric.tsv
 languages/vi-VN/rules/units.tsv
 languages/vi-VN/rules/abbreviations.tsv
+languages/es-ES/rules/context.tsv
+languages/es-ES/rules/numbers.tsv
+languages/es-ES/rules/calendar.tsv
+languages/es-ES/rules/units.tsv
+languages/es-ES/rules/nouns.tsv
+languages/es-ES/rules/abbreviations.tsv
+languages/es-ES/rules/cues.tsv
+languages/pt-BR/rules/context.tsv
+languages/pt-BR/rules/numbers.tsv
+languages/pt-BR/rules/calendar.tsv
+languages/pt-BR/rules/units.tsv
+languages/pt-BR/rules/nouns.tsv
+languages/pt-BR/rules/abbreviations.tsv
+languages/pt-BR/rules/cues.tsv
+languages/pt-PT/rules/context.tsv
+languages/pt-PT/rules/numbers.tsv
+languages/pt-PT/rules/units.tsv
+languages/pt-PT/rules/abbreviations.tsv
 languages/th-TH/rules/numeric.tsv
 languages/th-TH/rules/units.tsv
 languages/th-TH/rules/speech.tsv

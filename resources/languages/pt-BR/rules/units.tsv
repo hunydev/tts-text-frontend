@@ -1,0 +1,307 @@
+# Symbol after a number: singular/plural/gender.
+eu_unit	pt-BR	km	quilômetro/quilômetros/m
+eu_unit	pt-BR	m	metro/metros/m
+eu_unit	pt-BR	cm	centímetro/centímetros/m
+eu_unit	pt-BR	mm	milímetro/milímetros/m
+eu_unit	pt-BR	dm	decímetro/decímetros/m
+eu_unit	pt-BR	hm	hectômetro/hectômetros/m
+eu_unit	pt-BR	µm	micrômetro/micrômetros/m
+eu_unit	pt-BR	μm	micrômetro/micrômetros/m
+eu_unit	pt-BR	nm	nanômetro/nanômetros/m
+eu_unit	pt-BR	km²	quilômetro quadrado/quilômetros quadrados/m
+eu_unit	pt-BR	km2	quilômetro quadrado/quilômetros quadrados/m
+eu_unit	pt-BR	m²	metro quadrado/metros quadrados/m
+eu_unit	pt-BR	m2	metro quadrado/metros quadrados/m
+eu_unit	pt-BR	cm²	centímetro quadrado/centímetros quadrados/m
+eu_unit	pt-BR	cm2	centímetro quadrado/centímetros quadrados/m
+eu_unit	pt-BR	mm²	milímetro quadrado/milímetros quadrados/m
+eu_unit	pt-BR	mm2	milímetro quadrado/milímetros quadrados/m
+eu_unit	pt-BR	m³	metro cúbico/metros cúbicos/m
+eu_unit	pt-BR	m3	metro cúbico/metros cúbicos/m
+eu_unit	pt-BR	cm³	centímetro cúbico/centímetros cúbicos/m
+eu_unit	pt-BR	cm3	centímetro cúbico/centímetros cúbicos/m
+eu_unit	pt-BR	cc	centímetro cúbico/centímetros cúbicos/m
+eu_unit	pt-BR	hm³	hectômetro cúbico/hectômetros cúbicos/m
+eu_unit	pt-BR	hm3	hectômetro cúbico/hectômetros cúbicos/m
+eu_unit	pt-BR	km³	quilômetro cúbico/quilômetros cúbicos/m
+eu_unit	pt-BR	km3	quilômetro cúbico/quilômetros cúbicos/m
+eu_unit	pt-BR	mm³	milímetro cúbico/milímetros cúbicos/m
+eu_unit	pt-BR	dm³	decímetro cúbico/decímetros cúbicos/m
+eu_unit	pt-BR	kg	quilo/quilos/m
+eu_unit	pt-BR	g	grama/gramas/m
+eu_unit	pt-BR	gr	grama/gramas/m
+eu_unit	pt-BR	mg	miligrama/miligramas/m
+eu_unit	pt-BR	µg	micrograma/microgramas/m
+eu_unit	pt-BR	μg	micrograma/microgramas/m
+eu_unit	pt-BR	mcg	micrograma/microgramas/m
+eu_unit	pt-BR	t	tonelada/toneladas/f
+eu_unit	pt-BR	ton	tonelada/toneladas/f
+eu_unit	pt-BR	Mt	megatonelada/megatoneladas/f
+eu_unit	pt-BR	lb	libra/libras/f
+eu_unit	pt-BR	lbs	libra/libras/f
+eu_unit	pt-BR	oz	onça/onças/f
+eu_unit	pt-BR	@	arroba/arrobas/f
+eu_unit	pt-BR	l	litro/litros/m
+eu_unit	pt-BR	L	litro/litros/m
+eu_unit	pt-BR	ml	mililitro/mililitros/m
+eu_unit	pt-BR	mL	mililitro/mililitros/m
+eu_unit	pt-BR	cl	centilitro/centilitros/m
+eu_unit	pt-BR	cL	centilitro/centilitros/m
+eu_unit	pt-BR	dl	decilitro/decilitros/m
+eu_unit	pt-BR	dL	decilitro/decilitros/m
+eu_unit	pt-BR	hl	hectolitro/hectolitros/m
+eu_unit	pt-BR	ha	hectare/hectares/m
+eu_unit	pt-BR	ft	pé/pés/m
+eu_unit	pt-BR	mph	milha por hora/milhas por hora/f
+eu_unit	pt-BR	"	polegada/polegadas/f
+eu_unit	pt-BR	″	polegada/polegadas/f
+eu_unit	pt-BR	”	polegada/polegadas/f
+eu_unit	pt-BR	pol	polegada/polegadas/f
+eu_unit	pt-BR	pol.	polegada/polegadas/f
+eu_unit	pt-BR	mi/h	milha por hora/milhas por hora/f
+eu_unit	pt-BR	h	hora/horas/f
+eu_unit	pt-BR	hs	hora/horas/f
+eu_unit	pt-BR	hr	hora/horas/f
+eu_unit	pt-BR	hrs	hora/horas/f
+eu_unit	pt-BR	min	minuto/minutos/m
+eu_unit	pt-BR	s	segundo/segundos/m
+eu_unit	pt-BR	seg	segundo/segundos/m
+eu_unit	pt-BR	ms	milissegundo/milissegundos/m
+eu_unit	pt-BR	x	vez/vezes/f
+eu_unit	pt-BR	X	vez/vezes/f
+eu_unit	pt-BR	°C	grau/graus/m
+eu_unit	pt-BR	ºC	grau/graus/m
+eu_unit	pt-BR	° C	grau/graus/m
+eu_unit	pt-BR	º C	grau/graus/m
+eu_unit	pt-BR	℃	grau/graus/m
+eu_unit	pt-BR	°	grau/graus/m
+eu_unit	pt-BR	°F	grau Fahrenheit/graus Fahrenheit/m
+eu_unit	pt-BR	ºF	grau Fahrenheit/graus Fahrenheit/m
+eu_unit	pt-BR	K	kelvin/kelvins/m
+eu_unit	pt-BR	W	watt/watts/m
+eu_unit	pt-BR	kW	quilowatt/quilowatts/m
+eu_unit	pt-BR	KW	quilowatt/quilowatts/m
+eu_unit	pt-BR	MW	megawatt/megawatts/m
+eu_unit	pt-BR	GW	gigawatt/gigawatts/m
+eu_unit	pt-BR	Wh	watt-hora/watts-hora/m
+eu_unit	pt-BR	kWh	quilowatt-hora/quilowatts-hora/m
+eu_unit	pt-BR	KWh	quilowatt-hora/quilowatts-hora/m
+eu_unit	pt-BR	kwh	quilowatt-hora/quilowatts-hora/m
+eu_unit	pt-BR	MWh	megawatt-hora/megawatts-hora/m
+eu_unit	pt-BR	GWh	gigawatt-hora/gigawatts-hora/m
+eu_unit	pt-BR	TWh	terawatt-hora/terawatts-hora/m
+eu_unit	pt-BR	kWp	quilowatt-pico/quilowatts-pico/m
+eu_unit	pt-BR	kgfm	quilograma-força metro/quilogramas-força metro/m
+eu_unit	pt-BR	kgf.m	quilograma-força metro/quilogramas-força metro/m
+eu_unit	pt-BR	mkgf	quilograma-força metro/quilogramas-força metro/m
+eu_unit	pt-BR	V	volt/volts/m
+eu_unit	pt-BR	kV	quilovolt/quilovolts/m
+eu_unit	pt-BR	mV	milivolt/milivolts/m
+eu_unit	pt-BR	A	ampere/amperes/m
+eu_unit	pt-BR	mA	miliampere/miliamperes/m
+eu_unit	pt-BR	mAh	miliampere-hora/miliamperes-hora/m
+eu_unit	pt-BR	Ah	ampere-hora/amperes-hora/m
+eu_unit	pt-BR	Ω	ohm/ohms/m
+eu_unit	pt-BR	J	joule/joules/m
+eu_unit	pt-BR	kJ	quilojoule/quilojoules/m
+eu_unit	pt-BR	N	newton/newtons/m
+eu_unit	pt-BR	Nm	newton-metro/newtons-metro/m
+eu_unit	pt-BR	Hz	hertz/hertz/m
+eu_unit	pt-BR	kHz	quilohertz/quilohertz/m
+eu_unit	pt-BR	MHz	mega-hertz/mega-hertz/m
+eu_unit	pt-BR	GHz	giga-hertz/giga-hertz/m
+eu_unit	pt-BR	dB	decibel/decibéis/m
+eu_unit	pt-BR	dBA	decibel á/decibéis á/m
+eu_unit	pt-BR	Pa	pascal/pascals/m
+eu_unit	pt-BR	hPa	hectopascal/hectopascals/m
+eu_unit	pt-BR	kPa	quilopascal/quilopascals/m
+eu_unit	pt-BR	MPa	megapascal/megapascals/m
+eu_unit	pt-BR	bar	bar/bars/m
+eu_unit	pt-BR	mbar	milibar/milibares/m
+eu_unit	pt-BR	atm	atmosfera/atmosferas/f
+eu_unit	pt-BR	mmHg	milímetro de mercúrio/milímetros de mercúrio/m
+eu_unit	pt-BR	mm Hg	milímetro de mercúrio/milímetros de mercúrio/m
+eu_unit	pt-BR	psi	libra por polegada quadrada/libras por polegada quadrada/f
+eu_unit	pt-BR	kcal	quilocaloria/quilocalorias/f
+eu_unit	pt-BR	Kcal	quilocaloria/quilocalorias/f
+eu_unit	pt-BR	cal	caloria/calorias/f
+eu_unit	pt-BR	UI	unidade internacional/unidades internacionais/f
+eu_unit	pt-BR	mol	mol/mols/m
+eu_unit	pt-BR	mmol	milimol/milimols/m
+eu_unit	pt-BR	rpm	rotação por minuto/rotações por minuto/f
+eu_unit	pt-BR	bpm	batimento por minuto/batimentos por minuto/m
+eu_unit	pt-BR	ppm	parte por milhão/partes por milhão/f
+eu_unit	pt-BR	lm	lúmen/lúmens/m
+eu_unit	pt-BR	lx	lux/lux/m
+eu_unit	pt-BR	KB	quilobyte/quilobytes/m
+eu_unit	pt-BR	kB	quilobyte/quilobytes/m
+eu_unit	pt-BR	MB	megabyte/megabytes/m
+eu_unit	pt-BR	GB	gigabyte/gigabytes/m
+eu_unit	pt-BR	Gb	gigabyte/gigabytes/m
+eu_unit	pt-BR	TB	terabyte/terabytes/m
+eu_unit	pt-BR	Mb	megabit/megabits/m
+eu_unit	pt-BR	Mbps	megabit por segundo/megabits por segundo/m
+eu_unit	pt-BR	Mb/s	megabit por segundo/megabits por segundo/m
+eu_unit	pt-BR	Mbit/s	megabit por segundo/megabits por segundo/m
+eu_unit	pt-BR	Gbps	gigabit por segundo/gigabits por segundo/m
+eu_unit	pt-BR	Gb/s	gigabit por segundo/gigabits por segundo/m
+eu_unit	pt-BR	Gbit/s	gigabit por segundo/gigabits por segundo/m
+eu_unit	pt-BR	kbps	quilobit por segundo/quilobits por segundo/m
+eu_unit	pt-BR	MB/s	megabyte por segundo/megabytes por segundo/m
+eu_unit	pt-BR	MP	megapixel/megapixels/m
+eu_unit	pt-BR	px	pixel/pixels/m
+eu_unit	pt-BR	fps	quadro por segundo/quadros por segundo/m
+eu_unit	pt-BR	cv	cavalo/cavalos/m
+eu_unit	pt-BR	CV	cavalo/cavalos/m
+eu_unit	pt-BR	p.p.	ponto percentual/pontos percentuais/m
+eu_unit	pt-BR	p. p.	ponto percentual/pontos percentuais/m
+eu_unit	pt-BR	pp	ponto percentual/pontos percentuais/m
+eu_unit	pt-BR	pb	ponto-base/pontos-base/m
+eu_unit	pt-BR	un	unidade/unidades/f
+eu_unit	pt-BR	un.	unidade/unidades/f
+eu_unit	pt-BR	und	unidade/unidades/f
+eu_unit	pt-BR	und.	unidade/unidades/f
+eu_unit	pt-BR	unid.	unidade/unidades/f
+eu_unit	pt-BR	pág.	página/páginas/f
+eu_unit	pt-BR	págs.	página/páginas/f
+eu_unit	pt-BR	pç	peça/peças/f
+eu_unit	pt-BR	pçs	peça/peças/f
+eu_unit	pt-BR	hab.	habitante/habitantes/m
+eu_unit	pt-BR	pts	ponto/pontos/m
+eu_unit	pt-BR	pts.	ponto/pontos/m
+eu_unit	pt-BR	cx	caixa/caixas/f
+eu_unit	pt-BR	cx.	caixa/caixas/f
+eu_unit	pt-BR	pct	pacote/pacotes/m
+eu_unit	pt-BR	dz	dúzia/dúzias/f
+eu_unit	pt-BR	km/h	quilômetro por hora/quilômetros por hora/m
+eu_unit	pt-BR	Km/h	quilômetro por hora/quilômetros por hora/m
+eu_unit	pt-BR	kmh	quilômetro por hora/quilômetros por hora/m
+eu_unit	pt-BR	hab./km²	habitante por quilômetro quadrado/habitantes por quilômetro quadrado/m
+eu_unit	pt-BR	hab/km²	habitante por quilômetro quadrado/habitantes por quilômetro quadrado/m
+# Currency: singular/plural/gender, then its hundredth.
+eu_currency	pt-BR	EUR	euro/euros/m/centavo/centavos/m
+eu_currency	pt-BR	USD	dólar/dólares/m/centavo/centavos/m
+eu_currency	pt-BR	GBP	libra/libras/f/centavo/centavos/m
+eu_currency	pt-BR	JPY	iene/ienes/m
+eu_currency	pt-BR	CNY	yuan/yuans/m
+eu_currency	pt-BR	CHF	franco suíço/francos suíços/m/centavo/centavos/m
+eu_currency	pt-BR	BRL	real/reais/m/centavo/centavos/m
+eu_currency	pt-BR	PESO	peso/pesos/m/centavo/centavos/m
+eu_currency	pt-BR	MXN	peso mexicano/pesos mexicanos/m/centavo/centavos/m
+eu_currency	pt-BR	ARS	peso argentino/pesos argentinos/m/centavo/centavos/m
+eu_currency	pt-BR	CLP	peso chileno/pesos chilenos/m
+eu_currency	pt-BR	COP	peso colombiano/pesos colombianos/m/centavo/centavos/m
+eu_currency	pt-BR	UYU	peso uruguaio/pesos uruguaios/m
+eu_currency	pt-BR	PYG	guarani/guaranis/m
+eu_currency	pt-BR	KRW	won/wons/m
+eu_currency	pt-BR	INR	rupia/rupias/f
+eu_currency	pt-BR	RUB	rublo/rublos/m
+eu_currency	pt-BR	TRY	lira turca/liras turcas/f
+eu_currency	pt-BR	SEK	coroa sueca/coroas suecas/f
+eu_currency	pt-BR	NOK	coroa norueguesa/coroas norueguesas/f
+eu_currency	pt-BR	DKK	coroa dinamarquesa/coroas dinamarquesas/f
+eu_currency	pt-BR	PLN	zloty/zlotys/m
+eu_currency	pt-BR	CAD	dólar canadense/dólares canadenses/m/centavo/centavos/m
+eu_currency	pt-BR	AUD	dólar australiano/dólares australianos/m/centavo/centavos/m
+eu_currency	pt-BR	AOA	kwanza/kwanzas/m
+eu_currency	pt-BR	MZN	metical/meticais/m
+eu_currency	pt-BR	CVE	escudo/escudos/m
+eu_currency	pt-BR	BTC	bitcoin/bitcoins/m
+eu_currency	pt-BR	PTE	escudo/escudos/m
+eu_currency_sign	pt-BR	R$	BRL
+eu_currency_sign	pt-BR	BRL	BRL
+eu_currency_sign	pt-BR	€	EUR
+eu_currency_sign	pt-BR	EUR	EUR
+eu_currency_sign	pt-BR	$	USD
+eu_currency_sign	pt-BR	US$	USD
+eu_currency_sign	pt-BR	U$	USD
+eu_currency_sign	pt-BR	USD	USD
+eu_currency_sign	pt-BR	£	GBP
+eu_currency_sign	pt-BR	GBP	GBP
+eu_currency_sign	pt-BR	¥	JPY
+eu_currency_sign	pt-BR	JPY	JPY
+eu_currency_sign	pt-BR	CNY	CNY
+eu_currency_sign	pt-BR	CHF	CHF
+eu_currency_sign	pt-BR	MXN	MXN
+eu_currency_sign	pt-BR	ARS	ARS
+eu_currency_sign	pt-BR	CLP	CLP
+eu_currency_sign	pt-BR	COP	COP
+eu_currency_sign	pt-BR	UYU	UYU
+eu_currency_sign	pt-BR	PYG	PYG
+eu_currency_sign	pt-BR	₩	KRW
+eu_currency_sign	pt-BR	KRW	KRW
+eu_currency_sign	pt-BR	₹	INR
+eu_currency_sign	pt-BR	INR	INR
+eu_currency_sign	pt-BR	₽	RUB
+eu_currency_sign	pt-BR	RUB	RUB
+eu_currency_sign	pt-BR	₺	TRY
+eu_currency_sign	pt-BR	TRY	TRY
+eu_currency_sign	pt-BR	SEK	SEK
+eu_currency_sign	pt-BR	NOK	NOK
+eu_currency_sign	pt-BR	DKK	DKK
+eu_currency_sign	pt-BR	PLN	PLN
+eu_currency_sign	pt-BR	CAD	CAD
+eu_currency_sign	pt-BR	C$	CAD
+eu_currency_sign	pt-BR	CA$	CAD
+eu_currency_sign	pt-BR	AUD	AUD
+eu_currency_sign	pt-BR	A$	AUD
+eu_currency_sign	pt-BR	AOA	AOA
+eu_currency_sign	pt-BR	Kz	AOA
+eu_currency_sign	pt-BR	MZN	MZN
+eu_currency_sign	pt-BR	BTC	BTC
+eu_currency_sign	pt-BR	₿	BTC
+# A price per something (R$ 12/kg doze reais o quilo).
+eu_per	pt-BR	kg	o quilo
+eu_per	pt-BR	Kg	o quilo
+eu_per	pt-BR	KG	o quilo
+eu_per	pt-BR	quilo	o quilo
+eu_per	pt-BR	g	o grama
+eu_per	pt-BR	100 g	cem gramas
+eu_per	pt-BR	100g	cem gramas
+eu_per	pt-BR	l	o litro
+eu_per	pt-BR	L	o litro
+eu_per	pt-BR	litro	o litro
+eu_per	pt-BR	m²	o metro quadrado
+eu_per	pt-BR	m2	o metro quadrado
+eu_per	pt-BR	m³	o metro cúbico
+eu_per	pt-BR	m3	o metro cúbico
+eu_per	pt-BR	m	o metro
+eu_per	pt-BR	km	o quilômetro
+eu_per	pt-BR	t	a tonelada
+eu_per	pt-BR	ton	a tonelada
+eu_per	pt-BR	tonelada	a tonelada
+eu_per	pt-BR	mês	por mês
+eu_per	pt-BR	mes	por mês
+eu_per	pt-BR	ano	por ano
+eu_per	pt-BR	dia	por dia
+eu_per	pt-BR	h	por hora
+eu_per	pt-BR	hora	por hora
+eu_per	pt-BR	min	por minuto
+eu_per	pt-BR	minuto	por minuto
+eu_per	pt-BR	semana	por semana
+eu_per	pt-BR	noite	por noite
+eu_per	pt-BR	diária	a diária
+eu_per	pt-BR	pessoa	por pessoa
+eu_per	pt-BR	pax	por pessoa
+eu_per	pt-BR	un	a unidade
+eu_per	pt-BR	un.	a unidade
+eu_per	pt-BR	unid.	a unidade
+eu_per	pt-BR	unidade	a unidade
+eu_per	pt-BR	dúzia	a dúzia
+eu_per	pt-BR	caixa	a caixa
+eu_per	pt-BR	kWh	por quilowatt-hora
+eu_per	pt-BR	MWh	por megawatt-hora
+eu_per	pt-BR	ha	por hectare
+eu_per	pt-BR	hectare	por hectare
+eu_per	pt-BR	barril	o barril
+eu_per	pt-BR	saca	a saca
+eu_per	pt-BR	aluno	por aluno
+eu_per	pt-BR	criança	por criança
+eu_per	pt-BR	garrafa	a garrafa
+eu_per	pt-BR	pacote	o pacote
+eu_per	pt-BR	sessão	a sessão
+eu_per	pt-BR	aula	a aula
+eu_per	pt-BR	viagem	por viagem
+eu_per	pt-BR	trimestre	por trimestre
+eu_per	pt-BR	par	o par
+eu_per	pt-BR	peça	a peça

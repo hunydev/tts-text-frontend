@@ -1,0 +1,35 @@
+eu_unit	pt-PT	km	quilómetro/quilómetros/m
+eu_unit	pt-PT	hm	hectómetro/hectómetros/m
+eu_unit	pt-PT	µm	micrómetro/micrómetros/m
+eu_unit	pt-PT	μm	micrómetro/micrómetros/m
+eu_unit	pt-PT	nm	nanómetro/nanómetros/m
+eu_unit	pt-PT	km²	quilómetro quadrado/quilómetros quadrados/m
+eu_unit	pt-PT	km2	quilómetro quadrado/quilómetros quadrados/m
+eu_unit	pt-PT	hm³	hectómetro cúbico/hectómetros cúbicos/m
+eu_unit	pt-PT	hm3	hectómetro cúbico/hectómetros cúbicos/m
+eu_unit	pt-PT	km³	quilómetro cúbico/quilómetros cúbicos/m
+eu_unit	pt-PT	km3	quilómetro cúbico/quilómetros cúbicos/m
+eu_unit	pt-PT	km/h	quilómetro por hora/quilómetros por hora/m
+eu_unit	pt-PT	Km/h	quilómetro por hora/quilómetros por hora/m
+eu_unit	pt-PT	kmh	quilómetro por hora/quilómetros por hora/m
+eu_unit	pt-PT	hab./km²	habitante por quilómetro quadrado/habitantes por quilómetro quadrado/m
+eu_unit	pt-PT	hab/km²	habitante por quilómetro quadrado/habitantes por quilómetro quadrado/m
+eu_unit	pt-PT	Pa	pascal/pascais/m
+eu_unit	pt-PT	hPa	hectopascal/hectopascais/m
+eu_unit	pt-PT	kPa	quilopascal/quilopascais/m
+eu_unit	pt-PT	MPa	megapascal/megapascais/m
+eu_unit	pt-PT	bar	bar/bares/m
+eu_unit	pt-PT	mol	mol/moles/m
+eu_unit	pt-PT	mmol	milimol/milimoles/m
+eu_unit	pt-PT	px	píxel/píxeis/m
+eu_unit	pt-PT	MP	megapíxel/megapíxeis/m
+eu_unit	pt-PT	fps	imagem por segundo/imagens por segundo/f
+eu_unit	pt-PT	lm	lúmen/lúmenes/m
+eu_unit	pt-PT	V	volt/volts/m
+eu_currency	pt-PT	EUR	euro/euros/m/cêntimo/cêntimos/m
+eu_currency	pt-PT	USD	dólar/dólares/m/cêntimo/cêntimos/m
+eu_currency	pt-PT	GBP	libra/libras/f/cêntimo/cêntimos/m
+eu_currency	pt-PT	CHF	franco suíço/francos suíços/m/cêntimo/cêntimos/m
+eu_currency	pt-PT	CAD	dólar canadiano/dólares canadianos/m/cêntimo/cêntimos/m
+eu_currency	pt-PT	AUD	dólar australiano/dólares australianos/m/cêntimo/cêntimos/m
+eu_per	pt-PT	km	o quilómetro

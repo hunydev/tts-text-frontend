@@ -71,6 +71,9 @@ add_executable(ttf_example examples/basic.c)
 target_link_libraries(ttf_example PRIVATE tts_text_frontend_static ttf_build_flags)
 
 if(BUILD_TESTING)
+  # Diagnostic for the sentence-language evaluation sets (local data).
+  add_executable(ttf_sentence_language tests/tools/sentence_language.c)
+  target_link_libraries(ttf_sentence_language PRIVATE tts_text_frontend_static ttf_build_flags)
   add_executable(ttf_test_numeric_width tests/streaming/test_numeric_width.c)
   target_link_libraries(ttf_test_numeric_width PRIVATE tts_text_frontend_static ttf_build_flags)
   add_test(NAME numeric_width_native COMMAND ttf_test_numeric_width ${CMAKE_CURRENT_SOURCE_DIR}/resources)
@@ -645,6 +648,18 @@ if(BUILD_TESTING)
     add_test(NAME tn_rounds_v163_evaluation COMMAND ${Python3_EXECUTABLE}
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/evaluation/test_domain.py
       $<TARGET_FILE:ttf> ${CMAKE_CURRENT_SOURCE_DIR}/resources tn_rounds_v163.jsonl 8)
+    add_test(NAME pt_pack1_v187_evaluation COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/evaluation/test_domain.py
+      $<TARGET_FILE:ttf> ${CMAKE_CURRENT_SOURCE_DIR}/resources pt_pack1_v187.jsonl 64)
+    add_test(NAME es_pack1_v186_evaluation COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/evaluation/test_domain.py
+      $<TARGET_FILE:ttf> ${CMAKE_CURRENT_SOURCE_DIR}/resources es_pack1_v186.jsonl 55)
+    add_test(NAME feedback_v185_evaluation COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/evaluation/test_domain.py
+      $<TARGET_FILE:ttf> ${CMAKE_CURRENT_SOURCE_DIR}/resources feedback_v185.jsonl 12)
+    add_test(NAME sentence_language COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/test_sentence_language.py
+      $<TARGET_FILE:ttf_sentence_language> ${CMAKE_CURRENT_SOURCE_DIR}/resources)
     add_test(NAME feedback_v184_evaluation COMMAND ${Python3_EXECUTABLE}
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/evaluation/test_domain.py
       $<TARGET_FILE:ttf> ${CMAKE_CURRENT_SOURCE_DIR}/resources feedback_v184.jsonl 10)
