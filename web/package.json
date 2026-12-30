@@ -1,0 +1,14 @@
+{
+  "name": "ttf-static-editor",
+  "private": true,
+  "type": "module",
+  "scripts": { "bundle": "esbuild static/app.js --bundle --format=esm --target=es2020 --minify" },
+  "dependencies": {
+    "prosemirror-history": "1.5.3",
+    "prosemirror-keymap": "1.2.3",
+    "prosemirror-model": "1.25.13",
+    "prosemirror-state": "1.4.4",
+    "prosemirror-view": "1.44.1"
+  },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

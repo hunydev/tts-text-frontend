@@ -2,6 +2,21 @@
 
 갱신: 2026-10-11. Release **0.20.0**, public ABI **v1**.
 
+## 정적 WASM 변환 페이지
+
+- 요청 범위는 브라우저의 텍스트 정규화와 `ttf.huny.dev` 정적 배포다. `web/`에서 C 엔진, 같은 레지스트리와 7개 언어 팩을 사용한다. 일반·주석 입력, 텍스트·발화용 출력, 언어/기호/숫자 읽기 정책을 지원한다.
+- 빌드: Emscripten 4.0.23을 활성화하고 `web/build.sh`. 배포 산출물은 `build-web/dist/`의 버전이 붙은 앱·스타일을 포함한 정적 파일과 Pages 응답 헤더 설정이며, 압축 사전과 WASM을 포함한다.
+- 확인: `CHROMIUM_PATH=/usr/bin/chromium node tests/web/wasm.cjs http://127.0.0.1:4173 build-ci-gcc/ttf`. 오프라인 상태의 7개 언어 × 두 출력 방식 등을 포함한 22건이 네이티브 CLI와 일치했다. 복사·지우기·예문·모바일 폭 검사도 통과했다.
+- 실도메인에서도 같은 22건을 확인했다. Pages 헤더는 HTML 자동 변형과 외부 스크립트를 차단한다.
+- 화면에는 일곱 언어의 세로글 병풍과 종이색 배경, 먹빛 남색·주홍색을 쓴다. 320/390/768/1440px에서 병풍 문구와 가로 넘침을 확인했다. 로컬 브라우저 대조 명령 22건도 통과했다.
+- 헤더 로고와 파비콘은 한글 ‘음’ 낙관(`web/static/seal.png`)을 공유한다. `web/build.sh`는 이미지 해시를 URL에 넣는다. Chromium 390px와 1280px에서 두 URL과 PNG 해시가 일치하고 변환 엔진이 준비되는 것을 확인했다.
+- 캐시 오류: 이전 앱을 캐시한 Chromium에서 병풍 HTML을 열면 파형 캔버스가 없어 앱 시작 전에 ResizeObserver 예외가 났다. `web/build.sh`가 앱과 CSS의 SHA-256을 파일명에 넣고 HTML을 갱신한다. 같은 캐시로 다시 방문해 정상 변환을 확인했고 브라우저 대조 명령 22건도 통과했다.
+- Cloudflare Pages Direct Upload 프로젝트는 `tts-text-frontend`다. 다음 배포는 새 빌드의 `dist/` 내용을 같은 프로젝트에 업로드한다.
+- `web/editor.js`의 ProseMirror 편집기는 선택한 구간의 읽기 방식을 한글 라벨로 표시한다. 붙여넣은 표기는 WASM의 기존 토크나이저로 해석하며 미리보기와 변환에 같은 엔진을 쓴다. 빌드에 Node.js 18+와 npm이 필요하다.
+- 선택 메뉴, 발음 변경·해제, 실행 취소, 클립보드, 여러 줄 및 모바일 폭 검사는 `CHROMIUM_PATH=/usr/bin/chromium node tests/web/reading-editor.cjs http://127.0.0.1:4173`로 통과했다. 같은 빌드에서 위 WASM 대조 22건도 통과했다.
+- 터치 브라우저에서 단어를 길게 누르면 읽기 메뉴를 연다. 위 편집기 검사가 모바일 Chromium의 터치 이벤트로 `21`을 길게 누르고 고유어 수를 눌러 `스물하나`가 나오는 것까지 확인한다.
+- `tools/ci/run.sh full`의 GCC 단계는 통과했다. Clang Debug는 421건 중 `evaluation_reports` 1건의 내부 60초 제한으로 중단됐다. `ctest --test-dir build-ci-clang -R '^evaluation_reports$' --output-on-failure`에서도 같은 시간 초과가 발생했다.
+
 ## 최근 인계: xvoice5 최신 빌드 재측정 (2026-10-30)
 
 - **무엇:** 소유자가 준 새 xvoice5 TN 패키지(사내 소스로 빌드한 TN1.14.16, 옛 동봉본은 TN1.14.5)로 비교를 다시 냈다. VM `~/xvoice5-tn`이 새 빌드, `~/xvoice5-tn-114-5`가 옛 빌드.
