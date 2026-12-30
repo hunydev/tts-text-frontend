@@ -1,5 +1,11 @@
 # Changelog
 
+## European stage 6: titles before a name (2026-12-30)
+
+- The period of a title no longer ends the sentence when the language of a sentence is decided (`La Dra. Gómez atiende a 3 pacientes.`, `Mme. Durand a 71 ans.`, `Prof. Klein leitet 4 Projekte.`): in a Korean or English request the numbers behind it were read in English. New resource kind `sentence_title` (`resources/common/latin-language.tsv`); a title that English does not write is also evidence for its languages. The parts are joined only when together they are a sentence of a European pack, so English and Korean sentences keep their ends.
+- `boundary_period` takes `initial_title` and `own_title`: `El arq. Peña`, `O Cel. Braga`, `L'Arch. Piano` stay one sentence, while `Marble Arch. Then ...` ends. A title also holds before an accented capital.
+- `Mmes.`, `Mlles.`, `Fr. Tomás` and `Sigg.re` are read. Contract euro_titles_v191 (49).
+
 ## German pack, European stage 5 (2026-12-29)
 
 - New pack de-DE (in development) on the shared readers (`src/european/`), with its own reader for written forms (`languages/de-DE/forms.c`): the units before the tens (`21` einundzwanzig), `1` and ordinals by gender and case (`mit 1 Koffer` einem, `der 3. Tag` dritte, `am 3. Tag` dritten, `ein 3. Tag` dritter), years by hundreds (`1748`), monarchs and wars (`Ludwig XIV.`, `II. Weltkrieg`), compounds (`23-Jähriger`, `3-fach`, `3-Zi.-Whg.`), laws, addresses, prices and clock times.

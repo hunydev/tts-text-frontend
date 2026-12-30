@@ -297,9 +297,14 @@ static int quantity_before_space(const ttf_engine_t *e, const char *s, const ttf
    Value dated: the same, but only behind a number (10 out. 2025, 10 de out. de 2025; he went out. 5 ...).
    Value letter: before a small letter only (al. b); et al. 1999 stays.
    Value phone: before a number of three digits or more, or +39 (cell. 333 5550671; each cell. 10 ... ends).
-   Value title: a capitalized title before a name (On. Rossi, l'on. Verdi; Come on. Rossi ... ends). */
-static int period_kept(const char *value, const char *key, const char *s, size_t length, size_t at) {
+   Value title: a capitalized title before a name (On. Rossi, l'on. Verdi; Come on. Rossi ... ends).
+   Value initial_title: either; in the pack's own request the title may be small (el arq. Peña).
+   Value own_title: a title in the pack's own request only (L'Arch. Piano; Marble Arch. Then ... ends; 2026-12-30). */
+static int period_kept(const char *value, const char *key, const char *s, size_t length, size_t at, int own) {
+    const char *kind = strstr(value, "title");
     size_t p = at + 1;
+    if (*value == 'o' && !own)
+        return 0;
     if (!strcmp(value, "dated")) {
         size_t b = at > strlen(key) ? at - strlen(key) : 0;
         while (b && s[b - 1] == ' ')
@@ -319,8 +324,11 @@ static int period_kept(const char *value, const char *key, const char *s, size_t
     /* Tél. : 01 …: no sentence starts with a spaced colon */
     if (p > at + 1 && s[p] == ':' && (p + 1 == length || s[p + 1] == ' '))
         return 1;
-    if (!strcmp(value, "title"))
-        return p > at + 1 && s[p] >= 'A' && s[p] <= 'Z' && ((s[at - strlen(key)] >= 'A' && s[at - strlen(key)] <= 'Z') || (at > strlen(key) && (s[at - strlen(key) - 1] == '\'' || (unsigned char)s[at - strlen(key) - 1] == 0x99)));
+    if (kind && p > at + 1 && ((s[p] >= 'A' && s[p] <= 'Z') || ((unsigned char)s[p] == 0xc3 && p + 1 < length && (unsigned char)s[p + 1] <= 0x9e)) &&
+        ((own && kind != value) || (s[at - strlen(key)] >= 'A' && s[at - strlen(key)] <= 'Z') || (at > strlen(key) && (s[at - strlen(key) - 1] == '\'' || (unsigned char)s[at - strlen(key) - 1] == 0x99))))
+        return 1;
+    if (kind && *value != 'i')
+        return 0;
     if (!strcmp(value, "phone"))
         return p + 2 < length && p > at + 1 && (s[p] == '+' || (s[p] == '3' && s[p + 1] >= '0' && s[p + 1] <= '9' && s[p + 2] >= '0' && s[p + 2] <= '9'));
     if ((*value == 's' || *value == 'l' || !strcmp(value, "dated")) && p > at + 1 &&
@@ -347,12 +355,14 @@ static int period_kept(const char *value, const char *key, const char *s, size_t
 }
 /* Every pack is asked: s. is a century in Spanish and a page in German. */
 static int digit_period(const ttf_engine_t *e, const char *key, const char *s, size_t length, size_t at) {
-    static const char *const values[] = {"digit", "initial", "small", "dated", "letter", "phone", "title"};
+    static const char *const values[] = {"digit", "initial", "small", "dated", "letter", "phone", "title", "initial_title", "own_title"};
     size_t pack, i;
     for (pack = 0; pack <= e->pack_count; ++pack) {
         const char *value = ttf_resource_get(e, "boundary_period", pack ? e->packs[pack - 1]->language_tag : "*", key, NULL);
         for (i = 0; value && i < sizeof(values) / sizeof(*values); ++i)
-            if (!strcmp(value, values[i]) && period_kept(value, key, s, length, at))
+            if (!strcmp(value, values[i]) &&
+                period_kept(value, key, s, length, at,
+                            pack && e->default_language && !strcmp(e->default_language, e->packs[pack - 1]->language_tag)))
                 return 1;
     }
     return 0;

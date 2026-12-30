@@ -60,10 +60,12 @@ boundary_period	fr-FR	moy	small
 boundary_period	fr-FR	suiv	small
 boundary_period	fr-FR	fg	title
 boundary_period	fr-FR	imp	title
-boundary_period	fr-FR	mlle	title
+boundary_period	fr-FR	mlle	1
 boundary_period	fr-FR	mm	title
-boundary_period	fr-FR	mme	title
+boundary_period	fr-FR	mme	1
 boundary_period	fr-FR	pr	title
 boundary_period	fr-FR	rte	title
 boundary_period	fr-FR	rés	title
 boundary_period	fr-FR	sq	title
+boundary_period	fr-FR	mmes	1
+boundary_period	fr-FR	mlles	1

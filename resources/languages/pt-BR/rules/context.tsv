@@ -84,10 +84,10 @@ boundary_period	pt-BR	a.c	initial
 boundary_period	pt-BR	adv	initial
 boundary_period	pt-BR	ap	initial
 boundary_period	pt-BR	apt	initial
-boundary_period	pt-BR	arq	initial
+boundary_period	pt-BR	arq	initial_title
 boundary_period	pt-BR	bl	initial
 boundary_period	pt-BR	c	initial
-boundary_period	pt-BR	cel	initial
+boundary_period	pt-BR	cel	initial_title
 boundary_period	pt-BR	cf	initial
 boundary_period	pt-BR	cia	initial
 boundary_period	pt-BR	d	initial
@@ -97,7 +97,7 @@ boundary_period	pt-BR	e	initial
 boundary_period	pt-BR	e.u.a	initial
 boundary_period	pt-BR	esq	initial
 boundary_period	pt-BR	etc	initial
-boundary_period	pt-BR	gen	initial
+boundary_period	pt-BR	gen	initial_title
 boundary_period	pt-BR	inc	initial
 boundary_period	pt-BR	lda	initial
 boundary_period	pt-BR	ltda	initial
@@ -107,7 +107,7 @@ boundary_period	pt-BR	p.ex	initial
 boundary_period	pt-BR	r	initial
 boundary_period	pt-BR	s	initial
 boundary_period	pt-BR	s.a	initial
-boundary_period	pt-BR	sgt	initial
+boundary_period	pt-BR	sgt	initial_title
 boundary_period	pt-BR	u	initial
 boundary_period	pt-BR	seg	small
 boundary_period	pt-BR	ter	small
@@ -120,6 +120,9 @@ boundary_period	pt-BR	dom	small
 boundary_period	pt-BR	al	letter
 boundary_period	pt-BR	set	dated
 boundary_period	pt-BR	out	dated
+boundary_period	pt-BR	pe	own_title
+boundary_period	pt-BR	ten	own_title
+boundary_period	pt-BR	fr	own_title
 # The pack's readings come before the shared ones.
 classifier_priority	pt-BR	pt.abbr	100
 classifier_priority	pt-BR	pt.amount	100

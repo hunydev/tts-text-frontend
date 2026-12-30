@@ -279,6 +279,7 @@ eu_abbr	it-IT	dx	destra
 eu_abbr	it-IT	sx	sinistra
 eu_abbr	it-IT	dx.	destra
 eu_abbr	it-IT	sx.	sinistra
+eu_abbr	it-IT	sigg.re	signore
 # Capitals read otherwise than their shape says: word as written, letters by name, or a reading.
 eu_acronym	it-IT	inps	word
 eu_acronym	it-IT	inail	word

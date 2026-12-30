@@ -209,6 +209,7 @@ eu_abbr	es-ES	sr	señor
 eu_abbr	es-ES	sra	señora
 eu_abbr	es-ES	dña	doña
 eu_abbr	es-ES	kg.	kilos
+eu_abbr	es-ES	fr.	^fray
 # Capitals read otherwise than their shape says: word as written, letters by name, or a reading.
 eu_acronym	es-ES	psoe	pesoe
 eu_acronym	es-ES	csic	cesic

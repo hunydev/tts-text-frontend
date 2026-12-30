@@ -109,7 +109,7 @@ boundary_period	es-ES	abr	initial
 boundary_period	es-ES	adj	initial
 boundary_period	es-ES	ago	initial
 boundary_period	es-ES	aprox	initial
-boundary_period	es-ES	arq	initial
+boundary_period	es-ES	arq	initial_title
 boundary_period	es-ES	cta	initial
 boundary_period	es-ES	dic	initial
 boundary_period	es-ES	dir	initial
@@ -123,13 +123,13 @@ boundary_period	es-ES	feb	initial
 boundary_period	es-ES	fra	initial
 boundary_period	es-ES	hab	initial
 boundary_period	es-ES	incl	initial
-boundary_period	es-ES	ing	initial
+boundary_period	es-ES	ing	initial_title
 boundary_period	es-ES	int	initial
 boundary_period	es-ES	jue	initial
 boundary_period	es-ES	jul	initial
 boundary_period	es-ES	jun	initial
 boundary_period	es-ES	km	initial
-boundary_period	es-ES	lic	initial
+boundary_period	es-ES	lic	initial_title
 boundary_period	es-ES	lun	initial
 boundary_period	es-ES	mar	initial
 boundary_period	es-ES	mié	initial
@@ -151,6 +151,7 @@ boundary_period	es-ES	sáb	initial
 boundary_period	es-ES	ver	initial
 boundary_period	es-ES	vie	initial
 boundary_period	es-ES	vto	initial
+boundary_period	es-ES	fr	own_title
 # The pack's readings come before the shared ones.
 classifier_priority	es-ES	es.abbr	100
 classifier_priority	es-ES	es.amount	100

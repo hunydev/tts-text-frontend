@@ -211,6 +211,8 @@ eu_abbr	fr-FR	a.p.	après prolongation
 eu_abbr	fr-FR	w.-c.	vé cé
 eu_abbr	fr-FR	wc	vé cé
 eu_abbr	fr-FR	kms	kilomètres
+eu_abbr	fr-FR	mmes.	mesdames
+eu_abbr	fr-FR	mlles.	mesdemoiselles
 # Capitals read otherwise than their shape says: word as written, letters by name, or a reading.
 eu_acronym	fr-FR	sncf	letters
 eu_acronym	fr-FR	ratp	letters
