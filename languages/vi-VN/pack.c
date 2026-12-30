@@ -697,7 +697,9 @@ static size_t math_element(const ttf_engine_t *e, const char *t, size_t n, size_
                                           !strncmp(t + p, "tan", 3) || !strncmp(t + p, "cot", 3) ||
                                           !strncmp(t + p, "log", 3))) &&
             !(l - p == 2 && !strncmp(t + p, "ln", 2)) &&
-            !(p && (digit(t[p - 1]) || (unsigned char)t[p - 1] >= 0x80 || t[p - 1] == ')')))
+            !(p && (digit(t[p - 1]) || (unsigned char)t[p - 1] >= 0x80 || t[p - 1] == ')')) &&
+            /* E = mc² */
+            !(p >= 2 && t[p - 1] == ' ' && t[p - 2] == '=' && l + 1 < n && !memcmp(t + l, "²", 2)))
             return 0;
         *kind = M_NAME;
         return l - p;
@@ -1137,6 +1139,10 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         if (z2 < n && t[z2] == ':' && z2 + 1 < n && digit(t[z2 + 1])) {
             for (z3 = z2 + 1; z3 < n && digit(t[z3]) && z3 - z2 <= 4; ++z3)
                 ;
+            /* 1:12,5 */
+            if (z3 + 1 < n && t[z3] == ',' && digit(t[z3 + 1]))
+                for (++z3; z3 < n && digit(t[z3]); ++z3)
+                    ;
             for (k2 = from; k2 + 4 <= p; ++k2) {
                 ratio |= !memcmp(t + k2, "lệ", 4) && k2 + 4 < p && (t[k2 + 4] == ' ' || t[k2 + 4] == ':');
                 /* tỷ số, tỉ số: "tỷ" is four bytes, then a space */

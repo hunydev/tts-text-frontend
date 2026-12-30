@@ -738,3 +738,7 @@ scripture_abbreviation	en-US	rev	Revelation
 classifier_priority	en-US	en.scripture-reference	100
 # Malcolm X: a name and letter that are not a regnal numeral (2026-11-24, user feedback).
 roman_name	en-US	malcolm x	1
+classifier_priority	en-US	en.zone-offset	20
+classifier_priority	en-US	en.midnight-24	20
+classifier_priority	en-US	en.short-minute	100
+classifier_priority	en-US	en.decimal-ratio	100

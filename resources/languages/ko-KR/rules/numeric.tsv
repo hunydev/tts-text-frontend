@@ -1228,3 +1228,4 @@ numeric_suffix	*	g/dL	MEASURE:g_per_dL
 numeric_suffix	*	nit	MEASURE:nit
 numeric_suffix	*	nits	MEASURE:nit
 classifier_priority	ko-KR	ko:dot-date-weekday	100
+classifier_priority	ko-KR	ko:standard-year	100

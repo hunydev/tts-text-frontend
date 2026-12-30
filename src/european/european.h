@@ -109,6 +109,12 @@ typedef struct {
 } eu_number_t;
 /* 1.347  16 000  2458  7,25  8'5  1,250.00: the number at p. */
 int eu_number(const char *t, size_t n, size_t p, eu_number_t *out);
+/* 12,5k, 2,3M, 10k Follower: the end behind a k or M that counts, or 0 (10k alone may be a race). */
+size_t eu_short_scale(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t n, const eu_number_t *a);
+/* The width of a tilde between two numbers (3~5, 3 ～ 5): it stands for a dash there. */
+size_t eu_tilde(const char *t, size_t n, size_t p);
+/* ¥1,000 $1,000: behind a currency sign the comma may group thousands, as English writes it. */
+void eu_money_commas(const ttf_european_t *l, const ttf_engine_t *e, const char *code, eu_number_t *a);
 unsigned eu_value(const char *digits, size_t n);
 unsigned eu_roman(const char *t, size_t n, size_t p, size_t *end);
 int eu_date_ok(unsigned day, unsigned month);

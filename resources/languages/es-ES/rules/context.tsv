@@ -171,3 +171,5 @@ classifier_priority	es-ES	es.size	100
 classifier_priority	es-ES	es.tag	100
 classifier_priority	es-ES	es.time	100
 classifier_priority	es-ES	es.version	100
+# El Min. Costa: the small min. stays minutes or a minimum
+boundary_period	es-ES	min	title

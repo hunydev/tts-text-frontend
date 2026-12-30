@@ -666,3 +666,80 @@ address_symbol	ar	#	هاش
 address_symbol	ar	%	بالمئة
 address_symbol	ar	+	زائد
 address_symbol	ar	~	تيلدا
+# Circled and parenthesized numbers and letters (① Ⓐ), as the other packs read them
+speech_symbol	ar	①	واحد
+speech_symbol	ar	②	اثنين
+speech_symbol	ar	③	ثلاثة
+speech_symbol	ar	④	أربعة
+speech_symbol	ar	⑤	خمسة
+speech_symbol	ar	⑥	ستة
+speech_symbol	ar	⑦	سبعة
+speech_symbol	ar	⑧	ثمانية
+speech_symbol	ar	⑨	تسعة
+speech_symbol	ar	⑩	عشرة
+speech_symbol	ar	⑪	أحد عشر
+speech_symbol	ar	⑫	اثني عشر
+speech_symbol	ar	⑬	ثلاثة عشر
+speech_symbol	ar	⑭	أربعة عشر
+speech_symbol	ar	⑮	خمسة عشر
+speech_symbol	ar	⑯	ستة عشر
+speech_symbol	ar	⑰	سبعة عشر
+speech_symbol	ar	⑱	ثمانية عشر
+speech_symbol	ar	⑲	تسعة عشر
+speech_symbol	ar	⑳	عشرين
+speech_symbol	ar	❶	واحد
+speech_symbol	ar	❷	اثنين
+speech_symbol	ar	❸	ثلاثة
+speech_symbol	ar	❹	أربعة
+speech_symbol	ar	❺	خمسة
+speech_symbol	ar	❻	ستة
+speech_symbol	ar	❼	سبعة
+speech_symbol	ar	❽	ثمانية
+speech_symbol	ar	❾	تسعة
+speech_symbol	ar	❿	عشرة
+speech_symbol	ar	⑴	واحد
+speech_symbol	ar	⑵	اثنين
+speech_symbol	ar	⑶	ثلاثة
+speech_symbol	ar	⑷	أربعة
+speech_symbol	ar	⑸	خمسة
+speech_symbol	ar	⑹	ستة
+speech_symbol	ar	⑺	سبعة
+speech_symbol	ar	⑻	ثمانية
+speech_symbol	ar	⑼	تسعة
+speech_symbol	ar	⑽	عشرة
+speech_symbol	ar	⑾	أحد عشر
+speech_symbol	ar	⑿	اثني عشر
+speech_symbol	ar	⒀	ثلاثة عشر
+speech_symbol	ar	⒁	أربعة عشر
+speech_symbol	ar	⒂	خمسة عشر
+speech_symbol	ar	⒃	ستة عشر
+speech_symbol	ar	⒄	سبعة عشر
+speech_symbol	ar	⒅	ثمانية عشر
+speech_symbol	ar	⒆	تسعة عشر
+speech_symbol	ar	⒇	عشرين
+speech_symbol	ar	Ⓐ	A
+speech_symbol	ar	Ⓑ	B
+speech_symbol	ar	Ⓒ	C
+speech_symbol	ar	Ⓓ	D
+speech_symbol	ar	Ⓔ	E
+speech_symbol	ar	Ⓕ	F
+speech_symbol	ar	Ⓖ	G
+speech_symbol	ar	Ⓗ	H
+speech_symbol	ar	Ⓘ	I
+speech_symbol	ar	Ⓙ	J
+speech_symbol	ar	Ⓚ	K
+speech_symbol	ar	Ⓛ	L
+speech_symbol	ar	Ⓜ	M
+speech_symbol	ar	Ⓝ	N
+speech_symbol	ar	Ⓞ	O
+speech_symbol	ar	Ⓟ	P
+speech_symbol	ar	Ⓠ	Q
+speech_symbol	ar	Ⓡ	R
+speech_symbol	ar	Ⓢ	S
+speech_symbol	ar	Ⓣ	T
+speech_symbol	ar	Ⓤ	U
+speech_symbol	ar	Ⓥ	V
+speech_symbol	ar	Ⓦ	W
+speech_symbol	ar	Ⓧ	X
+speech_symbol	ar	Ⓨ	Y
+speech_symbol	ar	Ⓩ	Z

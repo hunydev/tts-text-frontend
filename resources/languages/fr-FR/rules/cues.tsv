@@ -1,7 +1,7 @@
 # Words around a number that decide its reading, lower case.
 eu_cue	fr-FR	clock	à|a|vers|dès|avant|après|jusqu'à|depuis|de|entre|et|heure|heure :|heures|horaire|horaires|horaires :|horaire :|départ|arrivée|départ :|arrivée :|ouverture|fermeture|début|fin|rendez-vous à|rdv à|à partir de|il est|sera|est|du matin|le matin|le soir|ce soir|demain|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|réveil
 eu_cue	fr-FR	bible	genèse|exode|psaume|psaumes|isaïe|matthieu|marc|luc|jean|romains|corinthiens|apocalypse|sourate|coran
-eu_cue	fr-FR	ratio	genèse|exode|psaume|psaumes|isaïe|matthieu|marc|luc|jean|romains|corinthiens|apocalypse|sourate|coran|échelle|à l'échelle|ratio|ratio de|rapport de|dilution|proportion de|diluer à|dilué à|format|au format
+eu_cue	fr-FR	ratio	genèse|exode|psaume|psaumes|isaïe|matthieu|marc|luc|jean|romains|corinthiens|apocalypse|sourate|coran|échelle|échelle de|échelle est de|l'échelle est de|l'échelle de|proportion est de|rapport est de|à l'échelle|ratio|ratio de|rapport de|dilution|proportion de|diluer à|dilué à|format|au format
 eu_cue	fr-FR	between	entre|comprise entre|compris entre|comprises entre
 eu_cue	fr-FR	from	de|du|des
 eu_cue	fr-FR	to	à|au|aux
@@ -50,3 +50,6 @@ eu_cue	fr-FR	verse	genèse|exode|psaume|psaumes|isaïe|matthieu|marc|luc|jean|ro
 eu_cue	fr-FR	ratio_near	rapport|proportion|échelle|ratio|compression|dilution
 eu_cue	fr-FR	short_number	le|au|ou le|ou au|et le
 eu_cue	fr-FR	short_number_near	numéro|numéros|appelez|appeler|appelle|composez|composer|contactez|contacter|joindre|joignable|joignez|écoute|gratuit|ligne d'écoute|signalez|signaler
+eu_cue	fr-FR	plate_near	immatriculation|immatriculé|immatriculée|plaque|plaques
+# 10k followers: the k in front of these counts thousands
+eu_cue	fr-FR	short_scale	follower|followers|like|likes|views|abonnés|vues|visites|téléchargements|utilisateurs|j'aime|euros|dollars

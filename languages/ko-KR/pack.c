@@ -1305,6 +1305,11 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
                 TRY(ttf_buffer_puts(out, resource(e, "quantity_prefix", "below_zero.°C", "영하 ")));
             return cardinal(e, s->value, out);
         }
+        if (!strcmp(s->rule, "ko:standard-year")) {
+            TRY(cardinal(e, s->value, out));
+            TRY(ttf_buffer_puts(out, " "));
+            return cardinal(e, s->secondary, out);
+        }
         if (!strcmp(s->rule, "ko:number-list")) {
             /* 1,2 일, 이 */
             const char *p = s->value;

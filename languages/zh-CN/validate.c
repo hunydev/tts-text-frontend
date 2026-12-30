@@ -59,6 +59,13 @@ static ttf_status_t record(const ttf_resource_record_t *r, int *handled,
                    ? TTF_OK
                    : ttf_validation_error(d, "speech_decorative requires a symbol and a reading");
     }
+    /* ① 一: one symbol outside ASCII and its reading */
+    if (SAME(k, "speech_symbol")) {
+        *handled = 1;
+        return short_key(key, 1) && (unsigned char)key[0] >= 0x80 && label(v)
+                   ? TTF_OK
+                   : ttf_validation_error(d, "speech_symbol requires one symbol and a reading");
+    }
     if (SAME(k, "address_symbol")) {
         /* One printable ASCII mark read inside an e-mail address or URL. */
         *handled = 1;
@@ -81,7 +88,7 @@ static ttf_status_t record(const ttf_resource_record_t *r, int *handled,
                                          "approx_plus|scale_plus|and_fraction|per|ordinal|double|"
                                          "factorial|triangle|colon|chi_square|coord_N|"
                                          "coord_S|coord_E|coord_W|positive|square_bare|approx|tends_to|"
-                                         "infinity|hao")) &&
+                                         "infinity|hao|am|noon|pm|evening")) &&
                        label(v)
                    ? TTF_OK
                    : ttf_validation_error(d, "number requires a digit or a named word and a reading");

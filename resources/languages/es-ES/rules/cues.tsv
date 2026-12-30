@@ -28,3 +28,10 @@ eu_cue	es-ES	event	edición|congreso|jornada|jornadas|certamen|concurso|premio|p
 eu_cue	es-ES	letter	plan|vitamina|vitaminas|grupo|hepatitis|talla|tallas|bloque|puerta|portal|escalera|sala|letra|opción|tipo|clase|módulo|anexo|categoría|línea|zona|sector|planta|serie|modelo|nivel|punto|apartado|equipo|factor|gripe|influenza
 eu_cue	es-ES	verse	génesis|éxodo|salmo|salmos|isaías|mateo|marcos|lucas|juan|romanos|corintios|gálatas|efesios|filipenses|hebreos|hechos|apocalipsis
 eu_cue	es-ES	ratio_near	relación|proporción|razón|escala|ratio|compresión|dilución
+# 1:50 and 1:12,5 behind these words are ratios, no hours
+eu_cue	es-ES	ratio	escala|escala es|escala es de|escala de|a escala|proporción|proporción de|proporción es|proporción es de|relación de|dilución|diluir
+eu_cue	es-ES	plate_near	matrícula|matrículas|placa|placas|patente
+eu_cue	es-ES	title_feminine	la|una|a la|de la|señora
+eu_cue	es-ES	title_masculine	el|un|al|del|señor
+# 10k followers: the k in front of these counts thousands
+eu_cue	es-ES	short_scale	follower|followers|like|likes|views|seguidores|suscriptores|visitas|visualizaciones|reproducciones|descargas|usuarios|me gusta|euros|dólares|pesos

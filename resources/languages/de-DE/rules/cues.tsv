@@ -34,3 +34,5 @@ eu_cue	de-DE	degree	temperatur|temperaturen|grad|fieber|backofen|ofen|winkel
 eu_cue	de-DE	scale	million|millionen|milliarde|milliarden|billion|billionen|mio|mrd|tsd
 eu_cue	de-DE	ratio_near	verhältnis|maßstab|übersetzung|untersetzung|verdichtung|mischung|mischungsverhältnis|quote
 eu_cue	de-DE	person_noun	vorsitzende|beauftragte|abgeordnete|angestellte|delegierte|stellvertretende|platzierte|vertraute|geschäftsführende
+# 10k followers: the k in front of these counts thousands
+eu_cue	de-DE	short_scale	follower|followers|like|likes|views|abonnenten|aufrufe|klicks|downloads|nutzer|euro|dollar
