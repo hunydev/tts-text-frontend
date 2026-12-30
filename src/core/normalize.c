@@ -270,6 +270,52 @@ static uint32_t token_cp(const ttf_pack_input_t *in, size_t k) {
         return cp;
     return 0;
 }
+/* La Dra. Gómez, Mme. Durand, Prof. Klein: the period of a title (`sentence_title`) before a name does not
+   end a sentence of es, pt, it, fr or de (see sentence_bounds). Only a capitalized title before a capital, and never beside Hangul, kana or hanzi
+   (비타민 D. The ..., Dr. Kim 3명), so that Korean text keeps its sentences (2026-12-30). */
+static int cjk_letters(ttf_script_t script) {
+    return script == TTF_SCRIPT_HANGUL || script == TTF_SCRIPT_KANA || script == TTF_SCRIPT_HAN;
+}
+/* . ! ? before a space, or a newline */
+static int stop_token(const ttf_pack_input_t *in, size_t k) {
+    const ttf_token_t *t = &in->tokens[k];
+    if (t->script == TTF_SCRIPT_WHITESPACE)
+        return memchr(in->text + t->begin, '\n', t->end - t->begin) != NULL;
+    return t->script == TTF_SCRIPT_PUNCTUATION && strchr(".!?", in->text[t->begin]) &&
+           (k + 1 == in->token_count || in->tokens[k + 1].script == TTF_SCRIPT_WHITESPACE);
+}
+static int title_period(const ttf_pack_input_t *in, size_t k) {
+    const ttf_token_t *t = &in->tokens[k], *word;
+    const char *s = in->text;
+    const char *value;
+    char key[12];
+    size_t n, i;
+    int capital;
+    if (!k || k + 2 >= in->token_count)
+        return 0;
+    word = &in->tokens[k - 1];
+    n = word->end - word->begin;
+    if (word->script != TTF_SCRIPT_LATIN || word->end != t->begin || n >= sizeof(key) || s[word->begin] < 'A' ||
+        s[word->begin] > 'Z' || in->tokens[k + 1].script != TTF_SCRIPT_WHITESPACE ||
+        memchr(s + in->tokens[k + 1].begin, '\n', in->tokens[k + 1].end - in->tokens[k + 1].begin) ||
+        in->tokens[k + 2].script != TTF_SCRIPT_LATIN)
+        return 0;
+    i = in->tokens[k + 2].begin;
+    capital = (s[i] >= 'A' && s[i] <= 'Z') ||
+              ((unsigned char)s[i] == 0xc3 && i + 1 < in->length && (unsigned char)s[i + 1] <= 0x9e);
+    for (i = k - 1; i && !stop_token(in, i - 1); --i)
+        if (cjk_letters(in->tokens[i - 1].script))
+            return 0;
+    for (i = k + 2; i < in->token_count && !stop_token(in, i); ++i)
+        if (cjk_letters(in->tokens[i].script))
+            return 0;
+    for (i = 0; i < n; ++i)
+        key[i] = (char)(s[word->begin + i] >= 'A' && s[word->begin + i] <= 'Z' ? s[word->begin + i] + 32 : s[word->begin + i]);
+    key[n] = 0;
+    value = ttf_resource_get(in->engine, "sentence_title", "*", key, NULL);
+    /* Mme. la maire: a small letter only behind a title that English does not write */
+    return value && (capital || !strstr(value, "en"));
+}
 /* A sentence ends after . ! ? (ASCII or ideographic/full-width) followed by
    whitespace or the end of the view, and at a newline. */
 static int sentence_end(const ttf_pack_input_t *in, size_t k) {
@@ -436,14 +482,30 @@ static const ttf_language_pack_t *sentence_matrix(const ttf_engine_t *e,
     }
     return best;
 }
+static const ttf_language_pack_t *european_sentence(const ttf_engine_t *e, const ttf_pack_input_t *in,
+                                                    size_t begin, size_t end);
 static void sentence_bounds(const ttf_pack_input_t *in, size_t index, size_t *begin, size_t *end) {
-    size_t b = index, n = in->token_count;
+    size_t b = index, n = in->token_count, from, to;
     while (b > 0 && !sentence_end(in, b - 1))
         --b;
     *begin = b;
     while (index < n && !sentence_end(in, index))
         ++index;
     *end = index < n ? index + 1 : n;
+    /* The parts around the period of a title are one sentence when together they are one of a European pack;
+       otherwise each keeps its own end, as in English (Denning, D. E. (2008). ...; 2026-12-30). */
+    if (in->engine->matrix_policy != TTF_MATRIX_AUTO)
+        return;
+    for (from = *begin; from && title_period(in, from - 1);)
+        for (--from; from && !sentence_end(in, from - 1);)
+            --from;
+    for (to = *end; to < n && title_period(in, to - 1); to = to < n ? to + 1 : n)
+        while (to < n && !sentence_end(in, to))
+            ++to;
+    if ((from != *begin || to != *end) && european_sentence(in->engine, in, from, to)) {
+        *begin = from;
+        *end = to;
+    }
 }
 /* Hiragana in a token that also holds kanji or katakana (明日は), or attached to a
    neighbouring word or number (3時に, iPhoneを), is Japanese grammar. */

@@ -3,7 +3,8 @@
 #include "../core/internal.h"
 
 /* The languages a Latin sentence is told apart between. The names are the two-letter keys of the
-   sentence_word, sentence_ending, sentence_letter and sentence_mark resources. */
+   sentence_word, sentence_title, sentence_ending, sentence_letter and sentence_mark
+   resources. */
 typedef enum {
     TTF_LATIN_EN, TTF_LATIN_ES, TTF_LATIN_PT, TTF_LATIN_IT, TTF_LATIN_FR, TTF_LATIN_DE, TTF_LATIN_VI,
     TTF_LATIN_COUNT, TTF_LATIN_UNKNOWN = TTF_LATIN_COUNT

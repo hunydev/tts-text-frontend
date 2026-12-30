@@ -172,6 +172,15 @@ static int joined(const char *text, size_t length, size_t begin, size_t end, siz
 static int before_initial(const char *text, size_t length, size_t end) {
     return end + 2 < length && text[end] == ' ' && text[end + 1] >= 'A' && text[end + 1] <= 'Z' && text[end + 2] == '.';
 }
+/* Dr. Morel, and Dr Morel when the title is no other word: a capital follows. */
+static int title_before_name(const char *text, size_t length, size_t end, int bare) {
+    if (end < length && text[end] == '.')
+        ++end;
+    else if (!bare)
+        return 0;
+    return end + 1 < length && text[end] == ' ' &&
+           ((text[end + 1] >= 'A' && text[end + 1] <= 'Z') || (unsigned char)text[end + 1] == 0xc3);
+}
 static int apostrophe(const char *text, size_t begin) {
     return (begin >= 1 && text[begin - 1] == '\'') ||
            (begin >= 3 && !memcmp(text + begin - 3, "\xe2\x80\x99", 3));
@@ -343,8 +352,25 @@ ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t l
             if (apostrophe(text, at) && (!strcmp(word.bytes, "s") || !strcmp(word.bytes, "t")))
                 score[TTF_LATIN_EN] += 3;
             else {
-                int before[TTF_LATIN_COUNT];
+                int before[TTF_LATIN_COUNT], title[TTF_LATIN_COUNT];
                 memcpy(before, score, sizeof(before));
+                /* Mme Durand, La Dra. Gómez: a title that English does not write speaks for its languages */
+                if (word.capital && !word.upper && !row(e, "sentence_word", word.bytes, mark) &&
+                    row(e, "sentence_title", word.bytes, title) && !title[TTF_LATIN_EN]) {
+                    for (j = 0; j < TTF_LATIN_COUNT; ++j)
+                        score[j] += title[j];
+                    count_word(before, score, 0, 1, evidence, own, english, listed, &foreign_names);
+                    seen = 1;
+                    at = end;
+                    continue;
+                }
+                /* Le Dr. Morel, L'On. Fontana: one that English writes too says nothing, not even that it is a name */
+                if (word.capital && !word.upper && title_before_name(text, length, end, word.letters > 1 && !row(e, "sentence_word", word.bytes, mark)) &&
+                    row(e, "sentence_title", word.bytes, title)) {
+                    seen = 1;
+                    at = end;
+                    continue;
+                }
                 word_evidence(e, &word, word.capital && seen && capitals * 3 <= letters, score);
                 count_word(before, score, word.capital && (seen || before_initial(text, length, end)),
                            word.length > word.letters || row(e, "sentence_word", word.bytes, mark), evidence, own, english, listed, &foreign_names);
