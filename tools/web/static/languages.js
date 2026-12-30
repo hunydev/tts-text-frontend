@@ -8,6 +8,7 @@ const node = (tag, text, cls) => {
 };
 const number = (v) => Number(v).toLocaleString("ko-KR");
 const LEVEL = { full: "지원", partial: "일부", none: "미지원" };
+const STATE = { broken: "다시 틀림", open: "미개선", decide: "결정 필요", review: "확인 대기", fixed: "개선됨", policy: "정책" };
 const ROUTE = { implemented: "구현됨", planned: "계획" };
 
 function cards(data, tags) {
@@ -71,10 +72,84 @@ function scope(data, tags) {
     }
     table.append(body);
     panel.append(table);
-    if ((info.gaps || []).length) panel.append(node("p", "한계·다음: " + info.gaps.join(" · "), "small"));
+    if ((info.measured || []).length) panel.append(node("p", "측정: " + info.measured.join(" · "), "small"));
     if ((info.docs || []).length) panel.append(node("p", "문서: " + info.docs.join(", "), "small"));
     box.append(panel);
   }
+}
+
+const shown = { lang: null, state: null };
+
+function limitRows(data) {
+  const states = Object.keys(STATE);
+  const rows = data.limits
+    .filter((r) => (!shown.lang || r.lang === shown.lang) && (!shown.state || r.state === shown.state))
+    .map((r, i) => [r, i])
+    .sort(([a, i], [b, j]) => states.indexOf(a.state) - states.indexOf(b.state) || i - j);
+  $("limits").replaceChildren(...rows.map(([r]) => {
+    const tr = node("tr");
+    const state = node("td");
+    state.append(node("span", STATE[r.state], "lvl " + r.state));
+    const out = r.error ? node("td", "오류", "out err") : node("td", r.output || "—", "out");
+    if (r.error) out.title = r.error;
+    const goal = node("td", null, "goal");
+    const want = Array.isArray(r.want) ? r.want[0] : r.want;
+    if (want && r.state !== "fixed") goal.append(node("span", want, "want"));
+    if (r.fixed) goal.append(node("span", r.fixed, "only"));
+    if (r.note) goal.append(node("span", r.note, "detail"));
+    tr.append(node("td", r.lang), node("td", r.area), state, node("td", r.text || "—", "input"), out, goal);
+    return tr;
+  }));
+  const names = [shown.lang && data.support.languages[shown.lang].name, shown.state && STATE[shown.state]].filter(Boolean);
+  $("limit-shown").textContent = `${names.join(" · ") || "전체"} ${number(rows.length)}건`;
+  for (const button of document.querySelectorAll("#limits-panel button")) {
+    button.setAttribute("aria-pressed", String(
+      button.dataset.lang === (shown.lang || "") && button.dataset.state === (shown.state || "")));
+  }
+}
+
+function limits(data, tags) {
+  const used = Object.keys(STATE).filter((s) => s !== "broken" || data.limits.some((r) => r.state === s));
+  const pick = (lang, state, text, label) => {
+    const button = node("button", text);
+    button.type = "button";
+    button.dataset.lang = lang;
+    button.dataset.state = state;
+    button.setAttribute("aria-label", label);
+    button.addEventListener("click", () => {
+      shown.lang = lang || null;
+      shown.state = state || null;
+      limitRows(data);
+    });
+    return button;
+  };
+  const line = (lang, name) => {
+    const tr = node("tr");
+    const head = node("th");
+    head.scope = "row";
+    head.append(pick(lang, "", name, `${name} 전체 보기`));
+    tr.append(head);
+    for (const state of used) {
+      const count = data.limits.filter((r) => (!lang || r.lang === lang) && r.state === state).length;
+      const td = node("td");
+      if (count) td.append(pick(lang, state, number(count), `${name} ${STATE[state]} ${count}건 보기`));
+      else td.textContent = "·";
+      tr.append(td);
+    }
+    return tr;
+  };
+  const head = node("tr");
+  head.append(node("th", "언어"));
+  for (const state of used) {
+    const th = node("th");
+    th.append(node("span", STATE[state], "lvl " + state));
+    head.append(th);
+  }
+  $("limit-counts-head").append(head);
+  $("limit-counts").append(line("", "전체"), ...tags.filter((t) => data.support.languages[t])
+    .map((t) => line(t, `${data.support.languages[t].name} (${t})`)));
+  shown.state = data.limits.some((r) => r.state === "open") ? "open" : null;
+  limitRows(data);
 }
 
 function matrix(headId, bodyId, items, results, tags, label) {
@@ -134,6 +209,7 @@ async function main() {
     $("provenance").textContent = `기준: ${data.head || "알 수 없음"} · 정리 자료 갱신 ${data.support.updated}. ${data.support.note}`;
     cards(data, tags);
     routing(data);
+    limits(data, tags);
     scope(data, tags);
     matrix("samples-head", "samples", data.support.samples, data.samples, tags, "영역");
     matrix("controls-head", "controls", data.support.controls, data.controls, tags, "제어");

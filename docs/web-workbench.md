@@ -174,6 +174,12 @@ worker 시간은 process 시작/네트워크 비용을 제외합니다. 스트�
 4개, 요청 실행은 45초로 제한합니다. 결과 크기는 32 MiB로 제한합니다.
 다른 Origin의 JSON 요청을 거부하고 입력은 HTML로 실행하지 않습니다.
 
+`/languages`의 "미지원·한계 개선 현황"은 `tools/web/language_support.json`의 `limits`에서 나옵니다.
+예문(`text`)과 목표 읽기(`want`)나 남아 있으면 안 되는 꼴(`left`, 정규식)을 적으면, 페이지를 열 때 엔진 출력과
+비교해 개선됨·미개선을 매깁니다. 엔진으로 가릴 수 없는 것만 `state`(open, policy, decide, review)를 직접
+적습니다. 한계를 고쳤으면 `fixed`에 날짜를 적습니다. 그 뒤에 다시 틀리면 페이지에 "다시 틀림"으로 나오고
+`web_language_limits` CTest가 실패합니다.
+
 `web_workbench` CTest는 C 헤더의 sizeof/offsetof와 ctypes 레이아웃, CLI 출력 일치,
 정책 변경, 요청 격리, 잘못된 요청, 코퍼스 평가, 종료 전 HTTP 콜백을 검증합니다.
 이 HTTP/FFI 검사는 일반 GCC/Clang 빌드에서 실행합니다. Python에 sanitizer 런타임을

@@ -1,5 +1,11 @@
 # Changelog
 
+## Language status page shows what is still open (2026-12-31)
+
+- The workbench page /languages opens with every known limit of the 13 packs and its state: improved, open, a decision needed, waiting for people, or kept on purpose. For limits with an example the state is not written down but judged when the page loads: the example runs through the current engine and is compared with its target reading (`limits` in `tools/web/language_support.json`, 148 entries).
+- The old free-text gap lists are gone; measurements stay under each language. New limits found while checking them are listed too, among them currency codes KRW, JPY and CHF in the Romance packs and `3~5` in all European packs.
+- The test web_language_limits checks the list and fails when a limit recorded as fixed stops reading as its target. The engine is unchanged.
+
 ## Static page follows main (2026-12-31)
 
 - The browser normalizer of https://ttf.huny.dev (`web/`) is part of main and offers all 13 languages; it had stayed on the engine of 2026-11-24. `.github/workflows/site.yml` builds, checks and publishes it on every push to main that changes the engine, resources or the page, and `version.json` names the live commit. The test site_languages keeps its language list equal to the built packs.

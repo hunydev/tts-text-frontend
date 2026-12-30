@@ -2,13 +2,14 @@
 """Language support status for the workbench (/languages).
 
 Run in its own process: python3 language_status.py LIBRARY RESOURCES. Prints
-one JSON object. Curated facts (detection evidence, scope, gaps) come from
+one JSON object. Curated facts (detection evidence, scope, limits) come from
 language_support.json; everything else is read live from the repository and
 the built library, so a new pack shows up without editing this file.
 """
 
 import collections
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -118,6 +119,43 @@ def probe(library, resources, tags, items, input_format):
     return results
 
 
+def limits(library, resources, entries):
+    """Judge each listed limit against the engine, so the page never claims an old state.
+
+    An entry with "want" (the target reading, or a list of accepted ones) or "left" (a pattern
+    that must be gone from the output) is "fixed" or "open" by what the engine says now, and
+    "broken" when it was recorded as fixed and no longer holds. The others carry a state that a
+    person decided: "policy", "decide", "review" or "open".
+    """
+    engines, judged = {}, []
+    try:
+        for entry in entries:
+            row = dict(entry)
+            if "text" in entry:
+                key = (entry.get("request", entry["lang"]), bool(entry.get("annotated")))
+                try:
+                    if key not in engines:
+                        engines[key] = Engine(library, resources, dict(
+                            default_language=key[0], output_mode="speech",
+                            input_format="annotated" if key[1] else "plain",
+                            **(dict(invalid_control="error") if key[1] else {})))
+                    row["output"] = engines[key].normalize(entry["text"].encode())["text"]
+                except Exception as error:  # a rejected control is an open limit
+                    row["error"] = str(error)[:160]
+            if "state" not in entry:
+                want = entry.get("want", [])
+                want = [want] if isinstance(want, str) else want
+                output = row.get("output")
+                done = output is not None and (
+                    output in want if want else not re.search(entry["left"], output))
+                row["state"] = "fixed" if done else "broken" if entry.get("fixed") else "open"
+            judged.append(row)
+    finally:
+        for engine in engines.values():
+            engine.close()
+    return judged
+
+
 def git_head():
     try:
         return subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%h %cs %s"],
@@ -139,6 +177,7 @@ def main():
         resources=rows,
         flags=flags,
         contracts=contracts(tags),
+        limits=limits(library, resources, support["limits"]),
         samples=probe(library, resources, tags, support["samples"], "plain"),
         controls=probe(library, resources, tags, support["controls"], "annotated"),
     )

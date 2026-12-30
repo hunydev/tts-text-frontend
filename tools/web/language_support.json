@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-28",
-  "note": "판별 근거·범위·한계는 사람이 정리한 내용입니다(tools/web/language_support.json). 팩·리소스·계약 수와 예시 출력은 페이지를 열 때 저장소와 빌드된 엔진에서 직접 읽습니다.",
+  "updated": "2026-12-31",
+  "note": "판별 근거·범위·한계는 사람이 정리한 내용입니다(tools/web/language_support.json). 한계의 개선 여부, 팩·리소스·계약 수, 예시 출력은 페이지를 열 때 저장소와 빌드된 엔진에서 직접 구합니다.",
   "routing": [
     {
       "order": 1,
@@ -123,14 +123,13 @@
           "note": "pronunciation=hangul 옵션·{@pronounce} 제어. 구어 기준 한글 발음열, 장음 없음. 표준발음법 규칙, 표준국어대사전 예외·동음이의어 주 항목, 활용형(어간 ㄴ·ㅁ 뒤 경음, 관형형 ㄹ 뒤 경음, 일 앞 ㄴ 첨가), 사전 단어 + 하다 꼴과 합성어, 동형어 문맥 단서, 한 자리씩 읽은 숫자(112 일릴리). 말뭉치 200문장 원어민 검토 문장 94.5%·어절 99.4%. 어절 사이 연음과 형태소 경계가 필요한 합성어(사직야구장 ㄴ 첨가, 길 경음)는 미지원"
         }
       ],
-      "gaps": [
-        "한자 독음은 옵션일 때만 적용",
-        "벤치마크 참조와 정책이 다른 영역은 docs/korean-reference-benchmark.ko.md 참고"
-      ],
       "docs": [
         "docs/matrix-language.ko.md",
         "docs/korean-counters.md",
         "docs/explicit-pattern-controls.ko.md"
+      ],
+      "measured": [
+        "벤치마크 참조와 정책이 다른 영역은 docs/korean-reference-benchmark.ko.md 참고"
       ]
     },
     "en-US": {
@@ -179,7 +178,7 @@
         {
           "area": "다른 문자 단어",
           "level": "none",
-          "note": "한글·한자·가나 단어는 그대로 둠 (흡수하지 않음)"
+          "note": "한글 단어는 그대로 둠(흡수하지 않음). 읽지 못하는 한자·가나는 뺌(unreadable=drop)"
         },
         {
           "area": "원문자·기호",
@@ -187,16 +186,14 @@
           "note": "①, Ⓐ, 기호 이름"
         }
       ],
-      "gaps": [
-        "남은 숫자는 마지막에 숫자로 읽음 (written fallback)",
-        "소유자 평가셋(user-tn-eval en-US): dev 95.9%, test 88.8%; 소유자 실제 문장 v2 95.8%",
-        "실제 원문 1만 3,105문장: 엔진 오류 0, 숫자가 남은 문장 0.2% (오타 시각 7:5pm, \"24:00\", UTC−01:00, 성경 구절 일부)",
-        "대문자만 이어 쓴 도메인(MICHAELKORS.com, KLOOK.com)과 문자 은어(2da, 4U)는 미지원"
-      ],
       "docs": [
         "docs/en-coverage.md",
         "docs/english-dates.md",
         "docs/english-vs-wetext.ko.md"
+      ],
+      "measured": [
+        "소유자 평가셋: dev 95.9%, test 88.8%; 실제 문장 v2 95.8%",
+        "실제 원문 1만 3,105문장: 엔진 오류 0, 숫자가 남은 문장 0.2%"
       ]
     },
     "ja-JP": {
@@ -275,16 +272,14 @@
           "note": "110番 ひゃくとおばん, 117で時報, 暗証番号は1234, 〒100-0001, 03（1234）5678, 3-12-5, ISBN·JAN, TEL.·FAX"
         }
       ],
-      "gaps": [
-        "평가셋 ja-tn-eval-v1: 남은 차이는 대부분 리더 오독. 정책상 남긴 것: 이메일 계정 이름은 철자, 영어 단어·상표(Python, iPhone)는 영어, 第는 한자",
-        "운영 전환(2026-10-11, 프로젝트 소유자 결정) 뒤 남은 확인: 평가셋 원어민 검수(표본 200건 준비)와 대상 TTS(VoxCPM2) 청취 비교. OpenAI TTS→STT 비교(표본 200건)에서는 원문 70.0%, TN 출력 85.0%가 정답대로 읽혔음",
-        "한자 숫자 예외 사전 확장"
-      ],
       "docs": [
         "docs/japanese-pack.ko.md",
         "docs/japanese-benchmark.ko.md",
         "benchmark/datasets/ja-tn-eval (자체 평가셋 1,250건, 우리 97.3%·wetext 76.9%·NeMo 73.6%)",
         "/ja-quality (JSUT 측정)"
+      ],
+      "measured": [
+        "OpenAI TTS→STT 비교(표본 200건): 원문 70.0%, TN 출력 85.0%가 정답대로 읽힘"
       ]
     },
     "zh-CN": {
@@ -378,15 +373,14 @@
           "note": "annotated 입력의 예약어(@cardinal @digits @ordinal 第 @year 한 자리씩 @date 年月日 @score 比 @math @email @url @break @join @skip 등)를 중국어로 읽음(2026-10-15). @alphabet은 라틴 글자 그대로(정책), @native·@sino·@counter·@address는 한국어 전용이라 무시"
         }
       ],
-      "gaps": [
-        "held-out v8(495문장, 중립 지시문, 코드 고정 뒤 검수): 우리 97.0%, wetext 73.6%, NeMo 55.5%. 남은 오류는 범주마다 1~2건으로 흩어짐: 숫자 없는 식, 단서 거리, 공백 묶음 번호, 두 자리 연도 (docs/chinese-pack.ko.md)",
-        "운영 전환(2026-10-13, 프로젝트 소유자 결정) 뒤 남은 확인: 평가셋 사람 원어민 검수와 대상 TTS(VoxCPM2) 청취 비교. OpenAI TTS→STT 비교(표본 200건)에서는 원문 72.5%, TN 출력 96.0%가 정답대로 읽혔음",
-        "번체(zh-TW)는 범위 밖: 번체 글자가 있는 문장은 라우팅하지 않음"
-      ],
       "docs": [
         "docs/chinese-pack.ko.md",
         "docs/chinese-phase0.ko.md",
         "benchmark/datasets/zh-tn-eval (held-out v8 495문장: 우리 97.0%·wetext 73.6%·NeMo 55.5%)"
+      ],
+      "measured": [
+        "held-out v8(495문장): 우리 97.0%, wetext 73.6%, NeMo 55.5%",
+        "OpenAI TTS→STT 비교(표본 200건): 원문 72.5%, TN 출력 96.0%"
       ]
     },
     "vi-VN": {
@@ -454,14 +448,12 @@
           "note": "annotated 입력의 예약어(@cardinal @digits @ordinal @date @time @currency @score @email @url @break @join @skip 등)를 베트남어로 읽음(2026-10-15). @date는 ngày 없이, @alphabet은 라틴 글자 그대로(정책), @native·@sino·@counter·@address는 한국어 전용이라 무시"
         }
       ],
-      "gaps": [
-        "held-out 새 셋(코드 고정 뒤): v1 93.2 → v2 97.1 → v3 95.6 → v4 97.1 → v5 97.7 → v6 96.8%. 운영 전환(2026-10-13) 전 TTS→STT 비교에서 드러난 6건을 고침; 남은 유형: ℃ 기호, 90+3 (docs/vietnamese-pack.ko.md)",
-        "운영 전환(2026-10-13, 프로젝트 소유자 결정) 뒤 남은 확인: 평가셋 사람 원어민 검수와 대상 TTS(VoxCPM2) 청취 비교. OpenAI TTS→STT 비교(held-out v6 257문장)에서는 원문 63.8%, TN 출력 93.8%가 정답대로 읽혔음",
-        "대문자 이니셜(WHO, GDP, CEO)은 읽는 방식(베트남어 글자 이름·영어식)을 정하지 않아 그대로 둠",
-        "짧은 제목형 문장(Ngày sinh: 12/09/1998)은 다른 언어 요청에서 영어로 판정될 수 있음"
-      ],
       "docs": [
         "docs/vietnamese-pack.ko.md"
+      ],
+      "measured": [
+        "held-out v1 93.2 → v2 97.1 → v3 95.6 → v4 97.1 → v5 97.7 → v6 96.8%",
+        "OpenAI TTS→STT 비교(held-out v6 257문장): 원문 63.8%, TN 출력 93.8%"
       ]
     },
     "th-TH": {
@@ -533,15 +525,12 @@
           "note": "annotated 입력의 예약어(@cardinal @digits @ordinal @date @time @currency @score @phone @email @url @break @join @skip 등)를 태국어로 읽음(2026-10-15). @native·@sino·@counter·@address는 한국어 전용이라 무시"
         }
       ],
-      "gaps": [
-        "소유자 평가셋(user-tn-eval th-TH) 4단계: dev 99.4%, test 94.7%; 소유자 실제 문장 v2 96.1%(한국어 요청 95.9%); held-out v1 96.0%",
-        "실제 원문 1만 4,927문장: 엔진 오류 0, 숫자가 남은 문장 0.6% (상품 규격 W28.5x…, 2in1, 5pcs 등)",
-        "로마자 태국 고유명사 중 흔한 이름의 표기 갈림(somchai สมชัย/สมชาย), 영어 합성 도메인(tbamoffice)은 미지원",
-        "ๆ 반복 기호(เด็กๆ)는 낱말 경계를 몰라 그대로 둠",
-        "운영 전환(2026-10-15): 사람 원어민 검수와 대상 TTS(VoxCPM2) 청취 비교는 남은 확인"
-      ],
       "docs": [
         "docs/thai-pack.ko.md"
+      ],
+      "measured": [
+        "소유자 평가셋: dev 99.4%, test 94.7%; 실제 문장 v2 96.1%; held-out v1 96.0%",
+        "실제 원문 1만 4,927문장: 엔진 오류 0, 숫자가 남은 문장 0.6%"
       ]
     },
     "ar": {
@@ -608,11 +597,9 @@
           "note": "@ordinal الثالث, @year, @date·@date-mdy·@date-dmy, @time(AM·PM), @currency, @measure, @unit, @fraction, @range, @score مقابل, @version, @ip, @alphabet إيه بي سي, @email, @url"
         }
       ],
-      "gaps": [
-        "소유자 평가셋: v1 dev 99.2%, test 98.8% (test는 소유자 결정으로 열어 고침); ar-v2 99.8%; held-out 고정 시점 ar v3 90.5%, ar v4 94.0% (연 뒤 고쳐 v3 97.6%, v4 97.2%; 2026-10-28)",
-        "아랍어 로마자 고유명사(alwatan 등)는 목록에 있을 때만",
-        "수와 셀 명사의 성: 사전에 없는 불규칙 복수는 끝 글자로 추정",
-        "라틴 변수식(E = mc²), 왕 이름 서수(لويس 14), US$ 통화"
+      "measured": [
+        "소유자 평가셋: v1 dev 99.2%, test 98.8%; ar-v2 99.8%",
+        "held-out 고정 시점: ar v3 90.5%, ar v4 94.0%"
       ]
     },
     "es-ES": {
@@ -678,11 +665,6 @@
           "level": "full",
           "note": "표의 공용 제어 모두 (@ordinal은 남성형)"
         }
-      ],
-      "gaps": [
-        "원어민 검수와 음성 청취 확인 전",
-        "낱말이 적은 스페인어 줄은 한국어·영어 요청에서 넘어오지 않음 (es-ES 요청 권장)",
-        "중남미 읽기는 통화 단서 외 미지원"
       ],
       "docs": [
         "docs/spanish-pack.ko.md"
@@ -752,11 +734,6 @@
           "note": "표의 공용 제어 모두 (@ordinal은 남성형)"
         }
       ],
-      "gaps": [
-        "원어민 검수와 음성 청취 확인 전",
-        "낱말이 적은 포르투갈어 줄은 한국어·영어 요청에서 넘어오지 않음 (pt-BR 요청 권장)",
-        "문장만 보고 pt-BR과 pt-PT를 가르지 않음"
-      ],
       "docs": [
         "docs/portuguese-pack.ko.md"
       ]
@@ -824,10 +801,6 @@
           "level": "full",
           "note": "표의 공용 제어 모두 (@ordinal은 남성형)"
         }
-      ],
-      "gaps": [
-        "원어민 검수와 음성 청취 확인 전",
-        "pt-BR 표를 물려받고 다른 낱말만 따로 둠"
       ],
       "docs": [
         "docs/portuguese-pack.ko.md"
@@ -897,10 +870,6 @@
           "note": "표의 공용 제어 모두 (@ordinal은 남성형)"
         }
       ],
-      "gaps": [
-        "원어민 검수와 음성 청취 확인 전",
-        "낱말이 적은 이탈리아어 줄은 한국어·영어 요청에서 넘어오지 않음 (it-IT 요청 권장)"
-      ],
       "docs": [
         "docs/italian-pack.ko.md"
       ]
@@ -968,11 +937,6 @@
           "level": "full",
           "note": "표의 공용 제어 모두 (@ordinal은 남성형)"
         }
-      ],
-      "gaps": [
-        "원어민 검수와 음성 청취 확인 전",
-        "낱말이 적은 프랑스어 줄은 한국어·영어 요청에서 넘어오지 않음 (fr-FR 요청 권장)",
-        "프랑스 표준만 지원 (벨기에·스위스의 septante, nonante는 없음)"
       ],
       "docs": [
         "docs/french-pack.ko.md"
@@ -1047,18 +1011,1017 @@
           "note": "표의 공용 제어 모두"
         }
       ],
-      "gaps": [
-        "원어민 검수와 음성 청취 확인 전",
-        "낱말이 적은 독일어 줄은 한국어·영어 요청에서 넘어오지 않음 (de-DE 요청 권장)",
-        "표에 없는 명사는 성을 몰라 관사 없는 서수와 1의 형태가 틀릴 수 있음",
-        "독일 표준만 지원 (오스트리아·스위스 표기 차이는 없음)"
-      ],
       "docs": [
         "docs/german-pack.ko.md"
       ]
     }
   },
   "planned": [],
+  "limits": [
+    {
+      "lang": "ko-KR",
+      "area": "문장 속 한자·가나",
+      "text": "東京에 갔다.",
+      "state": "policy",
+      "note": "기본값은 읽지 않고 뺌(unreadable=drop). 독음은 --hanja/--kana korean 옵션"
+    },
+    {
+      "lang": "ko-KR",
+      "area": "콜론이 있는 표준번호",
+      "text": "ISO 9001:2015 인증",
+      "left": "\\d",
+      "note": "숫자가 그대로 남음"
+    },
+    {
+      "lang": "ko-KR",
+      "area": "발음열: 합성어 ㄴ 첨가",
+      "text": "[[사직야구장]]{@pronounce}",
+      "annotated": true,
+      "want": "사징냐구장",
+      "note": "형태소 경계가 필요한 합성어"
+    },
+    {
+      "lang": "ko-KR",
+      "area": "발음열: 어절 사이 연음",
+      "state": "open",
+      "note": "pronunciation=hangul은 어절 안에서만 연음을 적용"
+    },
+    {
+      "lang": "en-US",
+      "area": "24:00",
+      "text": "Open until 24:00.",
+      "left": "\\d",
+      "note": "숫자가 그대로 남음"
+    },
+    {
+      "lang": "en-US",
+      "area": "UTC 오프셋(시:분)",
+      "text": "The offset is UTC−01:00.",
+      "want": "The offset is you tee see minus one.",
+      "note": "부호가 빠지고 콜론이 남음"
+    },
+    {
+      "lang": "en-US",
+      "area": "UTC 오프셋(시)",
+      "text": "It is UTC+9 here.",
+      "want": "It is you tee see plus nine here."
+    },
+    {
+      "lang": "en-US",
+      "area": "낱자 뒤 마침표",
+      "text": "Take vitamin D. Then rest.",
+      "want": "Take vitamin D. Then rest.",
+      "note": "문장 끝 마침표가 빠짐"
+    },
+    {
+      "lang": "en-US",
+      "area": "오타 시각",
+      "text": "Meet at 7:5pm.",
+      "left": "\\d",
+      "note": "7:05pm은 읽음"
+    },
+    {
+      "lang": "en-US",
+      "area": "소수가 있는 비율",
+      "text": "The scale is 1:12.5.",
+      "want": [
+        "The scale is one to twelve point five.",
+        "The scale is one to twelve and a half."
+      ]
+    },
+    {
+      "lang": "en-US",
+      "area": "대문자로 이어 쓴 도메인",
+      "text": "Visit MICHAELKORS.com today.",
+      "want": "Visit michaelkors dot com today.",
+      "note": "낱말로 나누지 못해 한 글자씩 읽음"
+    },
+    {
+      "lang": "en-US",
+      "area": "문자 은어",
+      "text": "I made this 4U.",
+      "want": "I made this for you."
+    },
+    {
+      "lang": "en-US",
+      "area": "다른 문자 단어",
+      "text": "I love 김치 and 3 cats.",
+      "state": "policy",
+      "note": "한글은 그대로 두고, 읽지 못하는 한자·가나는 뺌(unreadable=drop)"
+    },
+    {
+      "lang": "ja-JP",
+      "area": "라틴 변수식",
+      "text": "E = mc²",
+      "want": [
+        "イー イコール エムシーのにじょう",
+        "イー イコール エムシーにじょう"
+      ]
+    },
+    {
+      "lang": "ja-JP",
+      "area": "소수가 있는 비율",
+      "text": "縮尺は1:12.5です。",
+      "left": "\\d"
+    },
+    {
+      "lang": "ja-JP",
+      "area": "콜론이 있는 표준번호",
+      "text": "ISO 9001:2015",
+      "left": "[\\d:]"
+    },
+    {
+      "lang": "ja-JP",
+      "area": "한자 읽기",
+      "text": "八百屋で3本買った。",
+      "state": "policy",
+      "note": "조수사·자릿수가 아닌 한자는 TTS 모델이 읽음"
+    },
+    {
+      "lang": "ja-JP",
+      "area": "한자 숫자 예외 사전",
+      "state": "open",
+      "note": "숫자처럼 보이는 단어 목록 확장"
+    },
+    {
+      "lang": "ja-JP",
+      "area": "원어민 검수와 대상 TTS(VoxCPM2) 청취",
+      "state": "review"
+    },
+    {
+      "lang": "zh-CN",
+      "area": "$만 있는 금액",
+      "text": "$5",
+      "want": "五美元",
+      "note": "문장 안(价格是$5)과 {@currency}는 읽음"
+    },
+    {
+      "lang": "zh-CN",
+      "area": "조항 속 원문자",
+      "text": "第①条",
+      "want": "第一条"
+    },
+    {
+      "lang": "zh-CN",
+      "area": "라틴 변수식",
+      "text": "E = mc²",
+      "want": [
+        "E等于mc平方",
+        "E等于mc的平方"
+      ],
+      "note": "등호와 제곱이 빠짐"
+    },
+    {
+      "lang": "zh-CN",
+      "area": "영어식 오후 시각",
+      "text": "3:15 p.m.",
+      "want": [
+        "下午三点十五分",
+        "三点十五分"
+      ]
+    },
+    {
+      "lang": "zh-CN",
+      "area": "소수가 있는 비율",
+      "text": "比例尺是1:12.5。",
+      "want": "比例尺是一比十二点五。"
+    },
+    {
+      "lang": "zh-CN",
+      "area": "로마자 단어·약어",
+      "text": "WHO有3个项目。",
+      "state": "policy",
+      "note": "쓰인 그대로 둠(소유자 결정)"
+    },
+    {
+      "lang": "zh-CN",
+      "area": "번체 문장",
+      "state": "policy",
+      "note": "zh-TW는 범위 밖. 다른 요청의 번체 문장은 중국어로 넘기지 않음"
+    },
+    {
+      "lang": "zh-CN",
+      "area": "원어민 검수와 대상 TTS(VoxCPM2) 청취",
+      "state": "review"
+    },
+    {
+      "lang": "vi-VN",
+      "area": "℃ 기호",
+      "text": "Nhiệt độ là 23℃.",
+      "want": "Nhiệt độ là hai mươi ba độ xê.",
+      "fixed": "2026-12-31 확인"
+    },
+    {
+      "lang": "vi-VN",
+      "area": "추가 시간 90+3",
+      "text": "Phút 90+3 có bàn thắng.",
+      "want": "Phút chín mươi cộng ba có bàn thắng.",
+      "fixed": "2026-12-31 확인"
+    },
+    {
+      "lang": "vi-VN",
+      "area": "라틴 변수식",
+      "text": "E = mc²",
+      "left": "²"
+    },
+    {
+      "lang": "vi-VN",
+      "area": "소수가 있는 비율",
+      "text": "Tỉ lệ là 1:12,5.",
+      "left": "\\d,|[a-zà-ỹ],[a-zà-ỹ]"
+    },
+    {
+      "lang": "vi-VN",
+      "area": "짧은 제목형 문장 (ko-KR 요청)",
+      "text": "Ngày sinh: 12/09/1998",
+      "request": "ko-KR",
+      "want": "Ngày sinh: ngày mười hai tháng chín năm một nghìn chín trăm chín mươi tám",
+      "note": "영어로 판정됨. vi-VN 요청에서는 읽음"
+    },
+    {
+      "lang": "vi-VN",
+      "area": "대문자 이니셜",
+      "text": "WHO công bố 3 báo cáo.",
+      "state": "decide",
+      "note": "베트남어 글자 이름과 영어식 중 무엇으로 읽을지 정하지 않아 그대로 둠"
+    },
+    {
+      "lang": "vi-VN",
+      "area": "다른 문자 단어",
+      "text": "Tôi thích 김치 và 3 con mèo.",
+      "state": "policy",
+      "note": "그대로 둠(흡수하지 않음)"
+    },
+    {
+      "lang": "vi-VN",
+      "area": "원어민 검수와 대상 TTS(VoxCPM2) 청취",
+      "state": "review"
+    },
+    {
+      "lang": "th-TH",
+      "area": "상품 규격",
+      "text": "ขนาด W28.5xH30 cm",
+      "left": "\\d"
+    },
+    {
+      "lang": "th-TH",
+      "area": "2in1",
+      "text": "ปลั๊ก 2in1",
+      "left": "\\d"
+    },
+    {
+      "lang": "th-TH",
+      "area": "5pcs",
+      "text": "จำนวน 5pcs",
+      "left": "\\d"
+    },
+    {
+      "lang": "th-TH",
+      "area": "원화 기호",
+      "text": "ราคา ₩5,000",
+      "want": "ราคา ห้าพันวอน"
+    },
+    {
+      "lang": "th-TH",
+      "area": "물결표 범위",
+      "text": "3~5 วัน",
+      "want": "สามถึงห้าวัน",
+      "note": "~를 '약'으로 읽음. 3-5는 읽음"
+    },
+    {
+      "lang": "th-TH",
+      "area": "원문자",
+      "text": "①",
+      "left": "①"
+    },
+    {
+      "lang": "th-TH",
+      "area": "영어식 오후 시각",
+      "text": "3:15 p.m.",
+      "left": "[a-z:]"
+    },
+    {
+      "lang": "th-TH",
+      "area": "반복 기호 ๆ",
+      "text": "เด็กๆ 3 คน",
+      "want": "เด็กเด็ก สามคน",
+      "note": "낱말 경계를 몰라 그대로 둠"
+    },
+    {
+      "lang": "th-TH",
+      "area": "모르는 영어 합성 도메인",
+      "text": "www.tbamoffice.com",
+      "left": "[a-z]"
+    },
+    {
+      "lang": "th-TH",
+      "area": "로마자 이름의 표기 갈림",
+      "state": "policy",
+      "note": "somchai는 สมชัย/สมชาย 둘 다 쓰여 사전의 한 표기로 읽음"
+    },
+    {
+      "lang": "th-TH",
+      "area": "소문자가 섞인 영어 낱말",
+      "state": "policy",
+      "note": "그대로 둠(2026-10-15 소유자 결정)"
+    },
+    {
+      "lang": "th-TH",
+      "area": "원어민 검수와 대상 TTS(VoxCPM2) 청취",
+      "state": "review"
+    },
+    {
+      "lang": "ar",
+      "area": "US$ 통화",
+      "text": "السعر US$50 فقط.",
+      "want": [
+        "السعر خمسون دولارا فقط.",
+        "السعر خمسون دولارا أمريكيا فقط."
+      ]
+    },
+    {
+      "lang": "ar",
+      "area": "원화 기호",
+      "text": "السعر ₩5000 فقط.",
+      "want": "السعر خمسة آلاف وون فقط."
+    },
+    {
+      "lang": "ar",
+      "area": "라틴 변수식",
+      "text": "E = mc²",
+      "left": "[A-Za-z]"
+    },
+    {
+      "lang": "ar",
+      "area": "왕 이름 서수",
+      "text": "لويس 14 ملك فرنسا.",
+      "want": "لويس الرابع عشر ملك فرنسا.",
+      "note": "서수가 아니라 기수로 읽음"
+    },
+    {
+      "lang": "ar",
+      "area": "원문자",
+      "text": "①",
+      "left": "①"
+    },
+    {
+      "lang": "ar",
+      "area": "영어식 오후 시각",
+      "text": "3:15 p.m.",
+      "left": "[a-z:]"
+    },
+    {
+      "lang": "ar",
+      "area": "소수가 있는 비율",
+      "text": "المقياس 1:12.5.",
+      "left": "دقيقة",
+      "note": "시각으로 읽음"
+    },
+    {
+      "lang": "ar",
+      "area": "목록에 없는 로마자 이름",
+      "text": "الموقع nakhlatech.com",
+      "note": "목록에 없으면 글자 이름으로 읽음",
+      "state": "policy"
+    },
+    {
+      "lang": "ar",
+      "area": "불규칙 복수의 성",
+      "state": "open",
+      "note": "사전에 없으면 끝 글자로 추정"
+    },
+    {
+      "lang": "ar",
+      "area": "원어민 검수와 대상 TTS 청취",
+      "state": "review"
+    },
+    {
+      "lang": "es-ES",
+      "area": "제어 @math",
+      "text": "4-3{@math}",
+      "annotated": true,
+      "want": "cuatro menos tres",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "es-ES",
+      "area": "제어 @version",
+      "text": "[[v2.1.3]]{@version}",
+      "annotated": true,
+      "want": "versión dos punto uno punto tres",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "es-ES",
+      "area": "+2 y +8",
+      "text": "Estará entre +2 y +8 grados.",
+      "want": "Estará entre más dos y más ocho grados.",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "es-ES",
+      "area": "띄어 쓴 인증 번호",
+      "text": "Su código de verificación es 904 617.",
+      "want": "Su código de verificación es nueve cero cuatro seis uno siete.",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "es-ES",
+      "area": "통화 코드 KRW",
+      "text": "5000 KRW",
+      "want": "cinco mil wones",
+      "note": "₩5000은 읽음"
+    },
+    {
+      "lang": "es-ES",
+      "area": "통화 코드 JPY",
+      "text": "5000 JPY",
+      "want": "cinco mil yenes"
+    },
+    {
+      "lang": "es-ES",
+      "area": "통화 코드 CHF",
+      "text": "5000 CHF",
+      "want": "cinco mil francos suizos"
+    },
+    {
+      "lang": "es-ES",
+      "area": "¥1,000 (영어식 쉼표)",
+      "text": "¥1,000",
+      "want": "mil yenes",
+      "note": "쉼표를 소수점으로 읽음"
+    },
+    {
+      "lang": "es-ES",
+      "area": "물결표 범위",
+      "text": "3~5",
+      "want": "tres a cinco",
+      "note": "3-5는 읽음"
+    },
+    {
+      "lang": "es-ES",
+      "area": "원문자",
+      "text": "①",
+      "left": "①"
+    },
+    {
+      "lang": "es-ES",
+      "area": "&가 든 약어",
+      "text": "R&D",
+      "left": "&",
+      "note": "글자 그대로 남음"
+    },
+    {
+      "lang": "es-ES",
+      "area": "소수가 있는 비율",
+      "text": "La escala es 1:12,5.",
+      "left": "\\w,\\w",
+      "note": "시각으로 읽음. de-DE는 읽음"
+    },
+    {
+      "lang": "es-ES",
+      "area": "직함 Min.(장관)",
+      "text": "El Min. Costa recibió a 3 personas.",
+      "left": "m[ií]nimo",
+      "note": "분·최소 약어 min.과 겹침"
+    },
+    {
+      "lang": "es-ES",
+      "area": "{@ordinal}의 성",
+      "state": "policy",
+      "note": "뒤 명사를 모르므로 남성형"
+    },
+    {
+      "lang": "es-ES",
+      "area": "낱말이 적은 줄 (ko-KR 요청)",
+      "text": "Arroz 2 kg",
+      "request": "ko-KR",
+      "state": "policy",
+      "note": "어느 언어인지 알 근거가 모자라 영어로 읽음. es-ES로 요청하면 읽음"
+    },
+    {
+      "lang": "es-ES",
+      "area": "중남미 읽기",
+      "state": "policy",
+      "note": "$의 나라 단서 외에는 스페인 표준"
+    },
+    {
+      "lang": "es-ES",
+      "area": "원어민 검수와 음성 청취",
+      "state": "review",
+      "note": "검수 자료를 만들었고, 결과를 기다림"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "제어 @math",
+      "text": "4-3{@math}",
+      "annotated": true,
+      "want": "quatro menos três",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "제어 @version",
+      "text": "[[v2.1.3]]{@version}",
+      "annotated": true,
+      "want": "versão dois ponto um ponto três",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "통화 코드 KRW",
+      "text": "5000 KRW",
+      "want": "cinco mil wons",
+      "note": "₩5000은 읽음"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "통화 코드 JPY",
+      "text": "5000 JPY",
+      "want": "cinco mil ienes"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "통화 코드 CHF",
+      "text": "5000 CHF",
+      "want": "cinco mil francos suíços"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "¥1,000 (영어식 쉼표)",
+      "text": "¥1,000",
+      "want": "mil ienes",
+      "note": "쉼표를 소수점으로 읽음"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "물결표 범위",
+      "text": "3~5",
+      "want": "três a cinco",
+      "note": "3-5는 읽음"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "원문자",
+      "text": "①",
+      "left": "①"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "&가 든 약어",
+      "text": "R&D",
+      "left": "&",
+      "note": "글자 그대로 남음"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "소수가 있는 비율",
+      "text": "A escala é 1:12,5.",
+      "left": "\\w,\\w",
+      "note": "시각으로 읽음. de-DE는 읽음"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "직함 Min.(장관)",
+      "text": "O Min. Costa recebeu 3 pessoas.",
+      "left": "Min\\.",
+      "note": "분·최소 약어 min.과 겹침"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "이름이 바로 오는 Lg.",
+      "text": "O Lg. Camões tem 3 lojas.",
+      "want": "O largo Camões tem três lojas."
+    },
+    {
+      "lang": "pt-BR",
+      "area": "{@ordinal}의 성",
+      "state": "policy",
+      "note": "뒤 명사를 모르므로 남성형"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "낱말이 적은 줄 (ko-KR 요청)",
+      "text": "Feijão preto 1 kg",
+      "request": "ko-KR",
+      "state": "policy",
+      "note": "어느 언어인지 알 근거가 모자라 영어로 읽음. pt-BR로 요청하면 읽음"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "pt-BR과 pt-PT 구별",
+      "state": "policy",
+      "note": "문장만 보고 가르지 않고 pt-BR로 읽음"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "원어민 검수와 음성 청취",
+      "state": "review",
+      "note": "검수 자료를 만들었고, 결과를 기다림"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "제어 @date 등 11개",
+      "text": "[[2024-10-08]]{@date}",
+      "annotated": true,
+      "want": "oito de outubro de dois mil e vinte e quatro",
+      "fixed": "2026-12-30",
+      "note": "{@date}, {@currency} 등을 거절하던 문제"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "제어 @math",
+      "text": "4-3{@math}",
+      "annotated": true,
+      "want": "quatro menos três",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "제어 @version",
+      "text": "[[v2.1.3]]{@version}",
+      "annotated": true,
+      "want": "versão dois ponto um ponto três",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "주소 약어 Lg.",
+      "text": "A loja fica no Lg. do Carmo.",
+      "want": "A loja fica no largo do Carmo.",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "통화 코드 KRW",
+      "text": "5000 KRW",
+      "want": "cinco mil wons",
+      "note": "₩5000은 읽음"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "통화 코드 JPY",
+      "text": "5000 JPY",
+      "want": "cinco mil ienes"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "통화 코드 CHF",
+      "text": "5000 CHF",
+      "want": "cinco mil francos suíços"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "¥1,000 (영어식 쉼표)",
+      "text": "¥1,000",
+      "want": "mil ienes",
+      "note": "쉼표를 소수점으로 읽음"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "물결표 범위",
+      "text": "3~5",
+      "want": "três a cinco",
+      "note": "3-5는 읽음"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "원문자",
+      "text": "①",
+      "left": "①"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "&가 든 약어",
+      "text": "R&D",
+      "left": "&",
+      "note": "글자 그대로 남음"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "소수가 있는 비율",
+      "text": "A escala é 1:12,5.",
+      "left": "\\w,\\w",
+      "note": "시각으로 읽음. de-DE는 읽음"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "직함 Min.(장관)",
+      "text": "O Min. Costa recebeu 3 pessoas.",
+      "left": "Min\\.",
+      "note": "분·최소 약어 min.과 겹침"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "이름이 바로 오는 Lg.",
+      "text": "O Lg. Camões tem 3 lojas.",
+      "want": "O largo Camões tem três lojas."
+    },
+    {
+      "lang": "pt-PT",
+      "area": "{@ordinal}의 성",
+      "state": "policy",
+      "note": "뒤 명사를 모르므로 남성형"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "다른 요청의 포르투갈어 문장",
+      "state": "policy",
+      "note": "pt-BR로 읽음. 포르투갈식은 pt-PT로 요청"
+    },
+    {
+      "lang": "pt-PT",
+      "area": "원어민 검수와 음성 청취",
+      "state": "review",
+      "note": "검수 자료를 만들었고, 결과를 기다림"
+    },
+    {
+      "lang": "it-IT",
+      "area": "제어 @math",
+      "text": "4-3{@math}",
+      "annotated": true,
+      "want": "quattro meno tre",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "it-IT",
+      "area": "제어 @version",
+      "text": "[[v2.1.3]]{@version}",
+      "annotated": true,
+      "want": "versione due punto uno punto tre",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "it-IT",
+      "area": "통화 코드 KRW",
+      "text": "5000 KRW",
+      "want": "cinquemila won",
+      "note": "₩5000은 읽음"
+    },
+    {
+      "lang": "it-IT",
+      "area": "통화 코드 JPY",
+      "text": "5000 JPY",
+      "want": "cinquemila yen"
+    },
+    {
+      "lang": "it-IT",
+      "area": "통화 코드 CHF",
+      "text": "5000 CHF",
+      "want": "cinquemila franchi svizzeri"
+    },
+    {
+      "lang": "it-IT",
+      "area": "¥1,000 (영어식 쉼표)",
+      "text": "¥1,000",
+      "want": "mille yen",
+      "note": "쉼표를 소수점으로 읽음"
+    },
+    {
+      "lang": "it-IT",
+      "area": "물결표 범위",
+      "text": "3~5",
+      "want": [
+        "da tre a cinque",
+        "tre a cinque"
+      ],
+      "note": "3-5는 읽음"
+    },
+    {
+      "lang": "it-IT",
+      "area": "원문자",
+      "text": "①",
+      "left": "①"
+    },
+    {
+      "lang": "it-IT",
+      "area": "&가 든 약어",
+      "text": "R&D",
+      "left": "&",
+      "note": "글자 그대로 남음"
+    },
+    {
+      "lang": "it-IT",
+      "area": "소수가 있는 비율",
+      "text": "La scala è 1:12,5.",
+      "left": "\\w,\\w",
+      "note": "시각으로 읽음. de-DE는 읽음"
+    },
+    {
+      "lang": "it-IT",
+      "area": "직함 Min.(장관)",
+      "text": "Il Min. Costa ha visto 3 persone.",
+      "left": "minimo",
+      "note": "분·최소 약어 min.과 겹침"
+    },
+    {
+      "lang": "it-IT",
+      "area": "줄임 단위 12,5k",
+      "text": "Ha 12,5k follower.",
+      "left": "\\d|k ",
+      "note": "붙여 쓴 k·M"
+    },
+    {
+      "lang": "it-IT",
+      "area": "{@ordinal}의 성",
+      "state": "policy",
+      "note": "뒤 명사를 모르므로 남성형"
+    },
+    {
+      "lang": "it-IT",
+      "area": "낱말이 적은 줄 (ko-KR 요청)",
+      "text": "Riso 2 kg",
+      "request": "ko-KR",
+      "state": "policy",
+      "note": "어느 언어인지 알 근거가 모자라 영어로 읽음. it-IT로 요청하면 읽음"
+    },
+    {
+      "lang": "it-IT",
+      "area": "원어민 검수와 음성 청취",
+      "state": "review",
+      "note": "검수 자료를 만들었고, 결과를 기다림"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "제어 @math",
+      "text": "4-3{@math}",
+      "annotated": true,
+      "want": "quatre moins trois",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "제어 @version",
+      "text": "[[v2.1.3]]{@version}",
+      "annotated": true,
+      "want": "version deux point un point trois",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "상담 전화 3018",
+      "text": "Appelez le 3018 en cas de besoin.",
+      "want": "Appelez le trente dix-huit en cas de besoin.",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "통화 코드 KRW",
+      "text": "5000 KRW",
+      "want": "cinq mille wons",
+      "note": "₩5000은 읽음"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "통화 코드 JPY",
+      "text": "5000 JPY",
+      "want": "cinq mille yens"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "통화 코드 CHF",
+      "text": "5000 CHF",
+      "want": "cinq mille francs suisses"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "¥1,000 (영어식 쉼표)",
+      "text": "¥1,000",
+      "want": "mille yens",
+      "note": "쉼표를 소수점으로 읽음"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "물결표 범위",
+      "text": "3~5",
+      "want": "trois à cinq",
+      "note": "3-5는 읽음"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "원문자",
+      "text": "①",
+      "left": "①"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "소수가 있는 비율",
+      "text": "L'échelle est de 1:12,5.",
+      "left": "\\w,\\w",
+      "note": "시각으로 읽음. de-DE는 읽음"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "{@ordinal}의 성",
+      "state": "policy",
+      "note": "뒤 명사를 모르므로 남성형"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "낱말이 적은 줄 (ko-KR 요청)",
+      "text": "Riz 2 kg",
+      "request": "ko-KR",
+      "state": "policy",
+      "note": "어느 언어인지 알 근거가 모자라 영어로 읽음. fr-FR로 요청하면 읽음"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "벨기에·스위스식 수",
+      "state": "policy",
+      "note": "septante, nonante 없이 프랑스 표준만"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "원어민 검수와 음성 청취",
+      "state": "review",
+      "note": "검수 자료를 만들었고, 결과를 기다림"
+    },
+    {
+      "lang": "de-DE",
+      "area": "제어 @math",
+      "text": "4-3{@math}",
+      "annotated": true,
+      "want": "vier minus drei",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "de-DE",
+      "area": "제어 @version",
+      "text": "[[v2.1.3]]{@version}",
+      "annotated": true,
+      "want": "Version zwei Punkt eins Punkt drei",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "de-DE",
+      "area": "직함의 서수",
+      "text": "Als 1. Vorsitzende leitet sie den Verein.",
+      "want": "Als erste Vorsitzende leitet sie den Verein.",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "de-DE",
+      "area": "로마 숫자 서수",
+      "text": "Er schrieb den ganzen IV. Akt neu.",
+      "want": "Er schrieb den ganzen vierten Akt neu.",
+      "fixed": "2026-12-30"
+    },
+    {
+      "lang": "de-DE",
+      "area": "¥1,000 (영어식 쉼표)",
+      "text": "¥1,000",
+      "want": [
+        "tausend Yen",
+        "eintausend Yen"
+      ],
+      "note": "쉼표를 소수점으로 읽음"
+    },
+    {
+      "lang": "de-DE",
+      "area": "물결표 범위",
+      "text": "3~5",
+      "want": "drei bis fünf",
+      "note": "3-5는 읽음"
+    },
+    {
+      "lang": "de-DE",
+      "area": "원문자",
+      "text": "①",
+      "left": "①"
+    },
+    {
+      "lang": "de-DE",
+      "area": "영어식 오후 시각",
+      "text": "3:15 p.m.",
+      "left": "p\\.m\\."
+    },
+    {
+      "lang": "de-DE",
+      "area": "성을 모르는 명사",
+      "state": "open",
+      "note": "표에 없는 명사는 어미로 성을 짐작. 관사 없는 서수와 1의 형태가 틀릴 수 있음"
+    },
+    {
+      "lang": "de-DE",
+      "area": "낱말이 적은 줄 (ko-KR 요청)",
+      "text": "Größe 42",
+      "request": "ko-KR",
+      "state": "policy",
+      "note": "어느 언어인지 알 근거가 모자라 영어로 읽음. de-DE로 요청하면 읽음"
+    },
+    {
+      "lang": "de-DE",
+      "area": "오스트리아·스위스 표기",
+      "state": "policy",
+      "note": "독일 표준만"
+    },
+    {
+      "lang": "de-DE",
+      "area": "원어민 검수와 음성 청취",
+      "state": "review",
+      "note": "검수 자료를 만들었고, 결과를 기다림"
+    }
+  ],
   "samples": [
     {
       "id": "cardinal",
