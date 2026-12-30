@@ -218,3 +218,10 @@ speech_symbol	es-ES	∞	infinito
 speech_symbol	es-ES	Ω	ohmios
 speech_symbol	es-ES	∑	sumatorio
 speech_symbol	es-ES	π	pi
+eu_word	es-ES	tenth	décima
+eu_word	es-ES	tenths	décimas
+eu_word	es-ES	hundredth	centésima
+eu_word	es-ES	hundredths	centésimas
+eu_word	es-ES	thousandth	milésima
+eu_word	es-ES	thousandths	milésimas
+eu_word	es-ES	tenth_gender	f

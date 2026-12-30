@@ -22,3 +22,9 @@ classifier_priority	pt-PT	ptpt.size	100
 classifier_priority	pt-PT	ptpt.tag	100
 classifier_priority	pt-PT	ptpt.time	100
 classifier_priority	pt-PT	ptpt.version	100
+# O Dep. Lima, a Des. Prado: titles in the pack's own request.
+boundary_period	pt-PT	dep	own_title
+boundary_period	pt-PT	des	own_title
+boundary_period	pt-PT	pe	own_title
+boundary_period	pt-PT	ten	own_title
+boundary_period	pt-PT	fr	own_title

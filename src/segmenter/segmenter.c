@@ -393,6 +393,7 @@ static int spaced_part(const ttf_engine_t *e, const char *s, size_t length, size
    still ends its sentence (boundary_syntax roman_ordinal). */
 static int roman_ordinal_stop(const ttf_engine_t *e, const char *s, size_t length, size_t begin, size_t at) {
     static const char *const articles[] = {"im", "am", "zum", "vom", "beim", "zur", "der", "des", "dem", "den", "das", "die", NULL};
+    static const char *const adjectives[] = {"ganzen", "ganze", "gesamten", "gesamte", "letzten", "letzte", "neuen", "neue", "folgenden", "folgende", NULL};
     size_t i, w;
     if (at - begin > 7 || strspn(s + begin, "IVXLC") < at - begin || begin < 3 || s[begin - 1] != ' ' || (at + 1 < length && s[at + 1] != ' '))
         return 0;
@@ -400,6 +401,14 @@ static int roman_ordinal_stop(const ttf_engine_t *e, const char *s, size_t lengt
     if ((at + 2 >= length || (s[at + 2] >= 'a' && s[at + 2] <= 'z')) && e->default_language &&
         ttf_resource_get(e, "boundary_syntax", e->default_language, "roman_ordinal", NULL))
         return 1;
+    /* den ganzen IV. Akt: the article stands before the adjective */
+    for (i = 0; adjectives[i]; ++i) {
+        w = strlen(adjectives[i]);
+        if (begin > w + 2 && !memcmp(s + begin - 1 - w, adjectives[i], w) && s[begin - w - 2] == ' ') {
+            begin -= w + 1;
+            break;
+        }
+    }
     for (i = 0; articles[i]; ++i) {
         w = strlen(articles[i]);
         if (begin > w && !memcmp(s + begin - 1 - w, articles[i], w) && (begin == w + 1 || s[begin - w - 2] == ' '))

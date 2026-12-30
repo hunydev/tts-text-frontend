@@ -184,3 +184,7 @@ speech_symbol	it-IT	∞	infinito
 speech_symbol	it-IT	Ω	ohm
 speech_symbol	it-IT	∑	sommatoria
 speech_symbol	it-IT	π	pi greco
+eu_word	it-IT	tenth	decimo
+eu_word	it-IT	hundredth	centesimo
+eu_word	it-IT	thousandth	millesimo
+eu_word	it-IT	tenth_gender	m

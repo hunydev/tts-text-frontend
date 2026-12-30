@@ -209,3 +209,9 @@ speech_symbol	pt-BR	∞	infinito
 speech_symbol	pt-BR	Ω	ohms
 speech_symbol	pt-BR	∑	somatório
 speech_symbol	pt-BR	π	pi
+eu_word	pt-BR	tenth	décimo
+eu_word	pt-BR	tenths	décimos
+eu_word	pt-BR	hundredth	centésimo
+eu_word	pt-BR	thousandth	milésimo
+eu_word	pt-BR	thousandths	milésimos
+eu_word	pt-BR	tenth_gender	m

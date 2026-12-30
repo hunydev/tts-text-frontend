@@ -1,5 +1,14 @@
 # Changelog
 
+## European packs: forms found in the review sheets (2026-12-30)
+
+- A sign in front of a number behind a one-letter word (`entre +4 y +9`, `entre -3 e +5`) was read as an expression with a variable. `<=`, `>=` and `!=` are read, and a `<` that a long sentence is cut behind is no longer lost.
+- Race times with tenths: `1:18,4`, `2:05:31,7`, `1'58"1`, with their genders and singulars. Behind a book of the Bible or beside a word for a ratio they are not times.
+- Codes in groups of one size behind their word (`código de verificación es 731 208`) and registered mail (`RR 480 215 937 PT`) are read digit by digit; French keeps its groups of three.
+- German: `Als 1. Vorsitzende` erste, an adjective between the article and the ordinal (`Der ganze 4. Akt`, `den ganzen IV. Akt`).
+- Portuguese: `Exmos. Srs.`, `Exmas.`, `Lg. do Carmo`, `Dep.`, `Des.`; titles take the gender of the article before them (`A Dep. Rocha` deputada).
+- French short numbers (`le 3020`) in pairs where the sentence tells of a telephone number; `HDMI 2.1` is a version. Contract euro_review_v192 (52).
+
 ## European stage 6: titles before a name (2026-12-30)
 
 - The period of a title no longer ends the sentence when the language of a sentence is decided (`La Dra. Gómez atiende a 3 pacientes.`, `Mme. Durand a 71 ans.`, `Prof. Klein leitet 4 Projekte.`): in a Korean or English request the numbers behind it were read in English. New resource kind `sentence_title` (`resources/common/latin-language.tsv`); a title that English does not write is also evidence for its languages. The parts are joined only when together they are a sentence of a European pack, so English and Korean sentences keep their ends.

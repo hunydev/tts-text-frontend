@@ -123,6 +123,12 @@ boundary_period	pt-BR	out	dated
 boundary_period	pt-BR	pe	own_title
 boundary_period	pt-BR	ten	own_title
 boundary_period	pt-BR	fr	own_title
+boundary_period	pt-BR	exmos	1
+boundary_period	pt-BR	exmas	1
+boundary_period	pt-BR	lg	small
+boundary_period	pt-BR	lgo	small
+boundary_period	pt-BR	dep	own_title
+boundary_period	pt-BR	des	own_title
 # The pack's readings come before the shared ones.
 classifier_priority	pt-BR	pt.abbr	100
 classifier_priority	pt-BR	pt.amount	100
