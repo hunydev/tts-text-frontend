@@ -2,6 +2,8 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /index.html
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+/version.json
+  Cache-Control: no-cache
 /app.js
   Cache-Control: no-cache
 /style.css

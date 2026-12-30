@@ -16,6 +16,9 @@ cp "$root"/web/static/* "$site"/engine.{mjs,wasm} "$site/resources.gz" "$dist/"
 npm ci --prefix "$root/web" --no-audit --no-fund
 npm --prefix "$root/web" run bundle -- --outfile="$(cd "$dist" && pwd)/app.js"
 python3 "$root/web/version_ui.py" "$dist"
+# The revision the page runs: https://ttf.huny.dev/version.json
+commit=${SITE_COMMIT:-$(git -C "$root" rev-parse HEAD)}
+printf '{"commit":"%s"}\n' "$commit" > "$dist/version.json"
 cat "$root/LICENSE" "$root/resources/unicode-fallback/LICENSE-UNICODE.txt" \
     "$root/resources/languages/ko-KR/cjk/UNICODE-LICENSE.txt" \
     "$root/resources/languages/ko-KR"/{cjk,pronunciation,loanwords}/STDICT-LICENSE.txt > "$dist/licenses.txt"

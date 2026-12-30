@@ -259,7 +259,7 @@ independent human approval has not been claimed. See [reference changes](docs/au
 ## Static browser normalizer
 
 [Open the normalizer](https://ttf.huny.dev). The page runs the same C engine, generated pack
-registry, seven language packs and shipped system dictionaries locally in a browser worker.
+registry, language packs and shipped system dictionaries locally in a browser worker.
 Input stays on the device. Choose the default language and text or speech output, then enter
 a mixed-script sentence or try an example. Select a word or phrase to choose how it is read.
 The menu previews readings for the selection and accepts a custom pronunciation. Click a
@@ -273,20 +273,22 @@ With Emscripten 4.0.23 activated and CMake, gzip, Python 3, Node.js 18+ and npm 
 build and serve the static files:
 
 ```sh
-web/build.sh
-python3 -m http.server 4173 --directory build-web/dist
+web/build.sh build-site
+python3 -m http.server 4173 --directory build-site/dist
 ```
 
-Upload the contents of `build-web/dist/` to the `tts-text-frontend` Cloudflare Pages project
-(Direct Upload). Only static assets are required. To compare browser output with the native CLI,
-serve the build as above and run:
+To compare browser output with a native CLI of the same revision:
 
 ```sh
 npm ci --prefix tests/web
 tests/web/node_modules/.bin/playwright install chromium
-node tests/web/wasm.cjs http://127.0.0.1:4173 build/ttf
-node tests/web/reading-editor.cjs http://127.0.0.1:4173
+web/check.sh build-site/dist build/ttf
 ```
+
+Pushes to `main` publish the page: `.github/workflows/site.yml` builds it, runs the comparison and
+uploads `dist/` to the `tts-text-frontend` Cloudflare Pages project (Direct Upload). It needs the
+repository secrets `CLOUDFLARE_API_TOKEN` (Account, Cloudflare Pages, Edit) and
+`CLOUDFLARE_ACCOUNT_ID`. <https://ttf.huny.dev/version.json> names the commit that is live.
 
 ## Web testing workbench
 

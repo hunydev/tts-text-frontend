@@ -1,5 +1,9 @@
 # Changelog
 
+## Static page follows main (2026-12-31)
+
+- The browser normalizer of https://ttf.huny.dev (`web/`) is part of main and offers all 13 languages; it had stayed on the engine of 2026-11-24. `.github/workflows/site.yml` builds, checks and publishes it on every push to main that changes the engine, resources or the page, and `version.json` names the live commit. The test site_languages keeps its language list equal to the built packs.
+
 ## European packs: forms found in the review sheets (2026-12-30)
 
 - A sign in front of a number behind a one-letter word (`entre +4 y +9`, `entre -3 e +5`) was read as an expression with a variable. `<=`, `>=` and `!=` are read, and a `<` that a long sentence is cut behind is no longer lost.

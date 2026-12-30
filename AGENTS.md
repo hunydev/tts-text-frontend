@@ -26,6 +26,8 @@ is ordered in `benchmark/manifests/quality-work-queue.json`.
   budget: pushes do not run CI. Actions runs only on pull requests to main and manual
   dispatch; clang/sanitizers only with `gh workflow run ci.yml -f full=true`. Actions
   and local runs share `tools/ci/run.sh`, so edit jobs there, not in the workflow.
+  The one exception is `site.yml`: a push to main that changes the engine, resources or
+  `web/` publishes ttf.huny.dev; a new pack also needs its line in `web/static/index.html`.
   Push finished work in batches, not after every commit. On this 2-core VM, do not
   run full GCC and sanitizer suites concurrently: the 30k-number gate has a
   deliberate 60-second limit. Do not relax limits to disguise contention/regression.
