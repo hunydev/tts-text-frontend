@@ -27,6 +27,7 @@ static void code_piece(reader_t *r, size_t q, size_t w);
 static int labelled_list(const reader_t *r, const char *cue, int hyphens);
 static size_t roman_label_end(const reader_t *r, size_t p);
 static size_t share_france(reader_t *r, size_t q, unsigned over, unsigned under);
+static int counted(const reader_t *r, size_t q);
 /* A space, plain or non-breaking, ends just before p. */
 static int space_before(const reader_t *r, size_t p) {
     return p && (r->t[p - 1] == ' ' || (p >= 2 && eu_space(r->t, r->n, p - 2) == 2) || (p >= 3 && eu_space(r->t, r->n, p - 3) == 3));
@@ -831,16 +832,47 @@ static size_t time_at(reader_t *r) {
     return c.end;
 }
 /* 58"34, 1'58"34: seconds and hundredths of a race */
+static void put_count(reader_t *r, unsigned v, const char *key) {
+    noun_t u;
+    if (!noun_row(r, "eu_unit", key, 0, &u))
+        return;
+    add(r, "n%u%c", v, v == 1 ? eu_one_form(r->l, u.gender, u.one) : u.gender);
+    add(r, "u%s.%d", key, v == 1 ? 1 : 2);
+}
 static void put_seconds(reader_t *r, unsigned minutes, unsigned seconds, size_t at, size_t digits) {
-    if (minutes) {
-        add(r, "n%um", minutes);
-        add(r, "umin.%d", minutes == 1 ? 1 : 2);
-    }
-    add(r, "n%um", seconds);
-    add(r, "us.%d", seconds == 1 ? 1 : 2);
+    static const char *const many[] = {"tenths", "hundredths", "thousandths"}, *const one[] = {"tenth", "hundredth", "thousandth"};
+    const char *gender = eu_res(r->l, r->e, "eu_word", "tenth_gender");
+    unsigned part = eu_value(r->t + at, digits);
+    if (minutes)
+        put_count(r, minutes, "min");
+    put_count(r, seconds, "s");
+    if (!part)
+        return;
     add(r, "wduration_and");
-    add(r, "n%.*sm", (int)digits, r->t + at + (digits > 1 && r->t[at] == '0'));
-    add(r, digits == 1 ? "wtenths" : digits == 2 ? "whundredths" : "wthousandths");
+    add(r, "n%u%c", part, gender ? *gender : 'm');
+    add(r, "w%s", (part == 1 ? one : many)[digits - 1]);
+}
+/* 1:18,4, 2:05:31,7: minutes, seconds and tenths of a race; not John 1:18,20, nor a ratio 1:12,5 */
+static size_t lap_at(reader_t *r) {
+    size_t q = r->p, a = run(r, q), z = q + a, digits;
+    unsigned first = eu_value(r->t + q, a), minutes = first;
+    int hours = 0;
+    if (a < 1 || a > 2 || !starts(r, z, ":") || run(r, z + 1) != 2 || eu_value(r->t + z + 1, 2) > 59)
+        return 0;
+    if (starts(r, z + 3, ":") && run(r, z + 4) == 2 && eu_value(r->t + z + 4, 2) < 60) {
+        hours = 1;
+        minutes = eu_value(r->t + z + 1, 2);
+        z += 3;
+    }
+    digits = starts(r, z + 3, ",") ? run(r, z + 4) : 0;
+    if (!digits || digits > 3 || is_word(r, z + 4 + digits) || (z + 5 + digits < r->n && strchr(".,:-/", r->t[z + 4 + digits]) && is_digit(r, z + 5 + digits)))
+        return 0;
+    if (!hours && (eu_cue_before(r->l, r->e, r->t, q, "verse") || eu_cue_near(r->l, r->e, r->t, r->n, "ratio_near")))
+        return 0;
+    if (hours && first)
+        put_count(r, first, "h");
+    put_seconds(r, minutes, eu_value(r->t + z + 1, 2), z + 4, digits);
+    return z + 4 + digits;
 }
 /* 2 h 8 min 14 s, 1h 30m, 45', 4'12" */
 static size_t duration_at(reader_t *r) {
@@ -858,7 +890,7 @@ static size_t duration_at(reader_t *r) {
         b = run(r, q + a + w);
         value[1] = eu_value(r->t + q, a);
         /* 1'58"34 */
-        if (r->l->options & EU_ORDINAL_SIGN && b == 2 && starts(r, q + a + w + b, "\"") && run(r, q + a + w + b + 1) && run(r, q + a + w + b + 1) <= 3) {
+        if (r->l->options & (EU_ORDINAL_SIGN | EU_ELIDES) && b == 2 && starts(r, q + a + w + b, "\"") && run(r, q + a + w + b + 1) && run(r, q + a + w + b + 1) <= 3) {
             size_t part = run(r, q + a + w + b + 1);
             put_seconds(r, value[1], eu_value(r->t + q + a + w, b), q + a + w + b + 1, part);
             return q + a + w + b + 1 + part;
@@ -866,11 +898,9 @@ static size_t duration_at(reader_t *r) {
         if (b >= 1 && b <= 2 && (starts(r, q + a + w + b, "\"")  || starts(r, q + a + w + b, "''") ||
                        starts(r, q + a + w + b, "\xe2\x80\xb3"))) {
             value[2] = eu_value(r->t + q + a + w, b);
-            add(r, "n%um", value[1]);
-            add(r, "umin.%d", value[1] == 1 ? 1 : 2);
+            put_count(r, value[1], "min");
             add(r, "wduration_and");
-            add(r, "n%um", value[2]);
-            add(r, "us.%d", value[2] == 1 ? 1 : 2);
+            put_count(r, value[2], "s");
             return q + a + w + b + (starts(r, q + a + w + b, "\"") ? 1 : starts(r, q + a + w + b, "''") ? 2 : 3);
         }
         /* un gol al 90', al 90'+3 */
@@ -890,8 +920,7 @@ static size_t duration_at(reader_t *r) {
             return q + a + 2;
         }
         if (!b && !is_word(r, q + a + w)) {
-            add(r, "n%um", value[1]);
-            add(r, "umin.%d", value[1] == 1 ? 1 : 2);
+            put_count(r, value[1], "min");
             return q + a + w;
         }
         return 0;
@@ -1420,6 +1449,21 @@ static size_t labelled_code(reader_t *r) {
     }
     if (!eu_cue_before(r->l, r->e, r->t, r->p, "code") && !eu_cue_before(r->l, r->e, r->t, r->p, "account"))
         return 0;
+    /* código de verificación 904 617, 4821 0937: groups of one size, and nothing counted behind them */
+    if ((z = run(r, q)) >= 2 && z <= 4) {
+        size_t w = z, many = 1, at = q + z, k;
+        char key[16], per[16];
+        while (eu_space(r->t, r->n, at) && run(r, at + eu_space(r->t, r->n, at)) == w)
+            at += eu_space(r->t, r->n, at) + w, ++many;
+        if (many > 1 && many * w >= 5 && !is_word(r, at) && !is_digit(r, skip_space(r, at)) && !(at + 1 < r->n && strchr(".,:/-", r->t[at]) && is_digit(r, at + 1)) &&
+            !counted(r, at) && !counted_noun(r, skip_space(r, at)) && !currency_at(r, at, key, sizeof(key)) && !unit_at(r, at, key, sizeof(key), per, sizeof(per)) && !starts(r, skip_space(r, at), "%")) {
+            for (k = 0; k < many; ++k) {
+                add(r, "d%.*s", (int)w, r->t + q);
+                q += w + eu_space(r->t, r->n, q + w);
+            }
+            return at;
+        }
+    }
     for (z = q; z < r->n; ++z) {
         char c = r->t[z];
         if (eu_digit(c))
@@ -1983,7 +2027,10 @@ static size_t phone_france(reader_t *r) {
     char mark = 0;
     if (!(r->l->options & EU_FRANCE_NUMBERS) || (r->t[q] != '+' && !eu_digit(r->t[q])))
         return 0;
-    cue = eu_cue_before(r->l, r->e, r->t, q, "phone") || (starts(r, q, "118") && eu_cue_before(r->l, r->e, r->t, q, "article")); /* le 118 712 */
+    cue = eu_cue_before(r->l, r->e, r->t, q, "phone") || (starts(r, q, "118") && eu_cue_before(r->l, r->e, r->t, q, "article")) || /* le 118 712 */
+          /* un numéro gratuit, le 3018 */
+          (run(r, q) == 4 && r->t[q] == '3' && strchr("01269", r->t[q + 1]) && eu_cue_before(r->l, r->e, r->t, q, "short_number") &&
+           eu_cue_near(r->l, r->e, r->t, r->n, "short_number_near"));
     if (r->t[q] == '+' || starts(r, q, "0033") || (starts(r, q, "00 33"))) {
         size_t zeros = r->t[q] == '+' ? 1 : r->t[q + 2] == ' ' ? 3 : 2;
         w = run(r, q + zeros);
@@ -2639,6 +2686,7 @@ static void put_power(reader_t *r, unsigned power, int negative) {
     add(r, "n%us", power);
 }
 static size_t currency_first(reader_t *r);
+static size_t signed_at(reader_t *r);
 static size_t operand(reader_t *r, size_t q) {
     eu_number_t a;
     unsigned power, x, y;
@@ -2739,12 +2787,24 @@ static size_t operand(reader_t *r, size_t q) {
 }
 static size_t maths_at(reader_t *r) {
     static const struct { const char *s, *word; int kind; } ops[] = {
-        {"=", "equals", 2}, {"\xe2\x89\xa0", "not_equal", 2}, {"\xe2\x89\xa4", "at_most", 2}, {"\xe2\x89\xa5", "at_least", 2},
+        {"<=", "at_most", 2}, {">=", "at_least", 2}, {"!=", "not_equal", 2}, {"=", "equals", 2}, {"\xe2\x89\xa0", "not_equal", 2}, {"\xe2\x89\xa4", "at_most", 2}, {"\xe2\x89\xa5", "at_least", 2},
         {"<", "less", 2}, {">", "greater", 2}, {"\xe2\x89\x88", "about_equal", 2}, {"+", "plus", 1}, {"\xc3\x97", "times", 1},
         {"\xc2\xb7", "times", 1}, {"*", "times", 1}, {"\xc3\xb7", "divided", 1}, {"\xc2\xb1", "plus_minus", 1},
         {"-", "minus", 0}, {"\xe2\x88\x92", "minus", 0}, {"\xe2\x80\x93", "minus", 0}, {":", "divided", 0}, {"x", "times", 1}, {"/", "divided", 0}};
     size_t q, end = 0, i, count = 0, s, w;
     int strong = 0, relation = 0, power_seen, root = starts(r, r->p, "\xe2\x88\x9a");
+    /* entre +2 y +8, entre -3 e +5: the plus is the number's, the letter a word */
+    if (r->t[r->p] >= 'a' && r->t[r->p] <= 'z' && (s = skip_space(r, r->p + 1)) > r->p + 1 && starts(r, s, "+") && is_digit(r, s + 1)) {
+        char letter[2] = {r->t[r->p], 0};
+        if (eu_cue_word(r->l, r->e, letter, "no_noun") || eu_cue_word(r->l, r->e, letter, "and") || eu_cue_word(r->l, r->e, letter, "to")) {
+            size_t p = r->p;
+            add(r, "t%s", letter);
+            r->p = s;
+            q = signed_at(r);
+            r->p = p;
+            return q;
+        }
+    }
     if (!(q = operand(r, r->p)))
         return 0;
     power_seen = strstr(r->g.v, "squared") || strstr(r->g.v, "cubed") || strstr(r->g.v, "power");
@@ -2796,7 +2856,7 @@ static size_t maths_at(reader_t *r) {
 
 /* … = c² at the start of a unit: the expression was cut before its sign */
 static size_t operator_at(reader_t *r) {
-    static const struct { const char *s, *word; } ops[] = {{"=", "equals"}, {"\xe2\x89\xa0", "not_equal"},
+    static const struct { const char *s, *word; } ops[] = {{"<=", "at_most"}, {">=", "at_least"}, {"!=", "not_equal"}, {"=", "equals"}, {"\xe2\x89\xa0", "not_equal"},
         {"\xe2\x89\xa4", "at_most"}, {"\xe2\x89\xa5", "at_least"}, {"\xe2\x89\x88", "about_equal"}, {"\xc3\x97", "times"},
         {"\xc3\xb7", "divided"}, {"<", "less"}, {">", "greater"}, {"+", "plus"}};
     size_t i, q;
@@ -2814,7 +2874,9 @@ static size_t operator_at(reader_t *r) {
     q = operand(r, skip_space(r, q));
     if (!q || is_word(r, q)) {
         r->g = before;
-        return *ops[i].s == '<' || *ops[i].s == '>' ? 0 : r->p + strlen(ops[i].s);
+        /* carga < | 320 kg: a long sentence is cut behind its sign */
+        q = r->p + strlen(ops[i].s);
+        return !ops[i].s[1] && strchr("<>", *ops[i].s) && !(space_before(r, r->p) && r->p > 1 && eu_space(r->t, r->n, q) && skip_space(r, q) >= r->n) ? 0 : q;
     }
     return q;
 }
@@ -2945,9 +3007,12 @@ static size_t abbreviation_at(reader_t *r) {
         ++v;
         if (slash) {
             /* D. João dom, D. Lourdes dona */
-            char name[32];
+            char name[32], article[16];
             eu_word(r->t, r->n, skip_space(r, end), name, sizeof(name));
-            if (eu_gender(r->l, r->e, name) == EU_FEMININE)
+            /* a Dep. Iara Nunes, da Gov. Lima: the article before the title tells first */
+            eu_word_before(r->t, r->p - (size_t)(r->p && r->t[r->p - 1] == ' '), article, sizeof(article));
+            if (eu_cue_word(r->l, r->e, article, "title_feminine") ||
+                (!eu_cue_word(r->l, r->e, article, "title_masculine") && eu_gender(r->l, r->e, name) == EU_FEMININE))
                 v = slash + 1;
             else {
                 add(r, "t%.*s", (int)(slash - v), v);
@@ -2970,7 +3035,7 @@ static size_t abbreviation_at(reader_t *r) {
         add(r, gender == EU_FEMININE ? "tSanta" : eu_one_form(r->l, EU_MASCULINE, name) == 'z' ? "tSanto" : "tSan");
         return end;
     } else if (*v == '~') {
-        /* R. das Flores, na R. Augusta; not the initial of R. Moreira */
+        /* R. das Flores, na R. Augusta, no Lg. Camões; not the initial of R. Moreira */
         size_t s = skip_space(r, end), b = r->p;
         char next[24];
         if (s == end)
@@ -2979,7 +3044,7 @@ static size_t abbreviation_at(reader_t *r) {
         while (b && r->t[b - 1] == ' ')
             --b;
         if (!eu_cue_word(r->l, r->e, next, "of") &&
-            !(eu_upper(r->t, r->n, s) && (!b || strchr(",(:;/-\n", r->t[b - 1]) || eu_cue_before(r->l, r->e, r->t, r->p, "street"))))
+            !(eu_upper(r->t, r->n, s) && (!b || strchr(",(:;/-\n", r->t[b - 1]) || eu_cue_before(r->l, r->e, r->t, r->p, *best == 'l' ? "square" : "street"))))
             return 0;
         ++v;
     }
@@ -4201,9 +4266,32 @@ static size_t number_sign(reader_t *r) {
     }
     return 0;
 }
+/* RR 480 215 937 PT, RR480215937FR: two letters, nine digits and the letters of the country (UPU S10) */
+static size_t postal_at(reader_t *r) {
+    size_t q = r->p, at[9], size[9], count = 0, total = 0, i;
+    if (q + 13 > r->n || (q && (eu_letter_before(r->t, q) || eu_digit(r->t[q - 1]) || strchr("-./_@", r->t[q - 1]))))
+        return 0;
+    for (i = 0; i < 2; ++i)
+        if (r->t[q + i] < 'A' || r->t[q + i] > 'Z')
+            return 0;
+    for (q = skip_space(r, q + 2); count < 9 && total < 9 && (size[count] = run(r, q)) != 0; q = skip_space(r, q + size[count - 1])) {
+        at[count] = q;
+        total += size[count++];
+    }
+    if (total != 9 || q + 2 > r->n || r->t[q] < 'A' || r->t[q] > 'Z' || r->t[q + 1] < 'A' || r->t[q + 1] > 'Z' || is_word(r, q + 2) || is_digit(r, q + 2))
+        return 0;
+    add(r, "l%.2s", r->t + r->p);
+    for (i = 0; i < count; ++i)
+        if (r->l->options & EU_FRANCE_NUMBERS && size[i] == 3)
+            code_piece(r, at[i], size[i]);
+        else
+            add(r, "d%.*s", (int)size[i], r->t + at[i]);
+    add(r, "l%.2s", r->t + q);
+    return q + 2;
+}
 size_t ttf_european_classify(const ttf_european_t *l, const ttf_pack_input_t *in, ttf_semantic_t *s) {
     static const struct { form_t form; const char *mode; } at_digit[] = {
-        {phone_brazil, "phone"}, {phone_france, "phone"}, {code_france, "code"}, {every_day, "duration"}, {split_price, "amount"}, {grouped_ordinal, "ordinal"}, {written_code, "code"}, {labelled_code, "code"}, {phone_italy, "phone"}, {triple_at, "range"}, {slash_span, "range"}, {weekday_ordinal, "date"}, {date_named, "date"}, {date_at, "date"},      {dotted_at, "version"},     {duration_at, "duration"}, {hours_range, "time"}, {hour_span, "time"},
+        {phone_brazil, "phone"}, {phone_france, "phone"}, {code_france, "code"}, {every_day, "duration"}, {split_price, "amount"}, {grouped_ordinal, "ordinal"}, {written_code, "code"}, {labelled_code, "code"}, {phone_italy, "phone"}, {triple_at, "range"}, {slash_span, "range"}, {weekday_ordinal, "date"}, {date_named, "date"}, {date_at, "date"},      {dotted_at, "version"},     {lap_at, "duration"}, {duration_at, "duration"}, {hours_range, "time"}, {hour_span, "time"},
         {phone_at, "phone"},    {time_at, "time"},          {maths_at, "math"},        {size_at, "size"},
         {ordinal_at, "ordinal"}, {slash_france, "fraction"}, {slash_at, "fraction"}, {fraction_at, "fraction"}, {range_at, "range"},       {house_letter, "code"}, {digits_letters, "code"},
         {amount_at, "amount"},  {number_at, "number"}};
@@ -4227,6 +4315,11 @@ size_t ttf_european_classify(const ttf_european_t *l, const ttf_pack_input_t *in
     if ((end = net_at(&r, &mode)) != 0) {
         add(&r, r.t[r.p] == '#' && eu_cue_before(l, r.e, r.t, r.p, "hashtag") ? "=-" : "=");
         return finish(l, in, s, &r, end, mode);
+    }
+    if (r.t[r.p] >= 'A' && r.t[r.p] <= 'Z') {
+        if ((end = postal_at(&r)) != 0 && !r.g.bad)
+            return finish(l, in, s, &r, end, "code");
+        memset(&r.g, 0, sizeof(r.g));
     }
     if (l->forms) {
         static const struct { form_t form; const char *mode; } own[] = {

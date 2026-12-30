@@ -287,6 +287,15 @@ typedef struct {
 static void look_left(const de_t *r, size_t p, left_t *a) {
     size_t q = first_of_pair(r, p);
     a->at = before(r, q, a->w);
+    /* der ganze 4. Akt, im letzten III. Band: the article stands before the adjective */
+    if (in(a->w, " ganze ganzen ganzer ganzes gesamte gesamten gesamter gesamtes letzte letzten letzter letztes neue neuen neuer neues folgende folgenden folgendes kommende kommenden vergangene vergangenen aktuelle aktuellen heutige heutigen legend\xc3\xa4re legend\xc3\xa4ren ber\xc3\xbchmte ber\xc3\xbchmten sogenannte sogenannten entscheidende entscheidenden abschlie\xc3\x9f" "ende abschlie\xc3\x9f" "enden ")) {
+        char article[WORD];
+        size_t b = before(r, a->at, article);
+        if (b < a->at && in(article, " der die das den dem des am im zum vom beim zur ein eine einen einem einer eines ")) {
+            a->at = b;
+            snprintf(a->w, sizeof(a->w), "%s", article);
+        }
+    }
     a->capital = *a->w && upper(r, a->at) && !clause_start(r, a->at);
     *a->earlier = 0;
     if (*a->w)
@@ -930,6 +939,9 @@ static size_t ordinal_form(de_t *r) {
     }
     if (end > s && !small && !(sentence_word(r, next) && s > q)) {
         g = noun_after(r, q, &at, w, NULL);
+        /* Als 1. Vorsitzende: without an article the ending -e is a woman's */
+        if (!article && cue(r, w, "person_noun"))
+            g = 'f';
         if (article || (g && (clause_start(r, r->p) || !left.capital || cue(r, w, "ordinal_noun")) && !in(left.w, " ist sind war waren auf hat haben sie er es "))) {
             /* vom 5. Karl kam: with an article the noun counts */
             add(r, "o%u%c", v, ending(r, r->p, g, 0));
@@ -1033,6 +1045,32 @@ static size_t time_form(de_t *r) {
     size_t z, q, d;
     int timed = cued(r, r->p, "clock");
     char w[WORD];
+    /* 1:18,4, 2:05:31,7: the time of a race; not Johannes 3:16,18, nor im Verhältnis 1:12,5 */
+    q = r->p + run(r, r->p);
+    if (q > r->p && q - r->p <= 2 && starts(r, q, ":") && run(r, q + 1) == 2 && value(r, q + 1, 2) < 60) {
+        unsigned hour = 0, minute = value(r, r->p, q - r->p);
+        int hours = starts(r, q + 3, ":") && run(r, q + 4) == 2 && value(r, q + 4, 2) < 60;
+        eu_number_t part;
+        if (hours) {
+            hour = minute;
+            minute = value(r, q + 1, 2);
+            q += 3;
+        }
+        if (starts(r, q + 3, ",") && run(r, q + 4) && run(r, q + 4) <= 3 && !is_word(r, q + 4 + run(r, q + 4)) &&
+            (hours || (!cued(r, r->p, "bible") && !eu_cue_near(r->l, r->e, r->t, r->n, "ratio_near"))) &&
+            eu_number(r->t, r->n, q + 1 + (size_t)(r->t[q + 1] == '0'), &part) && part.mark == ',') {
+            noun_t u;
+            if (hour)
+                put_part(r, hour, "h", 0);
+            if (minute)
+                put_part(r, minute, "min", 0);
+            if (noun_row(r, "eu_unit", "s", 0, &u)) {
+                put_number(r, &part, 's');
+                add(r, "us.2");
+                return part.end;
+            }
+        }
+    }
     if (!clock_at(r, r->p, &a))
         return 0;
     /* 2:41 Std., 3:45 min */
@@ -1583,7 +1621,7 @@ static size_t operand(de_t *r, size_t q, int *power_seen) {
 }
 static size_t maths_form(de_t *r) {
     static const struct { const char *s, *word; int kind; } ops[] = {
-        {"=", "equals", 2}, {"\xe2\x89\xa0", "not_equal", 2}, {"\xe2\x89\xa4", "at_most", 2}, {"\xe2\x89\xa5", "at_least", 2}, {"<", "less", 2}, {">", "greater", 2},
+        {"<=", "at_most", 2}, {">=", "at_least", 2}, {"!=", "not_equal", 2}, {"=", "equals", 2}, {"\xe2\x89\xa0", "not_equal", 2}, {"\xe2\x89\xa4", "at_most", 2}, {"\xe2\x89\xa5", "at_least", 2}, {"<", "less", 2}, {">", "greater", 2},
         {"\xe2\x89\x88", "about_equal", 2}, {"+", "plus", 1}, {"\xc3\x97", "times", 1}, {"\xc2\xb7", "times", 1}, {"\xe2\x8b\x85", "times", 1}, {"*", "times", 1}, {"\xc3\xb7", "divided", 1}, {"\xc2\xb1", "plus_minus", 1},
         {"x", "times", 1}, {"-", "minus", 0}, {"\xe2\x88\x92", "minus", 0}, {"\xe2\x80\x93", "minus", 0}, {":", "divided", 0}, {"/", "divided", 0}};
     size_t q, end = 0, i, count = 0, w, s;
@@ -2264,7 +2302,7 @@ static size_t section_form(de_t *r) {
 }
 static size_t mark_form(de_t *r) {
     static const struct { const char *s, *word; } ops[] = {
-        {"\xe2\x89\xa5", "at_least"}, {"\xe2\x89\xa4", "at_most"}, {"\xe2\x89\xa0", "not_equal"}, {"\xe2\x89\x88", "about"}, {"~", "about"}, {">", "greater"}, {"<", "less"},
+        {"<=", "at_most"}, {">=", "at_least"}, {"!=", "not_equal"}, {"\xe2\x89\xa5", "at_least"}, {"\xe2\x89\xa4", "at_most"}, {"\xe2\x89\xa0", "not_equal"}, {"\xe2\x89\x88", "about"}, {"~", "about"}, {">", "greater"}, {"<", "less"},
         {"\xc3\x98", "average"}, {"\xe2\x8c\x80", "average"}, {"=", "equals"}, {"\xc2\xb1", "plus_minus"}, {"\xc3\x97", "times"}, {"\xc3\xb7", "divided"}};
     size_t p = r->p, i, d, z;
     eu_number_t a;

@@ -13,7 +13,7 @@ eu_cue	pt-BR	roman_label	inc.|inciso|incisos|cap.|vol.|art.|tít.|capítulo|cap�
 eu_cue	pt-BR	century	século|séculos|séc.|sécs.|séc|sec.
 eu_cue	pt-BR	phone	telefone|telefones|telefone:|tel.|tel|fone|fones|celular|cel.|zap|whats|whatsapp|zap é|ligue|ligue para|ligue para o|ligar para|ligar para o|ligue pro|disque|sac|telefônico|contato|contacto|telemóvel|fixo|plantão|central|número novo|número é|fax|pelo telefone|para o número|pelo número|através do|telefones:
 eu_cue	pt-BR	dial	ligue|ligue para|ligue para o|ligue pro|ligar para|ligar para o|ligar pro|liga para o|liga pro|liguem para|liguem para o|disque|disque o|discar|chame o|chamar o|telefone|telefone para|acione o|acionar o|pelo telefone|pelo|bombeiros|samu|polícia|policial é|emergência é|emergência|emergências|pro|para o
-eu_cue	pt-BR	version	versão|version|v.|android|windows|ios|macos|firmware|python|java|php|linux|ubuntu|word|excel|bluetooth|usb|chrome|firefox|wi-fi|node|kernel
+eu_cue	pt-BR	version	versão|version|v.|android|windows|ios|macos|firmware|python|java|php|linux|ubuntu|word|excel|bluetooth|usb|chrome|firefox|wi-fi|node|kernel|hdmi|displayport|directx|pcie|thunderbolt
 eu_cue	pt-BR	code	isbn|issn|ean|código|código é|código postal|código de verificação|código de segurança|código de acesso|código de barras|código promocional|cep|c.p.|pin|senha|senha é|senha provisória|token|chave|referência|ref.|protocolo|protocolo:|protocolo do atendimento é|protocolo é|protocolo nº|localizador|matrícula|cupom|rastreio|rastreamento|cpf|cnpj|rg|cnh|pis|agência|conta|conta corrente|pedido|pedido nº|encomenda|nota fiscal|nota fiscal nº|série|crm|oab|patrimônio|inscrição|identificador|apólice|bilhete nº|lote nº|verificação é|acesso é|confirmação é|código:|senha:|pin:|cep:
 eu_cue	pt-BR	account	iban|iban:|conta|conta corrente|nib|nif|nif:|nipc|nipc:|contribuinte|contribuinte n.º|contribuinte:|fiscal|cartão de cidadão|referência|referência:|referência é|multibanco é|multibanco|multibanco:|referência multibanco|cpf|cpf:|cnpj|cnpj:|utente|utente n.º|utente:|segurança social
 eu_cue	pt-BR	school_year	ano letivo|ano letivo de|ano lectivo|triênio de|época|época de|temporada|temporada de|campeonato de|safra|safra de
@@ -41,3 +41,8 @@ eu_cue	pt-BR	measure	xícara|xícaras|colher|colheres|copo|copos|chávena|cháve
 eu_cue	pt-BR	street	na|da|à|a|pela|nossa|uma|esta|essa|entrada|endereço|morada|local|número|e|em
 eu_cue	pt-BR	event	edição|congresso|jornada|jornadas|concurso|prêmio|prêmios|prémio|troféu|copa|taça|festival|feira|semana|encontro|encontros|torneio|campeonato|gala|aniversário|convenção|plano|república|guerra|milênio|milénio|legislatura|dinastia|internacional|maratona|corrida|simpósio|fórum|cúpula|cimeira|assembleia|concílio|olimpíada|bienal|seminário|conferência|mostra|exposição|distrito|batalhão|exército|império|reich|divisão
 eu_cue	pt-BR	letter	plano|vitamina|vitaminas|grupo|hepatite|tamanho|tamanhos|bloco|porta|portão|escada|sala|letra|opção|tipo|classe|módulo|anexo|categoria|linha|zona|setor|sector|planta|série|modelo|nível|ponto|item|time|equipe|equipa|fator|gripe|influenza|turma|alternativa|curva|ala|torre|quadra|conjunto|loja|box|ponto
+eu_cue	pt-BR	verse	gênesis|génesis|êxodo|salmo|salmos|isaías|mateus|marcos|lucas|joão|romanos|coríntios|gálatas|efésios|filipenses|hebreus|atos|apocalipse
+eu_cue	pt-BR	ratio_near	relação|proporção|razão|escala|ratio|compressão|diluição
+eu_cue	pt-BR	title_feminine	a|à|da|na|pela|uma|e a|cara|senhora
+eu_cue	pt-BR	title_masculine	o|ao|do|no|pelo|um|caro|senhor
+eu_cue	pt-BR	square	no|do|ao|o|pelo|endereço|morada|local|e|em

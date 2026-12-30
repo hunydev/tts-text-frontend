@@ -167,3 +167,7 @@ speech_symbol	fr-FR	π	pi
 speech_symbol	fr-FR	©	copyright
 speech_symbol	fr-FR	®	marque déposée
 speech_symbol	fr-FR	™	marque commerciale
+eu_word	fr-FR	tenth	dixième
+eu_word	fr-FR	hundredth	centième
+eu_word	fr-FR	thousandth	millième
+eu_word	fr-FR	tenth_gender	m

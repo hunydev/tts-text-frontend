@@ -107,6 +107,6 @@ fr, de, vi 일곱 언어를 가린다.
   영향이 없지만, 첫 팩을 켤 때 en 벤치마크로 확인해야 한다.
 - 문장 나누기: 독일어 서수(`15. Februar`)는 5단계에서, 직함 약어(`La Dra. Gómez`, `Mme. Durand`)는 6단계에서 모든
   요청에 대해 풀었다.
-- 검수용 문장의 출력에서 확인한 오류: es `entre +2 y +8`의 y를 글자 이름으로 읽음, es `1:18,4`, de `Als 1. Vorsitzende`와
-  `den ganzen IV. Akt`(서수가 아님), pt-PT `Exmos. Srs.`(마침표가 남음), `Lg. do Carmo`, `carga < 320 kg`(부호가 빠짐).
+- 검수용 문장의 출력에서 먼저 찾은 오류는 2026-12-30에 고쳤다(계약 euro_review_v192). 남은 것: `Min. Costa`(분 약어 `min.`과
+  겹쳐 문장이 나뉜다), `Lg. Camões`처럼 바로 대문자가 오는 광장 이름, 비율 `1:12,5`(독일어만 읽는다).
 - `Le Prof. Caron a corrigé 32 copies.`처럼 영어와 철자가 같은 낱말이 든 짧은 문장은 다른 언어 요청에서 넘어오지 않는다.

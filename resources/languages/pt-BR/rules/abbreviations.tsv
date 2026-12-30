@@ -52,12 +52,12 @@ eu_abbr	pt-BR	ten.	^tenente
 eu_abbr	pt-BR	sgt.	^sargento
 eu_abbr	pt-BR	maj.	^major
 eu_abbr	pt-BR	pres.	^presidente
-eu_abbr	pt-BR	gov.	^governador
-eu_abbr	pt-BR	dep.	^deputado
-eu_abbr	pt-BR	sen.	^senador
-eu_abbr	pt-BR	min.	^ministro
-eu_abbr	pt-BR	ver.	^vereador
-eu_abbr	pt-BR	des.	^desembargador
+eu_abbr	pt-BR	gov.	^governador/governadora
+eu_abbr	pt-BR	dep.	^deputado/deputada
+eu_abbr	pt-BR	sen.	^senador/senadora
+eu_abbr	pt-BR	min.	^ministro/ministra
+eu_abbr	pt-BR	ver.	^vereador/vereadora
+eu_abbr	pt-BR	des.	^desembargador/desembargadora
 eu_abbr	pt-BR	sta.	^santa
 eu_abbr	pt-BR	sto.	^santo
 eu_abbr	pt-BR	s.	^são
@@ -68,8 +68,8 @@ eu_abbr	pt-BR	pça.	praça
 eu_abbr	pt-BR	pç.	praça
 eu_abbr	pt-BR	trav.	travessa
 eu_abbr	pt-BR	tv.	^travessa
-eu_abbr	pt-BR	lg.	^largo
-eu_abbr	pt-BR	lgo.	^largo
+eu_abbr	pt-BR	lg.	~largo
+eu_abbr	pt-BR	lgo.	~largo
 eu_abbr	pt-BR	rod.	rodovia
 eu_abbr	pt-BR	estr.	estrada
 eu_abbr	pt-BR	est.	^estrada
@@ -707,3 +707,5 @@ eu_net_word	pt-BR	curriculo	currículo
 eu_net_word	pt-BR	curriculos	currículos
 eu_net_word	pt-BR	estagio	estágio
 eu_net_word	pt-BR	estagios	estágios
+eu_abbr	pt-BR	exmas.	excelentíssimas
+eu_abbr	pt-BR	dep.ª	^deputada
