@@ -258,14 +258,46 @@ static ttf_status_t say(const ttf_european_t *l, const ttf_engine_t *e, const tt
     return TTF_OK;
 }
 
+/* {@math}: the canonical expression, its operands and operators one space apart (4 - 3, 3 x + 2 = 11). */
+static ttf_status_t expression(const ttf_european_t *l, const ttf_engine_t *e, ttf_buffer_t *b, const char *v) {
+    static const struct { const char *sign, *word; } ops[] = {
+        {"+", "plus"}, {"-", "minus"}, {"\xc3\x97", "times"}, {"*", "times"}, {"\xc3\xb7", "divided"}, {"/", "divided"},
+        {"=", "equals"}, {"\xe2\x89\xa0", "not_equal"}, {"<", "less"}, {">", "greater"}, {"\xe2\x89\xa4", "at_most"},
+        {"\xe2\x89\xa5", "at_least"}, {"\xe2\x89\x88", "about_equal"}};
+    while (*v) {
+        size_t n = strcspn(v, " "), i;
+        if (eu_digit(*v) || (*v == '-' && n > 1)) {
+            if (*v == '-') {
+                TRY(row(l, e, b, "eu_word", "minus"));
+                ++v, --n;
+            }
+            TRY(memchr(v, ',', n) ? decimal(l, e, b, v, n, EU_ALONE) : cardinal(l, e, b, v, n, EU_ALONE));
+        } else if (n == 1 && eu_alpha(*v))
+            TRY(letters(l, e, b, v, 1));
+        else {
+            for (i = 0; i < sizeof(ops) / sizeof(*ops); ++i)
+                if (strlen(ops[i].sign) == n && !memcmp(v, ops[i].sign, n))
+                    break;
+            if (i == sizeof(ops) / sizeof(*ops))
+                return TTF_EINVAL;
+            TRY(row(l, e, b, "eu_word", ops[i].word));
+        }
+        v += n;
+        while (*v == ' ')
+            ++v;
+    }
+    return TTF_OK;
+}
+
 /* The object a control asked for (3{@ordinal}, 2025-10-15{@date}), written back in the form this pack
    reads; *handled 0 leaves it to the shared path. */
 static ttf_status_t control(const ttf_european_t *l, const ttf_engine_t *e, const ttf_semantic_t *s, ttf_buffer_t *b,
                             int *handled) {
-    char v[TTF_IR_VALUE_SIZE], text[2 * TTF_IR_VALUE_SIZE + 48];
+    char v[TTF_IR_VALUE_SIZE], second[TTF_IR_VALUE_SIZE], text[2 * TTF_IR_VALUE_SIZE + 48];
     const char *mark;
     size_t i;
     snprintf(v, sizeof(v), "%s", s->value);
+    snprintf(second, sizeof(second), "%s", s->secondary);
     if (s->type != TTF_SEM_VERSION && s->type != TTF_SEM_IP_ADDRESS && s->type != TTF_SEM_DATE && s->type != TTF_SEM_TIME)
         for (i = 0; v[i]; ++i)
             if (v[i] == '.')
@@ -297,20 +329,40 @@ static ttf_status_t control(const ttf_european_t *l, const ttf_engine_t *e, cons
         snprintf(text, sizeof(text), "%s/%s", v, s->secondary);
         break;
     case TTF_SEM_RANGE:
-        snprintf(text, sizeof(text), "%s-%s", v, s->secondary);
+        if (!strcmp(s->rule, "syntax.score")) { /* 10:10 zehn zu zehn, not a time or bis */
+            TRY(cardinal(l, e, b, v, strlen(v), EU_ALONE));
+            TRY(row(l, e, b, "eu_word", l->options & EU_GERMAN ? "ratio" : "to"));
+            return cardinal(l, e, b, second, strlen(second), EU_ALONE);
+        }
+        for (i = 0; second[i]; ++i)
+            if (second[i] == '.')
+                second[i] = ',';
+        snprintf(text, sizeof(text), "%s-%s", v, second);
         break;
+    case TTF_SEM_SYMBOL:
+        if (!strcmp(s->unit, "@expression"))
+            return expression(l, e, b, v);
+        *handled = 0;
+        return TTF_OK;
     case TTF_SEM_MEASURE:
         snprintf(text, sizeof(text), "%s %s", v, s->unit);
         break;
     case TTF_SEM_VERSION:
     case TTF_SEM_IP_ADDRESS:
-        for (mark = v; *mark; ++mark)
+        mark = v;
+        if (*mark == 'v' || *mark == 'V') {
+            TRY(row(l, e, b, "eu_word", "version"));
+            ++mark;
+        }
+        for (; *mark; ++mark)
             if (*mark == '.')
                 TRY(row(l, e, b, "eu_word", "dot"));
             else {
                 size_t w = strspn(mark, "0123456789");
                 if (!w)
                     return TTF_EINVAL;
+                for (; w > 1 && *mark == '0'; ++mark, --w) /* 3.07 tres punto cero siete */
+                    TRY(cardinal(l, e, b, "0", 1, EU_ALONE));
                 TRY(cardinal(l, e, b, mark, w, EU_ALONE));
                 mark += w - 1;
             }
@@ -319,7 +371,11 @@ static ttf_status_t control(const ttf_european_t *l, const ttf_engine_t *e, cons
         snprintf(text, sizeof(text), "%s", v);
         break;
     case TTF_SEM_CURRENCY:
-        snprintf(text, sizeof(text), "%s %s", v, s->unit);
+        /* the code first: 5000 KRW is also the shape of a plate; German would read a price list (einen Dollar) */
+        if (l->options & EU_GERMAN)
+            snprintf(text, sizeof(text), "%s %s", v, s->unit);
+        else
+            snprintf(text, sizeof(text), "%s %s", s->unit, v);
         break;
     case TTF_SEM_PERCENT:
         snprintf(text, sizeof(text), "%s %%", v);

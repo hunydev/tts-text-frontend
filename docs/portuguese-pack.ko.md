@@ -46,6 +46,7 @@
 ## 4. 알려진 한계
 
 - `{@ordinal}`은 남성형이다.
+- 제어 구문은 pt-BR과 pt-PT가 같다. pt-PT는 2026-12-30까지 `{@date}`, `{@currency}` 등 11개를 거절했다(계약 euro_controls_v193).
 - 성을 모르는 명사는 끝 글자로 정한다. 불규칙한 명사는 `eu_gender`에 넣는다.
 - 문맥으로만 성을 아는 말(`3 enfermeiras e 2 auxiliares`)은 남성으로 읽는다.
 - 붙여 쓴 계정 이름(`@ateliedalu`)은 낱말로 나누지 않는다.
