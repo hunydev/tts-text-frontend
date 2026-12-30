@@ -1,5 +1,12 @@
 # Changelog
 
+## Controls in the European packs (2026-12-30)
+
+- pt-PT rejected 11 controls (`{@date}`, `{@date-mdy}`, `{@date-dmy}`, `{@time}`, `{@currency}`, `{@percent}`, `{@measure}`, `{@unit}`, `{@fraction}`, `{@range}`, `{@score}`): the shared reader of control objects looked for units named `@pt-`, and those of pt-PT are `@ptpt-`.
+- All European packs: `{@math}` left the expression unread and now reads it (`4-3` quatro menos três); `{@version}` takes a leading v and says the zero of `3.07`; `{@currency}` with a code after four digits is an amount and no plate (`₩5000`). German `{@score}` says zu (`10:10` zehn zu zehn), French `{@range}` a comma in both numbers.
+- Chinese `{@currency}` with dollars on its own (`$5` 五美元), won, `{@math}` with minus or a slash (`4-3` 四减三) and `{@score}` 10:10 (十比十); Vietnamese `{@score}` 10:10 and `{@version}` 2.10. Plain input is unchanged.
+- Contract euro_controls_v193 (69); the test web_language_controls asks every control of the language table in every pack.
+
 ## European packs: forms found in the review sheets (2026-12-30)
 
 - A sign in front of a number behind a one-letter word (`entre +4 y +9`, `entre -3 e +5`) was read as an expression with a variable. `<=`, `>=` and `!=` are read, and a `<` that a long sentence is cut behind is no longer lost.

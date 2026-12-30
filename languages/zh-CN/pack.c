@@ -2128,8 +2128,8 @@ static ttf_status_t control_object(const ttf_engine_t *e, const ttf_semantic_t *
         snprintf(text, sizeof(text), "%s/%s", v, s->secondary);
         break;
     case TTF_SEM_RANGE:
-        /* 2-1{@score} 二比一 */
-        snprintf(text, sizeof(text), "%s%s%s", v, !strcmp(s->rule, "syntax.score") ? ":" : "-", s->secondary);
+        /* 2-1{@score} 二比一, 10:10 十比十 (not a time) */
+        snprintf(text, sizeof(text), "%s%s%s", v, !strcmp(s->rule, "syntax.score") ? "比" : "-", s->secondary);
         break;
     case TTF_SEM_MEASURE:
         snprintf(text, sizeof(text), "%s %s", v, s->unit);
@@ -2151,15 +2151,46 @@ static ttf_status_t control_object(const ttf_engine_t *e, const ttf_semantic_t *
         break;
     case TTF_SEM_SYMBOL:
         /* 1 + 2 = 3 一加二等于三: the pack reads an expression written without spaces */
+        if (strstr(v, " - ") || strstr(v, " / ") || !strpbrk(v, "0123456789")) {
+            /* 4 - 3 四减三, 8 / 2 八除以二 (without spaces a range, a fraction), a < b a小于b */
+            static const struct { const char *sign, *word; } ops[] = {
+                {"+", "加"}, {"-", "减"}, {"×", "乘"}, {"*", "乘"}, {"÷", "除以"}, {"/", "除以"}, {"=", "等于"},
+                {"≠", "不等于"}, {"<", "小于"}, {">", "大于"}, {"≤", "小于等于"}, {"≥", "大于等于"}, {"≈", "约等于"}};
+            for (i = k = 0; v[i];) {
+                size_t n = strcspn(v + i, " "), o;
+                const char *part = v + i;
+                size_t w = n;
+                for (o = 0; o < sizeof(ops) / sizeof(*ops); ++o)
+                    if (strlen(ops[o].sign) == n && !memcmp(part, ops[o].sign, n)) {
+                        part = ops[o].word;
+                        w = strlen(part);
+                    }
+                if (k + w >= sizeof(text))
+                    return TTF_ELIMIT;
+                memcpy(text + k, part, w);
+                k += w;
+                i += n;
+                while (v[i] == ' ')
+                    ++i;
+            }
+            text[k] = 0;
+            if (!strpbrk(v, "0123456789"))
+                return ttf_buffer_puts(b, text);
+            break;
+        }
         for (i = k = 0; v[i] && k + 1 < sizeof(text); ++i)
             if (v[i] != ' ')
                 text[k++] = v[i];
         text[k] = 0;
         break;
     case TTF_SEM_CURRENCY: {
-    const char *sign = !strcmp(s->unit, "USD") ? "$" : !strcmp(s->unit, "EUR") ? "€"
-                       : !strcmp(s->unit, "GBP") ? "£" : !strcmp(s->unit, "CNY") ? "¥" : NULL;
-        if (sign)
+    const char *sign = !strcmp(s->unit, "EUR") ? "€"
+                       : !strcmp(s->unit, "GBP") ? "£" : !strcmp(s->unit, "CNY") ? "¥"
+                       : !strcmp(s->unit, "KRW") ? "₩" : NULL;
+        /* $5 on its own is no price in Chinese text; 5美元 is */
+        if (!strcmp(s->unit, "USD") || !strcmp(s->unit, "JPY"))
+            snprintf(text, sizeof(text), "%s%s", v, s->unit[0] == 'U' ? "美元" : "日元");
+        else if (sign)
             snprintf(text, sizeof(text), "%s%s", sign, v);
         else
             snprintf(text, sizeof(text), "%s %s", v, s->unit);

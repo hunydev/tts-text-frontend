@@ -460,6 +460,22 @@ ttf_status_t ttf_semantic_control(const ttf_engine_t *e, const ttf_semantic_t *r
     return pack->verbalize(e, &ir, text, n, out);
 }
 
+/* An object of the pack itself: a unit @<language>-..., or @<language><region>-... for a pack
+   beside another of its language (@ptpt- of pt-PT; its controls were all rejected until 2026-12-30). */
+static int own_object(const char *tag, const char *unit) {
+    size_t i, k = 3;
+    if (unit[0] != '@' || strncmp(unit + 1, tag, 2))
+        return 0;
+    if (unit[k] == '-')
+        return 1;
+    if (tag[2] != '-')
+        return 0;
+    for (i = 3; tag[i]; ++i, ++k)
+        if (unit[k] != (tag[i] >= 'A' && tag[i] <= 'Z' ? (char)(tag[i] - 'A' + 'a') : tag[i]))
+            return 0;
+    return unit[k] == '-';
+}
+
 /* A control object in a pack that reads its own written forms (2026-10-15): the pack writes
    the object back as text it already reads (15/10/2025, 2025年10月15日, $5.20, thứ 3) and
    classifies that text token by token with its own grammar. A token it does not classify
@@ -481,7 +497,7 @@ ttf_status_t ttf_control_reread(const ttf_engine_t *e, const ttf_language_pack_t
         c.struct_size = sizeof(c);
         used = pack->classify(&input, &c);
         if (used && i + used <= count && c.input_end > tokens[i].begin && c.input_end <= n &&
-            c.unit[0] == '@' && !strncmp(c.unit + 1, pack->language_tag, 2) && c.unit[3] == '-') {
+            own_object(pack->language_tag, c.unit)) {
             status = pack->verbalize(e, &c, text + tokens[i].begin, c.input_end - tokens[i].begin, out);
             read = 1;
             i += used;

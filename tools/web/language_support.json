@@ -676,7 +676,7 @@
         {
           "area": "제어",
           "level": "full",
-          "note": "@cardinal @digits @ordinal(남성형) @date @time @year @phone @score @range @fraction @version 등"
+          "note": "표의 공용 제어 모두 (@ordinal은 남성형)"
         }
       ],
       "gaps": [
@@ -749,7 +749,7 @@
         {
           "area": "제어",
           "level": "full",
-          "note": "@cardinal @digits @ordinal(남성형) @date @time @phone @score @range @fraction 등"
+          "note": "표의 공용 제어 모두 (@ordinal은 남성형)"
         }
       ],
       "gaps": [
@@ -822,7 +822,7 @@
         {
           "area": "제어",
           "level": "full",
-          "note": "@cardinal @digits @ordinal(남성형) @date @time @phone @score @range @fraction 등"
+          "note": "표의 공용 제어 모두 (@ordinal은 남성형)"
         }
       ],
       "gaps": [
@@ -894,7 +894,7 @@
         {
           "area": "제어",
           "level": "full",
-          "note": "@cardinal @digits @ordinal(남성형) @date @time @phone @score @range @fraction 등"
+          "note": "표의 공용 제어 모두 (@ordinal은 남성형)"
         }
       ],
       "gaps": [
@@ -966,7 +966,7 @@
         {
           "area": "제어",
           "level": "full",
-          "note": "@cardinal @digits @ordinal(남성형) @date @time @phone @score @range @fraction 등"
+          "note": "표의 공용 제어 모두 (@ordinal은 남성형)"
         }
       ],
       "gaps": [
@@ -1044,7 +1044,7 @@
         {
           "area": "제어",
           "level": "full",
-          "note": "@cardinal @digits @ordinal @date @time @phone @spell @fraction 등"
+          "note": "표의 공용 제어 모두"
         }
       ],
       "gaps": [

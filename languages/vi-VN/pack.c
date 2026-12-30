@@ -2100,12 +2100,25 @@ static ttf_status_t control_object(const ttf_engine_t *e, const ttf_semantic_t *
             TRY(word(e, b, "math_plus"));
         return digits_each(e, b, v, strlen(v));
     case TTF_SEM_RANGE:
+        if (!strcmp(s->rule, "syntax.score")) { /* 10:10 mười mười, as behind tỉ số */
+            TRY(integer(e, b, v, strlen(v)));
+            return integer(e, b, s->secondary, strlen(s->secondary));
+        }
         snprintf(text, sizeof(text), "%s-%s", v, s->secondary);
         break;
     case TTF_SEM_MEASURE:
         snprintf(text, sizeof(text), "%s %s", v, s->unit);
         break;
-    case TTF_SEM_VERSION:
+    case TTF_SEM_VERSION: {
+        /* 2.10 hai chấm mười: one dot alone is read as a decimal */
+        const char *dot = strchr(v, '.');
+        if (v[0] >= '0' && v[0] <= '9' && dot && !strchr(dot + 1, '.')) {
+            TRY(integer(e, b, v, (size_t)(dot - v)));
+            TRY(word(e, b, "dot"));
+            return dot[1] == '0' && dot[2] ? digits_each(e, b, dot + 1, strlen(dot + 1)) : integer(e, b, dot + 1, strlen(dot + 1));
+        }
+    }
+    /* fall through */
     case TTF_SEM_IP_ADDRESS:
     case TTF_SEM_TIME:
         snprintf(text, sizeof(text), "%s", v);
