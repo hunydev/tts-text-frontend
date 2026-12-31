@@ -262,6 +262,20 @@ counter	ja-JP	t	トン:-
 # counter_block: a word that starts like a counter but is not one (1足す いち足す).
 counter_block	ja-JP	足す	1
 counter_block	ja-JP	足し	1
+counter_block	ja-JP	石油	1
+counter_block	ja-JP	石炭	1
+counter_block	ja-JP	石器	1
+counter_block	ja-JP	石垣	1
+counter_block	ja-JP	石段	1
+counter_block	ja-JP	石鹸	1
+counter_block	ja-JP	石像	1
+counter_block	ja-JP	石塔	1
+counter_block	ja-JP	石碑	1
+counter_block	ja-JP	石材	1
+counter_block	ja-JP	石造	1
+counter_block	ja-JP	石畳	1
+counter_block	ja-JP	石橋	1
+counter_block	ja-JP	石膏	1
 counter_block	ja-JP	足さ	1
 counter_block	ja-JP	足せ	1
 counter_block	ja-JP	足そ	1
@@ -436,3 +450,5 @@ counter	ja-JP	支店	してん:s
 counter	ja-JP	男	なん:-
 counter	ja-JP	女	じょ:-
 counter	ja-JP	分野	ぶんや:-
+# 34,260石 …ろくじゅっこく: a measure of rice and of ships (real-text cycle A1)
+counter	ja-JP	石	こく:kg

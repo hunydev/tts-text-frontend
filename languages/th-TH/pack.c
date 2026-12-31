@@ -589,6 +589,102 @@ static size_t year_after(const char *t, size_t n, size_t p, char *era, size_t ec
     return p;
 }
 
+/* ---- titles, ranks, places and agencies (real-text cycle A1) ----
+   'x' expands before a Thai name (ศ.ดร.สมชาย), 'e' expands anywhere (รพ.), 'l' reads its letters
+   (สส. สอสอ; the owner decision for Thai initials), 'a' is a part of an address (ต. อ. จ. ถ. ซ.). */
+static const struct {
+    const char *key, *value;
+    char how;
+} TH_SHORT[] = {
+    {"พล.ต.อ.", "พลตำรวจเอก", 'x'}, {"พล.ต.ท.", "พลตำรวจโท", 'x'}, {"พล.ต.ต.", "พลตำรวจตรี", 'x'},
+    {"พล.ร.อ.", "พลเรือเอก", 'x'},  {"พล.ร.ท.", "พลเรือโท", 'x'},  {"พล.ร.ต.", "พลเรือตรี", 'x'},
+    {"พล.อ.อ.", "พลอากาศเอก", 'x'}, {"พล.อ.ท.", "พลอากาศโท", 'x'}, {"พล.อ.ต.", "พลอากาศตรี", 'x'},
+    {"พล.อ.", "พลเอก", 'x'},        {"พล.ท.", "พลโท", 'x'},        {"พล.ต.", "พลตรี", 'x'},
+    {"พ.ต.อ.", "พันตำรวจเอก", 'x'}, {"พ.ต.ท.", "พันตำรวจโท", 'x'}, {"พ.ต.ต.", "พันตำรวจตรี", 'x'},
+    {"ร.ต.อ.", "ร้อยตำรวจเอก", 'x'}, {"ร.ต.ท.", "ร้อยตำรวจโท", 'x'}, {"ร.ต.ต.", "ร้อยตำรวจตรี", 'x'},
+    {"พ.อ.", "พันเอก", 'x'},        {"พ.ท.", "พันโท", 'x'},        {"พ.ต.", "พันตรี", 'x'},
+    {"ร.อ.", "ร้อยเอก", 'x'},       {"ร.ท.", "ร้อยโท", 'x'},       {"ร.ต.", "ร้อยตรี", 'x'},
+    {"ม.ร.ว.", "หม่อมราชวงศ์", 'x'}, {"ม.ล.", "หม่อมหลวง", 'x'},    {"น.ส.", "นางสาว", 'x'},
+    {"ผศ.", "ผู้ช่วยศาสตราจารย์", 'x'}, {"รศ.", "รองศาสตราจารย์", 'x'}, {"ศ.", "ศาสตราจารย์", 'x'},
+    {"ดร.", "ดอกเตอร์", 'x'},       {"นพ.", "นายแพทย์", 'x'},      {"พญ.", "แพทย์หญิง", 'x'},
+    {"ทพ.", "ทันตแพทย์", 'x'},      {"ทพญ.", "ทันตแพทย์หญิง", 'x'},
+    {"รพ.", "โรงพยาบาล", 'x'},      {"รร.", "โรงเรียน", 'x'},      {"หจก.", "ห้างหุ้นส่วนจำกัด", 'x'},
+    {"บมจ.", "บริษัทมหาชนจำกัด", 'x'}, {"บจก.", "บริษัทจำกัด", 'x'}, {"สนง.", "สำนักงาน", 'x'},
+    {"พ. ศ.", "พอสอ", 'e'},         {"ค. ศ.", "คอสอ", 'e'},
+    {"ต.", "ตำบล", 'a'},            {"อ.", "อำเภอ", 'a'},          {"จ.", "จังหวัด", 'a'},
+    {"ถ.", "ถนน", 'a'},             {"ซ.", "ซอย", 'a'},
+    {"สส.", "", 'l'},    {"สว.", "", 'l'},   {"สก.", "", 'l'},   {"ครม.", "", 'l'},  {"กกต.", "", 'l'},
+    {"ปวช.", "", 'l'},   {"ปวส.", "", 'l'},  {"กสทช.", "", 'l'}, {"รฟม.", "", 'l'},  {"รฟท.", "", 'l'},
+    {"ททบ.", "", 'l'},   {"ปตท.", "", 'l'},  {"สจล.", "", 'l'},  {"สกว.", "", 'l'},  {"นปช.", "", 'l'},
+    {"คสช.", "", 'l'},   {"สนช.", "", 'l'},  {"กปปส.", "", 'l'}, {"อบจ.", "", 'l'},  {"อบต.", "", 'l'},
+    {"สตง.", "", 'l'},   {"พคท.", "", 'l'},  {"กฟผ.", "", 'l'},  {"กฟภ.", "", 'l'},  {"กฟน.", "", 'l'},
+    {"ปปช.", "", 'l'},   {"ปปง.", "", 'l'},  {"ธปท.", "", 'l'},  {"กยศ.", "", 'l'},  {"ขสมก.", "", 'l'},
+    {"ศบค.", "", 'l'},   {"มจธ.", "", 'l'},  {"มจพ.", "", 'l'},  {"สสส.", "", 'l'},  {"สปสช.", "", 'l'},
+    {"สพฐ.", "", 'l'},   {"กศน.", "", 'l'},  {"กทช.", "", 'l'},  {"อสมท.", "", 'l'}, {"สสร.", "", 'l'},
+    {"กทพ.", "", 'l'},   {"รฟฟ.", "", 'l'},  {"กลต.", "", 'l'},  {"สมช.", "", 'l'},  {"ปณ.", "", 'l'},
+};
+static int th_before(const char *t, size_t p, const char *words);
+static size_t short_form(const char *t, size_t n, size_t p, char *v, size_t cap) {
+    size_t i, best = 0, bl = 0, q, used = 0;
+    for (i = 0; i < sizeof(TH_SHORT) / sizeof(*TH_SHORT); ++i) {
+        size_t l = strlen(TH_SHORT[i].key);
+        if (l > bl && has(t, n, p, TH_SHORT[i].key))
+            best = i, bl = l;
+    }
+    if (!bl || thai_before(t, p))
+        return 0;
+    q = p + bl;
+    if (TH_SHORT[best].how == 'l') {
+        for (i = p; i + 1 < q; i += 3) {
+            const char *snd = consonant_sound(t, n, i);
+            if (!snd || used + strlen(snd) + 3 >= cap)
+                return 0;
+            used += (size_t)snprintf(v + used, cap - used, "%s%s", i == p ? "w:" : "", snd);
+        }
+        return q;
+    }
+    if (TH_SHORT[best].how != 'e') {
+        size_t a = q < n && t[q] == ' ' ? q + 1 : q, b = p;
+        while (b && t[b - 1] == ' ')
+            --b;
+        /* a name or another title follows; พ. ศ. and a list of initials are no title */
+        /* จ.ศ., พ.อ.อ., ศ.ศ.: one more letter with a dot belongs to a longer abbreviation */
+        if (a + 3 < n && thai_at(t, n, a) && t[a + 3] == '.' && consonant_sound(t, n, a) && a == q)
+            return 0;
+        if (TH_SHORT[best].how == 'a' && p && t[p - 1] == '.')
+            return 0;
+        if (!thai_at(t, n, a) || (bl == 4 && b && t[b - 1] == '.' && b >= 4 && t[b - 4] == ' ' && a != q))
+            return 0;
+        if (TH_SHORT[best].how == 'a' && (has(t, n, p, "อ.") || has(t, n, p, "ต."))) {
+            /* อ.เมือง, ต.… อ.… จ.…: a district; else a teacher (อ.พรศักดิ์) */
+            size_t f = p > 60 ? p - 60 : 0, g = q + 90 < n ? q + 90 : n, k;
+            const int district = has(t, n, p, "อ.");
+            int place = (district && has(t, n, a, "เมือง")) || th_before(t, p, "ใน|เขต|ที่|พื้นที่|บ้าน|ตำบล|อำเภอ|ณ");
+            for (k = f; !place && k + 4 <= p; ++k)
+                place = (has(t, p, k, district ? "ต." : "อ.") && !thai_before(t, k) && !(k && t[k - 1] == '.')) ||
+                        has(t, p, k, district ? "ตำบล" : "อำเภอ") || has(t, p, k, "หมู่") || has(t, p, k, "ถ.") || has(t, p, k, "ถนน");
+            for (k = a; !place && k + 4 <= g; ++k)
+                place = ((has(t, g, k, "จ.") || has(t, g, k, district ? "ต." : "อ.")) && !thai_before(t, k) && !(k && t[k - 1] == '.')) ||
+                        has(t, g, k, "จังหวัด") || (!district && has(t, g, k, "อำเภอ"));
+            if (!place && (!district || a != q))
+                return 0;
+            /* after a name it may be a district without its cue (พังงา อ.…) or a boxing camp; at the start
+               what the person does tells (อ.พรทิพย์ สอนวิชานี้) */
+            int person = 0;
+            for (k = a; !p && !person && k < g; ++k)
+                person = has(t, g, k, "สอน") || has(t, g, k, "บรรยาย") || has(t, g, k, "กล่าว") || has(t, g, k, "แนะนำ");
+            if (!place && !person && !has(t, n, a, "ดร") && !th_before(t, p, "โดย|กับ|และ|หรือ|คือ|พบ|ให้|จาก|ของ|ครู|วิทยากร|ลูกศิษย์|ศิษย์|ปรึกษา|สอน|เชิญ"))
+                return 0;
+            if (!place) {
+                snprintf(v, cap, "w:อาจารย์");
+                return q;
+            }
+        }
+    }
+    snprintf(v, cap, "w:%s", TH_SHORT[best].value);
+    return q;
+}
+
 /* ---- Thai dev set v1 forms (2026-10-21) ----
    "say" readings: items separated by '|': w:words, n:number, d:digits one by one, m:month number,
    u:unit key (th_unit), l:Latin letters, c:Thai consonants by name (ฮม ฮอมอ). */
@@ -985,6 +1081,11 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
                 }
             }
         }
+        /* ศ.ดร.สมชาย, ต.… อ.… จ.…, สส., จอมพล ป. */
+        if ((z = short_form(t, n, p, v, sizeof(v))) != 0 && !(z < n && digit(t[z])))
+            return finish(in, s, z, "say", v, "");
+        if (has(t, n, p, "ป.") && th_before(t, p, "จอมพล"))
+            return finish(in, s, p + strlen("ป."), "say", "w:ปอ", "");
         /* ภ.ง.ด.91 พองอดอเก้าสิบเอ็ด, ป.4 ปอสี่: single consonants with dots, then maybe a number */
         if (!thai_before(t, p) && consonant_sound(t, n, p) && p + 4 <= n && t[p + 3] == '.' && !abbr_at(e, t, n, p, key, sizeof(key))) {
             size_t a = p, used = 0;
@@ -1470,6 +1571,7 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
                     return finish(in, s, y1, "date", v, "");
                 }
             } else if (sep == '/' && !(m1 < n && (digit(t[m1]) || t[m1] == '/' || alpha(t[m1]))) &&
+                       !(m1 + 1 < n && t[m1] == '.' && digit(t[m1 + 1])) && !(d == 24 && m == 7 && !cue_before(e, t, q, "date")) &&
                        (d > 12 || cue_before(e, t, q, "date") || has(t, n, spaces(t, n, m1), "นี้"))) {
                 /* 15/11 สิบห้าพฤศจิกายน; 1/4 stays a fraction */
                 snprintf(v, sizeof(v), "%d|%d||", d, m);
@@ -1531,9 +1633,10 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         size_t te = z + 3, after = spaces(t, n, te);
         int nat = has(t, n, after, "น."), colon = t[z] == ':';
         size_t r = 0, re = 0;
-        /* a time range: 10.00-22.00 น. */
-        if (dash_len(t, n, te)) {
-            r = te + dash_len(t, n, te);
+        /* a time range: 10.00-22.00 น., 7:30 น. - 8:00 น. */
+        size_t rb = nat && dash_len(t, n, after + strlen("น.")) ? after + strlen("น.") : te;
+        if (dash_len(t, n, rb)) {
+            r = rb + dash_len(t, n, rb);
             if (r + 3 < n && digit(t[r])) {
                 size_t r2 = r;
                 while (r2 < n && digit(t[r2]))
@@ -1601,6 +1704,11 @@ not_time:
             return finish(in, s, r, "code", v, "");
         }
     }
+    /* ทศวรรษ 1980s: the English plural is silent */
+    if (!*sign && z - q == 4 && t[z - 1] == '0' && z < n && t[z] == 's' && !(z + 1 < n && (alpha(t[z + 1]) || digit(t[z + 1])))) {
+        snprintf(v, sizeof(v), "%.4s|", t + q);
+        return finish(in, s, z + 1, "num", v, "");
+    }
     u = scan_number(t, n, q, &grouped, &decimal);
     /* 1023/2568 หนึ่งพันยี่สิบสามทับสองพันห้าร้อยหกสิบแปด: a number of a year */
     if (!*sign && !grouped && !decimal && u + 5 <= n && t[u] == '/' && (has(t, n, u + 1, "25") || has(t, n, u + 1, "20")) &&
@@ -1660,12 +1768,13 @@ not_time:
         size_t b0 = u + dash_len(t, n, u);
         int g2, d2;
         size_t b1 = scan_number(t, n, b0, &g2, &d2);
-        if (!(b1 < n && (digit(t[b1]) || t[b1] == '-' || alpha(t[b1]))) && t[b0] != '0') {
+        if (!(b1 < n && (digit(t[b1]) || t[b1] == '-' || (alpha(t[b1]) && !unit_after(e, t, n, b1, key, sizeof(key))))) &&
+            (t[b0] != '0' || d2 || (b1 - b0 == 1 && u - q <= 2 && !decimal))) {
             double a = atof(t + q), bb = atof(t + b0);
             char ua[40] = "";
             size_t ue = b1 < n && t[b1] == '%' ? (snprintf(ua, sizeof(ua), "%%"), b1 + 1)
                                                : unit_after(e, t, n, b1, ua, sizeof(ua));
-            int versus = cue_within(e, t, q, 40, "score") || (a >= bb && b1 - b0 <= 2 && u - q <= 2);
+            int versus = (cue_within(e, t, q, 40, "score") && u - q <= 3 && b1 - b0 <= 3) || (a >= bb && b1 - b0 <= 2 && u - q <= 2);
             /* โทรศัพท์: 202-9900 a phone number (held-out v2) */
             if (!grouped && !decimal && !g2 && !d2 && u - q >= 3 && b1 - b0 >= 3 && cue_within(e, t, q, 40, "phone")) {
                 snprintf(v, sizeof(v), "%.*s", (int)(b1 - q), t + q);
@@ -1691,6 +1800,10 @@ not_time:
         if (t[u] == ':' && b1 + 1 < n && t[b1] == '.' && digit(t[b1 + 1]) && cue_within(e, t, q, 60, "ratio"))
             for (++b1; b1 < n && digit(t[b1]); ++b1)
                 ;
+        /* 1/2.3 นิ้ว หนึ่งส่วนสองจุดสาม */
+        if (t[u] == '/' && u - q == 1 && b1 + 1 < n && t[b1] == '.' && digit(t[b1 + 1]))
+            for (++b1; b1 < n && digit(t[b1]); ++b1)
+                ;
         if (!(b1 < n && (digit(t[b1]) || t[b1] == '/' || t[b1] == '.' || t[b1] == ':'))) {
             char ua[40] = "";
             size_t ue = t[u] == '/' ? unit_after(e, t, n, b1, ua, sizeof(ua)) : 0;
@@ -1699,6 +1812,18 @@ not_time:
             if (t[u] == '/' && (bp || cue_before(e, t, q, "address"))) {
                 snprintf(v, sizeof(v), "%.*s|%.*s|%s", (int)(u - q), t + q, (int)(b1 - u - 1), t + u + 1, bp ? ua : "");
                 return finish(in, s, bp ? ue : b1, "slashnum", v, "");
+            }
+            /* ฤดูกาล 2025/26, 2551/52 a range; 24/7, 93/2, 60/40: no fraction, ทับ */
+            if (t[u] == '/' && !ue) {
+                long a = atol(t + q), b = atol(t + u + 1);
+                if (u - q == 4 && b1 - u - 1 == 2 && (a + 1) % 100 == b) { /* a season, read like 2025-26 */
+                    snprintf(v, sizeof(v), "%.*s|%.*s|", (int)(u - q), t + q, (int)(b1 - u - 1), t + u + 1);
+                    return finish(in, s, b1, "range", v, "");
+                }
+                if ((a > b && a >= 20) || b >= 1000) {
+                    snprintf(v, sizeof(v), "%.*s|%.*s|", (int)(u - q), t + q, (int)(b1 - u - 1), t + u + 1);
+                    return finish(in, s, b1, "slashnum", v, "");
+                }
             }
             if (t[u] == '/') {
                 /* 1/2" ครึ่งนิ้ว, 3/4 กก.: a fraction with a unit */

@@ -647,8 +647,34 @@ static size_t parse_num(const char *t, size_t n, size_t p, num_t *x) {
         q += 4;
         x->comma = 1;
     }
+    /* 350،000 (the Arabic comma as a group mark) */
+    while (!x->comma && q - p <= 3 && q + 4 < n && has(t, n, q, "،") && digit(t[q + 2]) && digit(t[q + 3]) && digit(t[q + 4]) &&
+           !(q + 5 < n && (digit(t[q + 5]) || t[q + 5] == ',')) && k + 4 < sizeof(x->d)) {
+        memcpy(x->d + k, t + q + 2, 3);
+        k += 3;
+        q += 5;
+        while (q + 4 < n && has(t, n, q, "،") && digit(t[q + 2]) && digit(t[q + 3]) && digit(t[q + 4]) &&
+               !(q + 5 < n && digit(t[q + 5])) && k + 4 < sizeof(x->d)) {
+            memcpy(x->d + k, t + q + 2, 3);
+            k += 3;
+            q += 5;
+        }
+        x->comma = 1;
+    }
     x->d[k] = 0;
     snprintf(x->dec, sizeof(x->dec), "%s", x->d);
+    /* 1,2 مليار, 37,09%: a comma before one or two digits is the decimal mark, not in a list (1,2,3) */
+    if (!x->comma && q + 1 < n && t[q] == ',' && digit(t[q + 1]) && !(p && t[p - 1] == ',')) {
+        size_t r = q + 1;
+        while (r < n && digit(t[r]))
+            ++r;
+        if (r - q - 1 <= 2 && !(r + 1 < n && (t[r] == ',' || t[r] == '.' || t[r] == '-') && digit(t[r + 1]))) {
+            x->dot = 1;
+            snprintf(x->dec, sizeof(x->dec), "%s.%.*s", x->d, (int)(r - q - 1), t + q + 1);
+            x->end = r;
+            return r;
+        }
+    }
     if (q + 1 < n && t[q] == '.' && digit(t[q + 1])) {
         size_t r = q + 1;
         while (r < n && digit(t[r]))
@@ -692,6 +718,8 @@ static size_t unit_at(const ttf_engine_t *e, const char *t, size_t n, size_t q, 
             continue;
         if (z < n && (alpha(t[z]) || (ar_at(t, n, z) && !mark_at(t, n, z))))
             continue; /* the word goes on */
+        if (z + 2 < n && mark_at(t, n, z) && ar_at(t, n, z + 2) && !mark_at(t, n, z + 2))
+            continue;
         memcpy(key, t + q, z - q);
         key[z - q] = 0;
         if ((v = res(e, "ar_unit", key)) != NULL) {
@@ -802,10 +830,82 @@ static int function_word(const char *w) {
    word, a currency, a unit or a counted noun. oblique: the number reads in the oblique case
    (after a sign, the second number of a range) and a signed amount of money as a decimal.
    Returns the end, items in it. */
+static int prev_word_is(const char *t, size_t p, const char *list);
+/* The start of the number after a dash at q, with a space on both sides of it or on neither
+   (1865-1915, 60 – 70); else 0. */
+static size_t after_dash(const char *t, size_t n, size_t q) {
+    int space = q < n && t[q] == ' ';
+    q += (size_t)space;
+    if (q < n && t[q] == '-')
+        ++q;
+    else if (has(t, n, q, "–") || has(t, n, q, "—") || has(t, n, q, "−"))
+        q += 3;
+    else
+        return 0;
+    if (space && !(q < n && t[q] == ' '))
+        return 0;
+    q += (size_t)space;
+    return q < n && digit(t[q]) ? q : 0;
+}
+#define YEAR_WORDS "عام|العام|عاما|لعام|بعام|سنة|السنة|لسنة|عامي|العامين|سنتي|منذ عام"
+/* A word before p that puts the number after it in the oblique case (بعد أربعة وأربعين عاما, يبلغ
+   خمسة وثلاثين مترا). */
+static int preposition(const char *t, size_t p) {
+    return prev_word_is(t, p, "عن|في|من|إلى|الى|على|حوالي|حوالى|نحو|خلال|لمدة|مدة|بعد|قبل|منذ|مع|بين|كل|طوال|قرابة|زهاء|"
+                              "بواقع|بمعدل|بمبلغ|مبلغ|بقيمة|قيمة|بسعر|بمساحة|مساحة|بطول|طول|بعرض|عرض|بارتفاع|ارتفاع|"
+                              "بعمق|عمق|بوزن|وزن|بسرعة|سرعة|بعمر|عمر|سن|مسافة|بمسافة|بعدد|عدد|لعدد|بحوالي|بنحو|لنحو|لحوالي|"
+                              "وفاة|إصابة|مقتل|اعتقال|أصل|فوق|تحت|حتى|نطاق");
+}
+static int governed(const char *t, size_t p) {
+    return preposition(t, p) ||
+           prev_word_is(t, p, "بلغ|بلغت|يبلغ|تبلغ|يتجاوز|تتجاوز|تجاوز|تجاوزت|يضم|تضم|ضم|ضمت|استغرق|استغرقت|يستغرق|تستغرق|"
+                              "قضى|قضت|أمضى|أمضت|يشمل|تشمل|شمل|شملت|حقق|أحرز|يحتوي|يناهز|تناهز|ناهز|دام|دامت|"
+                              "استمر|استمرت|يوظف|توظف") ||
+           /* يبلغ طوله 35 مترا, يبلغ من العمر 65 عاما, تستغرق الرحلة 40 يوما */
+           (prev_word_is(t, p, "العمر|عمره|عمرها|طوله|طولها|ارتفاعه|ارتفاعها|عرضه|عرضها|عمقه|عمقها|وزنه|وزنها|مساحته|مساحتها|"
+                               "قطره|قطرها|سكانها|سكانه|عددهم|عددها|سعته|سعتها|مداه|مداها|كتلته|كتلتها|سرعته|سرعتها") &&
+            near_before(t, p, "بلغ|بلغت|يبلغ|تبلغ|يتجاوز|تتجاوز|تجاوز|يناهز")) ||
+           near_before(t, p, "يستغرق|تستغرق|استغرق|استغرقت");
+}
+/* م (ميلادي) after a year: attached or after a space, no metre. Its end, else 0. */
+static size_t gregorian_mark(const char *t, size_t n, size_t q) {
+    size_t z = q;
+    if (z < n && t[z] == ' ')
+        ++z;
+    if (!has(t, n, z, "م") || (z + 2 < n && (ar_at(t, n, z + 2) || has(t, n, z + 2, "²") || has(t, n, z + 2, "³"))))
+        return 0;
+    return z + 2;
+}
+/* A year and no measure at p: a year word, a month or an era mark before it, or هـ after it
+   (عام 1976 م, 964 هـ/1557 م, 1023 م / 414 هـ). */
+static int year_context(const ttf_engine_t *e, const char *t, size_t n, size_t p, size_t after) {
+    char w[64];
+    size_t b = word_before(t, p, w, sizeof(w)), a = p, k;
+    int hijri;
+    if (prev_word_is(t, p, YEAR_WORDS "|الموافق|الميلادي|ميلادي|سنوات") || (b != (size_t)-1 && month_number(e, w, &hijri)))
+        return 1;
+    for (k = 0; a >= 2 && k < 48; ++k, --a) /* an era mark a few words before (806 ق.م و124 م) */
+        if (has(t, p, a - 2, "هـ") || has(t, p, a - 2, "ق.م"))
+            return 1;
+    while (after < n && (t[after] == ' ' || t[after] == '/' || t[after] == '(' || t[after] == '-' || t[after] == ')'))
+        ++after;
+    for (k = after; k < n && digit(t[k]);)
+        ++k;
+    return k > after && k - after <= 4 && hijri_mark(t, n, k) != 0;
+}
+/* The years a and b joined by - (1865-1915, 2012-2013): both plausible and in order. */
+static int year_pair(const num_t *x, const num_t *y) {
+    return !x->dot && !x->comma && !y->dot && !y->comma && strlen(x->d) == 4 && strlen(y->d) == 4 && x->d[0] != '0' &&
+           atoi(x->d) >= 1000 && atoi(y->d) <= 2100 && atoi(y->d) > atoi(x->d);
+}
 static size_t amount(const ttf_engine_t *e, const char *t, size_t n, const num_t *x, items_t *it,
                      const char *prefix_currency, int oblique) {
     size_t q = x->end, sp = q, z;
     char w[64], key[64], cur[64];
+    /* سجل 45 هدفا scored (سجل 450 طالبا enrolled) */
+    const int gov = oblique || (!prefix_currency && (governed(t, x->begin) ||
+                                                     (prev_word_is(t, x->begin, "سجل|سجلت|وسجل|مسجلا") && word_after(t, n, q, w, sizeof(w), NULL) &&
+                                                      word_is(w, "هدفا|هدفاً|نقطة|مباراة|نقاط|أهداف|إصابة|حالة"))));
     noun_t no;
     if (sp < n && t[sp] == ' ')
         ++sp;
@@ -827,6 +927,28 @@ static size_t amount(const ttf_engine_t *e, const char *t, size_t n, const num_t
         add(it, "D:%s", x->dec);
         add(it, "W:في %s", alt ? "المائة" : "المئة");
         return z + strlen(alt ? " المائة" : " المئة");
+    }
+    if (!prefix_currency && !x->dot && !x->comma && strlen(x->d) >= 3 && strlen(x->d) <= 4 && x->d[0] != '0') {
+        size_t gm = gregorian_mark(t, n, q);
+        if (gm && atoi(x->d) <= 2100 && year_context(e, t, n, x->begin, gm)) {
+            add(it, "No:%s", x->d);
+            add(it, "R:gregorian");
+            return gm;
+        }
+        int hj;
+        char mw[64];
+        size_t mz = word_after(t, n, q, mw, sizeof(mw), NULL);
+        noun_t mn;
+        memset(&mn, 0, sizeof(mn));
+        if (mz)
+            noun_of_word(e, mw, &mn);
+        /* عام 1207 لحماية, أبريل 1827 بحثا: a year counts no noun; 638 ميلادية */
+        if ((prev_word_is(t, x->begin, YEAR_WORDS) || (mz && word_is(mw, "ميلادية|ميلادي|للميلاد|هجرية|هجري|للهجرة")) ||
+             (strlen(x->d) == 4 && !*mn.key && word_before(t, x->begin, mw, sizeof(mw)) != (size_t)-1 && month_number(e, mw, &hj))) && !(q < n && (t[q] == '%' || t[q] == '/')) && !has(t, n, sp, "ق.م") &&
+            !hijri_mark(t, n, q)) {
+            add(it, "No:%s", x->d);
+            return q;
+        }
     }
     /* 332 ق.م ثلاثمئة واثنين وثلاثين قبل الميلاد */
     if (!x->dot && has(t, n, sp, "ق.م")) {
@@ -933,7 +1055,7 @@ static size_t amount(const ttf_engine_t *e, const char *t, size_t n, const num_t
             noun_field(cv, 2, md, sizeof(md));
             memset(&no, 0, sizeof(no));
             noun_by_key(e, nk, &no);
-            case_flag = !oblique && (abbreviation || written_alif) && no.alif ? "" : "o";
+            case_flag = !gov && (abbreviation || written_alif) && no.alif ? "" : "o";
             if (dot) {
                 size_t fl = strlen(dot + 1), want = (size_t)atoi(md);
                 /* more decimals than the minor unit has, a signed amount or a price or rate
@@ -993,7 +1115,7 @@ static size_t amount(const ttf_engine_t *e, const char *t, size_t n, const num_t
                     --us;
                 latin = alpha(t[us]);
                 (void)latin;
-                add(it, "C%s%s%s:%s:%s", no.fem ? "f" : "", no.alif && !oblique ? "" : "o",
+                add(it, "C%s%s%s:%s:%s", no.fem ? "f" : "", no.alif && !gov ? "" : "o",
                     construct_ok(x->d) ? "c" : "", x->d, nk);
             }
             return ue;
@@ -1014,6 +1136,8 @@ static size_t amount(const ttf_engine_t *e, const char *t, size_t n, const num_t
     /* a counted noun (3 سيارات, 11 طالبا, 2 شنطة, 208 ريال, 1 رسالة) */
     /* after a sign a word with an attached و ب ل ك ف is no counted noun (-1 وشحنة, +1 بوحدة) */
     /* للمرتبة 6 يوم ١ يونيو: يوم before a date starts the date, it counts nothing (2026-10-28) */
+    if (z && word_is(w, "لسنة|لعام") && z + 1 < n && t[z] == ' ' && digit(t[z + 1]))
+        z = 0;
     int day_before_date = z && word_is(w, "يوم") && z + 1 < n && t[z] == ' ' && digit(t[z + 1]);
     if (z && !day_before_date && !x->dot && !function_word(w) && !has(w, strlen(w), 0, "ال") &&
         !(ends_with(w, "وا") && strlen(w) >= 10) &&
@@ -1031,7 +1155,7 @@ static size_t amount(const ttf_engine_t *e, const char *t, size_t n, const num_t
             return q;
         }
         if (*no.key && (no.written == 's' || no.written == 'a')) {
-            add(it, "C%s%s%s%s:%s:%s", no.fem ? "f" : "", no.written == 'a' && no.alif && !oblique ? "" : "o",
+            add(it, "C%s%s%s%s:%s:%s", no.fem ? "f" : "", no.written == 'a' && no.alif && !gov ? "" : "o",
                 construct_ok(x->d) ? "c" : "", no.written == 's' ? "b" : "", x->d, no.key);
             return z;
         }
@@ -1053,7 +1177,7 @@ static size_t amount(const ttf_engine_t *e, const char *t, size_t n, const num_t
             add(it, "R:%s", no.fem ? "1f" : "1m");
             return z;
         }
-        add(it, "N%s%s%s:%s", no.fem ? "f" : "", no.written == 'a' && !oblique ? "" : "o",
+        add(it, "N%s%s%s:%s", no.fem ? "f" : "", no.written == 'a' && !gov ? "" : "o",
             construct_ok(x->d) ? "c" : "", x->d);
         return q;
     }
@@ -1491,6 +1615,8 @@ static size_t classify_number(const ttf_pack_input_t *in, ttf_semantic_t *s, siz
                     if (z3 - z2 - 1 == 4 && z1 - p <= 2 && z2 - z1 - 1 <= 2 && a >= 1 && a <= 31 && b2 >= 1 && b2 <= 12) {
                         snprintf(year, sizeof(year), "%.4s", t + z2 + 1);
                         date_items(&it, a, b2, year, hm != 0);
+                        if (!hm && (hm = gregorian_mark(t, n, z3)) != 0)
+                            add(&it, "R:gregorian");
                         return finish(in, s, hm ? hm : z3, "date", &it);
                     }
                 }
@@ -1552,17 +1678,21 @@ static size_t classify_number(const ttf_pack_input_t *in, ttf_semantic_t *s, siz
     if (!x.dot && !x.comma && strlen(x.d) <= 2 && atoi(x.d) >= 1 && atoi(x.d) <= 31 &&
         (z = month_at(e, t, n, q, &month, &hijri)) != 0) {
         size_t ye = z, ys = z;
+        int era = 0;
         char year[8] = "";
         if (ys < n && t[ys] == ' ')
             ++ys;
         if (ys < n && digit(t[ys])) {
             num_t yy;
             parse_num(t, n, ys, &yy);
-            if (strlen(yy.d) == 4 && !yy.dot && !yy.comma) {
+            if ((strlen(yy.d) == 4 || (strlen(yy.d) == 3 && (hijri_mark(t, n, yy.end) || gregorian_mark(t, n, yy.end)))) &&
+                !yy.dot && !yy.comma) {
                 size_t hm = hijri_mark(t, n, yy.end);
                 snprintf(year, sizeof(year), "%s", yy.d);
                 ye = hm ? hm : yy.end;
                 hijri |= hm != 0;
+                if (!hm && !hijri && (hm = gregorian_mark(t, n, yy.end)) != 0)
+                    ye = hm, era = 1;
             }
         }
         {
@@ -1580,18 +1710,26 @@ static size_t classify_number(const ttf_pack_input_t *in, ttf_semantic_t *s, siz
                 add(&it, "No:%s", year);
                 if (hijri)
                     add(&it, "R:hijri");
+                if (era)
+                    add(&it, "R:gregorian");
             }
         }
         (void)month;
         return finish(in, s, ye, "date", &it);
     }
     /* 1448هـ, 2026م: a year with its calendar */
-    if (!x.dot && !x.comma && strlen(x.d) == 4 && (z = hijri_mark(t, n, q)) != 0) {
+    if (!x.dot && !x.comma && strlen(x.d) <= 4 && (z = hijri_mark(t, n, q)) != 0 && (strlen(x.d) == 4 || has(t, n, z - 4, "هـ"))) {
+        /* السنة 53 هـ السنة الثالثة والخمسين, العام 9هـ العام التاسع */
+        if (strlen(x.d) <= 2 && x.d[0] != '0' && prev_word_is(t, p, "السنة|العام")) {
+            add(&it, "O%c:%s", prev_word_is(t, p, "السنة") ? 'f' : 'm', x.d);
+            add(&it, "R:hijri");
+            return finish(in, s, z, "year", &it);
+        }
         add(&it, "No:%s", x.d);
         add(&it, "R:hijri");
         return finish(in, s, z, "year", &it);
     }
-    if (!x.dot && !x.comma && strlen(x.d) == 4 && has(t, n, q, "م") && !(q + 2 < n && ar_at(t, n, q + 2))) {
+    if (!x.dot && !x.comma && strlen(x.d) == 4 && has(t, n, q, "م") && gregorian_mark(t, n, q)) {
         add(&it, "No:%s", x.d);
         add(&it, "R:gregorian");
         return finish(in, s, q + 2, "year", &it);
@@ -1837,6 +1975,35 @@ static size_t classify_number(const ttf_pack_input_t *in, ttf_semantic_t *s, siz
             return finish(in, s, y.end, "rating", &it);
         }
     }
+    /* (1865-1915), موسم 2012-2013: years; موسم 2017-18, 1995/96: a season */
+    if (!lead && !x.dot && !x.comma && strlen(x.d) == 4 && q + 2 < n &&
+        (after_dash(t, n, q) || (t[q] == '/' && digit(t[q + 1]))) && !cue_near(e, t, p, "phone") && !cue_near(e, t, p, "code")) {
+        const int slash = t[q] == '/';
+        parse_num(t, n, slash ? q + 1 : after_dash(t, n, q), &y);
+        if (!(y.end + 1 < n && (t[y.end] == '-' || t[y.end] == '/') && digit(t[y.end + 1])) && !(y.end < n && alpha(t[y.end]))) {
+            int year1 = atoi(x.d);
+            if (year_pair(&x, &y)) {
+                size_t gm;
+                int pair = prev_word_is(t, p, "بين|وبين|عامي|سنتي|العامين");
+                if (!slash && !pair && !near_before(t, p, "بين|وبين") && !prev_word_is(t, p, "من") && !prev_word_is(t, p, YEAR_WORDS "|موسم|الموسم|موسمي|المالية|الدراسي") && !(p && t[p - 1] == '('))
+                    add(&it, "R:from");
+                add(&it, "No:%s", x.d);
+                if (!pair && !slash)
+                    add(&it, "R:to");
+                add(&it, pair ? "&No:%s" : "No:%s", y.d);
+                if ((gm = hijri_mark(t, n, y.end)) != 0)
+                    add(&it, "R:hijri");
+                else if ((gm = gregorian_mark(t, n, y.end)) != 0)
+                    add(&it, "R:gregorian");
+                return finish(in, s, gm ? gm : y.end, "yearrange", &it);
+            }
+            if (!y.dot && !y.comma && strlen(y.d) == 2 && year1 >= 1850 && year1 <= 2099 && atoi(y.d) == (year1 + 1) % 100) {
+                add(&it, "No:%s", x.d);
+                add(&it, "No:%d", year1 + 1);
+                return finish(in, s, y.end, "season", &it);
+            }
+        }
+    }
     /* 2/3 ثلثين, 3/4 ثلاثة أرباع, 5/3 خمسة على ثلاثة: a fraction */
     if (!x.dot && !x.comma && q + 1 < n && t[q] == '/' && digit(t[q + 1])) {
         static const char *const fr[] = {"", "", "نصف", "ثلث", "ربع", "خمس", "سدس", "سبع", "ثمن", "تسع", "عشر"};
@@ -1932,7 +2099,9 @@ static size_t classify_number(const ttf_pack_input_t *in, ttf_semantic_t *s, siz
     /* 2-1 after a score word: a score */
     if (!x.dot && !x.comma && q + 1 < n && t[q] == '-' && digit(t[q + 1]) &&
         near_before(t, p, "التعادل|بالتعادل|تعادل|تعادلا|بنتيجة|النتيجة|مباراة|المباراة|فاز|فوز|هزم|خسر|تغلب|بنقاط|نقاط|"
-                          "الديربي|بفوز|بخسارة")) {
+                          "الديربي|بفوز|بخسارة|فازت|فازوا|فوزه|فوزها|فوزهم|بفوزه|الفوز|بالفوز|خسرت|خسروا|خسارة|خسارته|الخسارة|"
+                          "هزيمة|هزيمته|بهزيمة|هزمت|هزموا|تغلبت|تغلبوا|تغلبه|تعادلت|تعادلوا|انتهت|انتهى|الذهاب|الإياب|"
+                          "ركلات|الترجيح|نتيجة|انتصار|انتصر|انتصاره|الهزيمة|تقدم|ليفوز|لتفوز")) {
         parse_num(t, n, q + 1, &y);
         if (strlen(x.d) <= 3 && strlen(y.d) <= 3 && !y.dot) {
             add(&it, "No:%s", x.d);
@@ -1979,6 +2148,9 @@ static size_t classify_number(const ttf_pack_input_t *in, ttf_semantic_t *s, siz
         r2 = r;
         if (r2 < n && (t[r2] == '-' || t[r2] == '~') && r2 == q)
             ++r2, dash = 1;
+        else if (after_dash(t, n, q) && t[p] != '0' && !cue_near(e, t, p, "phone") && !cue_near(e, t, p, "code") &&
+                 !(digit(t[after_dash(t, n, q) + 1]) && strspn(t + after_dash(t, n, q), "0123456789") > strlen(x.d) + 2)) /* 60 – 70 */
+            r2 = after_dash(t, n, q), r = q, dash = 1;
         else if (has(t, n, r2, "إلى "))
             r2 += strlen("إلى ");
         else if (has(t, n, r2, "و") && r2 + 2 < n && digit(t[r2 + 2]) && near_before(t, p, "بين|تتراوح|يتراوح|ما"))
@@ -1993,6 +2165,13 @@ static size_t classify_number(const ttf_pack_input_t *in, ttf_semantic_t *s, siz
             parse_num(t, n, r2, &b);
             if (dash && !x.dot && !b.dot && strtod(b.dec, NULL) < strtod(x.dec, NULL) && atoi(x.d) <= 12 &&
                 atoi(b.d) <= 12 && !(b.end < n && (t[b.end] == '/' || t[b.end] == ':' || digit(t[b.end])))) {
+                if (!pair && !near_before(t, p, "ساعات|الساعة|ساعة|الدوام|العمل|دوام|مفتوح|من|من الساعة|المحل|يفتح|تفتح")) {
+                    /* وفاز 4-1: a falling pair is a score */
+                    add(&it, "No:%s", x.d);
+                    add(&it, "R:versus");
+                    add(&it, "No:%s", b.d);
+                    return finish(in, s, b.end, "score", &it);
+                }
                 /* ساعات الدوام 9-5 تسعة إلى خمسة */
                 if (!prev_word_is(t, p, "من|بين") && !pair)
                     add(&it, "R:from");
@@ -2029,7 +2208,7 @@ static size_t classify_number(const ttf_pack_input_t *in, ttf_semantic_t *s, siz
                     char first[96];
                     const char *c = strchr(second.s, ':');
                     char fl[8] = "o";
-                    if (dash && !prev_word_is(t, p, "من|بين") && !pair)
+                    if (dash && !prev_word_is(t, p, "من") && !prev_word_is(t, p, YEAR_WORDS "|مقابل") && !pair)
                         add(&it, "R:from");
                     if ((second.s[0] == 'C' || second.s[0] == 'N') && c && strchr(second.s, 'f') &&
                         strchr(second.s, 'f') < c)
@@ -2082,7 +2261,9 @@ static size_t classify_number(const ttf_pack_input_t *in, ttf_semantic_t *s, siz
         }
         counted_after |= currency_abbr(e, t, n, q < n && t[q] == ' ' ? q + 1 : q, nk, sizeof(nk)) != 0;
         if (!prev_word_is(t, p, "عام|العام|سنة|السنة|لعام|بعام|منذ") &&
-            ((strlen(x.d) >= 5 && !counted_after && !ue) || (x.d[0] == '0' && strlen(x.d) >= 2) ||
+            ((strlen(x.d) >= 5 && !counted_after && !ue &&
+              !(strlen(x.d) <= 9 && ends_with(x.d, "000") && x.d[0] != '0' && !cue_near(e, t, p, "phone") &&
+                !cue_near(e, t, p, "code") && !prev_word_is(t, p, "رقم|برقم|بالرقم|الرقم|ورقم"))) || (x.d[0] == '0' && strlen(x.d) >= 2) ||
              /* القضية رقم 7720 سبعة سبعة اثنان صفر (2026-10-28) */
              (strlen(x.d) >= 4 && !counted_after && !ue && !ends_with(x.d, "000") &&
               prev_word_is(t, p, "رقم|برقم|بالرقم|الرقم|ورقم")) || /* العميل رقم 1000 stays ألف */
@@ -2413,6 +2594,18 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     }
     if (t[p] == '-' && p >= 2 && ar_at(t, n, p - 2) && !mark_at(t, n, p - 2) && p + 1 < n && digit(t[p + 1]))
         return classify_number(in, s, p + 1, "W: ");
+    if (t[p] == '-' && p && digit(t[p - 1]) && p + 1 < n && digit(t[p + 1])) {
+        /* 3 يناير 2005-3 يناير 2007 … إلى …; 421-24 … شرطة … */
+        int m3 = 0, h3 = 0;
+        num_t d3;
+        parse_num(t, n, p + 1, &d3);
+        return classify_number(in, s, p + 1, !d3.dot && strlen(d3.d) <= 2 && month_at(e, t, n, d3.end, &m3, &h3) ? "W: |R:to" : "W: |R:dash");
+    }
+    /* القرن الثاني ق.م */
+    if (has(t, n, p, "ق.م") && !(p + 5 < n && ar_at(t, n, p + 5)) && !(p >= 2 && ar_at(t, n, p - 2))) {
+        add(&it, "W:قبل الميلاد");
+        return finish(in, s, p + 5, "era", &it);
+    }
     if ((has(t, n, p, "٪") || t[p] == '%') && p + (t[p] == '%' ? 1 : 2) < n && digit(t[p + (t[p] == '%' ? 1 : 2)]) &&
         !(p && digit(t[p - 1]))) {
         size_t a = p + (t[p] == '%' ? 1 : 2);

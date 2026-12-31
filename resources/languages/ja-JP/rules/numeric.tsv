@@ -277,3 +277,8 @@ latin_phrase	ja-JP	2160p	にせんひゃくろくじゅうピー
 classifier_priority	ja-JP	ja.dev-postal-mark	100
 classifier_priority	ja-JP	ja.dev-version	100
 classifier_priority	ja-JP	ja.dev-prefix	100
+classifier_priority	ja-JP	ja.dev-offset	100
+classifier_priority	ja-JP	ja.dev-season	100
+classifier_priority	ja-JP	ja.dev-ratio	100
+classifier_priority	ja-JP	ja.dev-hours	100
+classifier_priority	ja-JP	ja.dev-list	100

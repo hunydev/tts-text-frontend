@@ -447,6 +447,12 @@ sound_change:
                 return put_voiced(b, reading, 1);
             return ttf_buffer_puts(b, reading);
         }
+        /* 石 こく: ひゃっこく, but さんごく, せんごく, いちまんごく */
+        if (!strcmp(cls, "kg")) {
+            if (in_set(end, gem5, 5) && (st = geminate(b)) != TTF_OK)
+                return st;
+            return in_set(end, voice_h, 3) ? put_voiced(b, reading, 0) : ttf_buffer_puts(b, reading);
+        }
         if (!strcmp(cls, "k") || !strcmp(cls, "k3")) {
             if (in_set(end, gem5, 5) && (st = geminate(b)) != TTF_OK)
                 return st;
@@ -594,6 +600,11 @@ static int day_one_after(const ttf_engine_t *e, const char *s, size_t n);
 /* 後半, 前半: after a count these are words, not 後 ご / 前 まえ. */
 static int half_word(const char *s, size_t n) {
     return n >= 6 && !memcmp(s + 3, "\xe5\x8d\x8a", 3);
+}
+
+/* 半 after a count is half (1時間半), but not in 半ば なかば (19世紀半ば; real-text cycle A1). */
+static int half_mark(const char *s, size_t n) {
+    return n >= 3 && !memcmp(s, "\xe5\x8d\x8a", 3) && !(n >= 6 && !memcmp(s + 3, "ば", 3));
 }
 
 /* A cue word (score_cue, ratio_cue) within window bytes after `after` or
@@ -997,6 +1008,91 @@ static size_t ja_dev_forms(const ttf_pack_input_t *in, ttf_semantic_t *s, size_t
         if (cnt) {
             snprintf(s->value, sizeof(s->value), "w:の|n:%u|w:じょう", x);
             return finish(in, s, z, TTF_SEM_COUNTER, "ja.dev-power", "@say");
+        }
+    }
+    /* ---- real-text cycle A1 ---- */
+    /* UTC+06:30, GMT-5, UTC−3: a time zone offset keeps its sign */
+    if ((ja_next_is(t, n, p, "UTC") || ja_next_is(t, n, p, "GMT")) && !(p && alpha(t[p - 1])) && p + 4 < n) {
+        size_t w = t[p + 3] == '+' || t[p + 3] == '-' ? 1 : ja_next_is(t, n, p + 3, "\xe2\x88\x92") ? 3 : 0;
+        for (q = p + 3 + w; w && q < n && digit(t[q]); ++q)
+            ;
+        if (w && q > p + 3 + w && q - p - 3 - w <= 2) {
+            int minutes = q + 2 < n && t[q] == ':' && digit(t[q + 1]) && digit(t[q + 2]) && !(q + 3 < n && digit(t[q + 3]));
+            int m = minutes ? atoi(t + q + 1) : 0;
+            r = minutes ? q + 3 : q;
+            if (!(r < n && (alpha(t[r]) || t[r] == ':'))) {
+                size_t vl = (size_t)snprintf(s->value, sizeof(s->value), "w:%s|w:%s|",
+                                             t[p] == 'U' ? "ユーティーシー" : "ジーエムティー", t[p + 3] == '+' ? "プラス" : "マイナス");
+                if (m)
+                    snprintf(s->value + vl, sizeof(s->value) - vl, "r:%d時間|r:%d分", atoi(t + p + 3 + w), m);
+                else
+                    snprintf(s->value + vl, sizeof(s->value) - vl, minutes ? "r:%d時間" : "n:%d", atoi(t + p + 3 + w));
+                return finish(in, s, r, TTF_SEM_COUNTER, "ja.dev-offset", "@say");
+            }
+        }
+    }
+    if (digit(t[p]) && !(p && (digit(t[p - 1]) || alpha(t[p - 1]) || strchr("-./:,", t[p - 1])))) {
+        int a, b;
+        for (q = p; q < n && digit(t[q]); ++q)
+            ;
+        a = q - p <= 4 ? atoi(t + p) : -1;
+        for (r = q + 1; r < n && digit(t[r]); ++r)
+            ;
+        b = q + 1 < n && digit(t[q + 1]) && r - q - 1 <= 4 ? atoi(t + q + 1) : -1;
+        /* 1/6.5 ろくてんごぶんのいち */
+        if (a >= 0 && b >= 0 && q - p == 1 && t[q] == '/' && r + 1 < n && t[r] == '.' && digit(t[r + 1])) {
+            size_t z = r + 1;
+            while (z < n && digit(t[z]))
+                ++z;
+            if (!(z < n && (alpha(t[z]) || t[z] == '.' || t[z] == '/')) && z - q < 12) {
+                snprintf(s->value, sizeof(s->value), "n:%.*s|w:ぶんの|n:%d", (int)(z - q - 1), t + q + 1, a);
+                return finish(in, s, z, TTF_SEM_COUNTER, "ja.dev-fraction", "@say");
+            }
+        }
+        /* 1999-00シーズン, 2001-02: the second year of a season with a leading zero */
+        if (q - p == 4 && a >= 1850 && a <= 2099 && (t[q] == '-' || t[q] == '/') && r - q - 1 == 2 && t[q + 1] == '0' &&
+            b == (a + 1) % 100 && !(r < n && (alpha(t[r]) || strchr("-./:", t[r])))) {
+            /* the shared grammar keeps a rejected range unless the span is longer: take the word too */
+            size_t w = ja_next_is(t, n, r, "年") ? 3 : ja_next_is(t, n, r, "シーズン") ? strlen("シーズン") : 0;
+            if (w) {
+                snprintf(s->value, sizeof(s->value), "n:%d|w:から|%c:%d%.*s", a, w == 3 ? 'r' : 'n', b ? b : a + 1, w == 3 ? 3 : 0, t + r);
+                if (w > 3)
+                    snprintf(s->value + strlen(s->value), sizeof(s->value) - strlen(s->value), "|w:シーズン");
+                return finish(in, s, r + w, TTF_SEM_COUNTER, "ja.dev-season", "@say");
+            }
+        }
+        /* 50:50, 10.4:1 (no clock) */
+        if (a > 24 && b >= 0 && q - p <= 3 && t[q] == ':' && r - q - 1 <= 3 && !(r < n && (alpha(t[r]) || strchr("-.:/", t[r]))) &&
+            !(r - q - 1 == 2 && a <= 29)) {
+            snprintf(s->value, sizeof(s->value), "n:%d|w:たい|n:%d", a, b);
+            return finish(in, s, r, TTF_SEM_COUNTER, "ja.dev-ratio", "@say");
+        }
+        /* 23:55 - 25:20, 25:00-27:00: broadcast hours go past midnight */
+        if (a >= 0 && a <= 30 && b >= 0 && b <= 59 && t[q] == ':' && r - q - 1 == 2) {
+            size_t w = 0, z = r, h;
+            while (z < n && t[z] == ' ')
+                ++z;
+            if (z < n && (range_mark(t + z, n - z, &w) || (t[z] == '-' && (w = 1)))) {
+                for (z += w; z < n && t[z] == ' '; ++z)
+                    ;
+                for (h = z; h < n && digit(t[h]); ++h)
+                    ;
+                if (h > z && h - z <= 2 && h + 2 < n && t[h] == ':' && digit(t[h + 1]) && digit(t[h + 2]) &&
+                    !(h + 3 < n && (digit(t[h + 3]) || t[h + 3] == ':')) && atoi(t + z) <= 30 && (a > 24 || atoi(t + z) > 24)) {
+                    char m1[16] = "", m2[16] = "";
+                    if (b)
+                        snprintf(m1, sizeof(m1), "%d分", b);
+                    if (atoi(t + h + 1))
+                        snprintf(m2, sizeof(m2), "%d分", atoi(t + h + 1));
+                    snprintf(s->value, sizeof(s->value), "r:%d時%s|w:から|r:%d時%s", a, m1, atoi(t + z), m2);
+                    return finish(in, s, h + 3, TTF_SEM_COUNTER, "ja.dev-hours", "@say");
+                }
+            }
+        }
+        /* 1,2年生 いちにねんせい: two neighbouring numbers, no thousands */
+        if (a >= 1 && a <= 8 && q - p == 1 && b == a + 1 && r - q == 2 && t[q] == ',' && ja_next_is(t, n, r, "年生")) {
+            snprintf(s->value, sizeof(s->value), "n:%d|w:、|r:%d年生", a, b);
+            return finish(in, s, r + strlen("年生"), TTF_SEM_COUNTER, "ja.dev-list", "@say");
         }
     }
     /* 〒100-8926 ゆうびんばんごう…: the postal mark before a code (alone it stays ゆうびん) */
@@ -1914,9 +2010,28 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
                              !strncmp(text + r, "まで", 6) || !strncmp(text + r, "頃", 3) ||
                              !strncmp(text + r, "ごろ", 6) || !strncmp(text + r, "開始", 6) ||
                              !strncmp(text + r, "終了", 6) || !strncmp(text + r, "キックオフ", 15));
-                int score = !clock && cue_near(e, "score_cue", text, n, begin, r, 40);
+                /* 4-1で破り よんたいいち: a pair that does not rise is no range */
+                int falls = text[q] == '-' && q - begin <= 2 && r - q - 1 <= 2 && text[begin] != '0' &&
+                            !(text[q + 1] == '0' && r - q - 1 == 2) && atoi(text + begin) >= atoi(text + q + 1);
+                int score = !clock && (falls || cue_near(e, "score_cue", text, n, begin, r, 40));
                 int ratio = text[q] == ':' &&
                             (r - q - 1 == 1 || cue_near(e, "ratio_cue", text, n, begin, r, 15));
+                /* 舟入幸町14-11 じゅうよんのじゅういち: a block and a house number, or a numbered
+                   name (CROWN 21-1) */
+                if (falls && !cue_near(e, "score_cue", text, n, begin, r, 40)) {
+                    static const char *const place[] = {"町", "目", "区", "村", "字", "条", "線", "郷", "市", "番"};
+                    static const char *const after[] = {"にあ", "に所在", "に位置", "に設", "に移", "に建", "に本"};
+                    size_t k, w = begin && text[begin - 1] == ' ' ? begin - 1 : begin;
+                    int address = w && alpha(text[w - 1]);
+                    for (k = 0; k < sizeof(place) / sizeof(*place); ++k)
+                        address |= begin >= 3 && !memcmp(text + begin - 3, place[k], 3);
+                    for (k = 0; k < sizeof(after) / sizeof(*after); ++k)
+                        address |= ja_next_is(text, n, r, after[k]);
+                    if (address) {
+                        snprintf(s->value, sizeof(s->value), "n:%.*s|w:の|n:%.*s", (int)(q - begin), text + begin, (int)(r - q - 1), text + q + 1);
+                        return finish(in, s, r, TTF_SEM_COUNTER, "ja.dev-address", "@say");
+                    }
+                }
                 if (score || ratio) {
                     snprintf(s->value, sizeof(s->value), "%.*s", (int)(r - begin), text + begin);
                     return finish(in, s, r, TTF_SEM_SYMBOL, "ja.score", "@score");
@@ -1986,8 +2101,10 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         }
     }
     if (begin && (digit(text[begin - 1]) || text[begin - 1] == '.' || text[begin - 1] == ',' ||
-                  (text[begin - 1] >= 'A' && text[begin - 1] <= 'Z') ||
-                  (text[begin - 1] >= 'a' && text[begin - 1] <= 'z')))
+                  /* FANZA2024年: a year after a Latin name */
+                  (alpha(text[begin - 1]) && !(begin + 7 <= n && (text[begin] == '1' || text[begin] == '2') &&
+                                               digit(text[begin + 1]) && digit(text[begin + 2]) && digit(text[begin + 3]) &&
+                                               !memcmp(text + begin + 4, "年", 3)))))
         return 0;
     p = begin;
     for (;;) {
@@ -2055,7 +2172,7 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         if (p + 3 <= n && nl + 4 < sizeof(norm) &&
             ((!memcmp(text + p, "\xe7\x9b\xae", 3) && strcmp(key, "分") && strcmp(key, "丁目") && strcmp(key, "代目")) ||
              (!memcmp(text + p, "\xe4\xb8\xad", 3) && res(e, "long_suffix", key)) ||
-             (!memcmp(text + p, "\xe5\x8d\x8a", 3) && res(e, "half_suffix", key)) ||
+             (half_mark(text + p, n - p) && res(e, "half_suffix", key)) ||
              (!memcmp(text + p, "\xe5\xbe\x8c", 3) && res(e, "after_suffix", key) && !half_word(text + p, n - p)) ||
              (!memcmp(text + p, "\xe5\x89\x8d", 3) && res(e, "before_suffix", key) && !half_word(text + p, n - p)) ||
              (!memcmp(text + p, "\xe9\xa0\x83", 3) && res(e, "around_suffix", key)) ||
@@ -2228,7 +2345,7 @@ static ttf_status_t render_chain(const ttf_engine_t *e, const char *v, ttf_buffe
             if ((st = ttf_buffer_puts(b, "せい")) != TTF_OK) /* 1期生 いっきせい (2026-10-11) */
                 return st;
             p += 3;
-        } else if (p + 3 <= n && !memcmp(v + p, "\xe5\x8d\x8a", 3) && res(e, "half_suffix", key)) {
+        } else if (half_mark(v + p, n - p) && res(e, "half_suffix", key)) {
             if ((st = ttf_buffer_puts(b, "はん")) != TTF_OK)
                 return st;
             p += 3;
@@ -2517,7 +2634,7 @@ static ttf_status_t kanji_numerals(const ttf_engine_t *e, const char *s, size_t 
                 if (p + 3 <= n && nl + 4 < sizeof(norm) &&
                     ((!memcmp(s + p, "\xe7\x9b\xae", 3) && strcmp(key, "分") && strcmp(key, "丁目") && strcmp(key, "代目")) ||
              (!memcmp(s + p, "\xe4\xb8\xad", 3) && res(e, "long_suffix", key)) ||
-                     (!memcmp(s + p, "\xe5\x8d\x8a", 3) && res(e, "half_suffix", key)) ||
+                     (half_mark(s + p, n - p) && res(e, "half_suffix", key)) ||
                      (!memcmp(s + p, "\xe5\xbe\x8c", 3) && res(e, "after_suffix", key) && !half_word(s + p, n - p)) ||
                      (!memcmp(s + p, "\xe5\x89\x8d", 3) && res(e, "before_suffix", key) && !half_word(s + p, n - p)) ||
                      (!memcmp(s + p, "\xe9\xa0\x83", 3) && res(e, "around_suffix", key)) ||
