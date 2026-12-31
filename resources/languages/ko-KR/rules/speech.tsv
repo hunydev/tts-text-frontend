@@ -170,6 +170,7 @@ classifier_priority	ko-KR	ko:weekday-range	10
 classifier_priority	ko-KR	ko:letter-unit	100
 classifier_priority	ko-KR	ko:name-version	100
 classifier_priority	ko-KR	ko:geo-coordinate	100
+classifier_priority	ko-KR	ko:prefix-written	100
 classifier_priority	ko-KR	ko:algebra	100
 classifier_priority	ko-KR	ko:trig-function	100
 classifier_priority	ko-KR	ko:log-base	100

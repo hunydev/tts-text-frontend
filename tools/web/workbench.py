@@ -143,6 +143,7 @@ CORPORA = {
     "ko-vehicle-plate-v23": ("차량번호 · 뒤 4자리 한 자리씩", "ko_vehicle_plate_v23.jsonl"),
     "ko-identifier-shapes-v23": ("하이픈 숫자열 · 범위 아님 · 원문 방치 방지", "ko_identifier_shapes_v23.jsonl"),
     "break-controls-v23": ("끊어 읽기 · 앞 표기를 한 글자씩 1·2·3", "break_controls_v23.jsonl"),
+    "ko-written-prefix-v204": ("시속·섭씨가 이미 쓰인 단위", "ko_written_prefix_v204.jsonl"),
     "ko-unit-spacing-v203": ("숫자와 단위 붙이기 unit_spacing=orthographic|attached", "ko_unit_spacing_v203.jsonl"),
     "ko-spacing-option-v23": ("띄어쓰기 옵션 spacing=orthographic|reading-unit", "ko_spacing_option_v23.jsonl"),
     "ko-reading-unit-spacing-v23": ("한국어 읽기 단위 띄어쓰기 (선택 옵션)", "ko_reading_unit_spacing_v23.jsonl"),

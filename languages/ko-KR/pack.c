@@ -174,6 +174,12 @@ static const char *below_zero(const ttf_engine_t *e, const ttf_semantic_t *s) {
     return ttf_resource_get(e, "quantity_prefix", "ko-KR", key, NULL);
 }
 
+/* 시속 120km/h, 섭씨 25℃, 영하 -5℃: the text already has the word that the unit or the minus sign
+   would add (prefix_written, 2026-12-31; it was 시속 시속 백이십 킬로미터). */
+static const char *unit_prefix(const ttf_engine_t *e, const ttf_semantic_t *s) {
+    return !strcmp(s->rule, "ko:prefix-written") ? "" : resource(e, "quantity_prefix", s->unit, "");
+}
+
 static ttf_status_t cardinal(const ttf_engine_t *e, const char *value, ttf_buffer_t *out) {
     char integer[TTF_IR_VALUE_SIZE];
     const char *p = value, *fraction = NULL;
@@ -1604,12 +1610,13 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
     case TTF_SEM_COUNTER: {
         const char *month = s->value, *below = below_zero(e, s);
         if (below) {
-            TRY(ttf_buffer_puts(out, below));
+            if (strcmp(s->rule, "ko:prefix-written"))
+                TRY(ttf_buffer_puts(out, below));
             return quantity(e, s->value + 1, resource(e, "unit", s->unit, s->unit), 0, out);
         }
         /* -10~40℃ 영하 십 도에서 사십 도: the end after a range from below zero */
         if (strcmp(s->rule, "ko:after-below-zero"))
-            TRY(ttf_buffer_puts(out, resource(e, "quantity_prefix", s->unit, "")));
+            TRY(ttf_buffer_puts(out, unit_prefix(e, s)));
         if (*month == '+')
             ++month;
         while (*month == '0' && month[1])
@@ -1693,10 +1700,11 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
             return ttf_buffer_puts(out, resource(e, "unit", s->unit, s->unit));
         }
         if (below_zero(e, s)) {
-            TRY(ttf_buffer_puts(out, below_zero(e, s)));
+            if (strcmp(s->rule, "ko:prefix-written"))
+                TRY(ttf_buffer_puts(out, below_zero(e, s)));
             return quantity(e, s->value + 1, resource(e, "unit", s->unit, s->unit), 0, out);
         }
-        TRY(ttf_buffer_puts(out, resource(e, "quantity_prefix", s->unit, "")));
+        TRY(ttf_buffer_puts(out, unit_prefix(e, s)));
         if (!strcmp(s->rule, "ko:basement-floor") && s->secondary[0]) {
             /* B3F로 지하 삼 층으로: the particle the recognizer agreed (patterns.c) */
             TRY(quantity(e, s->value, resource(e, "unit", s->unit, s->unit), 0, out));
@@ -1765,7 +1773,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
         if (unit_repeat && !strcmp(unit_repeat, "wide"))
             repeat_unit = 1;
         if (prefixed) {
-            TRY(ttf_buffer_puts(out, resource(e, "quantity_prefix", s->unit, "")));
+            TRY(ttf_buffer_puts(out, unit_prefix(e, s)));
             TRY(cardinal(e, s->value, out));
         } else if (repeat_unit || !s->unit[0] || !strcmp(s->unit, "time"))
             TRY(verbalize(e, &endpoint, surface, length, out));
@@ -1775,6 +1783,8 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
             out,
             resource(e, "policy", quantity_range ? "quantity_range_separator" : "range_separator",
                      "에서 ")));
+        if (!strcmp(s->rule, "ko:prefix-written"))
+            endpoint.rule[0] = '\0'; /* 시속 백에서 시속 백이십 킬로미터: only the first is written */
         if (below_zero(e, s))
             (void)snprintf(endpoint.rule, sizeof(endpoint.rule), "ko:after-below-zero");
         memcpy(endpoint.value, s->secondary, sizeof(endpoint.value));
@@ -2996,10 +3006,65 @@ static int band_unit_ahead(const ttf_pack_input_t *in) {
 
 static size_t classify_grammar(const ttf_pack_input_t *in, ttf_semantic_t *s);
 /* Pack-specific grammar creates language-neutral IR. */
+/* The word before the number at begin is prefix ("시속 "): directly, after a space, with a topic or
+   subject particle (시속은 120km/h), or before a word like 약, 최고 or 영하 (섭씨 영하 5℃). */
+static int prefix_before(const char *t, size_t begin, const char *prefix) {
+    static const char *const between[] = {"약", "최고", "최대", "최저", "평균", "무려", "영하", "영상", NULL};
+    static const char *const particles[] = {"은", "이", "는", "가", NULL};
+    size_t w = strlen(prefix), k, l;
+    int words;
+    while (w && prefix[w - 1] == ' ')
+        --w;
+    for (words = 0; w && words < 3; ++words) {
+        while (begin && t[begin - 1] == ' ')
+            --begin;
+        if (begin >= w && !memcmp(t + begin - w, prefix, w))
+            return 1;
+        for (k = 0; !words && particles[k]; ++k) {
+            l = strlen(particles[k]);
+            if (begin >= l + w && !memcmp(t + begin - l, particles[k], l) && !memcmp(t + begin - l - w, prefix, w))
+                return 1;
+        }
+        for (k = 0; between[k]; ++k) {
+            l = strlen(between[k]);
+            if (begin >= l && !memcmp(t + begin - l, between[k], l))
+                break;
+        }
+        if (!between[k])
+            return 0;
+        begin -= strlen(between[k]);
+    }
+    return 0;
+}
+/* A quantity of the shared grammar whose spoken prefix is already written before it. */
+static size_t prefix_written(const ttf_pack_input_t *in, ttf_semantic_t *s) {
+    static const char *const words[] = {"시속", "초속", "섭씨", "화씨", "영하", NULL};
+    const ttf_engine_t *e = in->engine;
+    size_t begin = in->tokens[in->index].begin, n, k;
+    ttf_semantic_t c = *s;
+    const char *prefix;
+    for (k = 0; words[k] && !prefix_before(in->text, begin, words[k]); ++k)
+        ;
+    if (!words[k])
+        return 0;
+    n = ttf_classify_universal(in, &c);
+    if (!n || !c.unit[0] || (c.type != TTF_SEM_MEASURE && c.type != TTF_SEM_COUNTER && c.type != TTF_SEM_RANGE))
+        return 0;
+    prefix = below_zero(e, &c);
+    if (!prefix)
+        prefix = resource(e, "quantity_prefix", c.unit, "");
+    if (!prefix_before(in->text, begin, prefix))
+        return 0;
+    *s = c;
+    snprintf(s->rule, sizeof(s->rule), "ko:prefix-written");
+    return n;
+}
 static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     size_t n = classify_grammar(in, s);
     int universal = 0;
     char c = in->text[in->tokens[in->index].begin];
+    if (!n && ((c >= '0' && c <= '9') || c == '-') && (n = prefix_written(in, s)) != 0)
+        return n;
     if (!n && c >= '0' && c <= '9' && band_unit_ahead(in)) {
         ttf_semantic_t candidate = *s;
         n = ttf_classify_universal(in, &candidate);
