@@ -1,5 +1,12 @@
 # Changelog
 
+## Real Japanese, Chinese, Thai and Arabic text, cycles A1–A3 (2027-01-01)
+
+- Measured on 150 + 150 frozen Wikipedia sentences a language; the most frequent errors fixed first. Dev spans 95.12% → 98.70%, sentences that keep a digit 60 → 21 of 20,000. See `docs/tn-real-text.ko.md`.
+- A Japanese name quoted in a Thai, Arabic or Chinese sentence no longer turns that sentence's numbers Japanese.
+- ar: the oblique case after prepositions, year pairs, era marks, offsets of UTC, people counted with a point (`3.466 نسمة`), density, versions. ja: dates joined by a hyphen, a year after a Latin name and `，`, seasons, ratings, chapter and verse, rates (`ml/分`). zh: traditional cue words, `萬`/`億`, seasons, train numbers, lists of years. th: titles, places and agencies by their letters, decimal ranges, `90s`, `1080p`.
+- Contracts real_text_v200, v201 and v202.
+
 ## Remaining limits of the status page, third round (2026-12-31)
 
 - Chinese: an expression written with spaces is read like one without (`10 + 5 = 15` 十加五等于十五, also inside a sentence and with letters or `/` and `*`); an equals sign between words is 等于, and `×` `÷` `+` are read in such an equation (`面积=长×宽`); a dash with spaces between two times or two growing numbers is 到 (`9:00 - 18:00`).
