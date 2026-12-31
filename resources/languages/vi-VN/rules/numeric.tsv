@@ -98,6 +98,7 @@ vi_currency	vi-VN	JPY	yên
 vi_currency	vi-VN	₩	won
 vi_currency	vi-VN	KRW	won
 vi_currency	vi-VN	CNY	nhân dân tệ
+vi_currency	vi-VN	NDT	nhân dân tệ
 # Address marks (an@gmail.com: an a còng gmail chấm com).
 address_symbol	vi-VN	@	a còng
 address_symbol	vi-VN	.	chấm

@@ -207,6 +207,49 @@ int eu_number(const char *t, size_t n, size_t p, eu_number_t *out) {
     out->end = q;
     return 1;
 }
+/* One comma before exactly three digits is a decimal in these languages. English texts group so, and a
+   text says which it is: $29,521 has no such cents, 16,943 inhabitants are whole ones, and three zeros
+   say nothing after a decimal comma. 42,195 km and 1,395 millones stay decimals. */
+static int comma_thousands(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t n, size_t p, const eu_number_t *a, int pair) {
+    size_t whole = strlen(a->whole), s, end;
+    char w[40];
+    int zeros = !strcmp(a->part, "000"), dollars;
+    if (a->mark != ',' || a->grouped || a->zero_led || a->whole[0] == '0' || whole > 3 || strlen(a->part) != 3 ||
+        (a->end < n && (eu_letter(t, n, a->end) || t[a->end] == ':')))
+        return 0;
+    s = a->end + eu_space(t, n, a->end);
+    end = s > a->end ? eu_word(t, n, s, w, sizeof(w)) : s;
+    if (end > s && eu_cue_word(l, e, w, "scale"))
+        return 0;
+    dollars = (p && t[p - 1] == '$') || (p > 1 && t[p - 1] == ' ' && t[p - 2] == '$') || (p > 1 && !memcmp(t + p - 2, "\xc2\xa3", 2));
+    if (dollars || (end > s && eu_cue_word(l, e, w, "whole_noun")))
+        return 1;
+    /* 1/500,000 */
+    if (zeros && p > 1 && t[p - 1] == '/' && t[p - 2] == '1' && (p == 2 || !eu_digit(t[p - 3])))
+        return 1;
+    /* 50,000 pruebas, but 3,000 kg */
+    if (zeros && end > s + 3 && !eu_cue_word(l, e, w, "no_noun") && !eu_res(l, e, "eu_unit", w))
+        return 1;
+    /* 1,500-2,000 esemplari */
+    if (!pair && a->end < n) {
+        size_t d = t[a->end] == '-' ? 1 : a->end + 3 <= n && !memcmp(t + a->end, "\xe2\x80\x93", 3) ? 3 : 0;
+        eu_number_t b;
+        if (d && eu_number(t, n, a->end + d, &b) && comma_thousands(l, e, t, n, a->end + d, &b, 1))
+            return 1;
+    }
+    return 0;
+}
+int eu_count(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t n, size_t p, eu_number_t *out) {
+    if (!eu_number(t, n, p, out))
+        return 0;
+    if (comma_thousands(l, e, t, n, p, out, 0)) {
+        memcpy(out->whole + strlen(out->whole), out->part, 4);
+        *out->part = 0;
+        out->mark = 0;
+        out->grouped = 1;
+    }
+    return 1;
+}
 size_t eu_short_scale(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t n, const eu_number_t *a) {
     size_t q = a->end, z;
     char w[40];

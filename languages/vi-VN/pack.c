@@ -1479,6 +1479,9 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         if (w0 >= 2 && w0 < p - 1 && t[w0 - 1] == ' ' && digit(t[w0 - 2]) && !digit(t[w0]))
             return finish(in, s, p + 1, "lit", res(e, "number", "math_times"), "");
     }
+    /* Hook & Arn., Smith & Wesson: an ampersand between two words, not in H&M */
+    if (t[p] == '&' && p && t[p - 1] == ' ' && p + 1 < n && t[p + 1] == ' ')
+        return finish(in, s, p + 1, "lit", res(e, "address_symbol", "&"), "");
     /* 2 người lớn + 1 trẻ em cộng: a plus between counted words */
     if (t[p] == '+' && p >= 2 && t[p - 1] == ' ' && (alpha(t[p - 2]) || ((unsigned char)t[p - 2] & 0x80)) &&
         p + 2 < n && t[p + 1] == ' ' && digit(t[p + 2]))

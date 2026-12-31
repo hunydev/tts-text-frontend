@@ -35,3 +35,5 @@ eu_cue	es-ES	title_feminine	la|una|a la|de la|señora
 eu_cue	es-ES	title_masculine	el|un|al|del|señor
 # 10k followers: the k in front of these counts thousands
 eu_cue	es-ES	short_scale	follower|followers|like|likes|views|seguidores|suscriptores|visitas|visualizaciones|reproducciones|descargas|usuarios|me gusta|euros|dólares|pesos
+eu_cue	es-ES	whole_noun	habitantes|personas|hombres|mujeres|niños|pasajeros|visitantes|espectadores|asistentes|soldados|tropas|estudiantes|alumnos|trabajadores|empleados|miembros|votos|copias|ejemplares|unidades|barriles|pies|acres|casas|viviendas|hogares|familias|libros|artículos|especies|dólares|libras|muertos|heridos|víctimas|seguidores|suscriptores|usuarios|asientos|plazas
+eu_cue	es-ES	are	son|eran|fueron|serán

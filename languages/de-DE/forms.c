@@ -307,6 +307,24 @@ static void look_left(const de_t *r, size_t p, left_t *a) {
     if (*a->w)
         (void)before(r, a->at, a->earlier);
 }
+/* Whether the text before q ends with the mark of a birth or a death: ( * | 1972, † | 3. Mai. */
+static int life_mark(const de_t *r, size_t q) {
+    if (q >= 3 && !memcmp(r->t + q - 3, "\xe2\x80\xa0", 3))
+        return 1;
+    if (!q || r->t[q - 1] != '*')
+        return 0;
+    for (--q; q && r->t[q - 1] == ' '; --q)
+        ;
+    /* a long sentence is cut before its last number: … (eigentlich Karl Huber; | * 9. November 1958) */
+    if (!q && r->e->unit_prefix) {
+        size_t k = r->e->unit_prefix_length;
+        while (k && r->e->unit_prefix[k - 1] == ' ')
+            --k;
+        return k && strchr("(,;", r->e->unit_prefix[k - 1]) != NULL;
+    }
+    /* not 5 * 3, not a footnote's word* */
+    return q && (strchr("(,;[/", r->t[q - 1]) || eu_before(r->t, q, "und|sowie"));
+}
 /* The ending of an ordinal: gender of the noun behind (m, f, n, p or 0); date: the noun is Tag. */
 static char ending(const de_t *r, size_t p, char g, int date) {
     left_t a;
@@ -314,8 +332,23 @@ static char ending(const de_t *r, size_t p, char g, int date) {
     size_t n;
     look_left(r, p, &a);
     n = strlen(w);
-    if (date)
+    if (date) {
+        size_t q = p;
         g = 'm';
+        /* (* 1. Januar 1995; † 3. Mai 2010): geboren am ersten */
+        while (q && r->t[q - 1] == ' ')
+            --q;
+        if (life_mark(r, q))
+            return 'n';
+        /* a long sentence is cut before its last number: … (* 1782; † | 18. Oktober 1864) */
+        if (!q && r->e->unit_prefix) {
+            size_t k = r->e->unit_prefix_length;
+            while (k && r->e->unit_prefix[k - 1] == ' ')
+                --k;
+            if ((k >= 3 && !memcmp(r->e->unit_prefix + k - 3, "\xe2\x80\xa0", 3)) || (k >= 2 && !memcmp(r->e->unit_prefix + k - 2, "(*", 2)))
+                return 'n';
+        }
+    }
     if (!n)
         goto alone;
     if (in(w, " am im zum vom beim zur unterm \xc3\xbc" "berm hinterm vorm den dem des einem einen einer eines keinem keinen keiner keines diesem jedem jeden jenem jenen diesen allen beiden alle beide "))
@@ -694,7 +727,7 @@ static size_t round_price(de_t *r, const char *first) {
     eu_number_t a;
     size_t q, d;
     char code[12];
-    if (!eu_number(r->t, r->n, r->p, &a) || a.mark || !(starts(r, a.end, ",") || starts(r, a.end, ".")) || !(d = dash(r, a.end + 1)))
+    if (!eu_count(r->l, r->e, r->t, r->n, r->p, &a) || a.mark || !(starts(r, a.end, ",") || starts(r, a.end, ".")) || !(d = dash(r, a.end + 1)))
         return 0;
     q = a.end + 1 + d;
     if (dash(r, q))
@@ -827,6 +860,15 @@ static size_t date_form(de_t *r) {
 static size_t slash_year(de_t *r) {
     size_t a = run(r, r->p), q = r->p + a, b;
     unsigned x = value(r, r->p, a), y;
+    /* die Saison 2007-08 */
+    if (a == 4 && dash(r, q) && x >= 1800 && x <= 2100) {
+        size_t z = q + dash(r, q);
+        if (run(r, z) != 2 || r->t[z] != '0' || value(r, z, 2) != (x + 1) % 100 || is_word(r, z + 2) || starts(r, z + 2, "/") || (dash(r, z + 2) && is_digit(r, z + 2 + dash(r, z + 2))))
+            return 0;
+        add(r, "n%uy", x);
+        add(r, "n%uy", x + 1);
+        return z + 2;
+    }
     if (!starts(r, q, "/"))
         return 0;
     b = run(r, q + 1);
@@ -891,7 +933,7 @@ static size_t ordinal_form(de_t *r) {
     left_t left;
     unsigned v, month = 0;
     int article, small, last, hyphen;
-    if (!eu_number(r->t, r->n, r->p, &a) || a.mark || a.zero_led || !starts(r, a.end, ".") || strlen(a.whole) > 6)
+    if (!eu_count(r->l, r->e, r->t, r->n, r->p, &a) || a.mark || a.zero_led || !starts(r, a.end, ".") || strlen(a.whole) > 6)
         return 0;
     v = eu_value(a.whole, strlen(a.whole));
     q = a.end + 1;
@@ -1102,7 +1144,7 @@ static size_t time_form(de_t *r) {
         }
         if (starts(r, q + 3, ",") && run(r, q + 4) && run(r, q + 4) <= 3 && !is_word(r, q + 4 + run(r, q + 4)) &&
             (hours || (!cued(r, r->p, "bible") && !eu_cue_near(r->l, r->e, r->t, r->n, "ratio_near"))) &&
-            eu_number(r->t, r->n, q + 1 + (size_t)(r->t[q + 1] == '0'), &part) && part.mark == ',') {
+            eu_count(r->l, r->e, r->t, r->n, q + 1 + (size_t)(r->t[q + 1] == '0'), &part) && part.mark == ',') {
             noun_t u;
             if (hour)
                 put_part(r, hour, "h", 0);
@@ -1377,6 +1419,16 @@ static size_t fraction_form(de_t *r) {
 
 /* ---- telephone numbers and codes ---- */
 
+/* die 1934 gegründete Schule, dritte über 1500 Meter: die and über before a number that something follows
+   say no telephone number */
+static int counted_after(const de_t *r, size_t p) {
+    char w[WORD];
+    size_t q = p + run(r, p), s = skip(r, q), digits = q - p;
+    if (digits < 4 || digits > 6 || r->t[p] == '0' || s == q || !is_word(r, s) || !eu_before(r->t, p, "die|\xc3\xbc" "ber"))
+        return 0;
+    (void)eu_word(r->t, r->n, s, w, WORD);
+    return !in(w, " an anrufen w\xc3\xa4hlen anw\xc3\xa4hlen wenn falls bei f\xc3\xbcr oder und ");
+}
 /* 030 23125 417, +49 221 4710 356, (089) 99998-204, 069/90009-552: the digits as one run of groups. */
 static size_t phone_form(de_t *r) {
     static const char *const services[] = {"116 117", "116117", "112", "110", "115", "19222", "118", NULL};
@@ -1385,6 +1437,8 @@ static size_t phone_form(de_t *r) {
     char zero;
     if (r->p && (eu_digit(r->t[r->p - 1]) || eu_letter_before(r->t, r->p)))
         return 0;
+    if (labelled && counted_after(r, r->p) && !eu_before(r->t, r->p, "rufen sie die|w\xc3\xa4hlen sie die|w\xc3\xa4hle die|ruf die"))
+        labelled = 0;
     for (k = 0; services[k]; ++k) {
         w = strlen(services[k]);
         if (starts(r, q, services[k]) && !is_digit(r, q + w) && !is_word(r, q + w) && !(strchr(",.:/-", q + w < r->n ? r->t[q + w] : ' ') && is_digit(r, q + w + 1)) &&
@@ -1645,7 +1699,7 @@ static size_t operand(de_t *r, size_t q, int *power_seen) {
     } else if ((z = vulgar(r, q, &over, &under)) != 0) {
         add(r, "q%u/%us-", over, under);
         return z;
-    } else if (eu_number(r->t, r->n, q, &a)) {
+    } else if (eu_count(r->l, r->e, r->t, r->n, q, &a)) {
         if (!power_at(r, a.end, &power, &negative) && (z = amount(r, &a, NULL)) != 0)
             return z;
         put_number(r, &a, 's');
@@ -1725,7 +1779,7 @@ static size_t size_form(de_t *r) {
     size_t q = r->p, count = 0, end = 0, z;
     char key[20], per[20];
     for (;;) {
-        if (!eu_number(r->t, r->n, q, &a) || count > 3)
+        if (!eu_count(r->l, r->e, r->t, r->n, q, &a) || count > 3)
             return 0;
         end = a.end;
         q = skip(r, end);
@@ -1754,7 +1808,7 @@ static size_t compound_form(de_t *r) {
     size_t q, end, hyphen;
     const char *middle = "";
     int noun;
-    if (!eu_number(r->t, r->n, r->p, &a) || a.zero_led)
+    if (!eu_count(r->l, r->e, r->t, r->n, r->p, &a) || a.zero_led)
         return 0;
     q = a.end;
     /* 3x täglich */
@@ -1889,7 +1943,7 @@ static size_t range_form(de_t *r) {
     size_t q, d, z, s, at;
     char w[WORD], g;
     int years, spaced;
-    if (!eu_number(r->t, r->n, r->p, &a) || a.zero_led)
+    if (!eu_count(r->l, r->e, r->t, r->n, r->p, &a) || a.zero_led)
         return 0;
     q = a.end;
     /* 10 %–15 %, 20 €–30 €: the sign is said once */
@@ -1903,7 +1957,7 @@ static size_t range_form(de_t *r) {
     if (!(d = span(r, s)) || (spaced && !eu_space(r->t, r->n, s + d)))
         return 0;
     s = skip(r, s + d);
-    if (!eu_number(r->t, r->n, s, &b) || b.zero_led)
+    if (!eu_count(r->l, r->e, r->t, r->n, s, &b) || b.zero_led)
         return 0;
     if (!strcmp(a.whole, b.whole) && !a.mark && !b.mark)
         return 0;
@@ -1964,12 +2018,34 @@ static size_t range_form(de_t *r) {
 
 /* ---- a number on its own ---- */
 
+/* von 1933 bis 1937 Mitglied, zwischen 1949 und 1955 Abgeordneter, ab 1962 Leiter, war 1891 Mitbegründer:
+   a year before a noun that is no amount of it. */
+static int year_before_noun(const de_t *r, size_t p, const char *noun) {
+    char w[WORD];
+    size_t b, n = strlen(noun), s;
+    int pair = 0;
+    if (cue(r, noun, "counted_noun") || cue(r, noun, "measure") || (known_plural(r, noun) && !cue(r, noun, "office")))
+        return 0;
+    b = before(r, p, w);
+    s = b;
+    if (in(w, " bis und ") && s > 5 && r->t[s - 1] == ' ' && eu_digit(r->t[s - 2]) && eu_digit(r->t[s - 5]) && (s == 5 || !eu_digit(r->t[s - 6]))) {
+        char first[WORD];
+        (void)before(r, s - 5, first);
+        pair = in(first, " von zwischen ab seit in jahren (") || r->t[s - 6] == '(';
+    }
+    if (pair || in(w, " seit ab bis zwischen "))
+        return 1;
+    if (n > 2 && (!strcmp(noun + n - 2, "er") || !strcmp(noun + n - 2, "en") || !strcmp(noun + n - 2, "el") || !strcmp(noun + n - 2, "in")))
+        return in(w, " war wurde wird ist als und dann er sie danach ") && cue(r, noun, "office");
+    return singular_gender(r, noun) != 0;
+}
+
 static size_t number_form(de_t *r) {
     eu_number_t a;
     size_t n, at = 0, z, end;
     char w[WORD], prev[WORD], adjective[4], g;
     int label;
-    if (!eu_number(r->t, r->n, r->p, &a))
+    if (!eu_count(r->l, r->e, r->t, r->n, r->p, &a))
         return 0;
     n = strlen(a.whole);
     label = cued(r, r->p, "label");
@@ -2018,7 +2094,7 @@ static size_t number_form(de_t *r) {
     /* 3:1, 1:25.000, 16:9 */
     if (starts(r, a.end, ":") && is_digit(r, a.end + 1)) {
         eu_number_t b;
-        if (eu_number(r->t, r->n, a.end + 1, &b) && !is_word(r, b.end)) {
+        if (eu_count(r->l, r->e, r->t, r->n, a.end + 1, &b) && !is_word(r, b.end)) {
             put_number(r, &a, 's');
             add(r, "wratio");
             put_number(r, &b, 's');
@@ -2071,7 +2147,7 @@ static size_t number_form(de_t *r) {
             /* 1 bis 2 Tage, 1 oder 2 Prozent */
             eu_number_t b;
             char key[20], per[20];
-            if (eu_number(r->t, r->n, skip(r, z), &b) && !b.mark &&
+            if (eu_count(r->l, r->e, r->t, r->n, skip(r, z), &b) && !b.mark &&
                 (noun_after(r, b.end, &at, w, NULL) || at || starts(r, skip(r, b.end), "%") || unit_at(r, b.end, key, sizeof(key), per, sizeof(per)))) {
                 add(r, "n1m");
                 return a.end;
@@ -2089,7 +2165,7 @@ static size_t number_form(de_t *r) {
         return a.end;
     }
     /* 1974, im Sommer 1816, but 1200 Befragte */
-    if (year_like(&a) && !label && (!at || *adjective || !(g || known_plural(r, w)) || cued(r, r->p, "year"))) {
+    if (year_like(&a) && !label && (!at || *adjective || !(g || known_plural(r, w)) || cued(r, r->p, "year") || year_before_noun(r, r->p, w))) {
         add(r, "n%sy", a.whole);
         return a.end;
     }
@@ -2342,7 +2418,7 @@ static size_t currency_first(de_t *r) {
     }
     r->p = z;
     z = round_price(r, code);
-    if (!z && eu_number(r->t, r->n, r->p, &a)) {
+    if (!z && eu_count(r->l, r->e, r->t, r->n, r->p, &a)) {
         eu_money_commas(r->l, r->e, code, &a);
         if (!(z = amount(r, &a, code))) {
             put_money(r, &a, code);
@@ -2375,13 +2451,28 @@ static size_t mark_form(de_t *r) {
                     (p >= 3 && eu_space(r->t, r->n, p - 3) == 3);
     if ((z = section_form(r)) != 0)
         return z;
+    /* (* 1972 in Ulm), (* um 1880), († 3. Mai 2010 in Bonn), (* 04.07.1965) */
+    if ((starts(r, p, "*") && life_mark(r, p + 1)) || starts(r, p, "\xe2\x80\xa0")) {
+        int born = r->t[p] == '*';
+        size_t q = skip(r, p + (born ? 1 : 3)), digits = run(r, q), month_end;
+        date_t_ day;
+        (void)eu_word(r->t, r->n, q, w, WORD);
+        if ((digits && digits <= 2 && starts(r, q + digits, ".") && month_name(r, skip(r, q + digits + 1), &month_end)) || (digits && digits <= 2 && date_at(r, q, &day))) {
+            add(r, born ? "tgeboren am" : "tgestorben am");
+            return p + (born ? 1 : 3);
+        }
+        if (digits == 4 || (born && (in(w, " um vor nach in im zwischen ") || month_name(r, q, &month_end)))) {
+            add(r, born ? "tgeboren" : "tgestorben");
+            return p + (born ? 1 : 3);
+        }
+    }
     /* −8 °C, +14, ±0,5 */
     d = dash(r, p);
     if ((d || starts(r, p, "+")) && free_left && is_digit(r, p + (d ? d : 1))) {
         size_t q = p + (d ? d : 1);
         /* 5 -3: an operator's */
         add(r, d ? "wminus" : "wplus");
-        if (!eu_number(r->t, r->n, q, &a))
+        if (!eu_count(r->l, r->e, r->t, r->n, q, &a))
             return 0;
         if (is_digit(r, q)) {
             size_t used = r->used;
@@ -2520,7 +2611,7 @@ static size_t word_form(de_t *r) {
 }
 static size_t amount_form(de_t *r) {
     eu_number_t a;
-    return eu_number(r->t, r->n, r->p, &a) ? amount(r, &a, NULL) : 0;
+    return eu_count(r->l, r->e, r->t, r->n, r->p, &a) ? amount(r, &a, NULL) : 0;
 }
 static size_t round_form(de_t *r) {
     return round_price(r, NULL);
