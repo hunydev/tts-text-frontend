@@ -14,6 +14,7 @@
  * long); verbalize reads the items. */
 #include "tts_text_frontend/ttf_language_pack.h"
 #include "../../src/core/internal.h"
+#include "../../src/semantic/meridiem.h"
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -1127,8 +1128,15 @@ static size_t period_at(const ttf_engine_t *e, const char *t, size_t n, size_t q
     char w[48];
     size_t z = word_after(t, n, q, w, sizeof(w), NULL);
     const char *v;
-    if (!z || (v = res(e, "ar_period", w)) == NULL)
-        return 0;
+    if (!z || (v = res(e, "ar_period", w)) == NULL) {
+        int pm;
+        /* 3:15 p.m., 9 AM: said like م and ص */
+        if ((z = ttf_meridiem_end(t, n, q, &pm)) == 0)
+            return 0;
+        *written = 0;
+        *key = pm ? "pm" : "am";
+        return z;
+    }
     *written = strcmp(w, "ص") && strcmp(w, "م");
     *key = !strcmp(w, "ص") ? "am" : !strcmp(w, "م") ? "pm" : v;
     if (word_is(w, "الظهر|العصر|الصبح|الفجر|بالليل|الليل|المغرب|العشاء")) {
@@ -1150,6 +1158,9 @@ static size_t clock_at(const char *t, size_t n, size_t p, int *h, int *mm) {
     if (*h > 24 || *mm > 59)
         return 0;
     q += 3;
+    /* 1:12.5 is a ratio */
+    if (q + 1 < n && t[q] == '.' && digit(t[q + 1]))
+        return 0;
     if (q + 2 < n && t[q] == ':' && digit(t[q + 1]) && digit(t[q + 2]))
         q += 3;
     return q;
@@ -1584,6 +1595,25 @@ static size_t classify_number(const ttf_pack_input_t *in, ttf_semantic_t *s, siz
         add(&it, "No:%s", x.d);
         add(&it, "R:gregorian");
         return finish(in, s, q + 2, "year", &it);
+    }
+    /* لويس 14 ملك فرنسا, الملكة إليزابيث 2: the number of a king, said as an ordinal when a title is near
+       (سجل لويس 14 نقطة stays a count) */
+    if (!lead && !x.dot && !x.comma && strlen(x.d) <= 2 && atoi(x.d) >= 1 && atoi(x.d) <= 30 && p && t[p - 1] == ' ') {
+        int queen = prev_word_is(t, p, "إليزابيث|كاترين|كليوباترا|مارغريت");
+        if (queen || prev_word_is(t, p, "لويس|هنري|جورج|تشارلز|إدوارد|ويليام|وليام|فيليب|فرانسوا|فريدريك|كارل|ألفونسو|"
+                                        "نابليون|نيكولاس|نيقولا|بطرس|ألكسندر|رمسيس|تحتمس|أمنحتب|بيوس|بولس|بندكت|ريتشارد|جيمس")) {
+            size_t name = p - 1;
+            char next[64];
+            size_t after = word_after(t, n, q, next, sizeof(next), NULL);
+            while (name && t[name - 1] != ' ')
+                --name;
+            if ((after && word_is(next, "ملك|ملكة|إمبراطور|إمبراطورة|قيصر|بابا|فرعون")) ||
+                ((!after || !word_is(next, "عاما|عام|سنة|سنوات|أعوام|مرة|مرات")) &&
+                 prev_word_is(t, name, "الملك|الملكة|البابا|الإمبراطور|الإمبراطورة|القيصر|الفرعون|للملك|والملك|عهد|حكم"))) {
+                add(&it, queen ? "Of:%d" : "O:%d", atoi(x.d));
+                return finish(in, s, q, "ordinal", &it);
+            }
+        }
     }
     /* 9:30, ٩:٠٠ مساء, 14:07: a clock time; 1:45 after a duration word: hours and minutes;
        2:1 after a ratio word: a ratio (no time after a sign: -2 الصبح is minus two) */
@@ -2144,6 +2174,17 @@ static size_t letter_code(const char *t, size_t n, size_t p, items_t *it) {
     }
     return 0;
 }
+/* mc²: two or three small letters with a power on them are variables, not a unit (km²). */
+static size_t powered_letters(const ttf_engine_t *e, const char *t, size_t n, size_t p) {
+    size_t z = p;
+    char noun[64];
+    while (z < n && t[z] >= 'a' && t[z] <= 'z')
+        ++z;
+    return z - p >= 2 && z - p <= 3 && has(t, n, z, "²") && !(p && alpha(t[p - 1])) &&
+                   !unit_at(e, t, n, p, noun, sizeof(noun))
+               ? z - p
+               : 0;
+}
 static size_t maths(const ttf_engine_t *e, const char *t, size_t n, size_t p, items_t *it) {
     static const struct {
         const char *mark, *key;
@@ -2166,6 +2207,12 @@ static size_t maths(const ttf_engine_t *e, const char *t, size_t n, size_t p, it
                 add(&m, "W:%s", ln);
                 ++numbers;
                 z = le;
+                goto operand_done;
+            }
+            if ((le = powered_letters(e, t, n, z)) != 0) {
+                add(&m, "L:%.*s", (int)le, t + z);
+                ++numbers;
+                z += le;
                 goto operand_done;
             }
             if (z < n && alpha(t[z]) && !(z + 1 < n && alpha(t[z + 1]))) {
@@ -2202,7 +2249,7 @@ static size_t maths(const ttf_engine_t *e, const char *t, size_t n, size_t p, it
             size_t after = z + strlen(op[k].mark), le2;
             while (after < n && (t[after] == ' ' || t[after] == '('))
                 ++after;
-            if (!(after < n && (digit(t[after]) || arabic_letter_name(t, n, after, &le2) ||
+            if (!(after < n && (digit(t[after]) || arabic_letter_name(t, n, after, &le2) || powered_letters(e, t, n, after) ||
                                 (alpha(t[after]) && !(after + 1 < n && alpha(t[after + 1])))))) {
                 /* 5 + 1.8 × المسافة: an operator before a word ends the expression */
                 if (op[k].strong && numbers >= 1 && after < n && ar_at(t, n, after)) {
@@ -2277,10 +2324,11 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     }
     /* $1,299, €45 مليون, £2,450: a currency sign before the amount */
     {
-        static const char *const sign[] = {"$", "€", "£", "¥", NULL};
+        static const char *const sign[] = {"US$", "$", "€", "£", "¥", "₩", NULL};
         int k;
         for (k = 0; sign[k]; ++k)
-            if (has(t, n, p, sign[k]) && p + strlen(sign[k]) < n && digit(t[p + strlen(sign[k])])) {
+            if (has(t, n, p, sign[k]) && p + strlen(sign[k]) < n && digit(t[p + strlen(sign[k])]) &&
+                !(k == 0 && p && alpha(t[p - 1]))) {
                 const char *cv = res(e, "ar_currency", sign[k]);
                 if (!cv)
                     break;
@@ -2445,7 +2493,10 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     }
     {
         size_t le;
-        if (ar_at(t, n, p) && arabic_letter_name(t, n, p, &le) && (z = maths(e, t, n, p, &it)) != 0)
+        /* س = 5; E = mc² */
+        if (((ar_at(t, n, p) && arabic_letter_name(t, n, p, &le)) ||
+             (alpha(t[p]) && has(t, n, p + 1, " = ") && !(p && (alpha(t[p - 1]) || digit(t[p - 1]))))) &&
+            (z = maths(e, t, n, p, &it)) != 0)
             return finish(in, s, z, "maths", &it);
     }
     if (ar_at(t, n, p)) {

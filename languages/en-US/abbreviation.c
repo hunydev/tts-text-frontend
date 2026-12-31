@@ -482,6 +482,29 @@ size_t ttf_en_classify_abbreviation(const ttf_pack_input_t *in, ttf_semantic_t *
         out->value[0] = '\0';
         return 0;
     }
+    /* Take vitamin D. Then rest, Plan B. We go: the letter names the word before it, so the dot ends the sentence */
+    if (used == 1) {
+        static const char *const labels[] = {"vitamin", "vitamins", "plan", "grade", "type", "class", "group", "section",
+                                             "appendix", "option", "part", "hepatitis", "team", "exhibit", "category",
+                                             "column", "gate", "terminal", "schedule", "zone"};
+        size_t q = start, w, k;
+        char key[16];
+        while (q && horizontal(in->text[q - 1]))
+            --q;
+        w = q;
+        while (w && alpha(in->text[w - 1]))
+            --w;
+        if (q < start && q - w > 0 && q - w < sizeof(key)) {
+            for (k = 0; k < q - w; ++k)
+                key[k] = lower(in->text[w + k]);
+            key[k] = '\0';
+            for (k = 0; k < sizeof(labels) / sizeof(*labels); ++k)
+                if (!strcmp(key, labels[k])) {
+                    out->value[0] = '\0';
+                    return 0;
+                }
+        }
+    }
     /* Do not consume the prefix of an identifier such as U.S.Beta, U.S.2,
        or U.S.-C. Bare Korean particles are a normal code-mixed boundary. */
     if (end < in->length &&

@@ -1806,6 +1806,17 @@ size_t ttf_ko_classify_digit_identifier(const ttf_pack_input_t *in, ttf_semantic
         size_t c = a_end + 1, c_end = digit_run(t, n, c), la = a_end - b, lb = c_end - c;
         ttf_semantic_t shared = {0};
         size_t consumed;
+        char body = b >= 2 ? t[b - 1] == ' ' ? t[b - 2] : t[b - 1] : 0;
+        /* ISO 9001:2015 구천일 이천십오: the year of a standard */
+        if (la >= 3 && la <= 5 && lb == 4 && body >= 'A' && body <= 'Z' && ((t[c] == '1' && t[c + 1] == '9') || (t[c] == '2' && t[c + 1] == '0')) &&
+            !(c_end < n && (t[c_end] == ':' || t[c_end] == '.' || t[c_end] == '-' || alnum(t[c_end])))) {
+            memcpy(s->value, t + b, la);
+            s->value[la] = '\0';
+            memcpy(s->secondary, t + c, lb);
+            s->secondary[lb] = '\0';
+            s->unit[0] = '\0';
+            return classified(in, s, c_end, TTF_SEM_CARDINAL, "ko:standard-year");
+        }
         if (la > 3 || lb > 3 || (la > 1 && t[b] == '0') || (lb > 1 && t[c] == '0') ||
             (c_end < n && (t[c_end] == ':' || t[c_end] == '.' || t[c_end] == '-' || alnum(t[c_end]))))
             return 0;

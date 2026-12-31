@@ -16,6 +16,7 @@
  * between its digit groups. */
 #include "tts_text_frontend/ttf_language_pack.h"
 #include "../../src/core/internal.h"
+#include "../../src/semantic/meridiem.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -359,6 +360,10 @@ static size_t dash_len(const char *t, size_t n, size_t p) {
     else if (has(t, n, a, "-"))
         b = a + 1;
     else if (has(t, n, a, "–"))
+        b = a + 3;
+    else if (has(t, n, a, "~")) /* 3~5 วัน */
+        b = a + 1;
+    else if (has(t, n, a, "～"))
         b = a + 3;
     else
         return 0;
@@ -1050,6 +1055,30 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
                     return finish(in, s, l, "lit", th, "");
             }
         }
+        /* W28.5xH30 cm, W60 x D40 x H75 ซม.: sides named by a letter */
+        if (strchr("WHLD", t[p]) && !(p && (alpha(t[p - 1]) || digit(t[p - 1])))) {
+            size_t r = p, last = 0, sides = 0;
+            int g, d;
+            while (r < n && t[r] && strchr("WHLD", t[r])) {
+                size_t b0 = spaces(t, n, r + 1);
+                if (!(b0 < n && digit(t[b0])))
+                    break;
+                last = scan_number(t, n, b0, &g, &d);
+                ++sides;
+                r = spaces(t, n, last);
+                if (r < n && (t[r] == 'x' || t[r] == 'X'))
+                    r = spaces(t, n, r + 1);
+                else if (has(t, n, r, "×"))
+                    r = spaces(t, n, r + 2);
+                else
+                    break;
+            }
+            if (sides >= 2 && last - p < 60 && !(last < n && (digit(t[last]) || t[last] == '-'))) {
+                size_t ue = unit_after(e, t, n, last, key, sizeof(key));
+                snprintf(v, sizeof(v), "%.*s|%s", (int)(last - p), t + p, ue ? key : "");
+                return finish(in, s, ue ? ue : last, "sides", v, "");
+            }
+        }
         /* UTC+7 ยูทีซีบวกเจ็ด; SN 7H2, LOT 2409B: two to four capitals before a number are spelled */
         {
             size_t l = p;
@@ -1193,8 +1222,8 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         q = spaces(t, n, q + 2);
     }
     if (q < n && (t[q] == '$' || has(t, n, q, "฿") || has(t, n, q, "€") || has(t, n, q, "£") ||
-                  has(t, n, q, "¥"))) {
-        size_t w = t[q] == '$' ? 1 : has(t, n, q, "฿") || has(t, n, q, "€") ? 3 : 2, end;
+                  has(t, n, q, "¥") || has(t, n, q, "₩"))) {
+        size_t w = t[q] == '$' ? 1 : has(t, n, q, "฿") || has(t, n, q, "€") || has(t, n, q, "₩") ? 3 : 2, end;
         char cur[8];
         snprintf(cur, sizeof(cur), "%.*s", (int)w, t + q);
         if (q + w + 1 < n && t[q + w] == ' ' && digit(t[q + w + 1]))
@@ -1457,6 +1486,16 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         !has(t, n, spaces(t, n, z + 6), "น.")) {
         snprintf(v, sizeof(v), "%d|%d|%d", atoi(t + q), atoi(t + z + 1), atoi(t + z + 4));
         return finish(in, s, z + 6, "duration", v, "");
+    }
+    /* 3:15 p.m. สิบห้านาฬิกาสิบห้านาที: the Thai clock has twenty-four hours */
+    if (!*sign && z - q <= 2 && z + 2 < n && t[z] == ':' && digit(t[z + 1]) && digit(t[z + 2]) && atoi(t + q) >= 1 &&
+        atoi(t + q) <= 12 && atoi(t + z + 1) <= 59) {
+        int pm;
+        size_t me = ttf_meridiem_end(t, n, z + 3, &pm);
+        if (me) {
+            snprintf(v, sizeof(v), "%d|%.2s", atoi(t + q) % 12 + (pm ? 12 : 0), t + z + 1);
+            return finish(in, s, me, "time", v, "");
+        }
     }
     /* times: 14.00 น., 06:00, 20:00 น., 10.00-22.00 น. */
     if (!*sign && z - q <= 2 && z + 2 < n && (t[z] == '.' || t[z] == ':') && digit(t[z + 1]) && digit(t[z + 2]) &&
@@ -2150,6 +2189,28 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
             if (z < n2)
                 TRY(word(e, b, ex[z] == '=' ? "equals" : "times"));
             i = z + 1;
+        }
+        return unit_reading(e, b, f1);
+    }
+    if (!strcmp(mode, "sides")) {
+        /* W28.5xH30|cm */
+        size_t i = 0;
+        field(v, 0, f0, sizeof(f0));
+        field(v, 1, f1, sizeof(f1));
+        while (f0[i]) {
+            if (digit(f0[i])) {
+                size_t w = strspn(f0 + i, "0123456789.,");
+                char num[48];
+                snprintf(num, sizeof(num), "%.*s", (int)w, f0 + i);
+                TRY(number(e, b, num));
+                i += w;
+                continue;
+            }
+            if (strchr("WHLD", f0[i]))
+                TRY(letter(e, b, f0[i]));
+            else if (f0[i] != ' ' && ((unsigned char)f0[i] & 0xc0) != 0x80)
+                TRY(word(e, b, "times"));
+            ++i;
         }
         return unit_reading(e, b, f1);
     }

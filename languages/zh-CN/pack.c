@@ -11,6 +11,7 @@
  * keeps the source in value; verbalize reads value in that mode. */
 #include "tts_text_frontend/ttf_language_pack.h"
 #include "../../src/core/internal.h"
+#include "../../src/semantic/meridiem.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -821,10 +822,27 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
                       cue_before(e, "compute_cue", t, p, 9) ? "mathc" : "math", t + p, m, spec);
     }
 
+    /* 第①条 第一条 */
+    if (has(t, n, p, "\xE2\x91") && (unsigned char)t[p + 2] >= 0xa0 && (unsigned char)t[p + 2] <= 0xb3 && prev_is(t, p, "第")) {
+        char number[8];
+        int l = snprintf(number, sizeof(number), "%d", (unsigned char)t[p + 2] - 0x9f);
+        return finish(in, s, p + 3, "int", number, (size_t)l, "");
+    }
+    /* E = mc² E等于mc的平方: small letters with a power, spaced */
+    if (alpha(t[p]) && !(p && alnum(t[p - 1])) && has(t, n, p + 1, " = ")) {
+        size_t z = p + 4;
+        while (z < n && t[z] >= 'a' && t[z] <= 'z')
+            ++z;
+        if (z - p - 4 >= 2 && z - p - 4 <= 3 && superscript(t, n, z, &w) && !(z + w < n && alnum(t[z + w]))) {
+            char formula[24];
+            int l = snprintf(formula, sizeof(formula), "%c=%.*s", t[p], (int)(z + w - p - 4), t + p + 4);
+            return finish(in, s, z + w, "math", formula, (size_t)l, "");
+        }
+    }
     /* Currency before the amount: ¥128 $9.99 HK$100 €20 £50 ₩10,000; a range
        ¥80～¥120 八十元到一百二十元. */
-    if ((w = word_after(e, "zh_currency", t, n, p)) != 0 && p + w + 1 < n &&
-        (digit(t[p + w]) || (t[p + w] == ' ' && alpha(t[p]) && digit(t[p + w + 1])))) {
+    if ((w = word_after(e, "zh_currency", t, n, p)) != 0 && p + w < n &&
+        (digit(t[p + w]) || (t[p + w] == ' ' && alpha(t[p]) && p + w + 1 < n && digit(t[p + w + 1])))) {
         size_t w2, sp = t[p + w] == ' ';
         snprintf(key, sizeof(key), "%.*s", (int)w, t + p);
         w += sp;
@@ -1162,7 +1180,7 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         return finish(in, s, q + 1, "factorial", t + p, len, "");
     /* 2:05.38 两分零五秒三八: minutes, seconds and hundredths */
     if (len <= 2 && q + 4 < n && t[q] == ':' && digit(t[q + 1]) && digit(t[q + 2]) && t[q + 3] == '.' &&
-        digit(t[q + 4])) {
+        digit(t[q + 4]) && !cue_before(e, "proportion_cue", t, p, 4)) {
         size_t z = digits_end(t, n, q + 4);
         return finish2(in, s, z, "swim", t, p, len, q + 1, z - q - 1, "", "");
     }
@@ -1311,6 +1329,13 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
                     digit(t[z + 2]) && !(z + 3 < n && digit(t[z + 3])))
                     return finish2(in, s, z + 3, "timerange", t, p, end - p, b2, z + 3 - b2, "",
                                    "");
+            }
+            /* 3:15 p.m. 下午三点十五分 */
+            if (!send && h >= 1 && h <= 12) {
+                int pm;
+                size_t me = ttf_meridiem_end(t, n, end, &pm);
+                if (me)
+                    return finish(in, s, me, "time", t + p, end - p, !pm ? "am" : h == 12 ? "noon" : h < 6 ? "pm" : "evening");
             }
             return finish(in, s, end, "time", t + p, end - p, "");
         }
@@ -2249,6 +2274,8 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
         return digits_each(e, b, v, vn, !strcmp(s->secondary, "yao"));
     if (!strcmp(mode, "year"))
         return digits_each(e, b, v, vn, 0);
+    if (!strcmp(mode, "time") && s->secondary[0])
+        TRY(word(e, b, s->secondary));
     if (!strcmp(mode, "time") || !strcmp(mode, "duration"))
         return clock(e, b, v, vn, !strcmp(mode, "duration"));
     if (!strcmp(mode, "minsec")) {

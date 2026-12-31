@@ -170,6 +170,16 @@ int eu_number(const char *t, size_t n, size_t p, eu_number_t *out) {
             q += w + 3;
             out->grouped = 1;
         }
+    /* 1,250,000: a comma that comes twice groups */
+    if (!group && head <= 3 && t[p] != '0' && q + 4 < n && t[q] == ',' && digits_at(t, n, q + 1) == 3 && t[q + 4] == ',' && digits_at(t, n, q + 5) == 3) {
+        while (q < n && t[q] == ',' && digits_at(t, n, q + 1) == 3) {
+            if (!add_digits(out->whole, sizeof(out->whole), t + q + 1, 3))
+                return 0;
+            q += 4;
+        }
+        group = ',';
+        out->grouped = 1;
+    }
     if (!group && head <= 3 && q < n && t[q] == ',' && digits_at(t, n, q + 1) == 3 && q + 4 < n && t[q + 4] == '.' &&
         digits_at(t, n, q + 5) == 2) {
         /* 1,250.00: American grouping, told by its two marks */
@@ -196,6 +206,49 @@ int eu_number(const char *t, size_t n, size_t p, eu_number_t *out) {
     }
     out->end = q;
     return 1;
+}
+size_t eu_short_scale(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t n, const eu_number_t *a) {
+    size_t q = a->end, z;
+    char w[40];
+    if (q >= n || (t[q] != 'k' && t[q] != 'K' && t[q] != 'M') || a->grouped || a->zero_led || strlen(a->part) > 3 ||
+        (q + 1 < n && (eu_letter(t, n, q + 1) || eu_digit(t[q + 1]) || t[q + 1] == '/')) || (a->whole[0] == '0' && t[q] != 'M'))
+        return 0;
+    if (a->mark == ',')
+        return q + 1;
+    if (a->mark || (z = eu_word(t, n, q + 1 + eu_space(t, n, q + 1), w, sizeof(w))) <= q + 1)
+        return 0;
+    /* 2M de euros, 3M d'euros */
+    if (t[q] == 'M' && eu_cue_word(l, e, w, "of")) {
+        z += z < n && t[z] == '\'' ? 1 : z + 3 <= n && !memcmp(t + z, "\xe2\x80\x99", 3) ? 3 : eu_space(t, n, z);
+        if (eu_word(t, n, z, w, sizeof(w)) <= z)
+            return 0;
+    }
+    return eu_cue_word(l, e, w, "short_scale") ? q + 1 : 0;
+}
+size_t eu_tilde(const char *t, size_t n, size_t p) {
+    size_t w = p < n && t[p] == '~'                                       ? 1
+               : p + 3 <= n && (!memcmp(t + p, "\xef\xbd\x9e", 3) || !memcmp(t + p, "\xe3\x80\x9c", 3)) ? 3
+                                                                          : 0,
+           b = p;
+    while (b && t[b - 1] == ' ')
+        --b;
+    return w && b && (eu_digit(t[b - 1]) || t[b - 1] == '%') && digits_at(t, n, p + w + eu_space(t, n, p + w)) ? w : 0;
+}
+void eu_money_commas(const ttf_european_t *l, const ttf_engine_t *e, const char *code, eu_number_t *a) {
+    const char *v = eu_res(l, e, "eu_currency", code);
+    int bars = 0;
+    if (!v || a->mark != ',' || a->grouped || strlen(a->part) != 3 || a->whole[0] == '0')
+        return;
+    for (; *v; ++v)
+        bars += *v == '/';
+    /* a currency without a hundredth (yen, won) has no decimals; 1,000 of another is a round thousand */
+    if (bars > 2 && (strcmp(a->part, "000") || !strcmp(code, "EUR")))
+        return;
+    if (!add_digits(a->whole, sizeof(a->whole), a->part, 3))
+        return;
+    a->part[0] = 0;
+    a->mark = 0;
+    a->grouped = 1;
 }
 unsigned eu_value(const char *digits, size_t n) {
     unsigned v = 0;

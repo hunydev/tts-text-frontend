@@ -144,7 +144,8 @@ eu_abbr	es-ES	depto.	departamento
 eu_abbr	es-ES	admón.	administración
 eu_abbr	es-ES	dir.	director
 eu_abbr	es-ES	gob.	gobierno
-eu_abbr	es-ES	min.	mínimo
+eu_abbr	es-ES	min.	^ministro/ministra
+eu_abbr	es-ES	min.|	mínimo
 eu_abbr	es-ES	mín.	mínimo
 eu_abbr	es-ES	máx.	máximo
 eu_abbr	es-ES	max.	máximo

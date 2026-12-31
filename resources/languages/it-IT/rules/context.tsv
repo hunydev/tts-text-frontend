@@ -126,3 +126,5 @@ boundary_period	it-IT	cap	own_title
 boundary_period	it-IT	gen	own_title
 boundary_period	it-IT	ten	own_title
 boundary_period	it-IT	pres	own_title
+# Il Min. Costa: the small min. stays minutes or a minimum
+boundary_period	it-IT	min	title

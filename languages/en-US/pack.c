@@ -1,5 +1,6 @@
 #include "tts_text_frontend/ttf_language_pack.h"
 #include "../../src/pronunciation/trace.h"
+#include "../../src/semantic/meridiem.h"
 #include "date.h"
 #include "abbreviation.h"
 #include "identifiers.h"
@@ -2003,7 +2004,9 @@ static size_t owner_forms(const ttf_pack_input_t *in, ttf_semantic_t *out) {
             }
             if ((after || lone || word_before(t, p, "dilute|diluted|dilution|ratio|mix|mixed|scale|odds|concentrate|stock") ||
                  (word_before(t, p, "of") && strstr_before(t, p, "ratio of"))) &&
-                !(r < n && (ascii_digit_char(t[r]) || t[r] == ':')) && r - p < sizeof(v)) {
+                !(r < n && (ascii_digit_char(t[r]) || t[r] == ':')) &&
+                /* 1:12.5, 7:5pm: dev_forms reads them */
+                !(r + 1 < n && t[r] == '.' && ascii_digit_char(t[r + 1])) && !ttf_meridiem_end(t, n, r, &(int){0}) && r - p < sizeof(v)) {
                 size_t k, used = 0;
                 for (k = p; k < r; ++k)
                     if (t[k] != ',')
@@ -2745,6 +2748,29 @@ no_file:
                             t[p] == 'N' ? "w:north" : t[p] == 'S' ? "w:south" : t[p] == 'E' ? "w:east" : "w:west",
                             "street-direction");
     }
+    /* UTC+9 u t c plus nine, UTC−05:30 u t c minus five thirty */
+    if ((!strncmp(t + p, "UTC", 3) || !strncmp(t + p, "GMT", 3)) && !(p && (ascii_letter_char(t[p - 1]) || ascii_digit_char(t[p - 1])))) {
+        size_t z = p + 3 + (p + 3 < n && t[p + 3] == ' '), w, a;
+        w = z < n && (t[z] == '+' || t[z] == '-') ? 1
+            : z + 3 <= n && (!memcmp(t + z, "\xe2\x88\x92", 3) || !memcmp(t + z, "\xe2\x80\x93", 3)) ? 3 : 0;
+        for (a = z + w; w && a < n && ascii_digit_char(t[a]); ++a)
+            ;
+        if (w && a > z + w && a - z - w <= 2 && atoi(t + z + w) <= 14) {
+            unsigned minute = 0;
+            size_t end = a;
+            if (a + 2 < n && t[a] == ':' && ascii_digit_char(t[a + 1]) && ascii_digit_char(t[a + 2])) {
+                minute = (unsigned)atoi(t + a + 1);
+                end = a + 3;
+            }
+            if (minute < 60 && !(end < n && (ascii_digit_char(t[end]) || ascii_letter_char(t[end]) || t[end] == ':' || t[end] == '-'))) {
+                int used = snprintf(v, sizeof(v), "w:%s|w:%s|c:%d", t[p] == 'U' ? "u t c" : "g m t", t[z] == '+' ? "plus" : "minus",
+                                    atoi(t + z + w));
+                if (minute)
+                    (void)snprintf(v + used, sizeof(v) - (size_t)used, minute < 10 ? "|w:oh|c:%u" : "|c:%u", minute);
+                return say_span(in, out, end, v, "zone-offset");
+            }
+        }
+    }
     if (ascii_digit_char(t[p]) && !(p && (ascii_digit_char(t[p - 1]) || t[p - 1] == '.' || t[p - 1] == ',' ||
                                           t[p - 1] == '/' || t[p - 1] == ':' || ascii_letter_char(t[p - 1])))) {
         size_t a;
@@ -3154,6 +3180,20 @@ no_file:
             return say_span(in, out, a, v, "card-ending");
         }
     not_card:
+        /* Open until 24:00 midnight, as 00:00 is; a range keeps its own reading */
+        if (a - p == 2 && !strncmp(t + p, "24:00", 5 <= n - p ? 5 : n - p) && p + 5 <= n && !(p && t[p - 1] == '-') &&
+            !(p + 5 < n && (ascii_digit_char(t[p + 5]) || t[p + 5] == ':' || t[p + 5] == '-' || t[p + 5] == '.' ) &&
+              !(t[p + 5] == '.' && !(p + 6 < n && ascii_digit_char(t[p + 6])))))
+            return say_span(in, out, p + 5, "w:midnight", "midnight-24");
+        /* Meet at 7:5pm: 7:05 with its zero left out */
+        if (a - p <= 2 && a + 3 < n && t[a] == ':' && t[a + 1] >= '1' && t[a + 1] <= '9' && atoi(t + p) >= 1 && atoi(t + p) <= 12) {
+            size_t m = a + 2 + (t[a + 2] == ' ');
+            if (m + 1 < n && (t[m] == 'a' || t[m] == 'p') && t[m + 1] == 'm' &&
+                !(m + 2 < n && (ascii_letter_char(t[m + 2]) || ascii_digit_char(t[m + 2])))) {
+                (void)snprintf(v, sizeof(v), "c:%d|w:oh|c:%c|w:%c m", atoi(t + p), t[a + 1], t[m]);
+                return say_span(in, out, m + 2, v, "short-minute");
+            }
+        }
         /* in 2:31:08 two hours thirty one minutes and eight seconds; 1:18.442 one minute eighteen
            point four four two seconds; 2h 40m two hours forty minutes */
         if (a - p <= 2 && a + 5 < n && t[a] == ':' && ascii_digit_char(t[a + 1]) && ascii_digit_char(t[a + 2]) &&
@@ -3171,12 +3211,22 @@ no_file:
                            mi == 1 ? "minute" : "minutes", se, se == 1 ? "second" : "seconds");
             return say_span(in, out, a + 6, v, "duration");
         }
-        if (a - p <= 2 && a + 4 < n && t[a] == ':' && ascii_digit_char(t[a + 1]) && ascii_digit_char(t[a + 2]) &&
-            t[a + 3] == '.' && ascii_digit_char(t[a + 4])) {
+        for (k = a + 1; a - p <= 2 && k < n && k < a + 4 && t[a] == ':' && ascii_digit_char(t[k]); ++k)
+            ;
+        if (a - p <= 2 && k > a + 1 && k + 1 < n && t[a] == ':' && t[k] == '.' && ascii_digit_char(t[k + 1])) {
             unsigned mi = (unsigned)atoi(t + p);
-            for (r = a + 4; r < n && ascii_digit_char(t[r]); ++r)
+            size_t two = k == a + 3;
+            for (r = k + 1; r < n && ascii_digit_char(t[r]); ++r)
                 ;
-            if (r - a - 4 <= 3 && !(r < n && ascii_letter_char(t[r]))) {
+            /* The scale is 1:12.5 one to twelve point five */
+            k = p > 40 ? p - 40 : 0;
+            for (; k + 5 < p; ++k)
+                if (!strncmp(t + k, "scale", 5) || !strncmp(t + k, "Scale", 5) || !strncmp(t + k, "ratio", 5) ||
+                    !strncmp(t + k, "Ratio", 5) || !strncmp(t + k, "dilut", 5) || !strncmp(t + k, "Dilut", 5)) {
+                    (void)snprintf(v, sizeof(v), "c:%u|w:to|n:%.*s", mi, (int)(r - a - 1), t + a + 1);
+                    return say_span(in, out, r, v, "decimal-ratio");
+                }
+            if (two && r - a - 4 <= 3 && !(r < n && ascii_letter_char(t[r]))) {
                 (void)snprintf(v, sizeof(v), "c:%u|w:%s|n:%.2s.%.*s|w:seconds", mi, mi == 1 ? "minute" : "minutes",
                                t + a + 1, (int)(r - a - 4), t + a + 4);
                 return say_span(in, out, r, v, "lap-time");

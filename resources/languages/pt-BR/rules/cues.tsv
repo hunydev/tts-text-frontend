@@ -46,3 +46,8 @@ eu_cue	pt-BR	ratio_near	relação|proporção|razão|escala|ratio|compressão|di
 eu_cue	pt-BR	title_feminine	a|à|da|na|pela|uma|e a|cara|senhora
 eu_cue	pt-BR	title_masculine	o|ao|do|no|pelo|um|caro|senhor
 eu_cue	pt-BR	square	no|do|ao|o|pelo|endereço|morada|local|e|em
+# 1:50 and 1:12,5 behind these words are ratios, no hours
+eu_cue	pt-BR	ratio	escala|escala é|escala é de|escala de|à escala|em escala|proporção|proporção de|proporção é|proporção é de|razão de|diluição|diluir
+eu_cue	pt-BR	plate_near	placa|placas|matrícula|matrículas|chapa
+# 10k followers: the k in front of these counts thousands
+eu_cue	pt-BR	short_scale	follower|followers|like|likes|views|seguidores|inscritos|visualizações|visitas|curtidas|downloads|usuários|gostos|euros|dólares|reais

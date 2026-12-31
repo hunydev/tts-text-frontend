@@ -125,7 +125,8 @@ boundary_period	pt-BR	ten	own_title
 boundary_period	pt-BR	fr	own_title
 boundary_period	pt-BR	exmos	1
 boundary_period	pt-BR	exmas	1
-boundary_period	pt-BR	lg	small
+boundary_period	pt-BR	lg	initial_title
+boundary_period	pt-BR	min	title
 boundary_period	pt-BR	lgo	small
 boundary_period	pt-BR	dep	own_title
 boundary_period	pt-BR	des	own_title

@@ -1029,8 +1029,8 @@
       "lang": "ko-KR",
       "area": "콜론이 있는 표준번호",
       "text": "ISO 9001:2015 인증",
-      "left": "\\d",
-      "note": "숫자가 그대로 남음"
+      "want": "아이에스오 구천일 이천십오 인증",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "ko-KR",
@@ -1050,35 +1050,36 @@
       "lang": "en-US",
       "area": "24:00",
       "text": "Open until 24:00.",
-      "left": "\\d",
-      "note": "숫자가 그대로 남음"
+      "want": "Open until midnight.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "en-US",
       "area": "UTC 오프셋(시:분)",
       "text": "The offset is UTC−01:00.",
-      "want": "The offset is you tee see minus one.",
-      "note": "부호가 빠지고 콜론이 남음"
+      "want": "The offset is u t c minus one.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "en-US",
       "area": "UTC 오프셋(시)",
       "text": "It is UTC+9 here.",
-      "want": "It is you tee see plus nine here."
+      "want": "It is u t c plus nine here.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "en-US",
       "area": "낱자 뒤 마침표",
       "text": "Take vitamin D. Then rest.",
       "want": "Take vitamin D. Then rest.",
-      "note": "문장 끝 마침표가 빠짐"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "en-US",
       "area": "오타 시각",
       "text": "Meet at 7:5pm.",
-      "left": "\\d",
-      "note": "7:05pm은 읽음"
+      "want": "Meet at seven oh five p m.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "en-US",
@@ -1087,7 +1088,8 @@
       "want": [
         "The scale is one to twelve point five.",
         "The scale is one to twelve and a half."
-      ]
+      ],
+      "fixed": "2026-12-31"
     },
     {
       "lang": "en-US",
@@ -1116,19 +1118,22 @@
       "want": [
         "イー イコール エムシーのにじょう",
         "イー イコール エムシーにじょう"
-      ]
+      ],
+      "fixed": "2026-12-31"
     },
     {
       "lang": "ja-JP",
       "area": "소수가 있는 비율",
       "text": "縮尺は1:12.5です。",
-      "left": "\\d"
+      "want": "縮尺はいちたいじゅうにてんごです。",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "ja-JP",
       "area": "콜론이 있는 표준번호",
       "text": "ISO 9001:2015",
-      "left": "[\\d:]"
+      "want": "アイエスオー きゅうせんいち にせんじゅうご",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "ja-JP",
@@ -1136,6 +1141,13 @@
       "text": "八百屋で3本買った。",
       "state": "policy",
       "note": "조수사·자릿수가 아닌 한자는 TTS 모델이 읽음"
+    },
+    {
+      "lang": "ja-JP",
+      "area": "소수가 있는 분:초 기록",
+      "text": "1:14.5で優勝",
+      "want": "いっぷんじゅうよんてんごびょうで優勝",
+      "note": "숫자가 그대로 남음"
     },
     {
       "lang": "ja-JP",
@@ -1153,13 +1165,14 @@
       "area": "$만 있는 금액",
       "text": "$5",
       "want": "五美元",
-      "note": "문장 안(价格是$5)과 {@currency}는 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "zh-CN",
       "area": "조항 속 원문자",
       "text": "第①条",
-      "want": "第一条"
+      "want": "第一条",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "zh-CN",
@@ -1169,7 +1182,7 @@
         "E等于mc平方",
         "E等于mc的平方"
       ],
-      "note": "등호와 제곱이 빠짐"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "zh-CN",
@@ -1178,13 +1191,15 @@
       "want": [
         "下午三点十五分",
         "三点十五分"
-      ]
+      ],
+      "fixed": "2026-12-31"
     },
     {
       "lang": "zh-CN",
       "area": "소수가 있는 비율",
       "text": "比例尺是1:12.5。",
-      "want": "比例尺是一比十二点五。"
+      "want": "比例尺是一比十二点五。",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "zh-CN",
@@ -1222,13 +1237,15 @@
       "lang": "vi-VN",
       "area": "라틴 변수식",
       "text": "E = mc²",
-      "left": "²"
+      "want": "E bằng m c bình phương",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "vi-VN",
       "area": "소수가 있는 비율",
       "text": "Tỉ lệ là 1:12,5.",
-      "left": "\\d,|[a-zà-ỹ],[a-zà-ỹ]"
+      "want": "Tỉ lệ là một trên mười hai phẩy năm.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "vi-VN",
@@ -1236,7 +1253,7 @@
       "text": "Ngày sinh: 12/09/1998",
       "request": "ko-KR",
       "want": "Ngày sinh: ngày mười hai tháng chín năm một nghìn chín trăm chín mươi tám",
-      "note": "영어로 판정됨. vi-VN 요청에서는 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "vi-VN",
@@ -1261,44 +1278,50 @@
       "lang": "th-TH",
       "area": "상품 규격",
       "text": "ขนาด W28.5xH30 cm",
-      "left": "\\d"
+      "want": "ขนาด ดับเบิลยูยี่สิบแปดจุดห้าคูณเอชสามสิบเซนติเมตร",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "th-TH",
       "area": "2in1",
       "text": "ปลั๊ก 2in1",
-      "left": "\\d"
+      "want": "ปลั๊ก ทูอินวัน",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "th-TH",
       "area": "5pcs",
       "text": "จำนวน 5pcs",
-      "left": "\\d"
+      "want": "จำนวน ห้าชิ้น",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "th-TH",
       "area": "원화 기호",
       "text": "ราคา ₩5,000",
-      "want": "ราคา ห้าพันวอน"
+      "want": "ราคา ห้าพันวอน",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "th-TH",
       "area": "물결표 범위",
       "text": "3~5 วัน",
       "want": "สามถึงห้าวัน",
-      "note": "~를 '약'으로 읽음. 3-5는 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "th-TH",
       "area": "원문자",
       "text": "①",
-      "left": "①"
+      "want": "หนึ่ง",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "th-TH",
       "area": "영어식 오후 시각",
       "text": "3:15 p.m.",
-      "left": "[a-z:]"
+      "want": "สิบห้านาฬิกาสิบห้านาที",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "th-TH",
@@ -1337,45 +1360,50 @@
       "want": [
         "السعر خمسون دولارا فقط.",
         "السعر خمسون دولارا أمريكيا فقط."
-      ]
+      ],
+      "fixed": "2026-12-31"
     },
     {
       "lang": "ar",
       "area": "원화 기호",
       "text": "السعر ₩5000 فقط.",
-      "want": "السعر خمسة آلاف وون فقط."
+      "want": "السعر خمسة آلاف وون فقط.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "ar",
       "area": "라틴 변수식",
       "text": "E = mc²",
-      "left": "[A-Za-z]"
+      "want": "إي يساوي إم سي تربيع",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "ar",
       "area": "왕 이름 서수",
       "text": "لويس 14 ملك فرنسا.",
       "want": "لويس الرابع عشر ملك فرنسا.",
-      "note": "서수가 아니라 기수로 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "ar",
       "area": "원문자",
       "text": "①",
-      "left": "①"
+      "want": "واحد",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "ar",
       "area": "영어식 오후 시각",
       "text": "3:15 p.m.",
-      "left": "[a-z:]"
+      "want": "الثالثة والربع مساء",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "ar",
       "area": "소수가 있는 비율",
       "text": "المقياس 1:12.5.",
-      "left": "دقيقة",
-      "note": "시각으로 읽음"
+      "want": "المقياس واحد إلى اثني عشر فاصلة خمسة.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "ar",
@@ -1430,60 +1458,63 @@
       "area": "통화 코드 KRW",
       "text": "5000 KRW",
       "want": "cinco mil wones",
-      "note": "₩5000은 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "es-ES",
       "area": "통화 코드 JPY",
       "text": "5000 JPY",
-      "want": "cinco mil yenes"
+      "want": "cinco mil yenes",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "es-ES",
       "area": "통화 코드 CHF",
       "text": "5000 CHF",
-      "want": "cinco mil francos suizos"
+      "want": "cinco mil francos suizos",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "es-ES",
       "area": "¥1,000 (영어식 쉼표)",
       "text": "¥1,000",
       "want": "mil yenes",
-      "note": "쉼표를 소수점으로 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "es-ES",
       "area": "물결표 범위",
       "text": "3~5",
       "want": "tres a cinco",
-      "note": "3-5는 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "es-ES",
       "area": "원문자",
       "text": "①",
-      "left": "①"
+      "want": "uno",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "es-ES",
       "area": "&가 든 약어",
       "text": "R&D",
-      "left": "&",
-      "note": "글자 그대로 남음"
+      "want": "erre y de",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "es-ES",
       "area": "소수가 있는 비율",
       "text": "La escala es 1:12,5.",
-      "left": "\\w,\\w",
-      "note": "시각으로 읽음. de-DE는 읽음"
+      "want": "La escala es uno a doce coma cinco.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "es-ES",
       "area": "직함 Min.(장관)",
       "text": "El Min. Costa recibió a 3 personas.",
-      "left": "m[ií]nimo",
-      "note": "분·최소 약어 min.과 겹침"
+      "want": "El ministro Costa recibió a tres personas.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "es-ES",
@@ -1532,66 +1563,70 @@
       "area": "통화 코드 KRW",
       "text": "5000 KRW",
       "want": "cinco mil wons",
-      "note": "₩5000은 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-BR",
       "area": "통화 코드 JPY",
       "text": "5000 JPY",
-      "want": "cinco mil ienes"
+      "want": "cinco mil ienes",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-BR",
       "area": "통화 코드 CHF",
       "text": "5000 CHF",
-      "want": "cinco mil francos suíços"
+      "want": "cinco mil francos suíços",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-BR",
       "area": "¥1,000 (영어식 쉼표)",
       "text": "¥1,000",
       "want": "mil ienes",
-      "note": "쉼표를 소수점으로 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-BR",
       "area": "물결표 범위",
       "text": "3~5",
       "want": "três a cinco",
-      "note": "3-5는 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-BR",
       "area": "원문자",
       "text": "①",
-      "left": "①"
+      "want": "um",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-BR",
       "area": "&가 든 약어",
       "text": "R&D",
-      "left": "&",
-      "note": "글자 그대로 남음"
+      "want": "erre e dê",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-BR",
       "area": "소수가 있는 비율",
       "text": "A escala é 1:12,5.",
-      "left": "\\w,\\w",
-      "note": "시각으로 읽음. de-DE는 읽음"
+      "want": "A escala é um a doze vírgula cinco.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-BR",
       "area": "직함 Min.(장관)",
       "text": "O Min. Costa recebeu 3 pessoas.",
-      "left": "Min\\.",
-      "note": "분·최소 약어 min.과 겹침"
+      "want": "O ministro Costa recebeu três pessoas.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-BR",
       "area": "이름이 바로 오는 Lg.",
       "text": "O Lg. Camões tem 3 lojas.",
-      "want": "O largo Camões tem três lojas."
+      "want": "O largo Camões tem três lojas.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-BR",
@@ -1656,66 +1691,70 @@
       "area": "통화 코드 KRW",
       "text": "5000 KRW",
       "want": "cinco mil wons",
-      "note": "₩5000은 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-PT",
       "area": "통화 코드 JPY",
       "text": "5000 JPY",
-      "want": "cinco mil ienes"
+      "want": "cinco mil ienes",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-PT",
       "area": "통화 코드 CHF",
       "text": "5000 CHF",
-      "want": "cinco mil francos suíços"
+      "want": "cinco mil francos suíços",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-PT",
       "area": "¥1,000 (영어식 쉼표)",
       "text": "¥1,000",
       "want": "mil ienes",
-      "note": "쉼표를 소수점으로 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-PT",
       "area": "물결표 범위",
       "text": "3~5",
       "want": "três a cinco",
-      "note": "3-5는 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-PT",
       "area": "원문자",
       "text": "①",
-      "left": "①"
+      "want": "um",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-PT",
       "area": "&가 든 약어",
       "text": "R&D",
-      "left": "&",
-      "note": "글자 그대로 남음"
+      "want": "erre e dê",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-PT",
       "area": "소수가 있는 비율",
       "text": "A escala é 1:12,5.",
-      "left": "\\w,\\w",
-      "note": "시각으로 읽음. de-DE는 읽음"
+      "want": "A escala é um a doze vírgula cinco.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-PT",
       "area": "직함 Min.(장관)",
       "text": "O Min. Costa recebeu 3 pessoas.",
-      "left": "Min\\.",
-      "note": "분·최소 약어 min.과 겹침"
+      "want": "O ministro Costa recebeu três pessoas.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-PT",
       "area": "이름이 바로 오는 Lg.",
       "text": "O Lg. Camões tem 3 lojas.",
-      "want": "O largo Camões tem três lojas."
+      "want": "O largo Camões tem três lojas.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "pt-PT",
@@ -1756,26 +1795,28 @@
       "area": "통화 코드 KRW",
       "text": "5000 KRW",
       "want": "cinquemila won",
-      "note": "₩5000은 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "it-IT",
       "area": "통화 코드 JPY",
       "text": "5000 JPY",
-      "want": "cinquemila yen"
+      "want": "cinquemila yen",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "it-IT",
       "area": "통화 코드 CHF",
       "text": "5000 CHF",
-      "want": "cinquemila franchi svizzeri"
+      "want": "cinquemila franchi svizzeri",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "it-IT",
       "area": "¥1,000 (영어식 쉼표)",
       "text": "¥1,000",
       "want": "mille yen",
-      "note": "쉼표를 소수점으로 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "it-IT",
@@ -1785,41 +1826,42 @@
         "da tre a cinque",
         "tre a cinque"
       ],
-      "note": "3-5는 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "it-IT",
       "area": "원문자",
       "text": "①",
-      "left": "①"
+      "want": "uno",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "it-IT",
       "area": "&가 든 약어",
       "text": "R&D",
-      "left": "&",
-      "note": "글자 그대로 남음"
+      "want": "erre e di",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "it-IT",
       "area": "소수가 있는 비율",
       "text": "La scala è 1:12,5.",
-      "left": "\\w,\\w",
-      "note": "시각으로 읽음. de-DE는 읽음"
+      "want": "La scala è uno a dodici virgola cinque.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "it-IT",
       "area": "직함 Min.(장관)",
       "text": "Il Min. Costa ha visto 3 persone.",
-      "left": "minimo",
-      "note": "분·최소 약어 min.과 겹침"
+      "want": "Il ministro Costa ha visto tre persone.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "it-IT",
       "area": "줄임 단위 12,5k",
       "text": "Ha 12,5k follower.",
-      "left": "\\d|k ",
-      "note": "붙여 쓴 k·M"
+      "want": "Ha dodicimilacinquecento follower.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "it-IT",
@@ -1869,46 +1911,49 @@
       "area": "통화 코드 KRW",
       "text": "5000 KRW",
       "want": "cinq mille wons",
-      "note": "₩5000은 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "fr-FR",
       "area": "통화 코드 JPY",
       "text": "5000 JPY",
-      "want": "cinq mille yens"
+      "want": "cinq mille yens",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "fr-FR",
       "area": "통화 코드 CHF",
       "text": "5000 CHF",
-      "want": "cinq mille francs suisses"
+      "want": "cinq mille francs suisses",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "fr-FR",
       "area": "¥1,000 (영어식 쉼표)",
       "text": "¥1,000",
       "want": "mille yens",
-      "note": "쉼표를 소수점으로 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "fr-FR",
       "area": "물결표 범위",
       "text": "3~5",
       "want": "trois à cinq",
-      "note": "3-5는 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "fr-FR",
       "area": "원문자",
       "text": "①",
-      "left": "①"
+      "want": "un",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "fr-FR",
       "area": "소수가 있는 비율",
       "text": "L'échelle est de 1:12,5.",
-      "left": "\\w,\\w",
-      "note": "시각으로 읽음. de-DE는 읽음"
+      "want": "L'échelle est de un pour douze virgule cinq.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "fr-FR",
@@ -1974,26 +2019,28 @@
         "tausend Yen",
         "eintausend Yen"
       ],
-      "note": "쉼표를 소수점으로 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "de-DE",
       "area": "물결표 범위",
       "text": "3~5",
       "want": "drei bis fünf",
-      "note": "3-5는 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "de-DE",
       "area": "원문자",
       "text": "①",
-      "left": "①"
+      "want": "eins",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "de-DE",
       "area": "영어식 오후 시각",
       "text": "3:15 p.m.",
-      "left": "p\\.m\\."
+      "want": "drei Uhr fünfzehn nachmittags.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "de-DE",

@@ -324,6 +324,9 @@ static int period_kept(const char *value, const char *key, const char *s, size_t
     /* Tél. : 01 …: no sentence starts with a spaced colon */
     if (p > at + 1 && s[p] == ':' && (p + 1 == length || s[p + 1] == ' '))
         return 1;
+    /* TV LG. O preço: an initial or own title written in capitals is a name; MM. Aubry stays a title */
+    if (kind && kind != value && strlen(key) > 1 && s[at - 1] >= 'A' && s[at - 1] <= 'Z' && !(p + 1 < length && s[p + 1] >= 'A' && s[p + 1] <= 'Z'))
+        kind = NULL, value = *value == 'i' ? value : "";
     if (kind && p > at + 1 && ((s[p] >= 'A' && s[p] <= 'Z') || ((unsigned char)s[p] == 0xc3 && p + 1 < length && (unsigned char)s[p + 1] <= 0x9e)) &&
         ((own && kind != value) || (s[at - strlen(key)] >= 'A' && s[at - strlen(key)] <= 'Z') || (at > strlen(key) && (s[at - strlen(key) - 1] == '\'' || (unsigned char)s[at - strlen(key) - 1] == 0x99))))
         return 1;

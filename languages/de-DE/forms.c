@@ -3,6 +3,7 @@
    (kostet einen Euro, in einem Werktag); numbers join words (zehnprozentig, dreimal). Each reader writes a
    program (european.h) for the text at p and returns its end, or 0. */
 #include "german.h"
+#include "../../src/semantic/meridiem.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -66,6 +67,11 @@ static size_t dash(const de_t *r, size_t q) {
            : starts(r, q, "\xe2\x80\x93") || starts(r, q, "\xe2\x80\x94") || starts(r, q, "\xe2\x88\x92") || starts(r, q, "\xe2\x80\x91")
                ? 3
                : 0;
+}
+/* What joins the two ends of a range: a dash, or a tilde between numbers. */
+static size_t span(const de_t *r, size_t q) {
+    size_t w = dash(r, q);
+    return w ? w : eu_tilde(r->t, r->n, q);
 }
 static unsigned value(const de_t *r, size_t q, size_t w) {
     return eu_value(r->t + q, w);
@@ -618,6 +624,15 @@ static size_t amount(de_t *r, const eu_number_t *a, const char *first) {
     }
     if (first)
         return 0;
+    /* 12,5k Follower, 2,3M Aufrufe */
+    if ((z = eu_short_scale(r->l, r->e, r->t, r->n, a)) != 0) {
+        if (r->t[z - 1] == 'M') {
+            put_comma(r, a, 'f');
+            add(r, "tMillionen");
+        } else
+            add(r, "n%.16s%s%.*ss", a->whole, a->part, (int)(3 - strlen(a->part)), "000");
+        return z;
+    }
     if ((q = currency_at(r, a->end, code, sizeof(code))) != 0) {
         /* 5 Pfund Kartoffeln, zwei Euro: the word stays; 9,50 Euro neun Euro fünfzig */
         put_money(r, a, code);
@@ -1073,6 +1088,23 @@ static size_t time_form(de_t *r) {
     }
     if (!clock_at(r, r->p, &a))
         return 0;
+    /* 3:15 p.m., 9 AM; the am of 3:15 am Montag is a word, taken along because the shared grammar takes it */
+    {
+        int pm;
+        z = ttf_meridiem_end(r->t, r->n, a.end, &pm);
+        if (z && a.hour >= 1 && a.hour <= 12 && a.second < 0) {
+            put_clock(r, &a, 0);
+            if (r->t[z - 1] == 'm' && r->t[z - 2] == 'a' && z + 1 < r->n && r->t[z] == ' ' &&
+                (eu_letter(r->t, r->n, z + 1) || eu_digit(r->t[z + 1]))) {
+                add(r, "tam");
+                return z;
+            }
+            add(r, "w%s", pm ? (a.hour == 12 ? "noon" : a.hour < 6 ? "afternoon" : "evening") : a.hour == 12 ? "night" : "morning");
+            if (r->t[z - 1] == '.' && stops(r, z))
+                add(r, ".");
+            return z;
+        }
+    }
     /* 2:41 Std., 3:45 min */
     q = skip(r, a.end);
     if (a.written && a.mark == ':') {
@@ -1100,7 +1132,7 @@ static size_t time_form(de_t *r) {
     }
     /* 8–12 Uhr, 9–11:30 Uhr, 10:00-18:00 */
     q = skip(r, uhr(r, a.end) ? uhr(r, a.end) : a.end);
-    if ((d = dash(r, q)) != 0 && clock_at(r, skip(r, q + d), &b) && b.second < 0) {
+    if ((d = span(r, q)) != 0 && clock_at(r, skip(r, q + d), &b) && b.second < 0) {
         int said = uhr(r, b.end) != 0 || (h_mark(r, b.end) && (timed || a.written));
         if ((said && (!a.written || a.mark == ':' || a.mark == '.')) ||
             (a.written && b.written && a.mark == ':' && b.mark == ':' && !cued(r, r->p, "score")) ||
@@ -1833,20 +1865,20 @@ static size_t range_form(de_t *r) {
     q = a.end;
     /* 10 %–15 %, 20 €–30 €: the sign is said once */
     z = skip(r, q);
-    if (starts(r, z, "%") && dash(r, z + 1) && is_digit(r, z + 1 + dash(r, z + 1)))
+    if (starts(r, z, "%") && span(r, z + 1) && is_digit(r, z + 1 + span(r, z + 1)))
         q = z + 1;
-    else if (starts(r, z, "\xe2\x82\xac") && dash(r, skip(r, z + 3)) && is_digit(r, skip(r, skip(r, z + 3) + dash(r, skip(r, z + 3)))))
+    else if (starts(r, z, "\xe2\x82\xac") && span(r, skip(r, z + 3)) && is_digit(r, skip(r, skip(r, z + 3) + span(r, skip(r, z + 3)))))
         q = skip(r, z + 3);
     s = skip(r, q);
     spaced = s > q;
-    if (!(d = dash(r, s)) || (spaced && !eu_space(r->t, r->n, s + d)))
+    if (!(d = span(r, s)) || (spaced && !eu_space(r->t, r->n, s + d)))
         return 0;
     s = skip(r, s + d);
     if (!eu_number(r->t, r->n, s, &b) || b.zero_led)
         return 0;
     if (!strcmp(a.whole, b.whole) && !a.mark && !b.mark)
         return 0;
-    if (dash(r, b.end) && is_digit(r, b.end + dash(r, b.end))) {
+    if (span(r, b.end) && is_digit(r, b.end + span(r, b.end))) {
         /* 4-4-2 */
         size_t p = r->p, count = 0;
         for (;;) {
@@ -1887,7 +1919,7 @@ static size_t range_form(de_t *r) {
         size_t p = r->p, used = r->used;
         r->p = s;
         z = 0;
-        if (dash(r, b.end) || is_word(r, b.end))
+        if (span(r, b.end) || is_word(r, b.end))
             z = compound_form(r);
         r->p = p;
         if (z)
@@ -2281,9 +2313,12 @@ static size_t currency_first(de_t *r) {
     }
     r->p = z;
     z = round_price(r, code);
-    if (!z && eu_number(r->t, r->n, r->p, &a) && !(z = amount(r, &a, code))) {
-        put_money(r, &a, code);
-        z = per_at(r, a.end);
+    if (!z && eu_number(r->t, r->n, r->p, &a)) {
+        eu_money_commas(r->l, r->e, code, &a);
+        if (!(z = amount(r, &a, code))) {
+            put_money(r, &a, code);
+            z = per_at(r, a.end);
+        }
     }
     r->p = p;
     return z;

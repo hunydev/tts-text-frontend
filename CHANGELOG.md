@@ -1,5 +1,13 @@
 # Changelog
 
+## Limits of the status page fixed (2026-12-31)
+
+- European packs: `4~6` is a range and `~5 kg` about; `7000 KRW`, JPY and CHF are money in the Romance packs; `¥2,000` with an English comma; `3,2M de`, `2M seguidores`, `3M de euros`, `8,5k`; ratios with decimals (`1:7,5`); circled numbers; `H&M`, `R&D`; `Min. Rojas` minister, `Lg. Pombal`; German `4:20 p.m.` (`um 4:20 am Tor` keeps its word).
+- English: `24:00` midnight, `6:5pm` six oh five, `UTC−04:30`, `ratio of 1:7.5`, and the full stop behind `vitamin C.` stays.
+- Korean and Japanese: `ISO 14001:2015`. Japanese, Chinese, Vietnamese and Arabic: `E = mc²`. Chinese: `$8` alone, `第②条`, `4:20 PM`, `1:7.5` as a scale. Thai: `4~6`, `₩`, `W20 x H35`, `2in1`, `pcs`, p.m. Arabic: US$, ₩, p.m., kings' numbers.
+- Vietnamese headings (`Ngày sinh: 03/11/2001`) are Vietnamese in every request.
+- Contract open_limits_v194 (90).
+
 ## Language status page shows what is still open (2026-12-31)
 
 - The workbench page /languages opens with every known limit of the 13 packs and its state: improved, open, a decision needed, waiting for people, or kept on purpose. For limits with an example the state is not written down but judged when the page loads: the example runs through the current engine and is compared with its target reading (`limits` in `tools/web/language_support.json`, 148 entries).

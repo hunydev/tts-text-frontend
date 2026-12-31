@@ -1552,6 +1552,18 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
             }
         }
     }
+    /* E = mc² エムシーのにじょう: small letters with a power behind an equals sign */
+    if (t->script == TTF_SCRIPT_LATIN && t->end - begin >= 2 && t->end - begin <= 3 && begin >= 2 && text[begin - 1] == ' ' &&
+        text[begin - 2] == '=' && t->end + 1 < n && (unsigned char)text[t->end] == 0xc2 &&
+        ((unsigned char)text[t->end + 1] == 0xb2 || (unsigned char)text[t->end + 1] == 0xb3)) {
+        size_t k;
+        for (k = begin; k < t->end && text[k] >= 'a' && text[k] <= 'z'; ++k)
+            s->value[k - begin] = (char)(text[k] - 'a' + 'A');
+        s->value[k - begin] = 0;
+        if (k == t->end)
+            return finish(in, s, t->end, TTF_SEM_INITIALISM, "ja.initialism", "");
+        s->value[0] = 0;
+    }
     /* 1st ファースト, 10th テンス (latin_ordinal). */
     if (digit(text[begin])) {
         size_t q = begin;
@@ -1855,10 +1867,32 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         char key[32];
         while (q < n && digit(text[q]))
             ++q;
+        /* ISO 9001:2015 きゅうせんいち にせんじゅうご */
+        if (q - begin >= 3 && q - begin <= 5 && q + 4 < n && text[q] == ':' && begin >= 2 &&
+            (!strncmp(text + q + 1, "19", 2) || !strncmp(text + q + 1, "20", 2)) && digit(text[q + 3]) && digit(text[q + 4]) &&
+            !(q + 5 < n && (digit(text[q + 5]) || alpha(text[q + 5]))) &&
+            (text[begin - 1] == ' ' ? text[begin - 2] : text[begin - 1]) >= 'A' &&
+            (text[begin - 1] == ' ' ? text[begin - 2] : text[begin - 1]) <= 'Z') {
+            snprintf(s->value, sizeof(s->value), "n:%.*s|w: |n:%.4s", (int)(q - begin), text + begin, text + q + 1);
+            return finish(in, s, q + 5, TTF_SEM_COUNTER, "ja.standard-number", "@say");
+        }
         if (q - begin <= 3 && q + 1 < n && (text[q] == ':' || text[q] == '-') && digit(text[q + 1])) {
             r = q + 1;
             while (r < n && digit(text[r]))
                 ++r;
+            /* 縮尺は1:12.5 いちたいじゅうにてんご */
+            if (text[q] == ':' && r + 1 < n && text[r] == '.' && digit(text[r + 1]) &&
+                cue_near(e, "ratio_cue", text, n, begin, r, 15)) {
+                for (++r; r < n && digit(text[r]); ++r)
+                    ;
+                if (r - begin < sizeof(s->value) && !(r < n && (text[r] == '.' || text[r] == ':' || alpha(text[r])))) {
+                    snprintf(s->value, sizeof(s->value), "%.*s", (int)(r - begin), text + begin);
+                    return finish(in, s, r, TTF_SEM_SYMBOL, "ja.score", "@score");
+                }
+                r = q + 1;
+                while (r < n && digit(text[r]))
+                    ++r;
+            }
             if (r - q - 1 <= 3 &&
                 (r >= n || !(digit(text[r]) || alpha(text[r]) || text[r] == ':' || text[r] == '-' ||
                              text[r] == '.' || text[r] == '/')) &&

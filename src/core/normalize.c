@@ -895,6 +895,8 @@ static int latin_word(const ttf_engine_t *e, const ttf_language_pack_t *pack, co
     }
     return 0;
 }
+static ttf_latin_t sentence_latin(const ttf_engine_t *e, const ttf_pack_input_t *in, size_t begin,
+                                  size_t end, ttf_latin_evidence_t *evidence);
 static const ttf_language_pack_t *latin_sentence(const ttf_engine_t *e, const ttf_pack_input_t *in,
                                                  size_t begin, size_t end) {
     const ttf_language_pack_t *pack = NULL,
@@ -965,9 +967,15 @@ static const ttf_language_pack_t *latin_sentence(const ttf_engine_t *e, const tt
         return NULL;
     if (declared == pack)
         return !tally.cue || (tally.counted && tally.counted >= tally.plain) ? pack : NULL;
-    return tally.counted >= 2 && tally.counted >= tally.plain && (tally.strong_seen || !tally.foreign)
-               ? pack
-               : NULL;
+    if (tally.counted >= 2 && tally.counted >= tally.plain && (tally.strong_seen || !tally.foreign))
+        return pack;
+    /* Ngày sinh: 12/09/1998: one mark other languages have too, but every word is Vietnamese */
+    if (tally.weak_words && !tally.foreign && !tally.other && !strcmp(pack->language_tag, "vi-VN")) {
+        ttf_latin_evidence_t evidence;
+        if (sentence_latin(e, in, begin, end, &evidence) == TTF_LATIN_VI && evidence.own >= 2 && evidence.own == evidence.words)
+            return pack;
+    }
+    return NULL;
 }
 /* A letter of Hangul, kana, Han, Thai or Arabic: the text around it is not written in Latin letters. */
 static int other_letters(const char *s, size_t n) {
