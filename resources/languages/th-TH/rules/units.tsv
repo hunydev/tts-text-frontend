@@ -191,3 +191,5 @@ th_unit	th-TH	₩	วอน
 th_unit	th-TH	pcs	ชิ้น
 th_unit	th-TH	pcs.	ชิ้น
 th_unit	th-TH	pc	ชิ้น
+# a repeated word
+classifier_priority	th-TH	th.repeat	10

@@ -1038,13 +1038,13 @@
       "text": "[[사직야구장]]{@pronounce}",
       "annotated": true,
       "want": "사징냐구장",
-      "note": "형태소 경계가 필요한 합성어"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "ko-KR",
       "area": "발음열: 어절 사이 연음",
-      "state": "open",
-      "note": "pronunciation=hangul은 어절 안에서만 연음을 적용"
+      "state": "policy",
+      "note": "띄어 쓴 낱말 사이의 연음은 읽는 이가 쉬는 자리에 달려 있어, 발음열은 어절 안에서만 연음을 적용"
     },
     {
       "lang": "en-US",
@@ -1096,13 +1096,14 @@
       "area": "대문자로 이어 쓴 도메인",
       "text": "Visit MICHAELKORS.com today.",
       "want": "Visit michaelkors dot com today.",
-      "note": "낱말로 나누지 못해 한 글자씩 읽음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "en-US",
       "area": "문자 은어",
       "text": "I made this 4U.",
-      "want": "I made this for you."
+      "want": "I made this for you.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "en-US",
@@ -1147,13 +1148,14 @@
       "area": "소수가 있는 분:초 기록",
       "text": "1:14.5で優勝",
       "want": "いっぷんじゅうよんてんごびょうで優勝",
-      "note": "숫자가 그대로 남음"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "ja-JP",
       "area": "한자 숫자 예외 사전",
-      "state": "open",
-      "note": "숫자처럼 보이는 단어 목록 확장"
+      "text": "千代田区の七面鳥は3羽です。",
+      "want": "千代田区の七面鳥はさんばです。",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "ja-JP",
@@ -1259,8 +1261,8 @@
       "lang": "vi-VN",
       "area": "대문자 이니셜",
       "text": "WHO công bố 3 báo cáo.",
-      "state": "decide",
-      "note": "베트남어 글자 이름과 영어식 중 무엇으로 읽을지 정하지 않아 그대로 둠"
+      "want": "vê kép hát ô công bố ba báo cáo.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "vi-VN",
@@ -1328,13 +1330,14 @@
       "area": "반복 기호 ๆ",
       "text": "เด็กๆ 3 คน",
       "want": "เด็กเด็ก สามคน",
-      "note": "낱말 경계를 몰라 그대로 둠"
+      "fixed": "2026-12-31"
     },
     {
       "lang": "th-TH",
       "area": "모르는 영어 합성 도메인",
       "text": "www.tbamoffice.com",
-      "left": "[a-z]"
+      "want": "ดับเบิลยูดับเบิลยูดับเบิลยู ดอท ทีบีเอเอ็มออฟฟิศ ดอท คอม",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "th-TH",
@@ -1415,8 +1418,9 @@
     {
       "lang": "ar",
       "area": "불규칙 복수의 성",
-      "state": "open",
-      "note": "사전에 없으면 끝 글자로 추정"
+      "text": "3 محركات",
+      "want": "ثلاثة محركات",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "ar",
@@ -2045,8 +2049,9 @@
     {
       "lang": "de-DE",
       "area": "성을 모르는 명사",
-      "state": "open",
-      "note": "표에 없는 명사는 어미로 성을 짐작. 관사 없는 서수와 1의 형태가 틀릴 수 있음"
+      "text": "Es gibt 1 Vorschlag.",
+      "want": "Es gibt einen Vorschlag.",
+      "fixed": "2026-12-31"
     },
     {
       "lang": "de-DE",
@@ -2067,6 +2072,13 @@
       "area": "원어민 검수와 음성 청취",
       "state": "review",
       "note": "검수 자료를 만들었고, 결과를 기다림"
+    },
+    {
+      "lang": "de-DE",
+      "area": "3격·4격을 다 쓰는 전치사 뒤의 1",
+      "text": "Er wohnt neben 1 Wald.",
+      "want": "Er wohnt neben einem Wald.",
+      "note": "자리를 뜻하면 3격인데 4격 꼴로 읽거나 격을 붙이지 않음"
     }
   ],
   "samples": [

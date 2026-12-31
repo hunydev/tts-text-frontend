@@ -567,6 +567,7 @@ static size_t bare_domain_end(const ttf_pack_input_t *in, size_t begin) {
     const char *s = in->text;
     size_t n = in->length, p = begin, label = begin, labels = 0;
     char tld[32];
+    int shout = 0;
     if (begin &&
         (ascii_letter(s[begin - 1]) || digit(s[begin - 1]) || s[begin - 1] == '.' ||
          s[begin - 1] == '@' || s[begin - 1] == '_' || s[begin - 1] == '-' || s[begin - 1] == '/'))
@@ -585,10 +586,17 @@ static size_t bare_domain_end(const ttf_pack_input_t *in, size_t begin) {
     }
     if (labels < 2 || p - label >= sizeof(tld) || p - label < 2)
         return begin;
+    /* NYTIMES.COM: a host all in capitals counts under COM and ORG (ASP.NET is no host) */
+    if (p - label == 3 && label - begin >= 4 && (!memcmp(s + label, "COM", 3) || !memcmp(s + label, "ORG", 3))) {
+        size_t i = begin;
+        while (i < label && !(s[i] >= 'a' && s[i] <= 'z'))
+            ++i;
+        shout = i == label;
+    }
     for (size_t i = label; i < p; ++i) {
-        if (s[i] < 'a' || s[i] > 'z')
+        if (!shout && (s[i] < 'a' || s[i] > 'z'))
             return begin;
-        tld[i - label] = s[i];
+        tld[i - label] = shout ? (char)(s[i] + 32) : s[i];
     }
     tld[p - label] = '\0';
     if (!ttf_resource_get(in->engine, "url_tld", "*", tld, NULL) ||

@@ -70,7 +70,7 @@
   - 태국 문장에서는 태국 팩만 분류한다(중국어·베트남어 문장과 같다). 전에는 한국어 요청에서 `10-15`를 한국어 식별자 규칙이 가져갔다.
 - 계약 `th_pack3_v91`. 게이트: The other five languages on the owner sets (outputs identical), Korean quick, English, JSUT, ja-tn-eval, Chinese and Vietnamese gates are unchanged; all contracts pass except the three known failures.
 - **남은 것 (정책·사전):**
-  - 홀로 쓰인 영어 약어·상호(OTP, SET, A&B), 태국 고유어 로마자(kaidee), ๆ 반복.
+  - 홀로 쓰인 영어 약어·상호(OTP, SET, A&B), 태국 고유어 로마자(kaidee). ๆ 반복은 2026-12-31에 구현했다(`th_repeat`, 계약 `open_limits_v195`).
   - held-out 저자 사이에 엇갈린 정답(5G ไฟว์จี만)도 있다.
 
 ## 4단계 (2026-10-15)

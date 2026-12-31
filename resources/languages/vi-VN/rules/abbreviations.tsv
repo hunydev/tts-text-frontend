@@ -46,3 +46,93 @@ vi_abbr	vi-VN	ĐBSCL	đồng bằng sông Cửu Long
 vi_abbr	vi-VN	CMND	chứng minh nhân dân
 vi_abbr	vi-VN	CCCD	căn cước công dân
 vi_abbr	vi-VN	KCN	khu công nghiệp
+# Letter names of an initialism (WHO vê kép hát ô), and the initialisms read otherwise: a reading, or = for a word that stays (2026-12-31, owner: as recommended)
+vi_letter	vi-VN	A	a
+vi_letter	vi-VN	B	bê
+vi_letter	vi-VN	C	xê
+vi_letter	vi-VN	D	đê
+vi_letter	vi-VN	E	e
+vi_letter	vi-VN	F	ép
+vi_letter	vi-VN	G	giê
+vi_letter	vi-VN	H	hát
+vi_letter	vi-VN	I	i
+vi_letter	vi-VN	J	gi
+vi_letter	vi-VN	K	ca
+vi_letter	vi-VN	L	e lờ
+vi_letter	vi-VN	M	em
+vi_letter	vi-VN	N	en
+vi_letter	vi-VN	O	ô
+vi_letter	vi-VN	P	pê
+vi_letter	vi-VN	Q	quy
+vi_letter	vi-VN	R	e rờ
+vi_letter	vi-VN	S	ét
+vi_letter	vi-VN	T	tê
+vi_letter	vi-VN	U	u
+vi_letter	vi-VN	V	vê
+vi_letter	vi-VN	W	vê kép
+vi_letter	vi-VN	X	ích
+vi_letter	vi-VN	Y	y
+vi_letter	vi-VN	Z	dét
+vi_letter	vi-VN	Đ	đê
+vi_acronym	vi-VN	CEO	xi i ô
+vi_acronym	vi-VN	AI	ây ai
+vi_acronym	vi-VN	IT	ai ti
+vi_acronym	vi-VN	PR	pi a
+vi_acronym	vi-VN	HR	ết a
+vi_acronym	vi-VN	TV	ti vi
+vi_acronym	vi-VN	OK	ô kê
+vi_acronym	vi-VN	VIP	víp
+vi_acronym	vi-VN	LED	lét
+vi_acronym	vi-VN	SMS	ét em ét
+vi_acronym	vi-VN	IELTS	ai eo
+vi_acronym	vi-VN	GPS	gi pi ét
+vi_acronym	vi-VN	MC	em xi
+vi_acronym	vi-VN	DJ	đi gi
+vi_acronym	vi-VN	IQ	ai kiu
+vi_acronym	vi-VN	EQ	i kiu
+vi_acronym	vi-VN	CV	xi vi
+vi_acronym	vi-VN	HOT	=
+vi_acronym	vi-VN	FAN	=
+vi_acronym	vi-VN	NATO	=
+vi_acronym	vi-VN	ASEAN	=
+vi_acronym	vi-VN	UNESCO	=
+vi_acronym	vi-VN	UNICEF	=
+vi_acronym	vi-VN	FIFA	=
+vi_acronym	vi-VN	UEFA	=
+vi_acronym	vi-VN	OPEC	=
+vi_acronym	vi-VN	APEC	=
+vi_acronym	vi-VN	AIDS	=
+vi_acronym	vi-VN	SARS	=
+vi_acronym	vi-VN	COVID	=
+vi_acronym	vi-VN	NASA	=
+vi_acronym	vi-VN	PIN	=
+vi_acronym	vi-VN	SIM	=
+vi_acronym	vi-VN	RAM	=
+vi_acronym	vi-VN	ROM	=
+vi_acronym	vi-VN	WIFI	=
+vi_acronym	vi-VN	SEA	=
+vi_acronym	vi-VN	VAR	=
+vi_acronym	vi-VN	TOEIC	=
+vi_acronym	vi-VN	TOEFL	=
+vi_acronym	vi-VN	SWIFT	=
+vi_acronym	vi-VN	LASER	=
+vi_acronym	vi-VN	INTERPOL	=
+vi_acronym	vi-VN	GRAB	=
+vi_acronym	vi-VN	SHOPEE	=
+vi_acronym	vi-VN	VISA	=
+vi_acronym	vi-VN	SALE	=
+vi_acronym	vi-VN	SHOP	=
+vi_acronym	vi-VN	LIVE	=
+vi_acronym	vi-VN	NEW	=
+vi_acronym	vi-VN	BIG	=
+vi_acronym	vi-VN	TOP	=
+vi_acronym	vi-VN	BOT	=
+vi_acronym	vi-VN	APP	=
+vi_acronym	vi-VN	WEB	=
+vi_acronym	vi-VN	GYM	=
+vi_acronym	vi-VN	SPA	=
+vi_acronym	vi-VN	BAR	=
+vi_acronym	vi-VN	PUB	=
+vi_abbr	vi-VN	HĐQT	hội đồng quản trị
+vi_acronym	vi-VN	CN	=
+vi_acronym	vi-VN	VN	Việt Nam

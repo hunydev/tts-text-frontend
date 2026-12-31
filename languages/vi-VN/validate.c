@@ -58,7 +58,7 @@ static ttf_status_t record(const ttf_resource_record_t *r, int *handled,
                    : ttf_validation_error(d, "alnum_number supports single_digit=target");
     }
     if (SAME(k, "vi_unit") || SAME(k, "vi_currency") || SAME(k, "vi_scale") || SAME(k, "vi_road") ||
-        SAME(k, "address_symbol") || SAME(k, "vi_idiom") || SAME(k, "vi_prefix") || SAME(k, "vi_abbr") ||
+        SAME(k, "address_symbol") || SAME(k, "vi_idiom") || SAME(k, "vi_prefix") || SAME(k, "vi_abbr") || SAME(k, "vi_letter") || SAME(k, "vi_acronym") ||
         SAME(k, "speech_symbol") || SAME(k, "electronic_word")) {
         *handled = 1;
         return short_key(key, 15) && label(v)

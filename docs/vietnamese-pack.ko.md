@@ -331,7 +331,8 @@ held-out v5의 실패 유형을 고쳤다. 이제 held-out v5도 개발용이다
 - **기호·이모지:** 베트남어 fallback 파일(CLDR 48.2 `vi`)을 넣지 않아 `®`가 registered, `❤️`가 red heart로 읽혔다. 넣고 나서 đã đăng ký, trái tim màu đỏ로 읽는다. CLDR에 없는 ★ ☆ ♡ ✓ ✗ ✘ ♫는 `speech_symbol`로 보충했다.
 - **약어(`abbreviations.tsv`, `vi_abbr`):** TP.HCM thành phố Hồ Chí Minh, TS. tiến sĩ, PGS.TS phó giáo sư tiến sĩ, THPT trung học phổ thông, UBND ủy ban nhân dân, v.v. vân vân 등 46개. 낱말 하나로 있을 때만 푼다. 코드 속(`527/QĐ-UBND`, `VN-Index`)은 그대로다.
 - **그 밖:** ①·⑴·❶·Ⓐ 원문자, `10 a.m.`·`7am`·`9:00 SA`·`5:00 CH`(sáng/chiều), `tỷ lệ 3:2` ba trên hai·`tỉ số 2:1` hai một, 문장 끝 `$15 triệu.`(mười lăm triệu đô la).
-- **그대로 둔 것:** 대문자 이니셜(WHO, GDP)은 읽는 방식을 정하지 않아 TTS에 맡긴다. 다른 문자 단어(北京烤鸭)는 영어 팩과 같이 그대로 둔다.
+- **대문자 이니셜(2026-12-31 결정):** 베트남어 글자 이름으로 읽는다(WHO vê kép hát ô, GDP giê đê pê). 읽는 방식이 따로 굳은 것(CEO xi i ô, AI ây ai)과 낱말로 읽는 것(NATO, UNICEF)은 `vi_acronym`에 둔다. 로마 숫자, 코드, 대문자 제목·인명은 그대로다. 계약 `open_limits_v195`.
+- **그대로 둔 것:** 다른 문자 단어(北京烤鸭)는 영어 팩과 같이 그대로 둔다.
 - 계약 `vi_parity_v87`. 게이트: user eval, Korean quick, English, Japanese, Chinese and Vietnamese gates unchanged.
 
 ## 운영 전환과 남은 확인 (2026-10-13)

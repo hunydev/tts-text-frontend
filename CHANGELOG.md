@@ -1,5 +1,13 @@
 # Changelog
 
+## The remaining limits of the status page (2026-12-31)
+
+- Vietnamese: an initialism is read by its Vietnamese letter names (`WHO` vê kép hát ô, `GDP` giê đê pê); `CEO`, `AI`, `TV`, `OK` and others have a reading of their own, and words (`NATO`, `UNICEF`, `SONY`), Roman numerals, codes, headings and names in capitals stay as written.
+- Korean pronunciation output: ㄴ before the second part of a compound that is not in the dictionary (`사직야구장` 사징냐구장, `서울역` 서울력, `지하철요금` 지하철료금). Liaison between separate words is kept out on purpose.
+- Thai: `เด็กๆ` is said twice; `tbamoffice` in an address is letters and a word. English: `4U` for you, `MICHAELKORS.com` as a word, `NYTIMES.COM` is an address. Japanese: `1:14.5` as minutes and seconds, more words and names with a kanji numeral (`千代田`, `六本木`).
+- Arabic and German: more broken plurals and noun genders.
+- Contract open_limits_v195 (71).
+
 ## Limits of the status page fixed (2026-12-31)
 
 - European packs: `4~6` is a range and `~5 kg` about; `7000 KRW`, JPY and CHF are money in the Romance packs; `¥2,000` with an English comma; `3,2M de`, `2M seguidores`, `3M de euros`, `8,5k`; ratios with decimals (`1:7,5`); circled numbers; `H&M`, `R&D`; `Min. Rojas` minister, `Lg. Pombal`; German `4:20 p.m.` (`um 4:20 am Tor` keeps its word).

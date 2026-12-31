@@ -1880,6 +1880,18 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
             r = q + 1;
             while (r < n && digit(text[r]))
                 ++r;
+            /* 1:14.5で優勝 いっぷんじゅうよんてんごびょう: minutes, seconds and tenths */
+            if (text[q] == ':' && r == q + 3 && text[q + 1] < '6' && r + 1 < n && text[r] == '.' && digit(text[r + 1]) &&
+                !cue_near(e, "ratio_cue", text, n, begin, r, 15)) {
+                size_t z = r + 1;
+                while (z < n && digit(text[z]))
+                    ++z;
+                if (z - r <= 4 && !(z < n && (text[z] == '.' || text[z] == ':' || alpha(text[z])))) {
+                    snprintf(s->value, sizeof(s->value), "r:%.*s分|r:%d.%.*s秒", (int)(q - begin), text + begin, atoi(text + q + 1),
+                             (int)(z - r - 1), text + r + 1);
+                    return finish(in, s, z, TTF_SEM_COUNTER, "ja.lap-time", "@say");
+                }
+            }
             /* 縮尺は1:12.5 いちたいじゅうにてんご */
             if (text[q] == ':' && r + 1 < n && text[r] == '.' && digit(text[r + 1]) &&
                 cue_near(e, "ratio_cue", text, n, begin, r, 15)) {

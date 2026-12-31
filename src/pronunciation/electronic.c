@@ -235,6 +235,22 @@ static ttf_status_t chunk(const ttf_engine_t *e, const ttf_language_pack_t *sour
             return ttf_buffer_append(out, text, n);
         }
     }
+    /* MICHAELKORS.com: a label of seven capitals or more that would read as a word in small letters */
+    if (word && !strcmp(target->language_tag, "en-US") && n >= 7 && n < 40) {
+        size_t run = 0, longest = 0, vowels = 0, capitals = 0;
+        for (i = 0; i < n; ++i) {
+            int vowel = strchr("aeiouy", key[i]) != NULL;
+            vowels += vowel;
+            capitals += text[i] >= 'A' && text[i] <= 'Z';
+            run = vowel ? 0 : run + 1;
+            if (run > longest)
+                longest = run;
+        }
+        if (capitals == n && vowels && longest <= 3) {
+            ttf_trace_stage(e, TTF_TRACE_POLICY, part, part + n);
+            return ttf_buffer_append(out, key, n);
+        }
+    }
     ttf_trace_stage(e, TTF_TRACE_POLICY, part, part + n);
     return spell(e, target, text, n, out);
 }

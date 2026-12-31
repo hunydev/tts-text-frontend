@@ -448,6 +448,48 @@ static int compound_word(const ttf_engine_t *e, const char *text, size_t bytes, 
     return 0;
 }
 
+/* 사직야구장 사징냐구장, 강변역 강변녁, 지하철요금 지하철료금: ㄴ (ㄹ after ㄹ) before the second
+   part of a compound (제29항). The parts are listed (phoneme_n_insert, from the dictionary's own
+   compounds); 동시통역 ends in a word and not in the station. phoneme_n_insert_not has the syllables
+   around the boundary: 1 behind two syllables or more (언어영역, not 수영역), 2 always (재활용품),
+   3 before a part of one syllable (버스전용, not 안전용품). */
+static int inserted_nasal(const ttf_engine_t *e, const char *text, size_t bytes, const syl_t *s, int n,
+                          syl_t *out) {
+    syl_t p[MAX_WORD];
+    int i, j, k;
+    for (i = 2; i < n; ++i) {
+        if (s[i].o != O_NG || (s[i].v != V_I && !y_vowel(s[i].v)) || s[i - 1].c == C_0)
+            continue;
+        for (j = n; j > i; --j) {
+            const char *rest = text + j * 3, *not, *first;
+            size_t rn = bytes - (size_t)j * 3;
+            if (!lookup(e, "phoneme_n_insert", text + i * 3, (size_t)(j - i) * 3) ||
+                (rn && !lookup(e, "phoneme_suffix", rest, rn)))
+                continue;
+            not = lookup(e, "phoneme_n_insert_not", text + (i - 2) * 3, 9);
+            if (!not)
+                not = lookup(e, "phoneme_n_insert_not", text + (i - 1) * 3, 6);
+            if (not && (*not == '2' || (*not == '1' && i >= 3) || (*not == '3' && j == i + 1)))
+                continue;
+            memcpy(out, s, (size_t)n * sizeof(*s));
+            first = lookup(e, "phoneme_word", text, (size_t)i * 3);
+            if (first && decode_word(first, strlen(first), p, MAX_WORD) == i) {
+                for (k = 0; k < i; ++k) {
+                    out[k] = p[k];
+                    out[k].fixed = k > 0;
+                }
+                out[i - 1].c = s[i - 1].c;
+            }
+            out[i].o = s[i - 1].c == C_L ? O_R : O_N;
+            apply_rules(out, (size_t)n, rn == 3 && !memcmp(rest, "의", 3) ? j : -1);
+            for (k = 0; k < i; ++k)
+                out[k].fixed = 0;
+            return 1;
+        }
+    }
+    return 0;
+}
+
 /* Read one word (n syllables, 3 bytes each) into out (same size). */
 static void read_word(const ttf_engine_t *e, const char *text, size_t bytes, syl_t *out,
                       const word_ctx_t *ctx) {
@@ -512,6 +554,8 @@ static void read_word(const ttf_engine_t *e, const char *text, size_t bytes, syl
         out[k - 1].fixed = 0;
         return;
     }
+    if (n >= 3 && inserted_nasal(e, text, bytes, s, n, out))
+        return;
     /* 공헌활동 공헌활똥, 정책평가를 (when listed): a compound of two or more syllables and a
        listed word of two or more, with a particle, a light verb or nothing after it. A listed
        word whose last syllable is also a particle (주가: 맥주 + 가) is left to the rules
