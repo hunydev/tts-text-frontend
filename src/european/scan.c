@@ -222,6 +222,9 @@ static int comma_thousands(const ttf_european_t *l, const ttf_engine_t *e, const
     if (end > s && eu_cue_word(l, e, w, "scale"))
         return 0;
     dollars = (p && t[p - 1] == '$') || (p > 1 && t[p - 1] == ' ' && t[p - 2] == '$') || (p > 1 && !memcmp(t + p - 2, "\xc2\xa3", 2));
+    /* 1,087 dólares, $1,087: a rate has three decimals; $1,500 and $9,702 are thousands */
+    if (whole == 1 && strcmp(a->part + 1, "00") && ((dollars && a->whole[0] == '1') || (end > s && eu_cue_word(l, e, w, "rate_noun"))))
+        return 0;
     if (dollars || (end > s && eu_cue_word(l, e, w, "whole_noun")))
         return 1;
     /* 1/500,000 */

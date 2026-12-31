@@ -311,7 +311,7 @@ static int three(const char *t, size_t n, size_t p) {
 }
 
 /* People and things are counted whole, so 1,437 người is no decimal. */
-static int counted_next(const char *t, size_t n, size_t p) {
+static int counted_next(const char *t, size_t n, size_t p, int rate) {
     static const char *const words[] = {"ng\xc6\xb0\xe1\xbb\x9di", "h\xe1\xbb\x99", "ng\xc3\xb4i", "chi\xe1\xba\xbf" "c", "b\xe1\xba\xa3n", "binh", "l\xc3\xadnh", "qu\xc3\xa2n",
         "sinh vi\xc3\xaan", "h\xe1\xbb\x8d" "c sinh", "c\xc4\x83n", "con", "cu\xe1\xbb\x91n", "phi\xe1\xba\xbfu", "gh\xe1\xba\xbf", "kh\xc3\xa1n gi\xe1\xba\xa3", "c\xc3\xa2y", "lo\xc3\xa0i",
         "xe", "t\xc3\xa0u", "m\xc3\xa1y bay", "USD", "\xc4\x91\xc3\xb4 la", "d\xe1\xba\xb7m", "l\xc6\xb0\xe1\xbb\xa3t", "tr\xe1\xba\xadn", "nh\xc3\xa2n vi\xc3\xaan", "th\xc3\xa0nh vi\xc3\xaan"};
@@ -319,7 +319,7 @@ static int counted_next(const char *t, size_t n, size_t p) {
     for (k = 0; s > p && k < sizeof(words) / sizeof(*words); ++k) {
         size_t w = strlen(words[k]);
         if (s + w <= n && !memcmp(t + s, words[k], w) && !letter_at(t, n, s + w))
-            return 1;
+            return !(rate && (words[k][0] == 'U' || !strcmp(words[k], "\xc4\x91\xc3\xb4 la"))); /* 1 euro = 1,087 USD */
     }
     return 0;
 }
@@ -359,7 +359,7 @@ static int parse_number(const char *t, size_t n, size_t p, parsed_t *out) {
         else if (dots == 1 && !commas && seps == 1 && (q - marks[0] - 1 != 3 || first_len > 3))
             decimal_at = 0;
         /* 437,569 người, 1,250 USD: a comma before three digits and something counted groups thousands */
-        if (commas == 1 && !dots && q - marks[0] - 1 == 3 && first_len <= 3 && t[p] != '0' && counted_next(t, n, q))
+        if (commas == 1 && !dots && q - marks[0] - 1 == 3 && first_len <= 3 && t[p] != '0' && counted_next(t, n, q, first_len == 1 && (t[q - 1] != '0' || t[q - 2] != '0')))
             decimal_at = -1;
         /* thousands groups are three digits, the first one to three */
         for (i = 0; i < seps; ++i) {
