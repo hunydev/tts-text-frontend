@@ -292,6 +292,16 @@ static void count_word(const int before[TTF_LATIN_COUNT], const int after[TTF_LA
         *foreign_names += (size_t)!german;
     }
     evidence->words += name || memcmp(before, after, TTF_LATIN_COUNT * sizeof(*before)) != 0;
+    evidence->last = 0;
+    for (j = 0; !name && j < TTF_LATIN_COUNT; ++j)
+        evidence->last |= (unsigned)(after[j] > before[j]) << j;
+    if (evidence->last && !evidence->first)
+        evidence->first = evidence->last;
+    for (j = 0; !name && j < TTF_LATIN_COUNT; ++j) {
+        size_t k;
+        for (k = 0; k < TTF_LATIN_COUNT; ++k)
+            evidence->only[j][k] += after[j] > before[j] && after[k] == before[k];
+    }
     for (j = 0; j < TTF_LATIN_COUNT; ++j) {
         own[j] += !name && after[j] > before[j] && after[TTF_LATIN_EN] == before[TTF_LATIN_EN];
         listed[j] += known && !name && after[j] > before[j] && after[TTF_LATIN_EN] == before[TTF_LATIN_EN];
@@ -318,6 +328,10 @@ ttf_latin_t ttf_latin_language(const ttf_engine_t *e, const char *text, size_t l
         return TTF_LATIN_UNKNOWN;
     for (at = 0; at < length && ttf_utf8_decode(text + at, length - at, &cp, &w) == 1;) {
         size_t end;
+        if (cp >= '0' && cp <= '9' && at && text[at - 1] == ' ' && evidence->last)
+            evidence->before_number = evidence->last;
+        if (cp != ' ' && !latin_letter(cp))
+            evidence->last = 0;
         if (!latin_letter(cp) || (cp == 'R' && at + 1 < length && text[at + 1] == '$')) {
             char key[MARK_BYTES + 1] = {0};
             size_t n = cp == 'R' ? 2 : w;

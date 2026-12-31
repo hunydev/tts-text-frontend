@@ -109,6 +109,8 @@ typedef struct {
 } eu_number_t;
 /* 1.347  16 000  2458  7,25  8'5  1,250.00: the number at p. */
 int eu_number(const char *t, size_t n, size_t p, eu_number_t *out);
+/* eu_number, and 16,943 habitantes, $29,521, 50,000 copie: one comma that groups thousands the English way */
+int eu_count(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t n, size_t p, eu_number_t *out);
 /* 12,5k, 2,3M, 10k Follower: the end behind a k or M that counts, or 0 (10k alone may be a race). */
 size_t eu_short_scale(const ttf_european_t *l, const ttf_engine_t *e, const char *t, size_t n, const eu_number_t *a);
 /* The width of a tilde between two numbers (3~5, 3 ～ 5): it stands for a dash there. */

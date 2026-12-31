@@ -1293,6 +1293,27 @@
       "fixed": "2026-12-31"
     },
     {
+      "lang": "vi-VN",
+      "area": "끊기지 않는 공백 뒤의 단위",
+      "text": "Con đường dài 12 km và rộng 8 m.",
+      "want": "Con đường dài mười hai ki-lô-mét và rộng tám mét.",
+      "fixed": "2026-12-31"
+    },
+    {
+      "lang": "vi-VN",
+      "area": "외국 이름이 든 문장의 숫자",
+      "text": "Câu lạc bộ Zürich thắng trận đầu tiên vào năm 1985.",
+      "want": "Câu lạc bộ Zürich thắng trận đầu tiên vào năm một nghìn chín trăm tám mươi lăm.",
+      "fixed": "2026-12-31"
+    },
+    {
+      "lang": "vi-VN",
+      "area": "쉼표로 묶은 수의 범위",
+      "text": "Bà thua với 81,326 - 60,399 phiếu.",
+      "want": "Bà thua với tám mươi mốt nghìn ba trăm hai mươi sáu đến sáu mươi nghìn ba trăm chín mươi chín phiếu.",
+      "note": "앞의 수를 소수로 읽음"
+    },
+    {
       "lang": "th-TH",
       "area": "상품 규격",
       "text": "ขนาด W28.5xH30 cm",
@@ -1563,6 +1584,41 @@
       "note": "검수 자료를 만들었고, 결과를 기다림"
     },
     {
+      "lang": "es-ES",
+      "area": "괄호 속 출생 표시 n.",
+      "text": "Ana Ruiz (n. 1954) es pintora.",
+      "want": "Ana Ruiz (nació en mil novecientos cincuenta y cuatro) es pintora.",
+      "fixed": "2026-12-31"
+    },
+    {
+      "lang": "es-ES",
+      "area": "쉼표로 묶은 천 단위",
+      "text": "El pueblo tiene 18,450 habitantes.",
+      "want": "El pueblo tiene dieciocho mil cuatrocientos cincuenta habitantes.",
+      "fixed": "2026-12-31"
+    },
+    {
+      "lang": "es-ES",
+      "area": "관사만 앞선 로마 숫자",
+      "text": "Las piezas del III y IV son iguales.",
+      "want": "Las piezas del tres y cuatro son iguales.",
+      "note": "이름 없이 쓴 로마 숫자를 글자로 읽거나 그대로 둠"
+    },
+    {
+      "lang": "es-ES",
+      "area": "빗금이 든 기종 이름",
+      "text": "El hidroavión S.9/30 voló bien.",
+      "want": "El hidroavión ese nueve treinta voló bien.",
+      "note": "S.를 토요일로, 9/30을 분수로 읽음"
+    },
+    {
+      "lang": "es-ES",
+      "area": "쉼표로 나열한 도(°) 순위",
+      "text": "Terminó 12°, 2° y 1° en las carreras.",
+      "want": "Terminó duodécimo, segundo y primero en las carreras.",
+      "note": "첫 순위만 서수로 읽고 나머지는 각도로 읽음"
+    },
+    {
       "lang": "pt-BR",
       "area": "제어 @math",
       "text": "4-3{@math}",
@@ -1673,6 +1729,20 @@
       "area": "원어민 검수와 음성 청취",
       "state": "review",
       "note": "검수 자료를 만들었고, 결과를 기다림"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "수 뒤 mil의 성",
+      "text": "Vendeu 500 mil cópias.",
+      "want": "Vendeu quinhentas mil cópias.",
+      "fixed": "2026-12-31"
+    },
+    {
+      "lang": "pt-BR",
+      "area": "소수가 든 기어비",
+      "text": "A relação é de 1,602:1.",
+      "want": "A relação é de um vírgula seiscentos e dois para um.",
+      "note": "콜론이 그대로 남음"
     },
     {
       "lang": "pt-PT",
@@ -1904,6 +1974,20 @@
       "note": "검수 자료를 만들었고, 결과를 기다림"
     },
     {
+      "lang": "it-IT",
+      "area": "al 뒤의 연도",
+      "text": "Il teatro restò chiuso fino al 1978.",
+      "want": "Il teatro restò chiuso fino al millenovecentosettantotto.",
+      "fixed": "2026-12-31"
+    },
+    {
+      "lang": "it-IT",
+      "area": "나열한 배기량의 둘째 값",
+      "text": "Ecco i motori 1.5 e 1.7.",
+      "want": "Ecco i motori uno punto cinque e uno punto sette.",
+      "note": "둘째 값의 점을 쉼표로 읽음"
+    },
+    {
       "lang": "fr-FR",
       "area": "제어 @math",
       "text": "4-3{@math}",
@@ -2002,6 +2086,27 @@
       "note": "검수 자료를 만들었고, 결과를 기다림"
     },
     {
+      "lang": "fr-FR",
+      "area": "생몰일의 au",
+      "text": "Paul Morin (17 mars 1846 – 11 juillet 1903) était peintre.",
+      "want": "Paul Morin (dix-sept mars mille huit cent quarante-six au onze juillet mille neuf cent trois) était peintre.",
+      "fixed": "2026-12-31"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "서수 분모가 붙은 소수",
+      "text": "Il a noté 7,2/10e.",
+      "want": "Il a noté sept virgule deux dixièmes.",
+      "note": "분모의 숫자가 남음"
+    },
+    {
+      "lang": "fr-FR",
+      "area": "별의 분광형",
+      "text": "Un spectre de type B1.5III.",
+      "want": "Un spectre de type bé un point cinq trois.",
+      "note": "점 뒤가 그대로 남음"
+    },
+    {
       "lang": "de-DE",
       "area": "제어 @math",
       "text": "4-3{@math}",
@@ -2096,6 +2201,27 @@
       "want": "Er wohnt neben einem Wald.",
       "note": "자리를 뜻하면 3격인데 4격 꼴로 읽거나 격을 붙이지 않음",
       "fixed": "2026-12-31"
+    },
+    {
+      "lang": "de-DE",
+      "area": "영어 작위 앞의 서수",
+      "text": "Philip war der 5. Earl of Kent.",
+      "want": "Philip war der fünfte Earl of Kent.",
+      "fixed": "2026-12-31"
+    },
+    {
+      "lang": "de-DE",
+      "area": "필름 감도",
+      "text": "Der Film hat ISO 400/27°.",
+      "want": "Der Film hat ISO vierhundert Schrägstrich siebenundzwanzig Grad.",
+      "note": "° 기호를 알코올 도수로 읽음"
+    },
+    {
+      "lang": "de-DE",
+      "area": "글자로 끝나는 기종 번호",
+      "text": "Die Boeing 747-400F landet.",
+      "want": "Die Boeing siebenhundertsiebenundvierzig vierhundert ef landet.",
+      "note": "붙임표를 범위로 읽음"
     }
   ],
   "samples": [

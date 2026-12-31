@@ -297,11 +297,32 @@ typedef struct {
 } parsed_t;
 
 /* Three digits and no fourth at p. */
+/* The space between a number and what belongs to it: plain, no-break (U+00A0) or narrow no-break (U+202F). */
+static size_t gap(const char *t, size_t n, size_t p) {
+    if (p < n && t[p] == ' ')
+        return 1;
+    if (p + 2 <= n && !memcmp(t + p, "\xc2\xa0", 2))
+        return 2;
+    return p + 3 <= n && !memcmp(t + p, "\xe2\x80\xaf", 3) ? 3 : 0;
+}
 static int three(const char *t, size_t n, size_t p) {
     return p + 3 <= n && digit(t[p]) && digit(t[p + 1]) && digit(t[p + 2]) &&
            !(p + 3 < n && digit(t[p + 3]));
 }
 
+/* People and things are counted whole, so 1,437 người is no decimal. */
+static int counted_next(const char *t, size_t n, size_t p, int rate) {
+    static const char *const words[] = {"ng\xc6\xb0\xe1\xbb\x9di", "h\xe1\xbb\x99", "ng\xc3\xb4i", "chi\xe1\xba\xbf" "c", "b\xe1\xba\xa3n", "binh", "l\xc3\xadnh", "qu\xc3\xa2n",
+        "sinh vi\xc3\xaan", "h\xe1\xbb\x8d" "c sinh", "c\xc4\x83n", "con", "cu\xe1\xbb\x91n", "phi\xe1\xba\xbfu", "gh\xe1\xba\xbf", "kh\xc3\xa1n gi\xe1\xba\xa3", "c\xc3\xa2y", "lo\xc3\xa0i",
+        "xe", "t\xc3\xa0u", "m\xc3\xa1y bay", "USD", "\xc4\x91\xc3\xb4 la", "d\xe1\xba\xb7m", "l\xc6\xb0\xe1\xbb\xa3t", "tr\xe1\xba\xadn", "nh\xc3\xa2n vi\xc3\xaan", "th\xc3\xa0nh vi\xc3\xaan"};
+    size_t s = p + gap(t, n, p), k;
+    for (k = 0; s > p && k < sizeof(words) / sizeof(*words); ++k) {
+        size_t w = strlen(words[k]);
+        if (s + w <= n && !memcmp(t + s, words[k], w) && !letter_at(t, n, s + w))
+            return !(rate && (words[k][0] == 'U' || !strcmp(words[k], "\xc4\x91\xc3\xb4 la"))); /* 1 euro = 1,087 USD */
+    }
+    return 0;
+}
 /* Digits with . , or space separators: dots or spaces grouping three digits are
    thousands (15.000, 12 500); a single comma is the decimal mark (2,5); several
    commas of three are English thousands (1,000,000); with both dots and commas
@@ -319,11 +340,11 @@ static int parse_number(const char *t, size_t n, size_t p, parsed_t *out) {
     first_len = q - p;
     while (q + 1 < n && seps < 8 &&
            (((t[q] == '.' || t[q] == ',') && digit(t[q + 1])) ||
-            (t[q] == ' ' && first_len <= 3 && !dots && !commas && three(t, n, q + 1)))) {
+            (gap(t, n, q) && first_len <= 3 && !dots && !commas && three(t, n, q + gap(t, n, q))))) {
         marks[seps++] = q;
         dots += t[q] == '.';
         commas += t[q] == ',';
-        ++q;
+        q += gap(t, n, q) ? gap(t, n, q) : 1;
         while (q < n && digit(t[q]))
             ++q;
     }
@@ -337,9 +358,12 @@ static int parse_number(const char *t, size_t n, size_t p, parsed_t *out) {
             decimal_at = (int)seps - 1;
         else if (dots == 1 && !commas && seps == 1 && (q - marks[0] - 1 != 3 || first_len > 3))
             decimal_at = 0;
+        /* 437,569 người, 1,250 USD: a comma before three digits and something counted groups thousands */
+        if (commas == 1 && !dots && q - marks[0] - 1 == 3 && first_len <= 3 && t[p] != '0' && counted_next(t, n, q, first_len == 1 && (t[q - 1] != '0' || t[q - 2] != '0')))
+            decimal_at = -1;
         /* thousands groups are three digits, the first one to three */
         for (i = 0; i < seps; ++i) {
-            size_t next = i + 1 < seps ? marks[i + 1] : q, len = next - marks[i] - 1;
+            size_t next = i + 1 < seps ? marks[i + 1] : q, space = gap(t, n, marks[i]), len = next - marks[i] - (space ? space : 1);
             if ((int)i == decimal_at)
                 continue;
             if (len != 3 || first_len > 3)
@@ -377,7 +401,7 @@ static int parse_number(const char *t, size_t n, size_t p, parsed_t *out) {
 static size_t suffix_at(const ttf_engine_t *e, const char *t, size_t n, size_t p, char *key,
                         size_t cap, const char *only) {
     static const char *const kinds[] = {"vi_unit", "vi_currency", "vi_scale"};
-    size_t start = p < n && t[p] == ' ' ? p + 1 : p, len, best = 0, k;
+    size_t start = p + gap(t, n, p), len, best = 0, k;
     char probe[16];
     key[0] = 0;
     if (!only || strchr(only, '%')) {
@@ -432,7 +456,7 @@ static size_t amount_tail(const ttf_engine_t *e, const char *t, size_t n, size_t
     if (se)
         end = se;
     else {
-        size_t m = q < n && t[q] == ' ' ? q + 1 : q, k = m;
+        size_t m = q + gap(t, n, q), k = m;
         while (k < n && t[k] != ' ' && t[k] != '/' && k - m < mcap - 1)
             ++k;
         if (k > m && (k < n || (k == n && k - m < mcap))) {
@@ -919,6 +943,25 @@ static size_t vi_dev_forms(const ttf_pack_input_t *in, ttf_semantic_t *s) {
             snprintf(v, sizeof(v), "w:số|n:%.*s", (int)(q - p - 1), t + p + 1);
             return finish(in, s, q, "say", v, "");
         }
+    }
+    /* mùa giải 2005-06: the season's second year in two digits */
+    if (digit(t[p]) && p + 6 < n && (t[p] == '1' || t[p] == '2') && digit(t[p + 1]) && digit(t[p + 2]) && digit(t[p + 3]) &&
+        !(p && (alpha(t[p - 1]) || digit(t[p - 1]) || strchr("-./,", t[p - 1])))) {
+        size_t d = t[p + 4] == '-' ? 1 : p + 7 < n && !memcmp(t + p + 4, "\xe2\x80\x93", 3) ? 3 : 0;
+        int year = atoi(t + p);
+        q = p + 4 + d;
+        if (d && q + 1 < n && digit(t[q]) && digit(t[q + 1]) && year >= 1800 && year < 2100 && (t[q] - '0') * 10 + t[q + 1] - '0' == (year + 1) % 100 &&
+            !(q + 2 < n && (digit(t[q + 2]) || alpha(t[q + 2]) || t[q + 2] == '-' || t[q + 2] == '/'))) {
+            snprintf(v, sizeof(v), "n:%d|w:đến|n:%d", year, year + 1);
+            return finish(in, s, q + 2, "say", v, "");
+        }
+    }
+    /* ASEAN+3, ASEM+1: a group and the ones beside it */
+    if (t[p] == '+' && p >= 3 && t[p - 1] >= 'A' && t[p - 1] <= 'Z' && t[p - 2] >= 'A' && t[p - 2] <= 'Z' && t[p - 3] >= 'A' && t[p - 3] <= 'Z' &&
+        p + 1 < n && digit(t[p + 1]) && !(p + 2 < n && (digit(t[p + 2]) || alpha(t[p + 2]) || t[p + 2] == ':')) &&
+        !(p == 3 || t[p - 4] == ' ')) { /* UTC+7, GMT+7 are times */
+        snprintf(v, sizeof(v), "w:cộng|n:%c", t[p + 1]);
+        return finish(in, s, p + 2, "say", v, "<");
     }
     /* A$42.000 bốn mươi hai nghìn đô la Úc: a dollar sign with a country prefix */
     {
@@ -1479,6 +1522,9 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         if (w0 >= 2 && w0 < p - 1 && t[w0 - 1] == ' ' && digit(t[w0 - 2]) && !digit(t[w0]))
             return finish(in, s, p + 1, "lit", res(e, "number", "math_times"), "");
     }
+    /* Hook & Arn., Smith & Wesson: an ampersand between two words, not in H&M */
+    if (t[p] == '&' && p && t[p - 1] == ' ' && p + 1 < n && t[p + 1] == ' ')
+        return finish(in, s, p + 1, "lit", res(e, "address_symbol", "&"), "");
     /* 2 người lớn + 1 trẻ em cộng: a plus between counted words */
     if (t[p] == '+' && p >= 2 && t[p - 1] == ' ' && (alpha(t[p - 2]) || ((unsigned char)t[p - 2] & 0x80)) &&
         p + 2 < n && t[p + 1] == ' ' && digit(t[p + 2]))

@@ -31,6 +31,8 @@ vi_abbr	vi-VN	THCS	trung học cơ sở
 vi_abbr	vi-VN	UBND	ủy ban nhân dân
 vi_abbr	vi-VN	HĐND	hội đồng nhân dân
 vi_abbr	vi-VN	MTTQ	mặt trận tổ quốc
+vi_abbr	vi-VN	TCN	trước Công nguyên
+vi_abbr	vi-VN	SCN	sau Công nguyên
 vi_abbr	vi-VN	CLB	câu lạc bộ
 vi_abbr	vi-VN	HLV	huấn luyện viên
 vi_abbr	vi-VN	BTC	ban tổ chức
@@ -136,3 +138,9 @@ vi_acronym	vi-VN	PUB	=
 vi_abbr	vi-VN	HĐQT	hội đồng quản trị
 vi_acronym	vi-VN	CN	=
 vi_acronym	vi-VN	VN	Việt Nam
+# names and titles written in English (Mr. Bean, St. Louis, Carlos Sainz Jr.)
+vi_abbr	vi-VN	Mr.	mít tơ
+vi_abbr	vi-VN	Mr	mít tơ
+vi_abbr	vi-VN	Dr.	tiến sĩ
+vi_abbr	vi-VN	St.	Saint
+vi_abbr	vi-VN	Jr.	junior

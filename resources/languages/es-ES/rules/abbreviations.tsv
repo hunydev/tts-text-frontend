@@ -493,3 +493,8 @@ eu_net_word	es-ES	adrian	adrián
 eu_net_word	es-ES	martin	martín
 eu_net_word	es-ES	ruben	rubén
 eu_net_word	es-ES	jesus	jesús
+# titles and names written in English (Mr. Hyde, St. Louis)
+eu_abbr	es-ES	mr.	míster
+eu_abbr	es-ES	st.	^saint
+eu_abbr	es-ES	jr.	júnior
+eu_abbr	es-ES	p.e.	por ejemplo

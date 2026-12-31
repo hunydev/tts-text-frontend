@@ -15,6 +15,11 @@ typedef enum {
    words, `listed` are rows of sentence_word or carry an accent, not only a likely ending. */
 typedef struct {
     size_t words, own, english, listed;
+    /* only[a][b]: words written small (or at the start) that a knows and b does not; the capitals of titles and
+       names (The Steve Allen Show) are left out */
+    size_t only[TTF_LATIN_COUNT][TTF_LATIN_COUNT];
+    /* the languages (a bit each) that know the first such word, and the last one straight before a number */
+    unsigned first, last, before_number;
     int weight[TTF_LATIN_COUNT]; /* what its words, endings, letters and signs add for each language */
 } ttf_latin_evidence_t;
 
