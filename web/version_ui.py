@@ -17,7 +17,7 @@ def pin(name, dependencies=()):
         data, count = re.subn(pattern, lambda m: m[1] + m[2] + versions[dependency].encode() + m[1], data)
         if not count:
             raise SystemExit(f"Missing {dependency} reference in {name}")
-    if name == "index.html":
+    if path.suffix == ".html":
         path.write_bytes(data)
         return
     digest = sha256(data).hexdigest()[:16]
@@ -34,7 +34,9 @@ pin("engine.wasm")
 pin("engine.mjs", ["engine.wasm"])
 pin("resources.gz")
 pin("worker.js", ["engine.mjs", "resources.gz"])
-pin("app.js", ["worker.js"])
+for script in ("app.js", "languages.js", "controls.js"):
+    pin(script, ["worker.js"])
 pin("style.css")
 pin("seal.png")
-pin("index.html", ["app.js", "style.css", "seal.png"])
+for page, script in (("index.html", "app.js"), ("languages.html", "languages.js"), ("controls.html", "controls.js")):
+    pin(page, [script, "style.css", "seal.png"])

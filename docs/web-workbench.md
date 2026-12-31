@@ -180,6 +180,9 @@ worker 시간은 process 시작/네트워크 비용을 제외합니다. 스트�
 적습니다. 한계를 고쳤으면 `fixed`에 날짜를 적습니다. 그 뒤에 다시 틀리면 페이지에 "다시 틀림"으로 나오고
 `web_language_limits` CTest가 실패합니다.
 
+ttf.huny.dev의 `언어별 지원`과 `읽기 지정`은 같은 자료를 씁니다. 빌드할 때 `web/support.py`가 `limits`의 미개선 항목과 `controls`를 가져가고,
+언어별 예문과 설명은 `web/languages.json`에 있습니다. 새 언어팩은 이 파일과 `web/static/index.html`의 언어 목록에 함께 넣습니다(`tests/web/pages.cjs`가 둘이 같은지 봅니다).
+
 `web_workbench` CTest는 C 헤더의 sizeof/offsetof와 ctypes 레이아웃, CLI 출력 일치,
 정책 변경, 요청 격리, 잘못된 요청, 코퍼스 평가, 종료 전 HTTP 콜백을 검증합니다.
 이 HTTP/FFI 검사는 일반 GCC/Clang 빌드에서 실행합니다. Python에 sanitizer 런타임을

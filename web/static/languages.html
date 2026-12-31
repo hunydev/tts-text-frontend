@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <meta name="description" content="13개 언어가 숫자, 날짜, 금액, 약어를 어떻게 읽는지 브라우저에서 직접 확인합니다.">
+  <title>언어별 지원 · TTS Text Frontend</title>
+  <link rel="icon" type="image/png" href="./seal.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./languages.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="./" aria-label="TTS Text Frontend 홈"><img class="logo" src="./seal.png" width="32" height="32" alt=""><span>TTS Text Frontend</span></a>
+  <nav class="pages" aria-label="페이지"><a href="./">정규화</a><a href="./languages.html" aria-current="page">언어별 지원</a><a href="./controls.html">읽기 지정</a></nav>
+  <a class="source" href="https://github.com/hunydev/tts-text-frontend">GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="wrap">
+  <section class="intro plain">
+    <h1>언어별 지원</h1>
+    <p>숫자, 날짜, 금액, 약어를 13개 언어의 규칙으로 읽습니다. 이 페이지의 읽기는 모두 지금 이 브라우저에서 엔진이 만든 결과입니다.</p>
+  </section>
+  <section class="sheet" aria-labelledby="compare-title">
+    <div class="sheet-head"><h2 id="compare-title">같은 입력, 언어별 읽기</h2><span class="engine" role="status" id="engine">엔진 불러오는 중</span></div>
+    <div class="ask">
+      <label for="compare">비교할 입력</label>
+      <input id="compare" type="text" autocomplete="off" spellcheck="false" maxlength="200" value="2026-03-01">
+      <div class="chips" id="inputs"></div>
+    </div>
+    <table class="readings" aria-label="입력을 언어별로 읽은 결과"><tbody id="readings"></tbody></table>
+  </section>
+  <section class="sheet" id="detail" aria-labelledby="detail-title">
+    <div class="sheet-head"><h2 id="detail-title">언어 살펴보기</h2></div>
+    <div class="chips tongues" id="tongues" role="group" aria-label="언어 고르기"></div>
+    <div id="tongue"></div>
+  </section>
+  <footer><span class="privacy"><span aria-hidden="true" class="local-mark"></span>입력한 텍스트는 이 브라우저 안에서만 처리됩니다.</span><span class="foot-links"><a id="version" href="https://github.com/hunydev/tts-text-frontend" hidden></a><a href="./licenses.txt">라이선스</a></span></footer>
+</main>
+</body></html>

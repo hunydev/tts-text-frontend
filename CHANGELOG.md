@@ -1,5 +1,12 @@
 # Changelog
 
+## Language and control pages on ttf.huny.dev (2026-12-31)
+
+- `languages.html` reads one input in all 13 languages side by side and shows, for each language, example sentences with their readings, when the engine picks it by itself, and what it leaves alone or still reads wrongly. `controls.html` lists the reading controls (`{@date}`) with their result in the chosen language. Every reading comes from the engine in the visitor's browser, and each example opens in the normalizer.
+- Example sentences and notes are in `web/languages.json`; open limits, controls and pending reviews come from `tools/web/language_support.json` at build time, and a limit that the engine has outgrown is not shown.
+- `tests/web/pages.cjs` compares the readings of both pages with the native CLI before the site is published.
+- Two new open limits: a formula alone in Chinese (`10 + 5 = 15`) and a ratio alone in Vietnamese (`16:9`).
+
 ## The remaining limits of the status page (2026-12-31)
 
 - Vietnamese: an initialism is read by its Vietnamese letter names (`WHO` vê kép hát ô, `GDP` giê đê pê); `CEO`, `AI`, `TV`, `OK` and others have a reading of their own, and words (`NATO`, `UNICEF`, `SONY`), Roman numerals, codes, headings and names in capitals stay as written.

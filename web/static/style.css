@@ -216,3 +216,75 @@ footer a { white-space: nowrap; }
   .reading-editor { height: 122px; margin-bottom: 14px; font-size: 16px; }
 }
 .reading-list button small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin-top: 2px; color: var(--muted); font-weight: 400; }
+
+/* Page links, and the sheets of the language and control pages. */
+.pages { display: flex; gap: clamp(14px, 2.4vw, 30px); margin-inline: auto clamp(16px, 3vw, 36px); }
+.pages a { padding: 6px 0; font-size: 14px; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; }
+.pages a:hover { color: var(--ink); text-decoration: none; border-color: #c9b8a5; }
+.pages a[aria-current] { color: var(--ink); border-color: var(--seal); }
+.inline { color: var(--seal); text-decoration: underline; text-underline-offset: 3px; }
+.intro.plain { display: block; }
+.intro.plain h1 { font-size: clamp(36px, 4vw, 54px); }
+.sheet { background: #fffefa; border: 1px solid #c9c2b7; border-top: 2px solid var(--ink); border-radius: 5px; box-shadow: 0 5px 16px #3c34230a; overflow: clip; scroll-margin-top: 16px; }
+.sheet + .sheet { margin-top: 28px; }
+.sheet-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 26px; padding: 18px 24px; }
+.sheet h2 { margin: 0; font-size: 18px; font-weight: 710; letter-spacing: -.04em; }
+.sheet h3, .sheet h4 { margin: 0; padding: 22px 24px 10px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.ask { padding: 0 24px 18px; }
+.ask label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 650; color: var(--muted); }
+.ask input { width: 100%; padding: 10px 12px; font: inherit; font-size: 18px; color: var(--ink); background: #fff; border: 1px solid #bdb5a9; border-radius: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.ask .chips { margin-top: 10px; }
+.chips button { padding: 5px 12px; font-size: 13px; color: #5c5150; background: #faf8f3; border: 1px solid #dcd4c9; border-radius: 20px; }
+.chips button:hover { background: #eae6df; }
+.chips button[aria-pressed="true"] { color: #fff; background: var(--ink); border-color: var(--ink); }
+.tongues { padding: 0 24px 20px; border-bottom: 1px solid var(--line); }
+.readings { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.readings th { width: 260px; padding: 0; text-align: start; font-weight: 400; border-top: 1px solid #eae5dd; }
+.readings th button { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 9px; width: 100%; padding: 11px 12px 11px 24px; text-align: start; background: transparent; color: var(--ink); }
+.readings th button:hover b { color: var(--seal); text-decoration: underline; text-underline-offset: 3px; }
+.readings b { font-size: 15px; font-weight: 650; }
+.readings small { font-size: 12px; color: var(--muted); }
+.readings td { height: 46px; padding: 10px 24px; font-size: 16px; line-height: 1.55; text-align: start; overflow-wrap: anywhere; background: #f0f0f4; border-top: 1px solid #e0dfe6; }
+.readings td.same { color: #6b6875; }
+.readings[aria-busy] td { color: #6b6875; }
+.tongue-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding: 24px 24px 0; }
+.sheet .tongue-name h3 { padding: 0; font: 700 28px/1.35 var(--display); letter-spacing: -.03em; }
+.tongue-name span { font-size: 13px; color: var(--muted); }
+.detect { margin: 6px 0 0; padding: 0 24px 20px; color: var(--muted); font-size: 14px; line-height: 1.7; word-break: keep-all; }
+.examples-list { margin: 0; border-bottom: 1px solid #eae5dd; }
+.row { display: grid; grid-template-columns: 148px minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid #eae5dd; }
+.row dt { padding: 13px 8px 13px 24px; font-size: 13px; font-weight: 650; line-height: 1.7; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.row dd { margin: 0; padding: 11px 20px; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+.row .written { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.row .written > :first-child { min-width: 0; flex: 1; }
+.row .said { min-height: 48px; background: #f0f0f4; }
+.row code, .forms code { font: 14px/1.6 ui-monospace, "Cascadia Mono", Consolas, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", monospace; }
+.try { flex: none; font-size: 12px; color: var(--seal); text-decoration: underline; text-underline-offset: 3px; }
+.open .row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.open dt { font-size: 16px; font-weight: 400; color: var(--ink); }
+.open small { display: block; font-size: 12px; color: var(--muted); }
+.open .row .written { display: block; }
+.notes { margin: 0; padding: 0 24px 22px 42px; font-size: 14px; line-height: 1.8; color: #4e4b52; word-break: keep-all; }
+.notes + h4 { border-top: 1px solid #eae5dd; }
+.forms { margin: 0; }
+.forms > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4px 20px; padding: 12px 24px; border-top: 1px solid #eae5dd; }
+.forms dt { overflow-wrap: anywhere; }
+.forms dd { margin: 0; font-size: 14px; line-height: 1.7; word-break: keep-all; }
+.aside { margin: 0; padding: 14px 24px 18px; font-size: 13px; color: var(--muted); }
+.aside:empty { display: none; }
+.foot-links { display: flex; gap: 18px; }
+@media (max-width: 760px) {
+  .mast-inner { flex-wrap: wrap; column-gap: 12px; }
+  .pages { order: 3; width: 100%; margin: 0; gap: 22px; }
+  .pages a { padding: 8px 0 9px; }
+  .brand { padding-block: 12px 4px; }
+  .sheet-head { padding: 14px 16px; } .ask { padding: 0 16px 16px; } .tongues { padding: 0 16px 16px; }
+  .sheet h3, .sheet h4 { padding-inline: 16px; } .tongue-name { padding: 18px 16px 0; } .detect { padding-inline: 16px; }
+  .readings th { width: 38%; } .readings th button { padding-inline: 16px 8px; } .readings td { padding-inline: 14px; }
+  .row, .open .row { grid-template-columns: minmax(0, 1fr); }
+  .row dt { padding: 12px 16px 0; } .open dt { padding-bottom: 6px; }
+  .row dd { padding: 6px 16px 10px; }
+  .forms > div { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
+  .notes { padding-inline: 34px 16px; } .aside { padding-inline: 16px; }
+}
