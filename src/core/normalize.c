@@ -905,6 +905,7 @@ static const ttf_language_pack_t *latin_sentence(const ttf_engine_t *e, const tt
     const char *strong, *weak, *veto;
     size_t j, k;
     latin_tally_t tally = {0};
+    int foreign = 0; /* a letter Vietnamese does not have, in the pack's own request */
     for (j = 0; j < e->pack_count && !pack; ++j)
         if (pack_flag(e, e->packs[j], "latin_sentence", 0))
             pack = e->packs[j];
@@ -931,8 +932,11 @@ static const ttf_language_pack_t *latin_sentence(const ttf_engine_t *e, const tt
                 size_t width;
                 if (ttf_utf8_decode(p + at, w - at, &cp, &width) == 1 &&
                     ttf_script_of(cp) == TTF_SCRIPT_LATIN &&
-                    latin_word(e, pack, strong, weak, veto, p + at, w - at, &tally) < 0)
-                    return NULL;
+                    latin_word(e, pack, strong, weak, veto, p + at, w - at, &tally) < 0) {
+                    if (declared != pack)
+                        return NULL;
+                    foreign = 1;
+                }
                 if (ttf_utf8_decode(p + at, w - at, &cp, &width) == 1 &&
                     (ttf_script_of(cp) == TTF_SCRIPT_HANGUL || ttf_script_of(cp) == TTF_SCRIPT_KANA ||
                      ttf_script_of(cp) == TTF_SCRIPT_HAN))
@@ -958,15 +962,23 @@ static const ttf_language_pack_t *latin_sentence(const ttf_engine_t *e, const tt
             (prev && prev->end == t->begin && prev->script == TTF_SCRIPT_DIGIT))
             continue;
         if (latin_word(e, pack, strong, weak, veto, in->text + t->begin, t->end - t->begin,
-                       &tally) < 0)
-            return NULL;
+                       &tally) < 0) {
+            if (declared != pack)
+                return NULL;
+            foreign = 1;
+        }
     }
     if (tally.strong_seen || tally.weak_words >= 2)
         tally.counted += tally.weak_weight;
     if (tally.other && !(tally.counted >= 2 && tally.counted >= 2 * tally.other))
         return NULL;
-    if (declared == pack)
-        return !tally.cue || (tally.counted && tally.counted >= tally.plain) ? pack : NULL;
+    /* Câu lạc bộ Zürich, The Open Championship: names in other languages inside a Vietnamese sentence (2026-12-31) */
+    if (declared == pack) {
+        if (foreign && !(tally.strong_seen && tally.counted >= 4))
+            return NULL;
+        return !tally.cue || (tally.counted && tally.counted >= tally.plain) || (tally.strong_seen && tally.counted >= 4 && tally.counted > 2 * tally.cue)
+                   ? pack : NULL;
+    }
     if (tally.counted >= 2 && tally.counted >= tally.plain && (tally.strong_seen || !tally.foreign))
         return pack;
     /* Ngày sinh: 12/09/1998: one mark other languages have too, but every word is Vietnamese */
@@ -1107,6 +1119,18 @@ static const ttf_language_pack_t *latin_pack(const ttf_engine_t *e, ttf_latin_t 
     }
     return found;
 }
+/* The words of the sentence written small are more of the request's language than of the one decided:
+   Me First and the Gimme Gimmes è il gruppo ..., a title or names in another language (2026-12-31). */
+static int request_carries(const ttf_latin_evidence_t *evidence, const char *tag, ttf_latin_t language) {
+    size_t j;
+    for (j = 0; j < TTF_LATIN_COUNT; ++j)
+        if (!strncmp(ttf_latin_name((ttf_latin_t)j), tag, 2))
+            return (evidence->only[j][language] >= 2 && evidence->only[j][language] > evidence->only[language][j]) ||
+                   /* Studierte an der École supérieure des arts et métiers und lebte dort bis 1957: a long name in the
+                      middle, but the sentence starts and dates itself in the request's language */
+                   ((evidence->first & evidence->before_number) >> j & 1u && !((evidence->first | evidence->before_number) >> language & 1u));
+    return 0;
+}
 /* A sentence in a language of latin_language.c other than English and Vietnamese, when its pack is
    there. In the pack's own request a sentence without evidence is the pack's, and so is one decided
    for a language that has no pack: a near relative (Italian for a short Spanish line) reads better
@@ -1124,6 +1148,21 @@ static const ttf_language_pack_t *european_sentence(const ttf_engine_t *e, const
     language = sentence_latin(e, in, begin, end, &evidence);
     {
         const ttf_language_pack_t *declared = ttf_find_pack(e, e->default_language), *found = latin_pack(e, language);
+        if (declared && pack_flag(e, declared, "latin_language", 0)) {
+            if (language != TTF_LATIN_UNKNOWN && found != declared && request_carries(&evidence, declared->language_tag, language))
+                return declared;
+            /* ... (en Александр Робак), né le 28 décembre: a name in its own script inside the sentence */
+            for (j = begin; j < end; ++j)
+                if (other_letters(in->text + in->tokens[j].begin, in->tokens[j].end - in->tokens[j].begin))
+                    break;
+            if (j < end) {
+                size_t from = in->tokens[begin].begin;
+                language = ttf_latin_language(e, in->text + from, in->tokens[end - 1].end - from, &evidence);
+                if (language != TTF_LATIN_UNKNOWN && (latin_pack(e, language) == declared ? evidence.own >= 2 : request_carries(&evidence, declared->language_tag, language)))
+                    return declared;
+                return NULL;
+            }
+        }
         /* Boeing 737-800, Fig. 3: a few names or words in the pack's own request stay with it */
         if (language == TTF_LATIN_EN && evidence.words < 4 && declared && pack_flag(e, declared, "latin_language", 0))
             language = TTF_LATIN_UNKNOWN;

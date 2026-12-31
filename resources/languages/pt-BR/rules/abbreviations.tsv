@@ -709,3 +709,6 @@ eu_net_word	pt-BR	estagio	estágio
 eu_net_word	pt-BR	estagios	estágios
 eu_abbr	pt-BR	exmas.	excelentíssimas
 eu_abbr	pt-BR	dep.ª	^deputada
+# titles and names written in English (Mr. Hyde, St. Louis)
+eu_abbr	pt-BR	mr.	míster
+eu_abbr	pt-BR	st.	^saint

@@ -692,3 +692,6 @@ eu_net_word	de-DE	kuehl	kühl
 eu_net_word	de-DE	huette	hütte
 eu_net_word	de-DE	muehle	mühle
 eu_net_word	de-DE	blumenlaedchen	blumenlädchen
+# titles written in English (Mr. Hyde)
+eu_abbr	de-DE	mr.	Mister
+eu_abbr	de-DE	mr	^Mister

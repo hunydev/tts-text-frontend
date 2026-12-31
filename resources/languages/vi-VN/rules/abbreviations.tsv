@@ -138,3 +138,9 @@ vi_acronym	vi-VN	PUB	=
 vi_abbr	vi-VN	HĐQT	hội đồng quản trị
 vi_acronym	vi-VN	CN	=
 vi_acronym	vi-VN	VN	Việt Nam
+# names and titles written in English (Mr. Bean, St. Louis, Carlos Sainz Jr.)
+vi_abbr	vi-VN	Mr.	mít tơ
+vi_abbr	vi-VN	Mr	mít tơ
+vi_abbr	vi-VN	Dr.	tiến sĩ
+vi_abbr	vi-VN	St.	Saint
+vi_abbr	vi-VN	Jr.	junior

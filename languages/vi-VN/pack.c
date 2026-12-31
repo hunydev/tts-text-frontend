@@ -297,6 +297,14 @@ typedef struct {
 } parsed_t;
 
 /* Three digits and no fourth at p. */
+/* The space between a number and what belongs to it: plain, no-break (U+00A0) or narrow no-break (U+202F). */
+static size_t gap(const char *t, size_t n, size_t p) {
+    if (p < n && t[p] == ' ')
+        return 1;
+    if (p + 2 <= n && !memcmp(t + p, "\xc2\xa0", 2))
+        return 2;
+    return p + 3 <= n && !memcmp(t + p, "\xe2\x80\xaf", 3) ? 3 : 0;
+}
 static int three(const char *t, size_t n, size_t p) {
     return p + 3 <= n && digit(t[p]) && digit(t[p + 1]) && digit(t[p + 2]) &&
            !(p + 3 < n && digit(t[p + 3]));
@@ -319,11 +327,11 @@ static int parse_number(const char *t, size_t n, size_t p, parsed_t *out) {
     first_len = q - p;
     while (q + 1 < n && seps < 8 &&
            (((t[q] == '.' || t[q] == ',') && digit(t[q + 1])) ||
-            (t[q] == ' ' && first_len <= 3 && !dots && !commas && three(t, n, q + 1)))) {
+            (gap(t, n, q) && first_len <= 3 && !dots && !commas && three(t, n, q + gap(t, n, q))))) {
         marks[seps++] = q;
         dots += t[q] == '.';
         commas += t[q] == ',';
-        ++q;
+        q += gap(t, n, q) ? gap(t, n, q) : 1;
         while (q < n && digit(t[q]))
             ++q;
     }
@@ -339,7 +347,7 @@ static int parse_number(const char *t, size_t n, size_t p, parsed_t *out) {
             decimal_at = 0;
         /* thousands groups are three digits, the first one to three */
         for (i = 0; i < seps; ++i) {
-            size_t next = i + 1 < seps ? marks[i + 1] : q, len = next - marks[i] - 1;
+            size_t next = i + 1 < seps ? marks[i + 1] : q, space = gap(t, n, marks[i]), len = next - marks[i] - (space ? space : 1);
             if ((int)i == decimal_at)
                 continue;
             if (len != 3 || first_len > 3)
@@ -377,7 +385,7 @@ static int parse_number(const char *t, size_t n, size_t p, parsed_t *out) {
 static size_t suffix_at(const ttf_engine_t *e, const char *t, size_t n, size_t p, char *key,
                         size_t cap, const char *only) {
     static const char *const kinds[] = {"vi_unit", "vi_currency", "vi_scale"};
-    size_t start = p < n && t[p] == ' ' ? p + 1 : p, len, best = 0, k;
+    size_t start = p + gap(t, n, p), len, best = 0, k;
     char probe[16];
     key[0] = 0;
     if (!only || strchr(only, '%')) {
@@ -432,7 +440,7 @@ static size_t amount_tail(const ttf_engine_t *e, const char *t, size_t n, size_t
     if (se)
         end = se;
     else {
-        size_t m = q < n && t[q] == ' ' ? q + 1 : q, k = m;
+        size_t m = q + gap(t, n, q), k = m;
         while (k < n && t[k] != ' ' && t[k] != '/' && k - m < mcap - 1)
             ++k;
         if (k > m && (k < n || (k == n && k - m < mcap))) {

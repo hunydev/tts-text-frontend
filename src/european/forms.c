@@ -2927,6 +2927,41 @@ static size_t operator_at(reader_t *r) {
 
 /* ---- words, letters and marks ---- */
 
+/* (n. 1954), (n. Lugo, 1931), - f. 1986), † 6 de mayo de 1990: born and died, without a gender; fr (v. 1251 vers */
+static size_t life_mark(reader_t *r) {
+    size_t q, b = r->p;
+    int dead, cross = starts(r, r->p, "\xe2\x80\xa0");
+    unsigned month;
+    if (r->l->options & EU_ELIDES && !cross) {
+        if (!b || r->t[b - 1] != '(' || !starts(r, b, "v.") || (!is_digit(r, skip_space(r, b + 2)) && skip_space(r, b + 2) < r->n))
+            return 0;
+        add(r, "tvers");
+        return b + 2;
+    }
+    if (r->l->options || (!cross && !starts(r, b, "n.") && !starts(r, b, "f.")))
+        return 0;
+    dead = cross || r->t[b] == 'f';
+    q = skip_space(r, b + (cross ? 3 : 2));
+    while (b && r->t[b - 1] == ' ')
+        --b;
+    if (dead) {
+        if (!b || !(strchr("(;,-", r->t[b - 1]) || (b >= 3 && dash(r, b - 3) == 3)))
+            return 0;
+    } else if (!b || r->t[b - 1] != '(')
+        return 0;
+    if (!is_digit(r, q) && !eu_upper(r->t, r->n, q) && !starts(r, q, "el ") && !starts(r, q, "en "))
+        return 0;
+    add(r, dead ? "tfalleci\xc3\xb3" : "tnaci\xc3\xb3");
+    if (is_digit(r, q)) {
+        size_t d = run(r, q), s = skip_space(r, q + d);
+        if (starts(r, s, "de "))
+            s += 3;
+        add(r, d <= 2 && month_word(r, s, &month) ? "tel" : "ten");
+    } else if (eu_upper(r->t, r->n, q))
+        add(r, "ten");
+    return r->p + (cross ? 3 : 2);
+}
+
 /* Sr., Avda., EE. UU., p. ej., C/, s/n: rows eu_abbr of the letters, stops and slashes without spaces */
 static size_t abbreviation_at(reader_t *r) {
     char key[24] = "", best[24] = "";
@@ -2969,6 +3004,22 @@ static size_t abbreviation_at(reader_t *r) {
         return 0;
     v = eu_res(r->l, r->e, "eu_abbr", best);
     used = strlen(best);
+    /* El Niño is no spoon */
+    if (r->l->options & EU_GERMAN && !strcmp(best, "el") && r->t[r->p + 1] == 'l')
+        return 0;
+    /* the U.S. Navy; 3 u.s. */
+    if (r->l->options & EU_SOUND_ARTICLES && !strcmp(best, "u.s.") && r->t[r->p] == 'U')
+        return 0;
+    /* la RDC, en RDC, un joueur congolais (RDC): the country; au RDC, the floor */
+    if (r->l->options & EU_ELIDES && !strcmp(best, "rdc") && r->t[r->p] == 'R') {
+        char before[8];
+        size_t i, b = eu_word_before(r->t, r->p, before, sizeof(before));
+        if (b < r->p && (!strcmp(before, "la") || !strcmp(before, "en") || !strcmp(before, "de")))
+            return 0;
+        for (i = 0; i + 4 <= r->n; ++i)
+            if (!memcmp(r->t + i, "ongo", 4))
+                return 0;
+    }
     /* A.C. Milan, the club; a.C. avanti Cristo */
     if (r->l->options & EU_SOUND_ARTICLES && !strcmp(best, "a.c.") && eu_upper(r->t, r->n, r->p))
         return 0;
@@ -3278,6 +3329,9 @@ static size_t calendar_at(reader_t *r) {
             return z;
         }
     }
+    /* un jeu de cartes: the short day has its stop, a number or a dash behind it */
+    if (r->l->options & EU_ELIDES && !strcmp(w, "jeu") && z == end && !is_digit(r, s) && !dash(r, z))
+        return 0;
     if ((v = eu_res(r->l, r->e, "eu_weekday_abbr", w)) != NULL) {
         size_t d = dash(r, z), q = d ? skip_space(r, z + d) : s, e2;
         char second[24];
@@ -3540,7 +3594,18 @@ static size_t roman_at(reader_t *r) {
     z = eu_word(r->t, r->n, s, after, sizeof(after));
     capital = b < r->p && eu_upper(r->t, r->n, b);
     if (capital && !eu_cue_word(r->l, r->e, before, "no_noun") && strlen(before) > 2) {
-        g = eu_gender(r->l, r->e, before);
+        const char *known = eu_res(r->l, r->e, "eu_gender", before);
+        /* Geza II, Agripa II: the ending of a name does not tell its gender */
+        g = known ? *known : EU_MASCULINE;
+        /* Felipe II, el rey Geza II, Herman II de Suabia; but Gloster III, Seneca V, the numbers of works and machines */
+        if (eu_res(r->l, r->e, "eu_cue", "monarch") && !eu_cue_word(r->l, r->e, before, "monarch") && !eu_cue_near(r->l, r->e, r->t, r->n, "ruler") &&
+            !(z > s && eu_cue_word(r->l, r->e, after, "of") && eu_upper(r->t, r->n, skip_space(r, z)))) {
+            /* Glenn V. Cunningham, WrestleMania X-Seven, Series X/S: a letter */
+            if (end - r->p == 1 && end < r->n && (strchr("-/", r->t[end]) || (r->t[end] == '.' && (starts(r, end + 1, ",") || eu_upper(r->t, r->n, skip_space(r, end + 1))))))
+                return 0;
+            add(r, "n%us", value);
+            return end;
+        }
         if (value <= most)
             add(r, "o%u%c", value, g == EU_FEMININE ? 'f' : 'm');
         else
@@ -4110,6 +4175,14 @@ static size_t number_at(reader_t *r) {
         /* en 1980 */
         if (agreement == EU_ALONE && digits == 4 && !a.grouped && a.whole[0] <= '2')
             agreement = rank(r);
+        /* En 1971 alquiló, em 1992 interpreta: a year and a verb; 1992 personas ends in s */
+        if (agreement != EU_ALONE && !(r->l->options & (EU_ELIDES | EU_SOUND_ARTICLES)) && digits == 4 && !a.grouped && (a.whole[0] == '1' || !strncmp(a.whole, "20", 2)) &&
+            eu_cue_before(r->l, r->e, r->t, r->p, "in_year")) {
+            char w[40];
+            size_t q = skip_space(r, a.end);
+            if (eu_word(r->t, r->n, q, w, sizeof(w)) > q && w[strlen(w) - 1] != 's')
+                agreement = EU_ALONE;
+        }
         put_number(r, &a, agreement);
     }
     return a.end;
@@ -4362,6 +4435,142 @@ static size_t postal_at(reader_t *r) {
     add(r, "l%.2s", r->t + q);
     return q + 2;
 }
+/* 1h10:06, 58m56s, 3m6s, 90h08'47: a time run with its marks between the numbers */
+static size_t run_time(reader_t *r) {
+    static const char units[] = "hms";
+    unsigned value[3] = {0};
+    int seen[3] = {0}, last = -1, parts = 0, i;
+    size_t q = r->p, rest;
+    while (q < r->n && eu_digit(r->t[q]) && last < 2) {
+        size_t d = run(r, q);
+        const char *u;
+        if (d > 2)
+            return 0;
+        u = q + d < r->n && r->t[q + d] ? strchr(units, r->t[q + d]) : NULL;
+        if (u && !is_word(r, q + d + 1))
+            i = (int)(u - units), value[i] = eu_value(r->t + q, d), q += d + 1;
+        else if (last >= 0 && last < 2 && q + d < r->n && strchr(":'", r->t[q + d]) && is_digit(r, q + d + 1))
+            i = last + 1, value[i] = eu_value(r->t + q, d), q += d + 1;
+        else if (last == 1 && !is_word(r, q + d))
+            i = 2, value[i] = eu_value(r->t + q, d), q += d;
+        else
+            return 0;
+        if (i <= last)
+            return 0;
+        seen[last = i] = 1;
+        ++parts;
+    }
+    /* 1m10s240: the thousandths behind the seconds */
+    rest = last == 2 && eu_alpha(r->t[q - 1]) ? run(r, q) : 0;
+    /* 9h30 is a clock and 1m80 a height: this form ends in its seconds */
+    if (rest > 3 || is_word(r, q + rest) || parts < 2 || last != 2 || is_word(r, q) || (seen[1] && value[1] > 59) || value[2] > 59)
+        return 0;
+    for (i = 0; i < 3; ++i)
+        if (seen[i])
+            put_count(r, value[i], i == 0 ? "h" : i == 1 ? "min" : "s");
+    if (rest)
+        add(r, r->t[q] == '0' ? "d%.*s" : "n%.*ss", (int)rest, r->t + q);
+    return q + rest;
+}
+/* 4Kids, 49ers, 60ans: a number written against a word; 9q34, 80C88, 2K3: a code of figures and letters;
+   1,1,2-Trichlor, 95/16/CE. The last reader of a token that starts with a figure, so that no figure is left. */
+static size_t glued_at(reader_t *r) {
+    size_t q = r->p, z, turns = 0, letters = 0, small = 0, w, i;
+    eu_number_t a;
+    if ((z = run_time(r)) != 0)
+        return z;
+    memset(&r->g, 0, sizeof(r->g));
+    for (z = q; z < r->n && (eu_digit(r->t[z]) || eu_alpha(r->t[z])); ++z) {
+        letters += eu_alpha(r->t[z]) != 0;
+        small += r->t[z] >= 'a' && r->t[z] <= 'z';
+        turns += z > q && !eu_digit(r->t[z]) != !eu_digit(r->t[z - 1]);
+    }
+    if (turns >= 2 && z - q <= 8 && small <= 1 && !is_word(r, z)) {
+        for (i = q; i < z; i += w)
+            if (eu_digit(r->t[i])) {
+                w = run(r, i);
+                add(r, w >= 3 || r->t[i] == '0' ? "d%.*s" : "n%.*ss", (int)w, r->t + i);
+            } else {
+                for (w = 1; i + w < z && eu_alpha(r->t[i + w]); ++w)
+                    ;
+                add(r, "l%.*s", (int)w, r->t + i);
+            }
+        /* 3q26.3 */
+        if (eu_digit(r->t[z - 1]) && starts(r, z, ".") && run(r, z + 1) && run(r, z + 1) <= 2 && !is_word(r, z + 1 + run(r, z + 1))) {
+            add(r, "wdot");
+            add(r, "n%.*ss", (int)run(r, z + 1), r->t + z + 1);
+            z += 1 + run(r, z + 1);
+        }
+        return z;
+    }
+    if (!eu_count(r->l, r->e, r->t, r->n, q, &a) || a.end - q > 9)
+        return 0;
+    /* 1,602:1 */
+    if (a.mark && starts(r, a.end, ":") && is_digit(r, a.end + 1)) {
+        eu_number_t b;
+        if (!eu_count(r->l, r->e, r->t, r->n, a.end + 1, &b) || is_word(r, b.end))
+            return 0;
+        put_number(r, &a, EU_ALONE);
+        add(r, r->l->options & (EU_ELIDES | EU_GERMAN) ? "wratio" : "wto");
+        put_number(r, &b, EU_ALONE);
+        return b.end;
+    }
+    for (z = a.end; (w = eu_letter(r->t, r->n, z)) != 0; z += w)
+        ;
+    letters = z - a.end;
+    /* 7th Heaven, West 73rd Street: an ordinal of an English name, read as English */
+    if (letters == 2 && !a.mark && (starts(r, a.end, "th") || starts(r, a.end, "st") || starts(r, a.end, "nd") || starts(r, a.end, "rd")))
+        return 0;
+    if (!letters || letters > 24 || is_digit(r, z) || (z < r->n && strchr("_@", r->t[z])))
+        return 0;
+    /* 1ere, 1eres */
+    if (r->l->options & EU_ELIDES && a.end == q + 1 && r->t[q] == '1' && ((letters == 3 && starts(r, a.end, "ere")) || (letters == 4 && starts(r, a.end, "eres")))) {
+        add(r, "o1f");
+        return z;
+    }
+    put_number(r, &a, EU_ALONE);
+    for (i = a.end; i < z && r->t[i] >= 'A' && r->t[i] <= 'Z'; ++i)
+        ;
+    if (i == z && letters <= 4)
+        add(r, "l%.*s", (int)letters, r->t + a.end);
+    else
+        add(r, "t%.*s", (int)letters, r->t + a.end);
+    return z;
+}
+/* 1,1,2,2-Tetrachlorethan: places in the name of a substance; 95/16/EG: a directive */
+static size_t places_at(reader_t *r) {
+    size_t q = r->p, d, count = 0, first = 0, z;
+    if (q && (eu_letter_before(r->t, q) || eu_digit(r->t[q - 1]) || strchr(".,/-:", r->t[q - 1])))
+        return 0;
+    while ((d = run(r, q)) != 0 && d <= 2) {
+        ++count;
+        add(r, "n%.*ss", (int)d, r->t + q);
+        q += d;
+        if (!starts(r, q, ",") || !is_digit(r, q + 1))
+            break;
+        ++q;
+    }
+    if (count >= 3 && d && d <= 2 && starts(r, q, "-") && is_word(r, q + 1))
+        return q;
+    memset(&r->g, 0, sizeof(r->g));
+    q = r->p;
+    first = run(r, q);
+    if (r->l->options & EU_ELIDES) /* slash_france */
+        return 0;
+    if ((first != 2 && first != 4) || !starts(r, q + first, "/") || !(d = run(r, q + first + 1)) || d > 4 || !starts(r, q + first + 1 + d, "/"))
+        return 0;
+    q += first + 2 + d;
+    for (z = q; z < r->n && r->t[z] >= 'A' && r->t[z] <= 'Z'; ++z)
+        ;
+    if (z - q < 2 || z - q > 4 || is_word(r, z) || is_digit(r, z))
+        return 0;
+    add(r, "n%.*ss", (int)first, r->t + r->p);
+    add(r, "wslash");
+    add(r, "n%.*ss", (int)d, r->t + r->p + first + 1);
+    add(r, "wslash");
+    add(r, "l%.*s", (int)(z - q), r->t + q);
+    return z;
+}
 size_t ttf_european_classify(const ttf_european_t *l, const ttf_pack_input_t *in, ttf_semantic_t *s) {
     static const struct { form_t form; const char *mode; } at_digit[] = {
         {phone_brazil, "phone"}, {phone_france, "phone"}, {code_france, "code"}, {every_day, "duration"}, {split_price, "amount"}, {grouped_ordinal, "ordinal"}, {written_code, "code"}, {labelled_code, "code"}, {phone_italy, "phone"}, {triple_at, "range"}, {slash_span, "range"}, {weekday_ordinal, "date"}, {date_named, "date"}, {date_at, "date"},      {dotted_at, "version"},     {lap_at, "duration"}, {duration_at, "duration"}, {hours_range, "time"}, {hour_span, "time"},
@@ -4369,9 +4578,10 @@ size_t ttf_european_classify(const ttf_european_t *l, const ttf_pack_input_t *in
         {ordinal_at, "ordinal"}, {slash_france, "fraction"}, {slash_at, "fraction"}, {fraction_at, "fraction"}, {range_at, "range"},       {house_letter, "code"}, {digits_letters, "code"},
         {amount_at, "amount"},  {number_at, "number"}};
     static const struct { form_t form; const char *mode; } at_mark[] = {
+        {life_mark, "abbr"},
         {phone_brazil, "phone"}, {phone_italy, "phone"}, {phone_france, "phone"}, {phone_at, "phone"}, {short_year, "date"}, {hyphen_number, "code"}, {maths_at, "math"}, {fraction_at, "fraction"}, {signed_at, "sign"}, {currency_first, "amount"}, {unit_alone, "amount"}, {number_sign, "number"}, {operator_at, "math"}, {ampersand, "abbr"}, {slash_period, "amount"}};
     static const struct { form_t form; const char *mode; } at_letter[] = {
-        {one_oclock, "time"}, {joined_letters, "abbr"}, {roman_suffix, "roman"}, {plate_france, "code"}, {law_letter, "code"}, {written_code, "code"}, {labelled_code, "code"}, {currency_first, "amount"}, {unit_alone, "amount"}, {maths_at, "math"}, {version_at, "version"}, {calendar_at, "date"}, {abbreviation_at, "abbr"}, {name_number, "code"}, {letters_at, "code"}, {roman_at, "roman"}, {code_at, "code"}};
+        {one_oclock, "time"}, {life_mark, "abbr"}, {joined_letters, "abbr"}, {roman_suffix, "roman"}, {plate_france, "code"}, {law_letter, "code"}, {written_code, "code"}, {labelled_code, "code"}, {currency_first, "amount"}, {unit_alone, "amount"}, {maths_at, "math"}, {version_at, "version"}, {calendar_at, "date"}, {abbreviation_at, "abbr"}, {name_number, "code"}, {letters_at, "code"}, {roman_at, "roman"}, {code_at, "code"}};
     reader_t r;
     const char *mode = NULL;
     size_t i, end;
@@ -4394,12 +4604,21 @@ size_t ttf_european_classify(const ttf_european_t *l, const ttf_pack_input_t *in
             return finish(l, in, s, &r, end, "code");
         memset(&r.g, 0, sizeof(r.g));
     }
+    if (eu_digit(r.t[r.p])) {
+        if ((end = places_at(&r)) != 0 && !r.g.bad)
+            return finish(l, in, s, &r, end, "code");
+        memset(&r.g, 0, sizeof(r.g));
+    }
     if (l->forms) {
         static const struct { form_t form; const char *mode; } own[] = {
             {version_at, "version"}, {abbreviation_at, "abbr"}, {name_number, "code"}, {letters_at, "code"}, {code_at, "code"}};
         if ((end = l->forms(l, in, r.g.v, sizeof(r.g.v), &mode)) != 0) {
             r.g.n = strlen(r.g.v);
             return finish(l, in, s, &r, end, mode);
+        }
+        if (eu_digit(r.t[r.p]) && !(r.p && (eu_letter_before(r.t, r.p) || eu_digit(r.t[r.p - 1]) || strchr(".,:/_@", r.t[r.p - 1])))) {
+            memset(&r.g, 0, sizeof(r.g));
+            return (end = glued_at(&r)) != 0 && !r.g.bad ? finish(l, in, s, &r, end, "code") : 0;
         }
         if (!is_word(&r, r.p))
             return 0;
@@ -4418,6 +4637,11 @@ size_t ttf_european_classify(const ttf_european_t *l, const ttf_pack_input_t *in
             memset(&r.g, 0, sizeof(r.g));
             if ((end = at_digit[i].form(&r)) != 0 && !r.g.bad)
                 return finish(l, in, s, &r, end, at_digit[i].mode);
+        }
+        if (!(r.p && (eu_letter_before(r.t, r.p) || strchr("_@", r.t[r.p - 1])))) {
+            memset(&r.g, 0, sizeof(r.g));
+            if ((end = glued_at(&r)) != 0 && !r.g.bad)
+                return finish(l, in, s, &r, end, "code");
         }
         return 0;
     }

@@ -632,3 +632,6 @@ eu_net_word	it-IT	disponibilita	disponibilità
 eu_net_word	it-IT	liberta	libertà
 eu_net_word	it-IT	sanita	sanità
 eu_net_word	it-IT	mobilita	mobilità
+# titles and names written in English (Mr. Hyde, St. Louis)
+eu_abbr	it-IT	mr.	mister
+eu_abbr	it-IT	st.	^saint

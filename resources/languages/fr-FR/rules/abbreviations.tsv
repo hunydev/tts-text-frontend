@@ -668,3 +668,6 @@ eu_net_word	fr-FR	bibliotheque	bibliothèque
 eu_net_word	fr-FR	mediatheque	médiathèque
 eu_net_word	fr-FR	fete	fête
 eu_net_word	fr-FR	foret	forêt
+# names written in English (St. Louis, Gary Hall Jr.)
+eu_abbr	fr-FR	st.	^saint
+eu_abbr	fr-FR	jr.	junior
