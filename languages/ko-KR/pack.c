@@ -174,6 +174,12 @@ static const char *below_zero(const ttf_engine_t *e, const ttf_semantic_t *s) {
     return ttf_resource_get(e, "quantity_prefix", "ko-KR", key, NULL);
 }
 
+/* 시속 120km/h, 섭씨 25℃, 영하 -5℃: the text already has the word that the unit or the minus sign
+   would add (prefix_written, 2026-12-31; it was 시속 시속 백이십 킬로미터). */
+static const char *unit_prefix(const ttf_engine_t *e, const ttf_semantic_t *s) {
+    return !strcmp(s->rule, "ko:prefix-written") ? "" : resource(e, "quantity_prefix", s->unit, "");
+}
+
 static ttf_status_t cardinal(const ttf_engine_t *e, const char *value, ttf_buffer_t *out) {
     char integer[TTF_IR_VALUE_SIZE];
     const char *p = value, *fraction = NULL;
@@ -361,13 +367,19 @@ static ttf_status_t standalone_native(const ttf_engine_t *e, const char *value, 
     return TTF_OK;
 }
 
+/* unit_spacing=attached (2026-12-31, user request): a number and the unit after it are one word
+   (천구백오십년, 백오십배, 오기가바이트); the default keeps the space of NIKL article 43. text starts
+   with that space: " ", " 시", " 분의 ". */
+static const char *unit_text(const ttf_engine_t *e, const char *text) {
+    return e->unit_attached && *text == ' ' ? text + 1 : text;
+}
 static ttf_status_t quantity(const ttf_engine_t *e, const char *value, const char *unit, int native,
                              ttf_buffer_t *out) {
     if (native)
         TRY(native_number(e, value, out));
     else
         TRY(cardinal(e, value, out));
-    TRY(ttf_buffer_puts(out, " "));
+    TRY(ttf_buffer_puts(out, unit_text(e, " ")));
     return ttf_buffer_puts(out, unit);
 }
 
@@ -688,7 +700,7 @@ static ttf_status_t fb_plain(const ttf_engine_t *e, const char *v, size_t n, con
         ++k;
         if (c == '%') {
             int point = k < n && (v[k] == 'P' || v[k] == 'p');
-            TRY(ttf_buffer_puts(out, " "));
+            TRY(ttf_buffer_puts(out, unit_text(e, " ")));
             TRY(ttf_buffer_puts(out, point ? resource(e, "unit", "percentage_point", "퍼센트포인트")
                                            : resource(e, "unit", "percent", "퍼센트")));
             k += point;
@@ -732,7 +744,7 @@ static int fb_time(const ttf_engine_t *e, const char *v, size_t n, ttf_buffer_t 
     (void)snprintf(number, sizeof(number), "%u", part[0]);
     *st = part[0] >= 1 && part[0] <= 12 ? native_number(e, number, out) : cardinal(e, number, out);
     if (*st == TTF_OK)
-        *st = ttf_buffer_puts(out, " 시");
+        *st = ttf_buffer_puts(out, unit_text(e, " 시"));
     for (k = 1; *st == TTF_OK && k <= count; ++k)
         if (part[k]) {
             (void)snprintf(number, sizeof(number), " ");
@@ -741,7 +753,7 @@ static int fb_time(const ttf_engine_t *e, const char *v, size_t n, ttf_buffer_t 
             if (*st == TTF_OK)
                 *st = cardinal(e, number, out);
             if (*st == TTF_OK)
-                *st = ttf_buffer_puts(out, k == 1 ? " 분" : " 초");
+                *st = ttf_buffer_puts(out, unit_text(e, k == 1 ? " 분" : " 초"));
         }
     return 1;
 }
@@ -792,7 +804,7 @@ static ttf_status_t written_read(const ttf_engine_t *e, const char *text, size_t
         } else if (k > s && alnum) {
             st = fb_is_code(v + s, k - s) ? fb_code(e, v + s, k - s, out)
                                          : fb_plain(e, v + s, k - s, v + k, n - k, out);
-            if (st == TTF_OK && currency && (st = ttf_buffer_puts(out, " ")) == TTF_OK)
+            if (st == TTF_OK && currency && (st = ttf_buffer_puts(out, unit_text(e, " "))) == TTF_OK)
                 st = ttf_buffer_puts(out, currency);
         } else if (k > s)
             st = ttf_buffer_append(out, v + s, k - s);
@@ -1118,7 +1130,7 @@ static ttf_status_t range_contraction(const ttf_engine_t *e, const ttf_semantic_
             rest = tail.data + lead.length;
         else if (!strcmp(s->unit, "월") && tail.data &&
                  (!strcmp(tail.data, "유월") || !strcmp(tail.data, "시월")))
-            rest = " 월"; /* 5~6월 오륙 월: the contraction keeps plain numerals. */
+            rest = unit_text(e, " 월"); /* 5~6월 오륙 월: the contraction keeps plain numerals. */
         if (rest) {
             status = ttf_buffer_puts(out, pair);
             /* 10^8 reads 일억 alone; after a numeral it is 억 (사오억). */
@@ -1367,7 +1379,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
                 (void)snprintf(rest, sizeof(rest), "%lu", large % 100);
                 TRY(cardinal(e, hundreds, out));
                 TRY(native_number(e, rest, out));
-                TRY(ttf_buffer_puts(out, " "));
+                TRY(ttf_buffer_puts(out, unit_text(e, " ")));
                 return ttf_buffer_puts(out, resource(e, "unit", s->unit, s->unit));
             }
             while (*value == '0' && value[1])
@@ -1379,13 +1391,13 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
                 TRY(native_number(e, value, out));
             else
                 TRY(cardinal(e, value, out));
-            TRY(ttf_buffer_puts(out, " "));
+            TRY(ttf_buffer_puts(out, unit_text(e, " ")));
             return ttf_buffer_puts(out, resource(e, "unit", s->unit, s->unit));
         }
         TRY(ttf_buffer_puts(out, resource(e, "number", "ordinal_prefix", "제")));
         TRY(cardinal(e, s->value, out));
         if (!strcmp(s->secondary, "prefix") && s->unit[0]) {
-            TRY(ttf_buffer_puts(out, " "));
+            TRY(ttf_buffer_puts(out, unit_text(e, " ")));
             TRY(ttf_buffer_puts(out, resource(e, "unit", s->unit, s->unit)));
         }
         return TTF_OK;
@@ -1598,12 +1610,13 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
     case TTF_SEM_COUNTER: {
         const char *month = s->value, *below = below_zero(e, s);
         if (below) {
-            TRY(ttf_buffer_puts(out, below));
+            if (strcmp(s->rule, "ko:prefix-written"))
+                TRY(ttf_buffer_puts(out, below));
             return quantity(e, s->value + 1, resource(e, "unit", s->unit, s->unit), 0, out);
         }
         /* -10~40℃ 영하 십 도에서 사십 도: the end after a range from below zero */
         if (strcmp(s->rule, "ko:after-below-zero"))
-            TRY(ttf_buffer_puts(out, resource(e, "quantity_prefix", s->unit, "")));
+            TRY(ttf_buffer_puts(out, unit_prefix(e, s)));
         if (*month == '+')
             ++month;
         while (*month == '0' && month[1])
@@ -1618,7 +1631,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
             const char *word = english_numeral(e, month);
             if (word) {
                 TRY(ttf_buffer_puts(out, word));
-                TRY(ttf_buffer_puts(out, " "));
+                TRY(ttf_buffer_puts(out, unit_text(e, " ")));
                 return ttf_buffer_puts(out, resource(e, "unit", s->unit, s->unit));
             }
         }
@@ -1670,7 +1683,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
             strcpy(right, v + k + 1);
             if (v[k] == '/') {
                 TRY(cardinal(e, right, out));
-                TRY(ttf_buffer_puts(out, " "));
+                TRY(ttf_buffer_puts(out, unit_text(e, " ")));
                 TRY(ttf_buffer_puts(out, resource(e, "number", "fraction_of", "분의")));
                 TRY(ttf_buffer_puts(out, " "));
                 TRY(cardinal(e, left, out));
@@ -1683,14 +1696,15 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
             }
             if (!s->unit[0])
                 return TTF_OK; /* 3840x2160: a resolution has no unit (round 36) */
-            TRY(ttf_buffer_puts(out, " "));
+            TRY(ttf_buffer_puts(out, unit_text(e, " ")));
             return ttf_buffer_puts(out, resource(e, "unit", s->unit, s->unit));
         }
         if (below_zero(e, s)) {
-            TRY(ttf_buffer_puts(out, below_zero(e, s)));
+            if (strcmp(s->rule, "ko:prefix-written"))
+                TRY(ttf_buffer_puts(out, below_zero(e, s)));
             return quantity(e, s->value + 1, resource(e, "unit", s->unit, s->unit), 0, out);
         }
-        TRY(ttf_buffer_puts(out, resource(e, "quantity_prefix", s->unit, "")));
+        TRY(ttf_buffer_puts(out, unit_prefix(e, s)));
         if (!strcmp(s->rule, "ko:basement-floor") && s->secondary[0]) {
             /* B3F로 지하 삼 층으로: the particle the recognizer agreed (patterns.c) */
             TRY(quantity(e, s->value, resource(e, "unit", s->unit, s->unit), 0, out));
@@ -1759,7 +1773,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
         if (unit_repeat && !strcmp(unit_repeat, "wide"))
             repeat_unit = 1;
         if (prefixed) {
-            TRY(ttf_buffer_puts(out, resource(e, "quantity_prefix", s->unit, "")));
+            TRY(ttf_buffer_puts(out, unit_prefix(e, s)));
             TRY(cardinal(e, s->value, out));
         } else if (repeat_unit || !s->unit[0] || !strcmp(s->unit, "time"))
             TRY(verbalize(e, &endpoint, surface, length, out));
@@ -1769,6 +1783,8 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
             out,
             resource(e, "policy", quantity_range ? "quantity_range_separator" : "range_separator",
                      "에서 ")));
+        if (!strcmp(s->rule, "ko:prefix-written"))
+            endpoint.rule[0] = '\0'; /* 시속 백에서 시속 백이십 킬로미터: only the first is written */
         if (below_zero(e, s))
             (void)snprintf(endpoint.rule, sizeof(endpoint.rule), "ko:after-below-zero");
         memcpy(endpoint.value, s->secondary, sizeof(endpoint.value));
@@ -1784,7 +1800,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
             ++numerator;
         }
         TRY(cardinal(e, s->secondary, out));
-        TRY(ttf_buffer_puts(out, resource(e, "number", "fraction_separator", " 분의 ")));
+        TRY(ttf_buffer_puts(out, unit_text(e, resource(e, "number", "fraction_separator", " 분의 "))));
         return cardinal(e, numerator, out);
     }
     case TTF_SEM_DATE: {
@@ -1882,7 +1898,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
         if (!strcmp(s->rule, "ko:clock-24")) {
             /* 이십사 시: the Sino number, as the hours past twelve */
             TRY(cardinal(e, "24", out));
-            TRY(ttf_buffer_puts(out, " "));
+            TRY(ttf_buffer_puts(out, unit_text(e, " ")));
             return ttf_buffer_puts(out, resource(e, "unit", "hour", "시"));
         }
         if (s->secondary[0]) {
@@ -1920,7 +1936,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
             for (p = template; *p;) {
                 if (!strncmp(p, "{N}", 3)) {
                     status = cardinal(e, s->value, out);
-                    p += 3;
+                    p = unit_text(e, p + 3); /* #3 삼 번, 삼번 */
                 } else {
                     status = ttf_buffer_append(out, p, 1);
                     ++p;
@@ -1948,7 +1964,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
             if (!s->value[0] || s->value[1] != '|')
                 return TTF_EINVAL;
             TRY(cardinal(e, s->value + 2, out));
-            TRY(ttf_buffer_puts(out, " 년 "));
+            TRY(ttf_buffer_puts(out, unit_text(e, " 년 ")));
             return quantity(e, quarter, resource(e, "unit", "quarter", "분기"), 0, out);
         }
         if (!strcmp(s->unit, "@official-number")) {
@@ -1965,7 +1981,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
             TRY(cardinal(e, year, out));
             TRY(ttf_buffer_puts(out, " 다시 "));
             TRY(cardinal(e, bar + 1, out));
-            return ttf_buffer_puts(out, " 호");
+            return ttf_buffer_puts(out, unit_text(e, " 호"));
         }
         if (!strcmp(s->unit, "@field-mark")) {
             /* m|cc[|cm]: 팔 미터 이십이, 팔 미터 십오 센티미터 */
@@ -1994,7 +2010,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
             TRY(ttf_buffer_puts(out, resource(e, "unit", "per_unit", "당")));
             TRY(ttf_buffer_puts(out, " "));
             TRY(cardinal(e, bar + 1, out));
-            return ttf_buffer_puts(out, " 회");
+            return ttf_buffer_puts(out, unit_text(e, " 회"));
         }
         if (!strcmp(s->unit, "@countdown")) {
             TRY(ttf_buffer_puts(out, resource(e, "countdown", "D-", "디 마이너스 ")));
@@ -2014,7 +2030,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
             TRY(ttf_buffer_puts(out, " "));
             TRY(cardinal(e, number, out));
             TRY(ttf_buffer_append(out, bar2 + 1, (size_t)(bar3 - bar2 - 1)));
-            TRY(ttf_buffer_puts(out, " "));
+            TRY(ttf_buffer_puts(out, unit_text(e, " ")));
             TRY(ttf_buffer_puts(out, resource(e, "currency", "KRW", "원")));
             return ttf_buffer_puts(out, bar3 + 1);
         }
@@ -2026,14 +2042,14 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
                 return TTF_EINVAL;
             (void)snprintf(part, sizeof(part), "%.*s", (int)(bar - s->value), s->value);
             TRY(cardinal(e, part, out));
-            TRY(ttf_buffer_puts(out, " 장 "));
+            TRY(ttf_buffer_puts(out, unit_text(e, " 장 ")));
             (void)snprintf(part, sizeof(part), "%.*s", (int)(bar2 ? (size_t)(bar2 - bar - 1) : strlen(bar + 1)), bar + 1);
             TRY(cardinal(e, part, out));
-            TRY(ttf_buffer_puts(out, " 절"));
+            TRY(ttf_buffer_puts(out, unit_text(e, " 절")));
             if (bar2) {
                 TRY(ttf_buffer_puts(out, "에서 "));
                 TRY(cardinal(e, bar2 + 1, out));
-                TRY(ttf_buffer_puts(out, " 절"));
+                TRY(ttf_buffer_puts(out, unit_text(e, " 절")));
             }
             return TTF_OK;
         }
@@ -2064,7 +2080,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
                 } else if (!strncmp(p, "{N}", 3)) {
                     TRY(cardinal(e, number, out));
                     if (unit[0]) {
-                        TRY(ttf_buffer_puts(out, " "));
+                        TRY(ttf_buffer_puts(out, unit_text(e, " ")));
                         TRY(ttf_buffer_puts(out, unit));
                     }
                     p += 3;
@@ -2990,10 +3006,65 @@ static int band_unit_ahead(const ttf_pack_input_t *in) {
 
 static size_t classify_grammar(const ttf_pack_input_t *in, ttf_semantic_t *s);
 /* Pack-specific grammar creates language-neutral IR. */
+/* The word before the number at begin is prefix ("시속 "): directly, after a space, with a topic or
+   subject particle (시속은 120km/h), or before a word like 약, 최고 or 영하 (섭씨 영하 5℃). */
+static int prefix_before(const char *t, size_t begin, const char *prefix) {
+    static const char *const between[] = {"약", "최고", "최대", "최저", "평균", "무려", "영하", "영상", NULL};
+    static const char *const particles[] = {"은", "이", "는", "가", NULL};
+    size_t w = strlen(prefix), k, l;
+    int words;
+    while (w && prefix[w - 1] == ' ')
+        --w;
+    for (words = 0; w && words < 3; ++words) {
+        while (begin && t[begin - 1] == ' ')
+            --begin;
+        if (begin >= w && !memcmp(t + begin - w, prefix, w))
+            return 1;
+        for (k = 0; !words && particles[k]; ++k) {
+            l = strlen(particles[k]);
+            if (begin >= l + w && !memcmp(t + begin - l, particles[k], l) && !memcmp(t + begin - l - w, prefix, w))
+                return 1;
+        }
+        for (k = 0; between[k]; ++k) {
+            l = strlen(between[k]);
+            if (begin >= l && !memcmp(t + begin - l, between[k], l))
+                break;
+        }
+        if (!between[k])
+            return 0;
+        begin -= strlen(between[k]);
+    }
+    return 0;
+}
+/* A quantity of the shared grammar whose spoken prefix is already written before it. */
+static size_t prefix_written(const ttf_pack_input_t *in, ttf_semantic_t *s) {
+    static const char *const words[] = {"시속", "초속", "섭씨", "화씨", "영하", NULL};
+    const ttf_engine_t *e = in->engine;
+    size_t begin = in->tokens[in->index].begin, n, k;
+    ttf_semantic_t c = *s;
+    const char *prefix;
+    for (k = 0; words[k] && !prefix_before(in->text, begin, words[k]); ++k)
+        ;
+    if (!words[k])
+        return 0;
+    n = ttf_classify_universal(in, &c);
+    if (!n || !c.unit[0] || (c.type != TTF_SEM_MEASURE && c.type != TTF_SEM_COUNTER && c.type != TTF_SEM_RANGE))
+        return 0;
+    prefix = below_zero(e, &c);
+    if (!prefix)
+        prefix = resource(e, "quantity_prefix", c.unit, "");
+    if (!prefix_before(in->text, begin, prefix))
+        return 0;
+    *s = c;
+    snprintf(s->rule, sizeof(s->rule), "ko:prefix-written");
+    return n;
+}
 static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     size_t n = classify_grammar(in, s);
     int universal = 0;
     char c = in->text[in->tokens[in->index].begin];
+    if (!n && ((c >= '0' && c <= '9') || c == '-') && (n = prefix_written(in, s)) != 0)
+        return n;
     if (!n && c >= '0' && c <= '9' && band_unit_ahead(in)) {
         ttf_semantic_t candidate = *s;
         n = ttf_classify_universal(in, &candidate);
@@ -5039,16 +5110,16 @@ static size_t geo_coordinate(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         return 0;
     (void)snprintf(num, sizeof(num), "%.*s", (int)(q - p), t + p);
     ok = ttf_buffer_puts(&buf, hemi ? hemi : "") == TTF_OK && cardinal(in->engine, num, &buf) == TTF_OK &&
-         ttf_buffer_puts(&buf, " 도") == TTF_OK;
+         ttf_buffer_puts(&buf, unit_text(in->engine, " 도")) == TTF_OK;
     if (ok && m1) {
         (void)snprintf(num, sizeof(num), "%d", atoi(t + m0));
         ok = ttf_buffer_puts(&buf, " ") == TTF_OK && cardinal(in->engine, num, &buf) == TTF_OK &&
-             ttf_buffer_puts(&buf, " 분") == TTF_OK;
+             ttf_buffer_puts(&buf, unit_text(in->engine, " 분")) == TTF_OK;
     }
     if (ok && s1) {
         (void)snprintf(num, sizeof(num), "%d", atoi(t + s0));
         ok = ttf_buffer_puts(&buf, " ") == TTF_OK && cardinal(in->engine, num, &buf) == TTF_OK &&
-             ttf_buffer_puts(&buf, " 초") == TTF_OK;
+             ttf_buffer_puts(&buf, unit_text(in->engine, " 초")) == TTF_OK;
     }
     ok = ok && buf.data && buf.length < sizeof(v);
     if (ok)
@@ -5170,7 +5241,7 @@ static int algebra_term(algebra_t *a, ttf_buffer_t *out) {
     if (ok && a->p < a->n && a->t[a->p] == '/') {
         ++a->p;
         ok = algebra_factors(a, &den, &den_bare) && (a->numbers > numbers || a->groups > groups);
-        ok = ok && ttf_buffer_append(out, den_bare.data, den_bare.length) == TTF_OK && algebra_put(out, " ") &&
+        ok = ok && ttf_buffer_append(out, den_bare.data, den_bare.length) == TTF_OK && algebra_put(out, unit_text(a->e, " ")) &&
              algebra_put(out, resource(a->e, "math_fraction", "of", "분의")) && algebra_put(out, " ") &&
              ttf_buffer_append(out, num_bare.data, num_bare.length) == TTF_OK;
         ++a->fractions;

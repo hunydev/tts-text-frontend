@@ -72,7 +72,9 @@ typedef struct {
    "unknown_foreign" = guess|spell|preserve, "decorative" = follow|read,
    "initialism" = spell|word, "spacing" = orthographic|reading-unit (Korean
    number spacing: resource default, NIKL article 44; or a space after every
-   Sino unit and one word per digit in digit readings), "matrix" =
+   Sino unit and one word per digit in digit readings), "unit_spacing" =
+   orthographic|attached (Korean number and the unit after it: 1950년 천구백오십 년
+   by NIKL article 43, or one word 천구백오십년), "matrix" =
    auto|legacy|declared (sentence language: auto decides each sentence from its
    words and attached grammar; declared uses the default language for every
    sentence; legacy is the pre-v0.24 per-token routing). An English sentence

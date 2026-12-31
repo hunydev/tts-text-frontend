@@ -217,7 +217,7 @@ def corpus(request, library, resources):
                     "max_control_bytes": row.get("max_control_bytes", 4096),
                     # Named policies a row declares (decorative, matrix, ...) apply too.
                     **{key: row[key] for key in ("brackets", "unknown_foreign", "decorative",
-                                                 "initialism", "spacing", "matrix",
+                                                 "initialism", "spacing", "unit_spacing", "matrix",
                                                  "symbol_fallback", "particle_agreement",
                                                  "pronunciation") if key in row},
                 },

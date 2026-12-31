@@ -1,5 +1,13 @@
 # Changelog
 
+## Korean: a written 시속 or 섭씨 is not repeated (2026-12-31)
+
+- `시속 120km/h` 시속 백이십 킬로미터 (was 시속 시속 …); the same for 초속 with m/s, 섭씨 with ℃, 화씨 with ℉ and 영하 with a minus sign, also with 약, 최고 or a particle between (`최고 시속은 120km/h`). Contract ko_written_prefix_v204.
+
+## Korean number and unit as one word (2026-12-31)
+
+- New option `unit_spacing` = `orthographic` (default, unchanged output) | `attached`: `1950년` 천구백오십년, `150배` 백오십배, `10km` 십킬로미터, `2/3` 삼분의 이. CLI `--unit-spacing`, workbench and ttf.huny.dev settings. The spaces inside a number stay. Contract ko_unit_spacing_v203.
+
 ## Remaining limits of the status page, third round (2026-12-31)
 
 - Chinese: an expression written with spaces is read like one without (`10 + 5 = 15` 十加五等于十五, also inside a sentence and with letters or `/` and `*`); an equals sign between words is 等于, and `×` `÷` `+` are read in such an equation (`面积=长×宽`); a dash with spaces between two times or two growing numbers is 到 (`9:00 - 18:00`).

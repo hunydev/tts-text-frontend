@@ -1148,6 +1148,30 @@
       "case_overrides": {}
     },
     {
+      "path": "tests/evaluation/ko_written_prefix_v204.jsonl",
+      "format": "jsonl",
+      "default": {
+        "classification": "reference-policy",
+        "review_status": "pending-independent-review",
+        "reference_source": "User request 2026-12-31; synthetic cases written with the implementation",
+        "reason": "A prefix word (시속, 초속, 섭씨, 화씨, 영하) already written before the number is not repeated; the unit alone still adds it."
+      },
+      "category_overrides": {},
+      "case_overrides": {}
+    },
+    {
+      "path": "tests/evaluation/ko_unit_spacing_v203.jsonl",
+      "format": "jsonl",
+      "default": {
+        "classification": "reference-policy",
+        "review_status": "pending-independent-review",
+        "reference_source": "User request 2026-12-31; synthetic cases written with the implementation",
+        "reason": "Named option unit_spacing joins a Korean number and its unit; the orthographic default, English and phone outputs are guards."
+      },
+      "category_overrides": {},
+      "case_overrides": {}
+    },
+    {
       "path": "tests/evaluation/ko_spacing_option_v23.jsonl",
       "format": "jsonl",
       "default": {

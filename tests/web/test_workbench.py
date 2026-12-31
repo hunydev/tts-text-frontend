@@ -70,6 +70,9 @@ try:
     assert catalog["reference_summary"]["pending_independent_review"] == catalog["reference_summary"]["cases"]
     assert all(item["reference_review"]["review_status"] == "pending-independent-review"
                for item in catalog["samples"] + catalog["corpora"])
+    # A request without unit_spacing keeps the standard spacing; attached joins number and unit.
+    assert run("1950년에 5km")[0]["text"] == "천구백오십 년에 오 킬로미터"
+    assert run("1950년에 5km", opts={"unit_spacing": "attached"})[0]["text"] == "천구백오십년에 오킬로미터"
     # Every help example is the engine's actual output under the named value.
     help_cases = 0
     for group in catalog["help"]["controls"]:

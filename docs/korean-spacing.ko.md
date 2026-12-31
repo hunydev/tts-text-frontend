@@ -58,6 +58,25 @@ number_spacing	ko-KR	digits	spaced
 CLI `--customer`, 웹 고객 overlay, 평가기 `--overlay`로 적용한다.
 계약: `tests/evaluation/ko_reading_unit_spacing_v23.jsonl`.
 
+## 선택 옵션: 숫자와 단위 붙이기 (2026-12-31)
+
+맞춤법 제43항은 단위 명사를 띄어 쓰므로 기본 출력은 `천구백오십 년`이다. TTS가 그 공백에서
+끊어 읽어 어색할 때는 `unit_spacing=attached`로 숫자와 뒤 단위를 한 낱말로 잇는다.
+
+| 입력 | 기본 (`orthographic`) | `attached` |
+|---|---|---|
+| `1950년` | `천구백오십 년` | `천구백오십년` |
+| `150배`, `5명` | `백오십 배`, `다섯 명` | `백오십배`, `다섯명` |
+| `10km`, `30%` | `십 킬로미터`, `삼십 퍼센트` | `십킬로미터`, `삼십퍼센트` |
+| `12,500원` | `만 이천오백 원` | `만 이천오백원` |
+| `오후 3:30` | `오후 세 시 삼십 분` | `오후 세시 삼십분` |
+| `2/3` | `삼 분의 이` | `삼분의 이` |
+
+- 숫자 안쪽(만 단위, ` 점 `)과 `대`, `이상` 앞의 띄어쓰기는 그대로다. 숫자 안쪽은 `spacing`이 정하고, 두 옵션은 함께 쓸 수 있다.
+- 원문에 공백이 있어도(`5 kg`) 단위로 읽은 것은 붙인다. 원래 한글로 쓴 `오십 년`은 바꾸지 않는다.
+- 한국어 읽기에만 적용한다. API `ttf_engine_set_option(engine, "unit_spacing", "attached")`, CLI `--unit-spacing attached`.
+- 계약: `tests/evaluation/ko_unit_spacing_v203.jsonl`.
+
 ## 사람이 편집하는 리소스
 
 ### 나이·차수·학년의 단위 경계

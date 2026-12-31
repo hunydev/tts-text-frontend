@@ -150,6 +150,8 @@ ACTIVE_JSONL = (
     "ko_identifier_shapes_v23",
     "break_controls_v23",
     "ko_spacing_option_v23",
+    "ko_unit_spacing_v203",
+    "ko_written_prefix_v204",
     "ko_reading_unit_spacing_v23",
     "en_street_title_v23",
     "en_caps_word_v23",

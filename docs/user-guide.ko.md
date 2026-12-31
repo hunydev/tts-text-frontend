@@ -137,6 +137,7 @@ void *channel(void *arg) {
 | `symbol_fallback` | **on** / native / off | 규칙이 없는 기호·이모지를 유니코드 이름으로 읽을지 |
 | `pronunciation` | **orthographic** / hangul | hangul: `국물이 맛있다` → `궁무리 마싣따` |
 | `spacing` | **orthographic** / reading-unit | 한국어 수 읽기의 띄어쓰기 |
+| `unit_spacing` | **orthographic** / attached | 한국어 숫자와 뒤 단위 사이. attached: `1950년` → `천구백오십년`, `10km` → `십킬로미터` (기본은 `천구백오십 년`) |
 | `particle_agreement` | **언어 기본**(한국어: 그대로) / off / on | on: 읽기 뒤 조사를 읽기에 맞춤(`Apple를` → `애플을`, 기본은 `애플를`) |
 | `numeric_fallback` | **read** / preserve | 문법이 받지 않은 수를 그래도 읽을지 |
 | `matrix` | **auto** / declared / legacy | 문장 언어를 문장마다 판정할지, 요청 언어로 정할지 |
