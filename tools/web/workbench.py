@@ -223,6 +223,7 @@ DEFAULTS = dict(
     decorative="follow",
     initialism="spell",
     spacing="orthographic",
+    unit_spacing="orthographic",
     matrix="auto",
     foreign_sentence="keep",
     symbol_fallback="on",
