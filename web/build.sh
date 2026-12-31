@@ -14,7 +14,8 @@ dist="$build/dist"
 mkdir -p "$dist"
 cp "$root"/web/static/* "$site"/engine.{mjs,wasm} "$site/resources.gz" "$dist/"
 npm ci --prefix "$root/web" --no-audit --no-fund
-npm --prefix "$root/web" run bundle -- --outfile="$(cd "$dist" && pwd)/app.js"
+python3 "$root/web/support.py"
+npm --prefix "$root/web" run bundle -- --outdir="$(cd "$dist" && pwd)"
 python3 "$root/web/version_ui.py" "$dist"
 # The revision the page runs: https://ttf.huny.dev/version.json
 commit=${SITE_COMMIT:-$(git -C "$root" rev-parse HEAD)}

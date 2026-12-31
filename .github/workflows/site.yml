@@ -17,6 +17,8 @@ on:
       - 'web/**'
       - 'tests/web/wasm.cjs'
       - 'tests/web/reading-editor.cjs'
+      - 'tests/web/pages.cjs'
+      - 'tools/web/language_support.json'
       - '.github/workflows/site.yml'
   workflow_dispatch:
 permissions:

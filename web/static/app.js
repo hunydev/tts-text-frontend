@@ -176,3 +176,11 @@ copy.onclick = async () => {
 
 controls();
 start();
+// A link from the language and control pages: #lang=de-DE&mode=1&text=...
+const shared = new URLSearchParams(location.hash.slice(1));
+if (shared.has("text")) {
+  if ([...el("language").options].some(option => option.value === shared.get("lang"))) el("language").value = shared.get("lang");
+  if (shared.get("mode") === "1") form.elements.mode.value = "1";
+  editor.setText(shared.get("text"));
+  history.replaceState(null, "", location.pathname);
+}

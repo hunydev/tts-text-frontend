@@ -12,3 +12,4 @@ for _ in $(seq 1 50); do
 done
 node "$root/tests/web/wasm.cjs" "http://127.0.0.1:$port" "$cli"
 node "$root/tests/web/reading-editor.cjs" "http://127.0.0.1:$port"
+node "$root/tests/web/pages.cjs" "http://127.0.0.1:$port" "$cli"
