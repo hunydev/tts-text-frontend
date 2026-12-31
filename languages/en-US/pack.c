@@ -1994,14 +1994,19 @@ static size_t owner_forms(const ttf_pack_input_t *in, ttf_semantic_t *out) {
             /* stands at 4:1, is 18:1, a 2:1 split: a one-digit second number is never minutes, so
                after a lowercase word it is a ratio without a cue (round 22; was left as 4:1). A
                capitalized word before it may be a book and verse (Genesis 1:1). */
-            int lone = r == q + 2 && p >= 2 && t[p - 1] == ' ' && t[p - 2] >= 'a' && t[p - 2] <= 'z' &&
+            int lone = r == q + 2 && p >= 2 && t[p - 1] == ' ' && ((t[p - 2] >= 'a' && t[p - 2] <= 'z') || t[p - 2] == 'A') &&
                        !(r < n && (t[r] == '-' || (t[r] == '.' && r + 1 < n && ascii_digit_char(t[r + 1]))));
             if (lone) {
                 size_t w = p - 2;
                 while (w && ascii_letter_char(t[w - 1]))
                     --w;
-                lone = t[w] >= 'a' && t[w] <= 'z';
+                lone = (t[w] >= 'a' && t[w] <= 'z') || word_before(t, p, "the|a|an|this|our|its");
             }
+            /* 16:9 alone, 16:9 video: the text begins with the ratio. Alone only the picture formats are
+               read; 12:3 stays, it may be a mistyped time (2026-12-31) */
+            lone |= r == q + 2 && !p &&
+                    (r == n ? (n == 4 && (!strncmp(t, "16:9", 4) || !strncmp(t, "21:9", 4))) || (n == 3 && !strncmp(t, "4:3", 3))
+                            : r + 1 < n && t[r] == ' ' && t[r + 1] >= 'a' && t[r + 1] <= 'z');
             if ((after || lone || word_before(t, p, "dilute|diluted|dilution|ratio|mix|mixed|scale|odds|concentrate|stock") ||
                  (word_before(t, p, "of") && strstr_before(t, p, "ratio of"))) &&
                 !(r < n && (ascii_digit_char(t[r]) || t[r] == ':')) &&
