@@ -1,5 +1,12 @@
 # Changelog
 
+## Real Japanese, Chinese, Thai and Arabic text, cycles A1–A3 (2027-01-01)
+
+- Measured on 150 + 150 frozen Wikipedia sentences a language; the most frequent errors fixed first. Dev spans 95.12% → 98.70%, sentences that keep a digit 60 → 21 of 20,000. See `docs/tn-real-text.ko.md`.
+- A Japanese name quoted in a Thai, Arabic or Chinese sentence no longer turns that sentence's numbers Japanese.
+- ar: the oblique case after prepositions, year pairs, era marks, offsets of UTC, people counted with a point (`3.466 نسمة`), density, versions. ja: dates joined by a hyphen, a year after a Latin name and `，`, seasons, ratings, chapter and verse, rates (`ml/分`). zh: traditional cue words, `萬`/`億`, seasons, train numbers, lists of years. th: titles, places and agencies by their letters, decimal ranges, `90s`, `1080p`.
+- Contracts real_text_v200, v201 and v202.
+
 ## Korean: a written 시속 or 섭씨 is not repeated (2026-12-31)
 
 - `시속 120km/h` 시속 백이십 킬로미터 (was 시속 시속 …); the same for 초속 with m/s, 섭씨 with ℃, 화씨 with ℉ and 영하 with a minus sign, also with 약, 최고 or a particle between (`최고 시속은 120km/h`). Contract ko_written_prefix_v204.

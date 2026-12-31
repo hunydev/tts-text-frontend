@@ -611,6 +611,72 @@ static int cjk_sentence(const ttf_engine_t *e, const ttf_pack_input_t *in, size_
 static int reading_options(const ttf_engine_t *e) {
     return e->frontend_options.kana == TTF_KANA_KOREAN || e->frontend_options.hanja == TTF_HANJA_KOREAN;
 }
+static int opens_quote(uint32_t cp) {
+    return cp == 0x300c || cp == 0x300e || cp == 0x300a || cp == 0x3008 || cp == 0xff08 || cp == '(' || cp == 0x201c || cp == 0xab;
+}
+static int closes_quote(uint32_t cp) {
+    return cp == 0x300d || cp == 0x300f || cp == 0x300b || cp == 0x3009 || cp == 0xff09 || cp == ')' || cp == 0x201d || cp == 0xbb;
+}
+/* Thai or Arabic letters outnumber the kana: a Japanese name quoted in a Thai or an Arabic sentence
+   ((芹澤 優, せりざわ ゆう, 3 ธันวาคม 1994)) keeps that sentence (real-text cycle A2; its numbers were
+   read in Japanese). Outside the quotes too: その中で『كتاب المناظر』は… is a Japanese sentence. */
+static int quotes_kana(const ttf_pack_input_t *in, size_t begin, size_t end) {
+    size_t at, last, w, kana = 0, letters = 0, out_kana = 0, out_letters = 0;
+    uint32_t cp;
+    int depth = 0;
+    if (begin >= end)
+        return 0;
+    last = in->tokens[end - 1].end;
+    for (at = in->tokens[begin].begin; at < last; at += w) {
+        int k, l;
+        if (ttf_utf8_decode(in->text + at, last - at, &cp, &w) != 1)
+            return 0;
+        if (opens_quote(cp))
+            ++depth;
+        else if (closes_quote(cp))
+            depth -= depth > 0;
+        k = cp >= 0x3041 && cp <= 0x30fa;
+        l = (cp >= 0x0e01 && cp <= 0x0e4e) || (cp >= 0x0620 && cp <= 0x06ff);
+        kana += (size_t)k;
+        letters += (size_t)l;
+        out_kana += (size_t)(k && !depth);
+        out_letters += (size_t)(l && !depth);
+    }
+    /* all of the kana quoted, and Thai or Arabic outside: رواية «ノルウェイの森» صدرت عام 1987 */
+    if (kana && !out_kana)
+        return out_letters > 0;
+    return kana && letters > 2 * kana && out_letters > 2 * out_kana;
+}
+/* A Chinese request: every kana stands inside quotes or brackets, and the text around them has a
+   Chinese comma or a word that Japanese does not write (…是…, 這, 們): 開設甘味咖啡店「おかげ庵」. */
+static int chinese_quotes_kana(const ttf_pack_input_t *in, size_t begin, size_t end) {
+    size_t at, last, w;
+    uint32_t cp;
+    int depth = 0, kana = 0, han = 0, chinese = 0;
+    if (begin >= end)
+        return 0;
+    last = in->tokens[end - 1].end;
+    for (at = in->tokens[begin].begin; at < last; at += w) {
+        if (ttf_utf8_decode(in->text + at, last - at, &cp, &w) != 1)
+            return 0;
+        if (opens_quote(cp))
+            ++depth;
+        else if (closes_quote(cp))
+            depth -= depth > 0;
+        else if (cp >= 0x3041 && cp <= 0x30fa) {
+            if (!depth)
+                return 0;
+            kana = 1;
+        } else if (!depth) {
+            han += cp >= 0x4e00 && cp <= 0x9fff;
+            chinese |= cp == 0xff0c || cp == 0x662f || cp == 0x8fd9 || cp == 0x9019 || cp == 0x4eec || cp == 0x5011 ||
+                       cp == 0x8bf4 || cp == 0x8aaa || cp == 0x4e8e || cp == 0x65bc || cp == 0x4ece || cp == 0x5f9e ||
+                       /* 发 张 个 为 请 你 她 */
+                       cp == 0x53d1 || cp == 0x5f20 || cp == 0x4e2a || cp == 0x4e3a || cp == 0x8bf7 || cp == 0x4f60 || cp == 0x5979;
+        }
+    }
+    return kana && chinese && han >= 4;
+}
 /* A kana sentence (2026-10-08, project owner): with hiragana grammar, or only
    kana and no Latin word, and no Hangul at all, the sentence belongs to the pack
    declaring `context <tag> kana_sentence 1` (ja-JP), every token included. A
@@ -627,8 +693,13 @@ static const ttf_language_pack_t *kana_sentence(const ttf_engine_t *e, const ttf
     for (j = 0; j < e->pack_count && !pack; ++j)
         if (pack_flag(e, e->packs[j], "kana_sentence", 0))
             pack = e->packs[j];
-    if (!pack)
+    if (!pack || quotes_kana(in, begin, end))
         return NULL;
+    if (e->default_language) {
+        const ttf_language_pack_t *declared = ttf_find_pack(e, e->default_language);
+        if (declared && pack_flag(e, declared, "han_sentence", 0) && chinese_quotes_kana(in, begin, end))
+            return NULL;
+    }
     for (k = begin; k < end; ++k) {
         if (in->tokens[k].script == TTF_SCRIPT_HANGUL)
             return NULL;
@@ -670,7 +741,7 @@ static const ttf_language_pack_t *thai_sentence(const ttf_engine_t *e, const ttf
     }
     for (k = begin; k < end; ++k) {
         const ttf_token_t *t = &in->tokens[k];
-        if (t->script == TTF_SCRIPT_HANGUL || t->script == TTF_SCRIPT_KANA)
+        if (t->script == TTF_SCRIPT_HANGUL || (t->script == TTF_SCRIPT_KANA && !quotes_kana(in, begin, end)))
             return NULL;
         letters |= t->script != TTF_SCRIPT_DIGIT && t->script != TTF_SCRIPT_PUNCTUATION &&
                    t->script != TTF_SCRIPT_WHITESPACE && t->script != TTF_SCRIPT_SYMBOL;
@@ -722,7 +793,7 @@ static const ttf_language_pack_t *arabic_sentence(const ttf_engine_t *e, const t
         return NULL;
     for (k = begin; k < end; ++k) {
         const ttf_token_t *t = &in->tokens[k];
-        if (t->script == TTF_SCRIPT_HANGUL || t->script == TTF_SCRIPT_KANA)
+        if (t->script == TTF_SCRIPT_HANGUL || (t->script == TTF_SCRIPT_KANA && !quotes_kana(in, begin, end)))
             return NULL;
         letters |= t->script != TTF_SCRIPT_DIGIT && t->script != TTF_SCRIPT_PUNCTUATION &&
                    t->script != TTF_SCRIPT_WHITESPACE && t->script != TTF_SCRIPT_SYMBOL;
@@ -766,7 +837,8 @@ static const ttf_language_pack_t *han_sentence(const ttf_engine_t *e, const ttf_
     for (k = begin; k < end; ++k) {
         const ttf_token_t *t = &in->tokens[k];
         size_t at = t->begin;
-        if (t->script == TTF_SCRIPT_HANGUL || t->script == TTF_SCRIPT_KANA)
+        if (t->script == TTF_SCRIPT_HANGUL ||
+            (t->script == TTF_SCRIPT_KANA && !(declared == pack && chinese_quotes_kana(in, begin, end))))
             return NULL;
         if (t->script == TTF_SCRIPT_LATIN) {
             /* 60km/h: letters attached to a number are a unit, not a word. */
@@ -2888,7 +2960,10 @@ ttf_status_t ttf_process_unit_context(const ttf_engine_t *e, const char *prefix,
                (验证码是846201，5分钟): the full-width guard does not join across it. */
             {
                 size_t comma = consumed ? sem->input_end : classification.tokens[i].begin;
-                if (!(han_context && comma + 3 <= classification.length &&
+                char before = comma ? classification.text[comma - 1] : 0;
+                int latin_comma = !consumed && ((before >= 'A' && before <= 'Z') || (before >= 'a' && before <= 'z')) &&
+                                  ttf_numeric_width_mode(context->language_tag) == 1;
+                if (!((han_context || latin_comma) && comma + 3 <= classification.length &&
                       !memcmp(classification.text + comma, "，", 3)))
                     consumed = ttf_numeric_width_guard(&classification, sem, consumed);
             }
