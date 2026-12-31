@@ -844,6 +844,21 @@ static size_t th_dev_forms(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     return 0;
 }
 
+/* The length of the listed word (th_repeat) that ends at z, a space before the mark skipped; 0 when none. */
+static size_t repeated_word(const ttf_engine_t *e, const char *t, size_t from, size_t z) {
+    char key[40];
+    size_t k;
+    while (z > from && t[z - 1] == ' ')
+        --z;
+    for (k = z > from + 36 ? z - 36 : from; k < z; ++k)
+        if (((unsigned char)t[k] & 0xc0) != 0x80) {
+            snprintf(key, sizeof(key), "%.*s", (int)(z - k), t + k);
+            if (res(e, "th_repeat", key))
+                return z - k;
+        }
+    return 0;
+}
+
 static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     const ttf_engine_t *e = in->engine;
     const char *t = in->text;
@@ -857,6 +872,17 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         return 0;
     if ((z = th_dev_forms(in, s)) != 0)
         return z;
+    /* เด็กๆ เด็กเด็ก, อื่น ๆ: a word with its repetition mark; the reading is written from the surface */
+    if (e->frontend_options.output_mode == TTF_OUTPUT_SPEECH && thai_at(t, n, p) && !has(t, n, p, "ๆ")) {
+        q = in->tokens[in->index].end;
+        if (has(t, n, q, " ๆ"))
+            q += 4;
+        else if (has(t, n, q, "ๆ"))
+            q += 3;
+        for (z = p; z + 3 <= q; ++z)
+            if (!memcmp(t + z, "ๆ", 3) && repeated_word(e, t, p, z))
+                return finish(in, s, q, "repeat", "", "");
+    }
 
     /* ½ ครึ่ง */
     if (has(t, n, p, "½"))
@@ -1922,6 +1948,20 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
                         if (!th && !strcmp(s->rule, "electronic.label"))
                             th = res(e, "th_name", low);
                     }
+                    /* tbamoffice: letters before a word the table knows */
+                    if (!th && !strcmp(s->rule, "electronic.label") && z - i >= 6 && z - i < sizeof(low)) {
+                        const char *tail = NULL;
+                        for (k = 2; k <= 4 && k + 4 <= z - i && !tail; ++k)
+                            tail = res(e, "electronic_word", low + k);
+                        if (tail) {
+                            size_t head = strlen(low) - (z - i) + k - 1, m;
+                            for (m = 0; m < head; ++m)
+                                TRY(letter(e, b, x[i + m]));
+                            TRY(ttf_buffer_puts(b, tail));
+                            i = z;
+                            continue;
+                        }
+                    }
                     if (th)
                         TRY(ttf_buffer_puts(b, th));
                     else if (small && z - i >= (!strcmp(s->rule, "electronic.label") ? 5u : 3u) &&
@@ -1940,6 +1980,19 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
     mode += 4;
     if (!strcmp(mode, "lit"))
         return ttf_buffer_puts(b, v);
+    if (!strcmp(mode, "repeat")) {
+        size_t i, from = 0, w, end;
+        for (i = 0; i + 3 <= length; ++i) {
+            if (memcmp(surface + i, "ๆ", 3) || (w = repeated_word(e, surface, 0, i)) == 0)
+                continue;
+            for (end = i; end && surface[end - 1] == ' ';)
+                --end;
+            TRY(ttf_buffer_append(b, surface + from, end - from));
+            TRY(ttf_buffer_append(b, surface + end - w, w));
+            from = i + 3;
+        }
+        return ttf_buffer_append(b, surface + from, length - from);
+    }
     if (!strcmp(mode, "digits"))
         return digits_each(e, b, v, strlen(v));
     if (!strcmp(mode, "code"))

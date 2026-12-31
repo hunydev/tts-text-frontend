@@ -65,7 +65,7 @@ static ttf_status_t record(const ttf_resource_record_t *r, int *handled,
                    ? TTF_OK
                    : ttf_validation_error(d, "th_month_key requires a written month and 1-12");
     }
-    if (SAME(k, "th_unit") || SAME(k, "th_money") || SAME(k, "th_month") || SAME(k, "th_abbr") || SAME(k, "th_letter") ||
+    if (SAME(k, "th_unit") || SAME(k, "th_money") || SAME(k, "th_month") || SAME(k, "th_abbr") || SAME(k, "th_letter") || SAME(k, "th_repeat") ||
         SAME(k, "address_symbol") || SAME(k, "electronic_word") || SAME(k, "speech_symbol")) {
         *handled = 1;
         return short_key(key, 31) && label(v)

@@ -754,11 +754,14 @@ static ttf_status_t record(const ttf_resource_record_t *r, int *handled,
                SAME(k, "phoneme_bound") || SAME(k, "phoneme_numeral") || SAME(k, "phoneme_verb_before") ||
                SAME(k, "phoneme_verb_after") || SAME(k, "phoneme_bound_tail") ||
                SAME(k, "phoneme_native_numeral") || SAME(k, "phoneme_light_verb") ||
-               SAME(k, "phoneme_particle_end") || SAME(k, "phoneme_compound") || SAME(k, "phoneme_place")) {
+               SAME(k, "phoneme_particle_end") || SAME(k, "phoneme_compound") || SAME(k, "phoneme_place") || SAME(k, "phoneme_n_insert") ||
+               SAME(k, "phoneme_n_insert_not")) {
         *handled = 1;
         if ((status = bounded_key(r, 64, d)) != TTF_OK)
             return status;
-        return SAME(v, "1") ? TTF_OK : ttf_validation_error(d, "Korean pronunciation marker supports 1 only");
+        return SAME(v, "1") || (SAME(k, "phoneme_n_insert_not") && (SAME(v, "2") || SAME(v, "3")))
+                   ? TTF_OK
+                   : ttf_validation_error(d, "Korean pronunciation marker supports 1 only");
     } else if (SAME(k, "phoneme_noun")) {
         *handled = 1;
         if ((status = bounded_key(r, 64, d)) != TTF_OK)

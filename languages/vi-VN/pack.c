@@ -1096,6 +1096,103 @@ static size_t vi_dev_forms(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     return 0;
 }
 
+/* WHO vê kép hát ô, GDP giê đê pê: capitals of a word of its own by their Vietnamese names; vi_acronym
+   gives another reading (CEO xi i ô) or = for a word (NATO). A line in capitals, a word beside another
+   Vietnamese word in capitals and a pronounceable word (SONY, SAMSUNG) stay as written. */
+static size_t initialism(const ttf_pack_input_t *in, ttf_semantic_t *s) {
+    const ttf_engine_t *e = in->engine;
+    const char *t = in->text, *hit;
+    size_t n = in->length, p = in->tokens[in->index].begin, z = p, k, used = 0, letters = 0, vowels = 0, run = 0, longest = 0, a, b;
+    char key[16], v[TTF_IR_VALUE_SIZE];
+    int side, alternate = 1, roman = 1, small = 0;
+    if (e->frontend_options.output_mode != TTF_OUTPUT_SPEECH ||
+        (p && !strchr(" (\"'[,:;\n\t", t[p - 1]) && !(p >= 3 && (!memcmp(t + p - 3, "“", 3) || !memcmp(t + p - 3, "‘", 3)))))
+        return 0;
+    while (z < n && ((t[z] >= 'A' && t[z] <= 'Z') || (z + 1 < n && !memcmp(t + z, "Đ", 2)))) {
+        int wide = (unsigned char)t[z] >= 0x80, vowel = !wide && strchr("AEIOUY", t[z]) != NULL;
+        if (letters && vowel == (run == 0))
+            alternate = 0;
+        vowels += (size_t)vowel;
+        run = vowel ? 0 : run + 1;
+        longest = run > longest ? run : longest;
+        roman &= !wide && strchr("IVX", t[z]) != NULL;
+        ++letters;
+        z += wide ? 2 : 1;
+    }
+    if (letters < 2 || letters > 6 || z - p >= sizeof(key) || roman || letter_at(t, n, z) ||
+        (z < n && (digit(t[z]) || ((t[z] == '-' || t[z] == '/' || t[z] == '&' || t[z] == '_' || t[z] == '@' || t[z] == '+' || t[z] == '.') &&
+                                   z + 1 < n && (letter_at(t, n, z + 1) || digit(t[z + 1]))))))
+        return 0;
+    for (k = 0; k < n && !small; ++k)
+        small = t[k] >= 'a' && t[k] <= 'z';
+    if (!small)
+        return 0;
+    /* NGUYEN VAN AN: three words in capitals or more in a row are a name or a heading */
+    for (k = 1, a = p; a > 1 && t[a - 1] == ' ' && t[a - 2] >= 'A' && t[a - 2] <= 'Z';) {
+        for (b = --a; b && t[b - 1] >= 'A' && t[b - 1] <= 'Z';)
+            --b;
+        if (a - b < 2 || (b && t[b - 1] != ' '))
+            break;
+        ++k;
+        a = b;
+    }
+    for (a = z; a + 1 < n && t[a] == ' ' && t[a + 1] >= 'A' && t[a + 1] <= 'Z';) {
+        for (b = ++a; b < n && t[b] >= 'A' && t[b] <= 'Z';)
+            ++b;
+        if (b - a < 2 || letter_at(t, n, b))
+            break;
+        ++k;
+        a = b;
+    }
+    if (k >= 3)
+        return 0;
+    /* CÔNG TY VIỆT NAM: a neighbour in capitals with a Vietnamese mark */
+    for (side = 0; side < 2; ++side) {
+        int marked = 0, lower = 0;
+        a = b = side ? z + 1 : p - (p > 0);
+        if (side ? z >= n || t[z] != ' ' : !p || t[p - 1] != ' ')
+            continue;
+        if (side)
+            while (b < n && !strchr(" .,;:!?()\n", t[b]))
+                ++b;
+        else
+            while (a && !strchr(" .,;:!?()\n", t[a - 1]))
+                --a;
+        for (k = a; k < b; ++k) {
+            lower |= t[k] >= 'a' && t[k] <= 'z';
+            marked |= (unsigned char)t[k] >= 0x80;
+        }
+        if (marked && !lower && b - a > 2) {
+            uint32_t cp;
+            size_t w;
+            int capitals = 1;
+            for (k = a; k < b && ttf_utf8_decode(t + k, b - k, &cp, &w) == 1; k += w)
+                capitals &= cp < 0x80 || (cp >= 0xc0 && cp <= 0xdd) || cp == 0x110 || cp == 0x102 || cp == 0x128 || cp == 0x168 || cp == 0x1a0 ||
+                            cp == 0x1af || (cp >= 0x1ea0 && cp <= 0x1ef9 && !(cp & 1));
+            if (capitals)
+                return 0;
+        }
+    }
+    memcpy(key, t + p, z - p);
+    key[z - p] = 0;
+    if ((hit = res(e, "vi_acronym", key)) != NULL)
+        return strcmp(hit, "=") ? finish(in, s, z, "lit", hit, "") : 0;
+    if (letters >= 4 && vowels && (alternate || (letters >= 5 && longest <= 2)))
+        return 0;
+    for (k = p; k < z;) {
+        size_t w = (unsigned char)t[k] >= 0x80 ? 2 : 1;
+        char one[4];
+        memcpy(one, t + k, w);
+        one[w] = 0;
+        hit = res(e, "vi_letter", one);
+        if (!hit || used + strlen(hit) + 2 > sizeof(v))
+            return 0;
+        used += (size_t)snprintf(v + used, sizeof(v) - used, "%s%s", used ? " " : "", hit);
+        k += w;
+    }
+    return finish(in, s, z, "lit", v, "");
+}
+
 static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     const ttf_engine_t *e = in->engine;
     const char *t = in->text;
@@ -1260,6 +1357,8 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
             }
         }
     }
+    if ((z = initialism(in, s)) != 0)
+        return z;
 
     /* 60 khung hình/giây một giây, 6,8 l/100km trên một trăm: a slash after the word that follows
        a number (owner sets, 2026-10-14) */

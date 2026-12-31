@@ -2385,6 +2385,14 @@ static size_t dev_forms(const ttf_pack_input_t *in, ttf_semantic_t *out) {
     /* only in an English request and speech output (text output keeps the written forms) */
     if (p >= n || !english_window(in, p, p + 1) || !ttf_en_english(in) || in->engine->frontend_options.output_mode != TTF_OUTPUT_SPEECH)
         return 0;
+    /* I made this 4U: for you; a 4U rack keeps four U */
+    if (t[p] == '4' && p > 1 && t[p - 1] == ' ' && p + 1 < n && (t[p + 1] | 0x20) == 'u' &&
+        !(p + 2 < n && (ascii_letter_char(t[p + 2]) || ascii_digit_char(t[p + 2]) || t[p + 2] == '-')) &&
+        word_before(t, p, "this|that|it|these|those|made|here|there|just|only|all|love|something|everything|one|song|songs|gift|gifts|"
+                          "best|good|great|waiting|done|works|special") &&
+        !(p + 3 < n && t[p + 2] == ' ' && word_at(t, n, p + 3, key, sizeof(key)) &&
+          in_list(key, "server|servers|rack|racks|chassis|case|cases|unit|units|blade|height|form|mount|box|system|enclosure|gpu")))
+        return say_span(in, out, p + 2, "w:for you", "for-you");
     /* ---- listening check forms (TTS to STT on the owner set dev split, 2026-10-22) ---- */
     /* °F = °C × 9/5 + 32 degrees Fahrenheit equals degrees Celsius: a degree sign without a number */
     if (p + 2 < n && (unsigned char)t[p] == 0xC2 && (unsigned char)t[p + 1] == 0xB0 && (t[p + 2] == 'F' || t[p + 2] == 'C') &&

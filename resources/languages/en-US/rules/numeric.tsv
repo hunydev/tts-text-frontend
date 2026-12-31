@@ -742,3 +742,5 @@ classifier_priority	en-US	en.zone-offset	20
 classifier_priority	en-US	en.midnight-24	20
 classifier_priority	en-US	en.short-minute	100
 classifier_priority	en-US	en.decimal-ratio	100
+# 4U for you
+classifier_priority	en-US	en.for-you	100
