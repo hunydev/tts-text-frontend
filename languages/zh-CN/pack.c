@@ -1701,6 +1701,8 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
                score N比M (2026-11-09, real-text cycle R2; it was read 十九到二十一) */
             if (!listed && (prev_is(t, p, "（") || prev_is(t, p, "(")) && has(t, n, b2 + l2, "、")) {
                 size_t k = p - (prev_is(t, p, "（") ? 3 : 1);
+                if (k && t[k - 1] == ' ') /* 以2比0 （14-21、19-21） */
+                    --k;
                 if (k >= 4 && digit(t[k - 1])) {
                     while (k > 0 && digit(t[k - 1]))
                         --k;

@@ -2960,7 +2960,10 @@ ttf_status_t ttf_process_unit_context(const ttf_engine_t *e, const char *prefix,
                (验证码是846201，5分钟): the full-width guard does not join across it. */
             {
                 size_t comma = consumed ? sem->input_end : classification.tokens[i].begin;
-                if (!(han_context && comma + 3 <= classification.length &&
+                char before = comma ? classification.text[comma - 1] : 0;
+                int latin_comma = !consumed && ((before >= 'A' && before <= 'Z') || (before >= 'a' && before <= 'z')) &&
+                                  ttf_numeric_width_mode(context->language_tag) == 1;
+                if (!((han_context || latin_comma) && comma + 3 <= classification.length &&
                       !memcmp(classification.text + comma, "，", 3)))
                     consumed = ttf_numeric_width_guard(&classification, sem, consumed);
             }

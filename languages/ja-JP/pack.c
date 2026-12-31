@@ -1013,6 +1013,132 @@ static size_t ja_dev_forms(const ttf_pack_input_t *in, ttf_semantic_t *s, size_t
             return finish(in, s, z, TTF_SEM_COUNTER, "ja.dev-power", "@say");
         }
     }
+    /* ---- real-text cycle A3 ---- */
+    if (digit(t[p]) && !(p && (alnum_ascii(t[p - 1]) || strchr("-./:,+", t[p - 1])))) {
+        static const char *const listed[] = {"年生", "年前", "年後", "年", "日前", "日後", "日", "月", "回", "話", "位", "番", "時", "人", "号", "週", "巻", "章", "階", "歳", NULL};
+        static const char *const eng[] = {"", "ワン", "ツー", "スリー", "フォー", "ファイブ", "シックス", "セブン", "エイト", "ナイン"};
+        static const char *const dig[] = {"ぜろ", "いち", "に", "さん", "よん", "ご", "ろく", "なな", "はち", "きゅう"};
+        /* 1,2年前, その1，2年前: two neighbouring numbers before a counter */
+        size_t c = p + 1 < n && t[p + 1] == ',' ? 1 : ja_next_is(t, n, p + 1, "，") ? 3 : 0, i;
+        q = p + 1 + c;
+        if (c && t[p] != '0' && q + 1 < n && t[q] == t[p] + 1 && !digit(t[q + 1]))
+            for (i = 0; listed[i]; ++i)
+                if (ja_next_is(t, n, q + 1, listed[i])) {
+                    snprintf(s->value, sizeof(s->value), "n:%c|w:、|r:%c%s", t[p], t[q], listed[i]);
+                    return finish(in, s, q + 1 + strlen(listed[i]), TTF_SEM_COUNTER, "ja.dev-list", "@say");
+                }
+        /* 07-08シーズン ぜろななからぜろはちシーズン */
+        if (p + 5 < n && digit(t[p + 1]) && (t[p + 2] == '-' || t[p + 2] == '/') && digit(t[p + 3]) && digit(t[p + 4]) &&
+            (t[p] == '0' || t[p + 3] == '0') && (atoi(t + p) + 1) % 100 == atoi(t + p + 3) && ja_next_is(t, n, p + 5, "シーズン")) {
+            char first[48];
+            if (t[p] == '0')
+                snprintf(first, sizeof(first), "w:ぜろ%s", dig[t[p + 1] - '0']);
+            else
+                snprintf(first, sizeof(first), "n:%.2s", t + p);
+            snprintf(s->value, sizeof(s->value), "%s|w:から|w:ぜろ%s|w:シーズン", first, dig[t[p + 4] - '0']);
+            return finish(in, s, p + 5 + strlen("シーズン"), TTF_SEM_COUNTER, "ja.dev-season", "@say");
+        }
+        /* 3COINS スリーCOINS: a digit written onto an English name; 3DVD, 5GB stay a count */
+        for (q = p + 1; q < n && alpha(t[q]); ++q)
+            ;
+        /* 1RTKO is the first round, 1 is no part of the name */
+        if (t[p] != '0' && q - p >= 5 && memcmp(t + p + 1, "RTKO", 4) && t[p + 1] >= 'A' && t[p + 1] <= 'Z' && t[p + 2] >= 'A' && t[p + 2] <= 'Z' && t[p + 3] >= 'A' && t[p + 3] <= 'Z' &&
+            !(q < n && digit(t[q]))) {
+            snprintf(s->value, sizeof(s->value), "w:%s", eng[t[p] - '0']);
+            return finish(in, s, p + 1, TTF_SEM_COUNTER, "ja.dev-lettered", "@say");
+        }
+        /* 9x19mm きゅうかけるじゅうきゅうミリ */
+        for (q = p; q < n && (digit(t[q]) || (t[q] == '.' && q + 1 < n && digit(t[q + 1]))); ++q)
+            ;
+        /* 3x3 スリーエックススリー is a sport */
+        if (q - p <= 6 && q + 1 < n && t[q] == 'x' && digit(t[q + 1]) &&
+            !(q - p == 1 && t[p] == '3' && t[q + 1] == '3' && !(q + 2 < n && (alnum_ascii(t[q + 2]) || t[q + 2] == '.')))) {
+            for (r = q + 1; r < n && (digit(t[r]) || (t[r] == '.' && r + 1 < n && digit(t[r + 1]))); ++r)
+                ;
+            if (r - q <= 7 && !(r < n && t[r] == 'x')) {
+                size_t w = ja_next_is(t, n, r, "mm") ? 2 : ja_next_is(t, n, r, "cm") ? 2 : 0;
+                if (!(r + w < n && alnum_ascii(t[r + w]))) {
+                    snprintf(s->value, sizeof(s->value), "n:%.*s|w:かける|n:%.*s%s", (int)(q - p), t + p, (int)(r - q - 1), t + q + 1,
+                             !w ? "" : t[r] == 'm' ? "|w:ミリ" : "|w:センチ");
+                    return finish(in, s, r + w, TTF_SEM_COUNTER, "ja.dev-times", "@say");
+                }
+            }
+        }
+        for (q = p; q < n && (digit(t[q]) || (t[q] == '.' && q + 1 < n && digit(t[q + 1]))); ++q)
+            ;
+        /* 平均点は6.70/10 じゅってんまんてんちゅうろくてんななぜろ: a rating with a decimal */
+        if (q - p <= 5 && memchr(t + p, '.', q - p) && q + 2 < n && t[q] == '/' && t[q + 1] == '1' && t[q + 2] == '0' &&
+            !(q + 3 < n && (alnum_ascii(t[q + 3]) || t[q + 3] == '.' || t[q + 3] == '/'))) {
+            size_t k = p > 36 ? p - 36 : 0;
+            int cue = 0;
+            for (; k + 3 <= p && !cue; ++k)
+                cue = ja_next_is(t, p, k, "点") || ja_next_is(t, p, k, "評価") || ja_next_is(t, p, k, "スコア") || ja_next_is(t, p, k, "評点");
+            if (cue) {
+                snprintf(s->value, sizeof(s->value), "w:じゅってんまんてんちゅう|n:%.*s", (int)(q - p), t + p);
+                return finish(in, s, q + 3, TTF_SEM_COUNTER, "ja.dev-rating", "@say");
+            }
+        }
+        /* 0.2-0.3mm/年, 800ml/分: a rate of a Latin unit for a minute, a day or a year */
+        {
+            static const char *const units[] = {"ml", "mL", "mm", "cm", "km", "kg", "m", "L", "g", "t", NULL};
+            static const char *const per[] = {"分間", "分", "秒", "時間", "時", "日", "年", NULL};
+            static const char *const said[] = {"まいふん", "まいふん", "まいびょう", "まいじ", "まいじ", "まいにち", "まいねん"};
+            size_t a = q, w = t[q < n ? q : p] == '-' ? 1 : ja_next_is(t, n, q, "－") ? strlen("－") : ja_next_is(t, n, q, "～") ? strlen("～") : ja_next_is(t, n, q, "〜") ? strlen("〜") : 0;
+            size_t b2 = q + w, z;
+            int j;
+            if (w && b2 < n && digit(t[b2]))
+                for (a = b2; a < n && (digit(t[a]) || (t[a] == '.' && a + 1 < n && digit(t[a + 1]))); ++a)
+                    ;
+            else
+                w = 0;
+            for (i = 0; units[i] && a - p <= 16; ++i) {
+                z = a + strlen(units[i]);
+                if (!ja_next_is(t, n, a, units[i]) || z >= n || t[z] != '/' || !res(in->engine, "unit", !strcmp(units[i], "ml") ? "mL" : units[i]))
+                    continue;
+                for (j = 0; per[j]; ++j)
+                    if (ja_next_is(t, n, z + 1, per[j]) && !ja_next_is(t, n, z + 1 + strlen(per[j]), "度")) {
+                        if (w)
+                            snprintf(s->value, sizeof(s->value), "n:%.*s|w:から|u:%.*s:%s|w:%s", (int)(q - p), t + p, (int)(a - b2), t + b2, units[i], said[j]);
+                        else
+                            snprintf(s->value, sizeof(s->value), "u:%.*s:%s|w:%s", (int)(q - p), t + p, units[i], said[j]);
+                        return finish(in, s, z + 1 + strlen(per[j]), TTF_SEM_COUNTER, "ja.dev-rate", "@say");
+                    }
+            }
+        }
+        /* 附属書1Aの規定 いちエー: a numbered part with a letter */
+        for (q = p; q < n && digit(t[q]);)
+            ++q;
+        if (q - p <= 2 && q < n && t[q] >= 'A' && t[q] <= 'Z' && !(q + 1 < n && alnum_ascii(t[q + 1])) &&
+            (ja_prev_is(t, p, "書") || ja_prev_is(t, p, "条") || ja_prev_is(t, p, "項") || ja_prev_is(t, p, "付録") || ja_prev_is(t, p, "別表") ||
+             ja_prev_is(t, p, "様式"))) {
+            char c1[2] = {t[q], 0};
+            const char *name = res(in->engine, "letter_name", c1);
+            if (name) {
+                snprintf(s->value, sizeof(s->value), "n:%.*s|w:%s", (int)(q - p), t + p, name);
+                return finish(in, s, q + 1, TTF_SEM_COUNTER, "ja.dev-lettered", "@say");
+            }
+        }
+        /* マタイ25:34-41 にじゅうごしょうさんじゅうよんせつからよんじゅういっせつ: chapter and verse */
+        if (q - p <= 3 && q + 1 < n && t[q] == ':' && digit(t[q + 1])) {
+            static const char *const book[] = {"マタイ", "マルコ", "ルカ", "ヨハネ", "福音書", "詩篇", "創世記", "出エジプト記", "イザヤ書", "ローマ書", "黙示録",
+                                               "使徒行伝", "コリント", "箴言", "ヘブライ", "ヘブル", NULL};
+            size_t e1 = p && t[p - 1] == ' ' ? p - 1 : p, v2;
+            for (r = q + 1; r < n && digit(t[r]);)
+                ++r;
+            for (i = 0; book[i] && r - q <= 4; ++i)
+                if (ja_prev_is(t, e1, book[i])) {
+                    for (v2 = r + 1; v2 < n && digit(t[v2]);)
+                        ++v2;
+                    if (r < n && t[r] == '-' && v2 > r + 1 && v2 - r <= 4 && !(v2 < n && t[v2] == ':'))
+                        snprintf(s->value, sizeof(s->value), "r:%.*s章|r:%.*s節|w:から|r:%.*s節", (int)(q - p), t + p, (int)(r - q - 1), t + q + 1, (int)(v2 - r - 1), t + r + 1);
+                    else {
+                        v2 = r;
+                        snprintf(s->value, sizeof(s->value), "r:%.*s章|r:%.*s節", (int)(q - p), t + p, (int)(r - q - 1), t + q + 1);
+                    }
+                    return finish(in, s, v2, TTF_SEM_COUNTER, "ja.dev-verse", "@say");
+                }
+        }
+    }
     /* ---- real-text cycle A2 ---- */
     /* 1883年-1885年, 7月-9月, 25時-27時: a hyphen between two dates or hours is から */
     if (t[p] == '-' && p >= 4 && p + 2 < n && digit(t[p + 1]) && digit(t[p - 4]) &&
@@ -2781,6 +2907,20 @@ static ttf_status_t digits_each(const ttf_engine_t *e, const char *s, size_t n, 
     return TTF_OK;
 }
 
+/* u:800:ml - a number with a Latin unit (real-text cycle A3) */
+static ttf_status_t say_unit(const ttf_engine_t *e, const char *item, ttf_buffer_t *b) {
+    char value[48], norm[TTF_IR_VALUE_SIZE];
+    const char *colon = strchr(item, ':'), *key = !strcmp(colon + 1, "ml") ? "mL" : colon + 1, *spec = res(e, "unit", key);
+    size_t l = (size_t)(colon - item), nl = 0;
+    ja_number_t x;
+    if (l >= sizeof(value))
+        return TTF_EINVAL;
+    memcpy(value, item, l);
+    value[l] = 0;
+    if (!spec || !l || parse_number(e, value, l, &x, norm, sizeof(norm), &nl) != l)
+        return TTF_EINVAL;
+    return counted(e, &x, key, spec, 0, b);
+}
 static ttf_status_t plain_number(const ttf_engine_t *e, const char *value, ttf_buffer_t *b) {
     ja_number_t x;
     char norm[TTF_IR_VALUE_SIZE];
@@ -3102,7 +3242,8 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
                 item[l - 2] = 0;
                 st = it[0] == 'w' ? ttf_buffer_puts(b, item)
                      : it[0] == 'n' ? plain_number(e, item, b)
-                     : it[0] == 'r' ? render_chain(e, item, b) : TTF_EINVAL;
+                     : it[0] == 'r' ? render_chain(e, item, b)
+                     : it[0] == 'u' && strchr(item, ':') ? say_unit(e, item, b) : TTF_EINVAL;
                 if (st != TTF_OK)
                     return st;
                 if (!bar)

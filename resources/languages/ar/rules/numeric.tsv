@@ -274,3 +274,4 @@ classifier_priority	ar	ar.era	100
 number	ar	dawn	فجرا
 classifier_priority	ar	ar.per-area	100
 classifier_priority	ar	ar.offset	100
+classifier_priority	ar	ar.times	100

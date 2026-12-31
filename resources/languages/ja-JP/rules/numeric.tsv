@@ -284,3 +284,6 @@ classifier_priority	ja-JP	ja.dev-hours	100
 classifier_priority	ja-JP	ja.dev-list	100
 classifier_priority	ja-JP	ja.dev-span	100
 classifier_priority	ja-JP	ja.dev-lettered	100
+classifier_priority	ja-JP	ja.dev-times	100
+classifier_priority	ja-JP	ja.dev-rating	100
+classifier_priority	ja-JP	ja.dev-verse	100

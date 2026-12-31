@@ -1676,6 +1676,27 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         }
     }
 not_time:
+    /* (12,10,20,15), 4,6,8: three or more small numbers with commas are a list */
+    if (!*sign && z - q <= 2 && z < n && t[z] == ',') {
+        size_t r = q, l = 0, count = 0;
+        int ok = 1;
+        for (;;) {
+            size_t a = r;
+            while (r < n && digit(t[r]))
+                ++r;
+            if (r == a || r - a > 2 || l + 16 > sizeof(v)) {
+                ok = 0;
+                break;
+            }
+            l += (size_t)snprintf(v + l, sizeof(v) - l, "%sn:%.*s", count ? "|w:, |" : "", (int)(r - a), t + a);
+            ++count;
+            if (!(r + 1 < n && t[r] == ',' && digit(t[r + 1])))
+                break;
+            ++r;
+        }
+        if (ok && count >= 3 && !(r < n && (alpha(t[r]) || t[r] == '.' || t[r] == '/' || t[r] == '-')))
+            return finish(in, s, r, "say", v, "");
+    }
     /* 1080p หนึ่งพันแปดสิบพี: a video format */
     if (!*sign && z - q >= 3 && z - q <= 4 && z < n && (t[z] == 'p' || t[z] == 'i') && !(z + 1 < n && (alpha(t[z + 1]) || digit(t[z + 1]))) &&
         t[z - 1] == '0') {
@@ -1721,9 +1742,9 @@ not_time:
             return finish(in, s, r, "code", v, "");
         }
     }
-    /* ทศวรรษ 1980s: the English plural is silent */
-    if (!*sign && z - q == 4 && t[z - 1] == '0' && z < n && t[z] == 's' && !(z + 1 < n && (alpha(t[z + 1]) || digit(t[z + 1])))) {
-        snprintf(v, sizeof(v), "%.4s|", t + q);
+    /* ทศวรรษ 1980s, ยุค 90s: the English plural is silent */
+    if (!*sign && (z - q == 4 || (z - q == 2 && t[q] != '0' && th_before(t, q, "ยุค|ยุค |ทศวรรษ|ทศวรรษ |ทศวรรษที่|ทศวรรษที่ |ช่วง|ช่วง |ปี|ปี |ปลาย|ปลาย |ต้น|ต้น "))) && t[z - 1] == '0' && z < n && t[z] == 's' && !(z + 1 < n && (alpha(t[z + 1]) || digit(t[z + 1])))) {
+        snprintf(v, sizeof(v), "%.*s|", (int)(z - q), t + q);
         return finish(in, s, z + 1, "num", v, "");
     }
     u = scan_number(t, n, q, &grouped, &decimal);

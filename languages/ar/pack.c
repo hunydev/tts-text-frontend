@@ -1527,7 +1527,7 @@ static size_t classify_number(const ttf_pack_input_t *in, ttf_semantic_t *s, siz
     size_t n = in->length, q, z, sp;
     items_t it;
     num_t x, y;
-    int h, mm, hijri = 0, month = 0;
+    int h, mm, hijri = 0, month = 0, grouped = 0;
     char w[64];
     memset(&it, 0, sizeof(it));
     if (lead && *lead)
@@ -1542,6 +1542,28 @@ static size_t classify_number(const ttf_pack_input_t *in, ttf_semantic_t *s, siz
         x.d[dl + 3] = 0;
         snprintf(x.dec, sizeof(x.dec), "%s", x.d);
         x.dot = 0, x.comma = 1;
+    }
+    /* 1.234.567 نسمة: two points before three digits each group the thousands; not a version or an address */
+    if (digit(t[p]) && t[p] != '0' && !prev_word_is(t, p, "الإصدار|إصدار|النسخة|نسخة|العنوان|عنوان")) {
+        size_t z = p, a, dl = 0;
+        int groups = 0;
+        char all[24];
+        while (z < n && digit(t[z]) && dl < 3)
+            all[dl++] = t[z++];
+        while (dl && dl + 4 < sizeof(all) && z + 3 < n + 0 && t[z] == '.' && digit(t[z + 1]) && digit(t[z + 2]) && digit(t[z + 3])) {
+            for (a = 1; a <= 3; ++a)
+                all[dl++] = t[z + a];
+            z += 4;
+            ++groups;
+        }
+        if (groups == 2 && !(z < n && (digit(t[z]) || alpha(t[z]) || (t[z] == '.' && z + 1 < n && digit(t[z + 1]))))) {
+            all[dl] = 0;
+            snprintf(x.d, sizeof(x.d), "%s", all);
+            snprintf(x.dec, sizeof(x.dec), "%s", all);
+            x.dot = 0, x.comma = 1;
+            q = x.end = z;
+            grouped = 1;
+        }
     }
     cue = cue_before(e, t, p);
 
@@ -1596,7 +1618,7 @@ static size_t classify_number(const ttf_pack_input_t *in, ttf_semantic_t *s, siz
         }
     }
     /* 192.168.10.5: an IP address; 5.2.1 after الإصدار: a version */
-    {
+    if (!grouped) {
         size_t z2 = p;
         int dots = 0;
         while (z2 < n && (digit(t[z2]) || (t[z2] == '.' && z2 + 1 < n && digit(t[z2 + 1])))) {
@@ -1969,6 +1991,20 @@ static size_t classify_number(const ttf_pack_input_t *in, ttf_semantic_t *s, siz
             word_is(rw, "الذي|التي")) {
             add(&it, "O%c:%s", !strcmp(rw, "التي") ? 'f' : 'm', x.d);
             return finish(in, s, q, "ordinal", &it);
+        }
+    }
+    /* خلال 1980s: the English plural is silent; 160x160 مئة وستون في مئة وستين (real-text cycle A3) */
+    if (!x.dot && !x.comma && strlen(x.d) == 4 && x.d[3] == '0' && q < n && t[q] == 's' && !(q + 1 < n && (alpha(t[q + 1]) || digit(t[q + 1])))) {
+        add(&it, "No:%s", x.d);
+        return finish(in, s, q + 1, "year", &it);
+    }
+    if (!x.dot && !x.comma && q + 1 < n && t[q] == 'x' && digit(t[q + 1])) {
+        parse_num(t, n, q + 1, &y);
+        if (!y.dot && !y.comma && !(y.end < n && (alpha(t[y.end]) || digit(t[y.end])))) {
+            add(&it, "N:%s", x.d);
+            add(&it, "W:في");
+            add(&it, "No:%s", y.d);
+            return finish(in, s, y.end, "times", &it);
         }
     }
     /* المخرج 4A أربعة إيه: letters after the number of a place are a code, no unit */
@@ -2943,6 +2979,23 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
                 snprintf(code, sizeof(code), "%.*s", (int)(le - a), t + a);
                 code_items(e, &it, code, strlen(code));
                 parse_num(t, n, b, &dn);
+                {   /* XAMPP 5.5.30: a version of two or more points (real-text cycle A3) */
+                    size_t v = b, d;
+                    int dots = 0;
+                    while (v < n && (digit(t[v]) || (t[v] == '.' && v + 1 < n && digit(t[v + 1]))))
+                        dots += t[v++] == '.';
+                    if (dots >= 2 && !(v < n && alpha(t[v]))) {
+                        while (b < v) {
+                            for (d = b; d < v && digit(t[d]);)
+                                ++d;
+                            add(&it, "N:%.*s", (int)(d - b), t + b);
+                            if (d < v)
+                                add(&it, "R:point");
+                            b = d + 1;
+                        }
+                        return finish(in, s, v, "version", &it);
+                    }
+                }
                 if (dn.dot)
                     add(&it, "Do:%s", dn.dec);
                 else if (t[b] != '0' && c - b <= 4 &&
