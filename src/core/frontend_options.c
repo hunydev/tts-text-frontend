@@ -71,6 +71,15 @@ ttf_status_t ttf_engine_set_option(ttf_engine_t *engine, const char *name, const
             return TTF_EINVAL;
         return TTF_OK;
     }
+    if (!strcmp(name, "unit_spacing")) {
+        if (!strcmp(value, "orthographic"))
+            engine->unit_attached = 0;
+        else if (!strcmp(value, "attached"))
+            engine->unit_attached = 1;
+        else
+            return TTF_EINVAL;
+        return TTF_OK;
+    }
     if (!strcmp(name, "spacing")) {
         if (!strcmp(value, "orthographic"))
             engine->reading_unit_spacing = 0;

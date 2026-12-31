@@ -254,7 +254,7 @@ class Engine:
             self.check(self.lib.ttf_engine_set_frontend_options(self.handle, C.byref(frontend)))
             for name, default in (("brackets", "read"), ("unknown_foreign", "guess"),
                                   ("decorative", "follow"), ("initialism", "spell"),
-                                  ("spacing", "orthographic"), ("matrix", "auto"),
+                                  ("spacing", "orthographic"), ("unit_spacing", "orthographic"), ("matrix", "auto"),
                                   ("foreign_sentence", "keep"),
                                   ("symbol_fallback", "on"), ("invalid_control", "ignore"), ("numeric_fallback", "read"),
                                   ("particle_agreement", "off"), ("pronunciation", "orthographic")):

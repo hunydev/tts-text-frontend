@@ -24,6 +24,7 @@ const choices = {
   initialism: ["대문자 약어", ["spell", "철자 읽기"], ["word", "단어로 읽기"]],
   pronunciation: ["한국어 표기", ["orthographic", "맞춤법"], ["hangul", "실제 발음"]],
   spacing: ["한국어 숫자 띄어쓰기", ["orthographic", "맞춤법"], ["reading-unit", "읽기 단위"]],
+  unit_spacing: ["한국어 숫자와 단위", ["orthographic", "맞춤법(띄어 쓰기)"], ["attached", "붙여 쓰기"]],
   particle_agreement: ["한국어 조사", ["off", "원문 유지"], ["on", "읽기에 맞추기"]],
   numeric_fallback: ["미등록 숫자 형식", ["read", "읽기"], ["preserve", "원문 유지"]],
   invalid_control: ["알 수 없는 주석", ["ignore", "무시"], ["error", "오류 표시"]],

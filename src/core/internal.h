@@ -62,6 +62,7 @@ struct ttf_engine {
     ttf_decorative_policy_t decorative_policy;
     ttf_initialism_policy_t initialism_policy;
     int reading_unit_spacing; /* spacing=reading-unit; 0 keeps resource spacing */
+    int unit_attached;        /* unit_spacing=attached: no space between a Korean number and its unit */
     int phoneme_output;       /* pronunciation=hangul: Hangul read as spoken (2026-10-09) */
     ttf_matrix_policy_t matrix_policy; /* matrix=auto (0), legacy or declared */
     int foreign_sentence_localize; /* foreign_sentence=localize: an English reading is written in the

@@ -26,7 +26,7 @@ SPAN_FIELDS = ("script", "source_lang", "context_lang", "render_lang", "semantic
 CHECK_FIELDS = set(SPAN_FIELDS) | {"normalized"}
 FRONTEND_DEFAULTS = {"output_mode": "text", "input_format": "plain",
                      "unreadable": "preserve", "brackets": "read", "unknown_foreign": "guess",
-                     "decorative": "follow", "initialism": "spell", "spacing": "orthographic", "matrix": "auto", "symbol_fallback": "on",
+                     "decorative": "follow", "initialism": "spell", "spacing": "orthographic", "unit_spacing": "orthographic", "matrix": "auto", "symbol_fallback": "on",
                      "particle_agreement": "off", "numeric_fallback": "read",
                      "pronunciation": "orthographic", "foreign_sentence": "keep",
                      "max_control_bytes": 4096,
@@ -43,6 +43,7 @@ def frontend_settings(case: dict) -> dict:
                            ("decorative", ("follow", "read")),
                            ("initialism", ("spell", "word")),
                            ("spacing", ("orthographic", "reading-unit")),
+                           ("unit_spacing", ("orthographic", "attached")),
                            ("matrix", ("auto", "legacy", "declared")),
                            ("symbol_fallback", ("on", "native", "off")),
                            ("particle_agreement", ("off", "on")),

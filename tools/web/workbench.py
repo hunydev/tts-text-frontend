@@ -143,6 +143,7 @@ CORPORA = {
     "ko-vehicle-plate-v23": ("차량번호 · 뒤 4자리 한 자리씩", "ko_vehicle_plate_v23.jsonl"),
     "ko-identifier-shapes-v23": ("하이픈 숫자열 · 범위 아님 · 원문 방치 방지", "ko_identifier_shapes_v23.jsonl"),
     "break-controls-v23": ("끊어 읽기 · 앞 표기를 한 글자씩 1·2·3", "break_controls_v23.jsonl"),
+    "ko-unit-spacing-v203": ("숫자와 단위 붙이기 unit_spacing=orthographic|attached", "ko_unit_spacing_v203.jsonl"),
     "ko-spacing-option-v23": ("띄어쓰기 옵션 spacing=orthographic|reading-unit", "ko_spacing_option_v23.jsonl"),
     "ko-reading-unit-spacing-v23": ("한국어 읽기 단위 띄어쓰기 (선택 옵션)", "ko_reading_unit_spacing_v23.jsonl"),
     "en-street-title-v23": ("영어 St./Mt./Ft. 호칭 전개", "en_street_title_v23.jsonl"),
@@ -320,6 +321,7 @@ def validate(request, corpus=False):
         ("decorative", ("follow", "read")),
         ("initialism", ("spell", "word")),
         ("spacing", ("orthographic", "reading-unit")),
+        ("unit_spacing", ("orthographic", "attached")),
         ("matrix", ("auto", "declared")),
         ("foreign_sentence", ("keep", "localize")),
         ("symbol_fallback", ("on", "native", "off")),
@@ -597,7 +599,7 @@ def catalog():
                 text=row["text"], expected=row["expected"],
                 options={key: row[key] for key in (
                     "default_language", "input_format", "output_mode", "unreadable", "brackets", "unknown_foreign",
-                    "decorative", "initialism", "spacing", "matrix", "symbol_fallback", "particle_agreement",
+                    "decorative", "initialism", "spacing", "unit_spacing", "matrix", "symbol_fallback", "particle_agreement",
                     "pronunciation", "foreign_sentence"
                 ) if key in row},
                 reference_review=reviewed_cases[(relative, row["id"])],
