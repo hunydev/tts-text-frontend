@@ -412,6 +412,32 @@ static size_t list_start(const de_t *r, size_t q) {
     }
     return q;
 }
+/* neben zwischen hinter auf: these take the accusative for a direction and the dative for a place. A
+   verb of the clause decides; its participle or infinitive stands behind the noun. */
+#define PUT " stellt stellte stellten stellen setzt setzte setzten setzen legt legte legten legen gestellt gesetzt gelegt h\xc3\xa4ngte geh\xc3\xa4ngt geht ging gingen gehen gegangen tritt trat getreten l\xc3\xa4uft lief gelaufen springt sprang gesprungen f\xc3\xa4hrt fuhr f\xc3\xa4llt fiel gefallen wirft warf geworfen schiebt schob geschoben steckt steckte gesteckt gestellt pflanzt pflanzte gepflanzt "
+#define PLACED " steht stand stehen standen gestanden liegt lag liegen lagen gelegen sitzt sa\xc3\x9f sitzen sa\xc3\x9f" "en gesessen wohnt wohnte wohnen gewohnt schl\xc3\xa4" "ft schlief geschlafen "
+static int clause_verb(const de_t *r, size_t p, const char *verbs) {
+    char w[WORD];
+    size_t q = p, b, turn, z;
+    for (turn = 0; turn < 7; ++turn) {
+        b = before(r, q, w);
+        if (b == q)
+            break;
+        if (in(w, verbs))
+            return 1;
+        q = b;
+    }
+    for (z = p, turn = 0; z < r->n && turn < 7 && !strchr(".!?;:,\n", r->t[z]); ++turn) {
+        while (z < r->n && r->t[z] != ' ' && !strchr(".!?;:,\n", r->t[z]))
+            ++z;
+        b = eu_word_before(r->t, z, w, WORD);
+        if (b < z && in(w, verbs))
+            return 1;
+        while (z < r->n && r->t[z] == ' ')
+            ++z;
+    }
+    return 0;
+}
 /* The form of 1 before a noun of a gender: m f a d g e (german.h). */
 static char one_form(const de_t *r, size_t p, char g, const char *adjective) {
     char w[WORD];
@@ -430,8 +456,11 @@ static char one_form(const de_t *r, size_t p, char g, const char *adjective) {
         q = c;
         b = before(r, q, w);
     }
-    if (*w && in(w, DATIVE_ONE))
+    if (*w && (in(w, DATIVE_ONE) || (in(w, " neben zwischen hinter ") && !clause_verb(r, b, PUT)) ||
+               (!strcmp(w, "auf") && clause_verb(r, b, PLACED) && !clause_verb(r, b, PUT))))
         return g == 'f' ? 'g' : 'd';
+    if (in(w, " neben zwischen hinter "))
+        return g == 'f' ? 'f' : g == 'n' ? 'm' : 'a';
     if (in(w, " w\xc3\xa4hrend wegen trotz innerhalb "))
         return g == 'f' ? 'g' : 'e';
     if (g == 'f')

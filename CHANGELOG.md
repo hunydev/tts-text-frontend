@@ -1,5 +1,13 @@
 # Changelog
 
+## Remaining limits of the status page, third round (2026-12-31)
+
+- Chinese: an expression written with spaces is read like one without (`10 + 5 = 15` 十加五等于十五, also inside a sentence and with letters or `/` and `*`); an equals sign between words is 等于, and `×` `÷` `+` are read in such an equation (`面积=长×宽`); a dash with spaces between two times or two growing numbers is 到 (`9:00 - 18:00`).
+- Vietnamese: a colon pair that cannot be a time is a ratio without a cue (`16:9` mười sáu trên chín), and a score beside a word of winning or between two names.
+- English: a ratio after an article (`The 16:9 display`) or before a word at the start of the text, and `16:9`, `4:3`, `21:9` alone; another pair alone (`12:3`) stays.
+- German: `neben`, `zwischen` and `hinter` before 1 take the dative unless a verb of the clause gives a direction (`wohnt neben einem Wald`, `stellt sich neben einen Baum`); `auf` takes it after a verb of place.
+- Contract open_limits_v196 (48).
+
 ## Language and control pages on ttf.huny.dev (2026-12-31)
 
 - `languages.html` reads one input in all 13 languages side by side and shows, for each language, example sentences with their readings, when the engine picks it by itself, and what it leaves alone or still reads wrongly. `controls.html` lists the reading controls (`{@date}`) with their result in the chosen language. Every reading comes from the engine in the visitor's browser, and each example opens in the normalizer.

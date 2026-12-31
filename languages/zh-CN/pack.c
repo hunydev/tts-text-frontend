@@ -496,6 +496,7 @@ static const struct {
                {"≈", "approx_equal", REL},    {"×", "times", STRONG},
                {"÷", "divide", STRONG},       {"^", "power", STRONG},
                {"+", "plus", 0},              {"-", "subtract", 0},
+               {"*", "times", 0},
                {"√", "root", STRONG | PREFIX}, {"∛", "cube_root", STRONG | PREFIX},
                {"∠", "angle", PREFIX},        {"π", "pi", PREFIX},
                {"°", "degree", POSTFIX},      {"→", "tends_to", REL},
@@ -577,11 +578,24 @@ static size_t maths(const ttf_engine_t *e, const char *t, size_t n, size_t p) {
     /* an operator counts once an operand follows it (5> 以上 is not maths) */
     int rel = 0, strong = 0, minus = 0, prel = 0, pstrong = 0, pminus = 0, digits = 0, depth = 0;
     int letter_start = alpha(t[p]) || greek_at(e, t, n, p, &w), k;
+    size_t spaced = 0; /* the place behind an operator written with a space on both sides */
     if (p >= n || (!digit(t[p]) && !letter_start && !(t[p] == '(' && p + 1 < n && digit(t[p + 1])) &&
                    ((k = symbol_at(t, n, p, &w)) < 0 || !(SYMBOLS[k].kind & PREFIX))))
         return 0;
     while (r < n) {
         int operand = 0;
+        /* 10 + 5 = 15 reads as 10+5=15 (2026-12-31) */
+        if (t[r] == ' ') {
+            if (spaced == r || (r > p && last == r && (k = symbol_at(t, n, r + 1, &w)) >= 0 &&
+                                !(SYMBOLS[k].kind & (PREFIX | POSTFIX)) && !strchr("()^", SYMBOLS[k].mark[0]) &&
+                                has(t, n, r + 1 + w, " "))) {
+                if (spaced != r)
+                    spaced = r + 1 + w;
+                ++r;
+                continue;
+            }
+            break;
+        }
         if (digit(t[r])) {
             /* 1,000,000×0.045: a grouped number is one operand (2026-10-14) */
             while (r < n && (digit(t[r]) || (t[r] == ',' && r > p && digit(t[r - 1]) && r + 3 < n && digit(t[r + 1]) &&
@@ -673,10 +687,76 @@ static size_t maths(const ttf_engine_t *e, const char *t, size_t n, size_t p) {
     return last - p;
 }
 
+/* 9:00 - 18:00 九点到十八点, 3 ~ 5天: a dash with a space on both sides between two times or two
+   growing numbers. Returns the width of the dash. */
+static size_t spaced_range(const char *t, size_t n, size_t p) {
+    static const char *const marks[] = {"-", "~", "\xE2\x80\x93", "\xE2\x80\x94", "\xEF\xBD\x9E"};
+    size_t k, w = 0, a, z;
+    int left_time = 0, right_time = 0;
+    for (k = 0; k < sizeof(marks) / sizeof(*marks) && !w; ++k)
+        w = has(t, n, p, marks[k]) ? strlen(marks[k]) : 0;
+    if (!w || p < 2 || t[p - 1] != ' ' || !has(t, n, p + w, " ") || !digit(t[p - 2]))
+        return 0;
+    for (a = p - 1; a && (digit(t[a - 1]) || (t[a - 1] == ':' && a > 1 && digit(t[a - 2]))); --a)
+        left_time |= t[a - 1] == ':';
+    for (z = p + w + 1; z < n && (digit(t[z]) || (t[z] == ':' && z + 1 < n && digit(t[z + 1]))); ++z)
+        right_time |= t[z] == ':';
+    if (z == p + w + 1 || (a && (alnum(t[a - 1]) || strchr(".-/+=*", t[a - 1]))) ||
+        (z < n && (alpha(t[z]) || strchr("-/=.", t[z]))) || left_time != right_time)
+        return 0;
+    if (left_time)
+        return w;
+    return p - 1 - a <= 4 && z - p - w - 1 <= 4 && t[a] != '0' && t[p + w + 1] != '0' &&
+                   strtol(t + a, NULL, 10) < strtol(t + p + w + 1, NULL, 10)
+               ? w
+               : 0;
+}
+/* A sign of an equation that stands between words: = is 等于, and × ÷ + are read when the clause
+   has an equals sign. One space on either side is allowed; == and => are not equations. */
+static int word_sign(const char *t, size_t n, size_t p, size_t *w, const char **key) {
+    size_t a = p, z, i;
+    int han, equation = t[p] == '=' || t[p] == '<' || t[p] == '>';
+    *w = has(t, n, p, "×") || has(t, n, p, "÷") ? 2 : 1;
+    if (!equation && *w == 1 && t[p] != '+' && !spaced_range(t, n, p))
+        return 0;
+    z = p + (spaced_range(t, n, p) ? spaced_range(t, n, p) : *w);
+    a -= a && t[a - 1] == ' ';
+    z += z < n && t[z] == ' ';
+    if (!a || z >= n)
+        return 0;
+    if ((*w = spaced_range(t, n, p)) != 0) {
+        *key = "range";
+        return 1;
+    }
+    *w = z - p - (t[z - 1] == ' ');
+    /* a word, a number or a closing bracket before the sign, a word or a number behind it */
+    han = (unsigned char)t[a - 1] >= 0x80 && a >= 3 && (unsigned char)t[a - 3] >= 0xe4 && (unsigned char)t[a - 3] <= 0xe9;
+    if (!han && !alnum(t[a - 1]) && !strchr(")%", t[a - 1]))
+        return 0;
+    if (!((unsigned char)t[z] >= 0xe4 && (unsigned char)t[z] <= 0xe9) && !alnum(t[z]) && t[z] != '(' &&
+        !(t[p] == '=' && t[z] == '?'))
+        return 0;
+    /* 温度 > 30 度: only between a word and a number; 菜单 > 设置 is a path */
+    if (t[p] == '<' || t[p] == '>') {
+        if (!han || !digit(t[z]))
+            return 0;
+        for (i = p; i-- > 0 && !has(t, n, i, "。") && !has(t, n, i, "，") && t[i] != '\n';)
+            if (t[i] == t[p])
+                return 0;
+    }
+    for (i = p; !equation && i-- > 0 && !has(t, n, i, "。") && !has(t, n, i, "，") && t[i] != '\n';)
+        equation = t[i] == '=';
+    if (!equation)
+        return 0;
+    *key = t[p] == '=' ? "equals" : t[p] == '<' ? "less" : t[p] == '>' ? "greater" : t[p] == '+' ? "plus" : has(t, n, p, "÷") ? "divide" : "multiply";
+    return 1;
+}
+
 static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     const ttf_engine_t *e = in->engine;
     const char *t = in->text;
     size_t n = in->length, p, q, len, w, m, plus_end;
+    const char *sign;
     char key[24], c[5];
     if (in->index >= in->token_count)
         return 0;
@@ -692,6 +772,9 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         return finish(in, s, p + 1, "relword", "", 0, t[p] == '<' ? "less" : "greater");
     if (t[p] == '=' && p && p + 1 < n && digit(t[p + 1]) && (alpha(t[p - 1]) || digit(t[p - 1])))
         return finish(in, s, p + 1, "relword", "", 0, "equals");
+    /* 价格 = 100元 价格等于一百元, 面积=长×宽 面积等于长乘以宽: signs between words (2026-12-31) */
+    if (word_sign(t, n, p, &w, &sign))
+        return finish(in, s, p + w, "relword", "", 0, sign);
     /* ¥428×3 四百二十八元乘以三: a times sign before a number (owner v2, 2026-10-15) */
     if (has(t, n, p, "\xc3\x97") && p && (digit(t[p - 1]) || t[p - 1] == ' ' || ((unsigned char)t[p - 1] & 0xc0) == 0x80) &&
         p + 2 < n && (digit(t[p + 2]) || (t[p + 2] == ' ' && p + 3 < n && digit(t[p + 3]))))
@@ -700,7 +783,7 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     if (in->tokens[in->index].script == TTF_SCRIPT_HAN ||
         in->tokens[in->index].script == TTF_SCRIPT_OTHER) {
         size_t z = p, end = in->tokens[in->index].end < n ? in->tokens[in->index].end : n;
-        int named = 0, math_start = 0;
+        int named = 0, math_start = 0, signs = 0;
         char plen[24];
         /* First an expression or an amount reaching past the run; the run before
            it is read with its symbol names (Ⅲ期，显著性水平α=0.01). The prefix is
@@ -734,16 +817,17 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
                     return finish2(in, s, end + len + 3, "hanmoney", t, end, len, end + len, 3, c, plen);
                 return finish2(in, s, end + len, "hanmoney", t, end, len, end, 0, c, plen);
             }
+            signs |= z > p && (has(t, n, z, "×") || has(t, n, z, "÷")) && word_sign(t, n, z, &w, &sign);
             named |= res(e, "zh_vulgar", c) || res(e, "zh_roman", c) ||
                  (res(e, "zh_greek", c) && !(z + cw < n && alpha(t[z + cw])));
             z += cw;
         }
         /* 加½杯, Ⅲ期, β受体: a fraction, Roman or Greek letter inside the run; σ²
            takes its superscript */
-        if (named && !math_start) {
+        if ((named || signs) && !math_start) {
             while (superscript(t, n, end, &w))
                 end += w;
-            return finish(in, s, end, "hanzi", "", 0, "");
+            return finish(in, s, end, "hanzi", "", 0, signs ? "equation" : "");
         }
     }
     /* σ² 西格玛的平方: a Greek letter with a power, outside an expression */
@@ -1953,6 +2037,13 @@ static ttf_status_t maths_reading_as(const ttf_engine_t *e, ttf_buffer_t *b, con
             i = z;
             continue;
         }
+        /* 10 / 2 = 5: a spaced slash is a division, not a fraction */
+        if (v[i] == '/' && i && v[i - 1] == ' ') {
+            TRY(word(e, b, "divide"));
+            ++i;
+            after_operand = 0;
+            continue;
+        }
         if ((k = symbol_at(v, n, i, &w)) >= 0) {
             const char *key = SYMBOLS[k].key;
             /* a minus with no operand before it is 负 (x>-2) */
@@ -2044,7 +2135,8 @@ static ttf_status_t latin(const ttf_engine_t *e, ttf_buffer_t *b, const char *v)
 }
 
 /* A hanzi run as written, with ½ Ⅲ α replaced by their readings. */
-static ttf_status_t hanzi_text(const ttf_engine_t *e, ttf_buffer_t *b, const char *text, size_t length) {
+static ttf_status_t hanzi_text(const ttf_engine_t *e, ttf_buffer_t *b, const char *text, size_t length,
+                               int equation) {
     size_t i = 0;
     char ch[5];
     while (i < length) {
@@ -2059,6 +2151,9 @@ static ttf_status_t hanzi_text(const ttf_engine_t *e, ttf_buffer_t *b, const cha
             TRY(power(e, b, x, xn));
             continue;
         }
+        /* 面积=长×宽 */
+        if (equation && (!strcmp(ch, "×") || !strcmp(ch, "÷")))
+            r = res(e, "number", !strcmp(ch, "×") ? "multiply" : "divide");
         if (cw && !r)
             r = res(e, "zh_roman", ch);
         if (cw && !r && !(i + cw < length && alpha(text[i + cw])))
@@ -2259,6 +2354,9 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
         if ((s->type == TTF_SEM_CARDINAL || s->type == TTF_SEM_NUMBER) && vn &&
             strspn(v, "0123456789.,") == vn)
             return number(e, b, v, vn, 1);
+        /* a + b = c a加b等于c: a shared expression (2026-12-31) */
+        if (s->type == TTF_SEM_SYMBOL && !strcmp(mode, "@expression") && vn)
+            return maths_reading(e, b, v);
         return ttf_buffer_append(b, surface, length);
     }
     mode += 4;
@@ -2520,7 +2618,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
         return TTF_OK;
     }
     if (!strcmp(mode, "hanzi"))
-        return hanzi_text(e, b, surface, length);
+        return hanzi_text(e, b, surface, length, !strcmp(s->secondary, "equation"));
     if (!strcmp(mode, "daterangemd")) {
         /* 2026|10|20|10|31 */
         long f[5] = {0};
@@ -2562,7 +2660,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
         const char *bar = strchr(s->secondary, '|');
         if (plen > length)
             return TTF_EINVAL;
-        TRY(hanzi_text(e, b, surface, plen));
+        TRY(hanzi_text(e, b, surface, plen, 0));
         TRY(maths_reading(e, b, v));
         return bar && bar[1] ? unit_word(e, b, bar + 1) : TTF_OK;
     }
@@ -2785,7 +2883,7 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
         size_t plen = (size_t)strtoul(s->secondary, NULL, 10);
         if (!cur || plen > length)
             return cur ? TTF_EINVAL : TTF_ERESOURCE;
-        TRY(hanzi_text(e, b, surface, plen));
+        TRY(hanzi_text(e, b, surface, plen, 0));
         /* 合计￥86.40 八十六点四元 (owner sets, 2026-10-14) */
         if (memchr(a, '.', an)) {
             while (an && a[an - 1] == '0')

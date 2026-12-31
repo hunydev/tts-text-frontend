@@ -1193,6 +1193,11 @@ static size_t initialism(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     return finish(in, s, z, "lit", v, "");
 }
 
+static int has(const char *t, size_t n, size_t p, const char *s) {
+    size_t w = strlen(s);
+    return p + w <= n && !memcmp(t + p, s, w);
+}
+
 static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     const ttf_engine_t *e = in->engine;
     const char *t = in->text;
@@ -1246,6 +1251,30 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
                 score |= k2 >= 5 && !memcmp(t + k2, "số", 4) && t[k2 - 1] == ' ' &&
                          (!memcmp(t + k2 - 5, "tỷ", 4) || !memcmp(t + k2 - 5, "tỉ", 4) ||
                           !memcmp(t + k2 - 5, "Tỷ", 4) || !memcmp(t + k2 - 5, "Tỉ", 4));
+            }
+            /* 16:9, màn hình 4:3: one digit behind the colon is no minute, three are no time either.
+               Beside a word of winning or between two names it is a score; behind a single name it may
+               be a verse and stays (2026-12-31). */
+            if (!ratio && !score && !(p && !strchr(" (\"", t[p - 1])) && !(z3 < n && !strchr(" ).,;!?\"\n", t[z3]))) {
+                size_t whole = z2 + 1, back = p, word_at;
+                int named, next_named;
+                while (whole < z3 && digit(t[whole]))
+                    ++whole;
+                whole -= z2 + 1;
+                back -= back && t[back - 1] == ' ';
+                for (word_at = back; word_at && t[word_at - 1] != ' '; --word_at)
+                    ;
+                named = back > word_at && word_at && ((t[word_at] >= 'A' && t[word_at] <= 'Z') || !strncmp(t + word_at, "Đ", 2));
+                next_named = z3 + 1 < n && t[z3] == ' ' && ((t[z3 + 1] >= 'A' && t[z3 + 1] <= 'Z') || has(t, n, z3 + 1, "Đ"));
+                /* 12:4 bằng mấy, 480:2 là bao nhiêu: a division asks for its result */
+                if (whole != 2 && !has(t, n, z3, " bằng") && !has(t, n, z3, " là bao nhiêu") && !has(t, n, z3, " là mấy")) {
+                    for (k2 = from; k2 < p; ++k2)
+                        score |= has(t, p, k2, "thắng ") || has(t, p, k2, "thua ") || has(t, p, k2, "hòa ") ||
+                                 has(t, p, k2, "hoà ") || has(t, p, k2, "dẫn ") || has(t, p, k2, "chung cuộc ") ||
+                                 has(t, p, k2, "kết thúc ") || has(t, p, k2, "kết quả ");
+                    score |= named && next_named;
+                    ratio = !score && !named && !has(t, n, z3, " sáng") && !has(t, n, z3, " chiều") && !has(t, n, z3, " tối");
+                }
             }
             if ((ratio || score) && !(z3 < n && (digit(t[z3]) || t[z3] == ':' || (t[z3] == '.' && z3 + 1 < n && digit(t[z3 + 1]))))) {
                 snprintf(v, sizeof(v), "%.*s|%.*s", (int)(z2 - p), t + p, (int)(z3 - z2 - 1), t + z2 + 1);
