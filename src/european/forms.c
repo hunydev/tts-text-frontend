@@ -186,7 +186,8 @@ static size_t currency_at(const reader_t *r, size_t q, char *code, size_t cap) {
     char key[12];
     size_t s = skip_space(r, q), w = key_at(r, "eu_currency_sign", s, 8, key, sizeof(key));
     const char *v = w ? eu_res(r->l, r->e, "eu_currency_sign", key) : NULL;
-    if (!v || (s == q && !strcmp(key, "F"))) /* 500 F francs, but seat 24F */
+    /* 500 F francs, but seat 24F and 24 F-16 */
+    if (!v || (!strcmp(key, "F") && (s == q || (starts(r, s + w, "-") && is_digit(r, s + w + 1)))))
         return 0;
     /* $3.500 in Buenos Aires: pesos where the text names a country that writes them so */
     snprintf(code, cap, "%s", !strcmp(key, "$") && eu_cue_near(r->l, r->e, r->t, r->n, "peso") ? "PESO" : v);
@@ -443,8 +444,17 @@ static size_t amount(reader_t *r, const eu_number_t *a) {
             add(r, "c%s.2", key);
             return q;
         }
+        /* 50 milioni di km */
+        if (sign == of && of > skip_space(r, z) && strcmp(word, "mil") && (q = unit_at(r, sign, key, sizeof(key), per, sizeof(per))) != 0 && key[0] == 'k' && !*per) {
+            put_number(r, a, EU_MASCULINE);
+            add(r, "t%s", word);
+            add(r, "wof");
+            add(r, "u%s.2", key);
+            return q;
+        }
         /* 2,5 millones, 21 millones de personas: the scale is masculine */
-        put_number(r, a, a->mark ? EU_ALONE : EU_MASCULINE);
+        /* but 500 mil cópias, 200 mil personas: mil leaves the gender to the noun */
+        put_number(r, a, a->mark ? EU_ALONE : !strcmp(word, "mil") && eu_agreement(r->l, r->e, r->t, r->n, z) == EU_FEMININE ? EU_FEMININE : EU_MASCULINE);
         if (shortened) {
             add(r, "t%s", word);
             return z;
@@ -1190,6 +1200,16 @@ static size_t range_at(reader_t *r) {
         add(r, "n%ss", b.whole);
         return end;
     }
+    /* 17 mars 1846 – 11 juillet 1903: au before a day */
+    {
+        unsigned month;
+        if (r->l->options & EU_ELIDES && !between && !a.mark && !a.grouped && strlen(a.whole) == 4 && !b.mark && strlen(b.whole) <= 2 && month_word(r, skip_space(r, b.end), &month)) {
+            add(r, "n%ss", a.whole);
+            add(r, "tau");
+            add(r, eu_value(b.whole, strlen(b.whole)) == 1 ? "o1m" : "n%ss", b.whole);
+            return b.end;
+        }
+    }
     years = !a.grouped && !b.grouped && !a.mark && strlen(a.whole) == 4 &&
             (strlen(b.whole) == 4 || strlen(b.whole) == 2) && eu_value(a.whole, 4) >= 1000 &&
             eu_value(a.whole, 4) <= 2100;
@@ -1636,6 +1656,13 @@ static size_t ordinal_at(reader_t *r) {
                 put_unit(r, &d, "\xc2\xb0", "");
                 return q + w;
             }
+        } else if (key[1] == '\xb0' && value <= 150 && value % 45 && !eu_cue_near(r->l, r->e, r->t, r->n, "degree") &&
+                   ((((r->p && r->t[r->p - 1] == '(') || eu_cue_before(r->l, r->e, r->t, r->p, "degree_article")) && end > s + 2 && s > q + w &&
+                     !eu_upper(r->t, r->n, s) && !eu_cue_word(r->l, r->e, word, "no_noun") && !eu_cue_word(r->l, r->e, word, "degree_noun") && word[strlen(word) - 1] != 's' && eu_gender(r->l, r->e, word)) ||
+                    eu_cue_before(r->l, r->e, r->t, r->p, "place_before"))) {
+            /* a 26° escolha, la 73° sesión, puesto 10°: the degree sign written for the ordinal one */
+            if (end > s + 2 && !eu_cue_word(r->l, r->e, word, "no_noun") && eu_gender(r->l, r->e, word) == EU_FEMININE)
+                agreement = 'f';
         } else
         /* 38º a la sombra: a temperature or an angle */
         if (!noun && (key[1] == '\xb0' || value > 12) && !eu_upper(r->t, r->n, s) &&
@@ -1905,11 +1932,20 @@ static size_t weekday_ordinal(reader_t *r) {
 /* 06 5550 1287, 333/5550671, 800 555 340, +39 02 5550 4461, 0039; 118 and 1522 where one calls them */
 static size_t phone_italy(reader_t *r) {
     size_t q = r->p, start[8], size[8], count = 0, total = 0, i, end, w;
-    int country = 0, cue, slash = 0;
+    int country = 0, cue, slash = 0, article;
     char mark = 0;
     if (!(r->l->options & EU_ITALY_NUMBERS))
         return 0;
+    /* il 1522, chiamare al 1522; but fino al 1938 and dal 1522 al 1525 are years */
     cue = eu_cue_before(r->l, r->e, r->t, q, "phone");
+    article = !cue && q >= 3 && eu_cue_before(r->l, r->e, r->t, q, "phone_article");
+    if (article) {
+        char dated[24];
+        for (w = q - 3; w && r->t[w - 1] == ' '; --w)
+            ;
+        eu_word_before(r->t, q - 3, dated, sizeof(dated));
+        article = !(w && eu_digit(r->t[w - 1])) && !eu_cue_word(r->l, r->e, dated, "dated_to");
+    }
     if (starts(r, q, "+39") || (starts(r, q, "0039") && run(r, q) == 4)) {
         if (r->t[q] == '+')
             add(r, "wplus");
@@ -1922,7 +1958,7 @@ static size_t phone_italy(reader_t *r) {
             return q;
         q = skip_space(r, q);
     }
-    if (!country && run(r, q) == 4 && r->t[q] == '1' && cue && !is_word(r, q + 4) && !counted(r, q + 4)) {
+    if (!country && run(r, q) == 4 && r->t[q] == '1' && (cue || (article && eu_cue_word(r->l, r->e, (char[5]){r->t[q], r->t[q + 1], r->t[q + 2], r->t[q + 3], 0}, "short_phone"))) && !is_word(r, q + 4) && !counted(r, q + 4)) {
         add(r, "n%.2ss", r->t + q);
         add(r, r->t[q + 2] == '0' ? "d%.2s" : "n%.2ss", r->t + q + 2);
         return q + 4;
@@ -1951,6 +1987,7 @@ static size_t phone_italy(reader_t *r) {
     if (is_word(r, end) || (dash(r, end) && is_digit(r, end + dash(r, end))) || (end + 1 < r->n && strchr(".,:/", r->t[end]) && is_digit(r, end + 1)))
         return 0;
     i = start[0];
+    cue |= article && total >= 8;
     if (!country && !cue) {
         if (count < 2 || total < 9 || total > 11 || counted(r, end))
             return 0;
@@ -2669,7 +2706,7 @@ static size_t size_at(reader_t *r) {
         eu_res(r->l, r->e, "eu_word", "score_to")) {
         char team[24];
         size_t b = eu_word_before(r->t, r->p, team, sizeof(team));
-        score = eu_cue_near(r->l, r->e, r->t, r->n, "score") ||
+        score = eu_cue_near(r->l, r->e, r->t, r->n, "score") || !strcmp(part[0].whole, "0") || !strcmp(part[1].whole, "0") ||
                 (b < r->p && eu_upper(r->t, r->n, b) && s > end && eu_upper(r->t, r->n, s));
     }
     for (i = 0; i < count; ++i) {
@@ -2949,7 +2986,7 @@ static size_t life_mark(reader_t *r) {
             return 0;
     } else if (!b || r->t[b - 1] != '(')
         return 0;
-    if (!is_digit(r, q) && !eu_upper(r->t, r->n, q) && !starts(r, q, "el ") && !starts(r, q, "en "))
+    if (q < r->n && !is_digit(r, q) && !eu_upper(r->t, r->n, q) && !starts(r, q, "el ") && !starts(r, q, "en "))
         return 0;
     add(r, dead ? "tfalleci\xc3\xb3" : "tnaci\xc3\xb3");
     if (is_digit(r, q)) {
@@ -2957,7 +2994,7 @@ static size_t life_mark(reader_t *r) {
         if (starts(r, s, "de "))
             s += 3;
         add(r, d <= 2 && month_word(r, s, &month) ? "tel" : "ten");
-    } else if (eu_upper(r->t, r->n, q))
+    } else if (q >= r->n || eu_upper(r->t, r->n, q))
         add(r, "ten");
     return r->p + (cross ? 3 : 2);
 }
@@ -3980,6 +4017,14 @@ static int month_after(const reader_t *r, size_t q) {
     return 0;
 }
 /* A number on its own: codes digit by digit, else a cardinal that agrees with its noun. */
+/* The st, nd, rd or th of 1st, 42nd, 73rd, 11th at q, behind the figures */
+static int english_ordinal(const reader_t *r, size_t q) {
+    static const char *const ending[] = {"th", "st", "nd", "rd"};
+    char last = q ? r->t[q - 1] : 0;
+    int teen = q >= 2 && r->t[q - 2] == '1';
+    size_t i = !teen && last >= '1' && last <= '3' ? (size_t)(last - '0') : 0;
+    return starts(r, q, ending[i]) && !is_word(r, q + 2) && !is_digit(r, q + 2);
+}
 static size_t number_at(reader_t *r) {
     eu_number_t a;
     size_t digits, z;
@@ -4006,7 +4051,7 @@ static size_t number_at(reader_t *r) {
         size_t q = a.end, count = 0;
         while (q < r->n && eu_alpha(r->t[q]))
             ++q, ++count;
-        if (is_word(r, q) || is_digit(r, q) || count > 2 || a.mark)
+        if (is_word(r, q) || is_digit(r, q) || count > 2 || a.mark || english_ordinal(r, a.end))
             return 0;
         put_number(r, &a, EU_ALONE);
         add(r, "l%.*s", (int)count, r->t + a.end);
@@ -4360,7 +4405,17 @@ static size_t one_oclock(reader_t *r) {
 }
 /* SARS-CoV-2, Soyuz-11: the hyphen of a name, not a sign */
 static size_t hyphen_number(reader_t *r) {
-    size_t q = r->p + 1, d = run(r, q);
+    size_t q = r->p + 1, d = run(r, q), z;
+    /* PA-34-220T, 747-209F: the last part of a type number */
+    if (r->t[r->p] == '-' && r->p && (eu_letter_before(r->t, r->p) || eu_digit(r->t[r->p - 1])) && d && d <= 4) {
+        for (z = q + d; z < r->n && r->t[z] >= 'A' && r->t[z] <= 'Z'; ++z)
+            ;
+        if (z > q + d && z - q - d <= 3 && !is_word(r, z) && !is_digit(r, z) && !(z + 1 < r->n && strchr("-/.", r->t[z]) && is_digit(r, z + 1))) {
+            add(r, r->t[q] == '0' ? "d%.*s" : "n%.*ss", (int)d, r->t + q);
+            add(r, "l%.*s", (int)(z - q - d), r->t + q + d);
+            return z;
+        }
+    }
     if (r->t[r->p] != '-' || !r->p || !eu_letter_before(r->t, r->p) || !d || d > 4 || is_word(r, q + d) ||
         (q + d + 1 < r->n && strchr(".,:/-", r->t[q + d]) && is_digit(r, q + d + 1)))
         return 0;
@@ -4519,7 +4574,7 @@ static size_t glued_at(reader_t *r) {
         ;
     letters = z - a.end;
     /* 7th Heaven, West 73rd Street: an ordinal of an English name, read as English */
-    if (letters == 2 && !a.mark && (starts(r, a.end, "th") || starts(r, a.end, "st") || starts(r, a.end, "nd") || starts(r, a.end, "rd")))
+    if (english_ordinal(r, a.end))
         return 0;
     if (!letters || letters > 24 || is_digit(r, z) || (z < r->n && strchr("_@", r->t[z])))
         return 0;

@@ -305,3 +305,9 @@ eu_per	pt-BR	viagem	por viagem
 eu_per	pt-BR	trimestre	por trimestre
 eu_per	pt-BR	par	o par
 eu_per	pt-BR	peça	a peça
+eu_currency_sign	pt-BR	Cr$	CRZ
+eu_currency	pt-BR	CRZ	cruzeiro/cruzeiros/m/centavo/centavos/m
+eu_currency_sign	pt-BR	NCr$	NCR
+eu_currency	pt-BR	NCR	cruzeiro novo/cruzeiros novos/m/centavo/centavos/m
+eu_currency_sign	pt-BR	Cz$	CZD
+eu_currency	pt-BR	CZD	cruzado/cruzados/m/centavo/centavos/m

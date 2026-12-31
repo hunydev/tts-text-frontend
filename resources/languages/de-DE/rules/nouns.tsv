@@ -3060,3 +3060,11 @@ eu_gender	de-DE	palast	m
 eu_gender	de-DE	diktat	n
 eu_gender	de-DE	ballast	m
 eu_gender	de-DE	farm	f
+# 5. Earl of Kent: English titles of rank
+eu_gender	de-DE	earl	m
+eu_gender	de-DE	duke	m
+eu_gender	de-DE	viscount	m
+eu_gender	de-DE	marquess	m
+eu_gender	de-DE	baronet	m
+eu_gender	de-DE	baron	m
+eu_gender	de-DE	laird	m

@@ -1330,6 +1330,23 @@ static size_t fraction_form(de_t *r) {
             q = s;
         }
     }
+    /* 3/5 Punkte, 4/5 Sternen: a mark out of the most there is */
+    {
+        size_t s = skip(r, q + w), k;
+        static const char *const marks[] = {"Punkte", "Punkten", "Sterne", "Sternen"};
+        if (!whole && w && w <= 3 && starts(r, q + w, "/") && run(r, q + w + 1) && run(r, q + w + 1) <= 3) {
+            size_t d = run(r, q + w + 1);
+            end = q + w + 1 + d;
+            s = skip(r, end);
+            for (k = 0; s > end && k < sizeof(marks) / sizeof(*marks); ++k)
+                if (starts(r, s, marks[k]) && !is_word(r, s + strlen(marks[k])) && value(r, q, w) <= value(r, q + w + 1, d)) {
+                    add(r, "n%.*ss", (int)w, r->t + q);
+                    add(r, "tvon");
+                    add(r, "n%.*ss", (int)d, r->t + q + w + 1);
+                    return end;
+                }
+        }
+    }
     if (!(end = vulgar(r, q, &over, &under)))
         return 0;
     if (whole) {
