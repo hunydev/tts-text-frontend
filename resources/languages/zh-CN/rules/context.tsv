@@ -87,3 +87,4 @@ classifier_priority	zh-CN	zh.relword	100
 classifier_priority	zh-CN	zh.mathc	100
 classifier_priority	zh-CN	zh.domain	100
 classifier_priority	zh-CN	zh.daterangemd	100
+classifier_priority	zh-CN	zh.latinpair	100

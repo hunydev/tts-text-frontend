@@ -329,7 +329,7 @@ typedef struct {
 static ttf_status_t emit(out_t *o, const char *s) {
     if (!s)
         return TTF_ERESOURCE;
-    if (o->b->length && o->b->data[o->b->length - 1] != ' ')
+    if (o->b->length && o->b->data[o->b->length - 1] != ' ' && o->b->data[o->b->length - 1] != '(')
         TRY(ttf_buffer_puts(o->b, " "));
     if (o->and_next) {
         o->and_next = 0;
@@ -882,6 +882,27 @@ static int year_context(const ttf_engine_t *e, const char *t, size_t n, size_t p
     char w[64];
     size_t b = word_before(t, p, w, sizeof(w)), a = p, k;
     int hijri;
+    /* انتخابات الجزائر 2017 م, مواليد 1978 م: words that take a year, not a length (real-text cycle A2) */
+    if (prev_word_is(t, p, "مواليد|ولد|ولدت|وُلد|وُلدت|حطين|الجزائرية|أعوام|الأعوام|انتخابات|الانتخابات|ثورة|كأس|بطولة|دستور|طبعة|إحصائية|"
+                           "إحصاء|تعداد|معركة|معاهدة|أولمبياد|العالم|ط") &&
+        after >= 2 && atoi(t + p) >= 1000 && atoi(t + p) <= 2100)
+        return 1;
+    /* حتى 2001 م, but حتى 1200 م فوق سطح البحر is a height */
+    if (prev_word_is(t, p, "حتى") && atoi(t + p) >= 1500 && atoi(t + p) <= 2100) {
+        static const char *const length[] = {"مساف", "ارتفاع", "عمق", "طول", "علو", "يصل", "تصل"};
+        size_t x = after, i, y;
+        for (y = p > 60 ? p - 60 : 0; y < p; ++y)
+            for (i = 0; i < sizeof(length) / sizeof(*length); ++i)
+                if (has(t, p, y, length[i]))
+                    return 0;
+        while (x < n && t[x] == ' ')
+            ++x;
+        x += has(t, n, x, "م") ? 2 : 0;
+        while (x < n && t[x] == ' ')
+            ++x;
+        if (!has(t, n, x, "فوق") && !has(t, n, x, "تحت") && !has(t, n, x, "عن") && !has(t, n, x, "من") && !has(t, n, x, "ارتفاع"))
+            return 1;
+    }
     if (prev_word_is(t, p, YEAR_WORDS "|الموافق|الميلادي|ميلادي|سنوات") || (b != (size_t)-1 && month_number(e, w, &hijri)))
         return 1;
     for (k = 0; a >= 2 && k < 48; ++k, --a) /* an era mark a few words before (806 ق.م و124 م) */
@@ -1513,6 +1534,15 @@ static size_t classify_number(const ttf_pack_input_t *in, ttf_semantic_t *s, siz
         add(&it, "%s", lead);
     parse_num(t, n, p, &x);
     q = x.end;
+    /* 3.466 نسمة, 1.000 شخص: a dot before three digits groups thousands when people are counted */
+    if (x.dot && !x.comma && t[p] != '0' && strlen(x.d) <= 3 && p + strlen(x.d) + 4 == q && t[p + strlen(x.d)] == '.' &&
+        word_after(t, n, q, w, sizeof(w), NULL) && word_is(w, "نسمة|شخص|شخصا|شخصًا|ساكن|ساكنا|فرد|فردا|فردًا|مواطن|طالب|جندي|مقاتل|أسرة|عائلة")) {
+        size_t dl = strlen(x.d);
+        memcpy(x.d + dl, t + q - 3, 3);
+        x.d[dl + 3] = 0;
+        snprintf(x.dec, sizeof(x.dec), "%s", x.d);
+        x.dot = 0, x.comma = 1;
+    }
     cue = cue_before(e, t, p);
 
     /* 4%-6% من أربعة إلى ستة بالمئة (2026-10-28; was بالمئةناقص) */
@@ -2477,6 +2507,70 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     if (p >= n)
         return 0;
     memset(&it, 0, sizeof(it));
+
+    /* ---- real-text cycle A2 ---- */
+    /* 285 نسمة/كم² … لكل كيلومتر مربع; مساحتها 3.37 (كم²) كيلومتر مربع */
+    {
+        static const char *const area[] = {"كم²", "كيلومتر مربع", "كم2", "كيلومتر مربع", "م²", "متر مربع", "كم³", "كيلومتر مكعب", "م³", "متر مكعب", NULL};
+        size_t a = t[p] == '/' ? p + 1 : p;
+        int k;
+        if ((a > p && p >= 2 && (ar_at(t, n, p - 2) || digit(t[p - 1]))) || (a == p && p && t[p - 1] == '('))
+            for (k = 0; area[k]; k += 2) {
+                size_t zz = a + strlen(area[k]);
+                if (has(t, n, a, area[k]) && !(zz < n && (ar_at(t, n, zz) || digit(t[zz])))) {
+                    add(&it, a > p ? "W: لكل %s" : "W:%s", area[k + 1]);
+                    return finish(in, s, zz, "per-area", &it);
+                }
+            }
+    }
+    /* (14-07-1431هـ): a date in brackets, which the shared phone rule would keep */
+    if (t[p] == '(' && p + 1 < n && digit(t[p + 1])) {
+        size_t a = p + 1, b, c, d;
+        for (b = a; b < n && digit(t[b]);)
+            ++b;
+        for (c = b + 1; c < n && digit(t[c]);)
+            ++c;
+        for (d = c + 1; d < n && digit(t[d]);)
+            ++d;
+        if (b - a <= 2 && b < n && t[b] == '-' && c - b - 1 >= 1 && c - b - 1 <= 2 && c < n && t[c] == '-' && d - c - 1 == 4 &&
+            atoi(t + a) >= 1 && atoi(t + a) <= 31 && atoi(t + b + 1) >= 1 && atoi(t + b + 1) <= 12) {
+            size_t hm = hijri_mark(t, n, d);
+            if (hm) {
+                char year[8];
+                snprintf(year, sizeof(year), "%.4s", t + c + 1);
+                add(&it, "W:(");
+                date_items(&it, atoi(t + a), atoi(t + b + 1), year, 1);
+                return finish(in, s, hm, "date", &it);
+            }
+        }
+    }
+    /* UTC+05:45, UTC+3, ت ع م+03:00: the offset of a time zone */
+    {
+        int zone = (has(t, n, p, "UTC") || has(t, n, p, "GMT")) && !(p && alpha(t[p - 1]));
+        size_t a = zone ? p + 3 : p, c;
+        if (a + 1 < n && (t[a] == '+' || t[a] == '-') && digit(t[a + 1]) && (zone || (p >= 5 && has(t, n, p - 2, "م") && t[p - 3] == ' '))) {
+            int mi = 0, minutes;
+            for (c = a + 1; c < n && digit(t[c]);)
+                ++c;
+            minutes = c + 2 < n && t[c] == ':' && digit(t[c + 1]) && digit(t[c + 2]) && !(c + 3 < n && digit(t[c + 3]));
+            if (c - a <= 3 && atoi(t + a + 1) <= 14 && (minutes || (zone && !(c < n && (t[c] == ':' || t[c] == '.' || alpha(t[c])))))) {
+                if (minutes)
+                    mi = atoi(t + c + 1);
+                if (zone)
+                    add(&it, "L:%.3s", t + p);
+                else
+                    add(&it, "W: ");
+                add(&it, "R:%s", t[a] == '+' ? "plus" : "minus");
+                if (minutes)
+                    add(&it, "Cof:%d:ساعة", atoi(t + a + 1));
+                else
+                    add(&it, "No:%d", atoi(t + a + 1));
+                if (mi)
+                    add(&it, "&Cof:%d:دقيقة", mi);
+                return finish(in, s, minutes ? c + 3 : c, "offset", &it);
+            }
+        }
+    }
 
     /* ≤ 30%, ≥ 35, < 0.05: a relation before a number */
     {

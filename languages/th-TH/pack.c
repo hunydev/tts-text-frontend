@@ -610,6 +610,8 @@ static const struct {
     {"ทพ.", "ทันตแพทย์", 'x'},      {"ทพญ.", "ทันตแพทย์หญิง", 'x'},
     {"รพ.", "โรงพยาบาล", 'x'},      {"รร.", "โรงเรียน", 'x'},      {"หจก.", "ห้างหุ้นส่วนจำกัด", 'x'},
     {"บมจ.", "บริษัทมหาชนจำกัด", 'x'}, {"บจก.", "บริษัทจำกัด", 'x'}, {"สนง.", "สำนักงาน", 'x'},
+    {"ส.ส.", "สอสอ", 'e'},          {"ร.ร.", "โรงเรียน", 'e'},     {"พ ศ.", "พอสอ", 'e'},
+    {"พ.ศ", "พอสอ", 'y'},           {"ค.ศ", "คอสอ", 'y'},
     {"พ. ศ.", "พอสอ", 'e'},         {"ค. ศ.", "คอสอ", 'e'},
     {"ต.", "ตำบล", 'a'},            {"อ.", "อำเภอ", 'a'},          {"จ.", "จังหวัด", 'a'},
     {"ถ.", "ถนน", 'a'},             {"ซ.", "ซอย", 'a'},
@@ -643,6 +645,15 @@ static size_t short_form(const char *t, size_t n, size_t p, char *v, size_t cap)
         }
         return q;
     }
+    if (TH_SHORT[best].how == 'y') { /* พ.ศ 2550: the last dot is missing */
+        size_t a = q < n && t[q] == ' ' ? q + 1 : q;
+        if (!(a < n && digit(t[a])))
+            return 0;
+        snprintf(v, cap, "w:%s", TH_SHORT[best].value);
+        return q;
+    }
+    if (TH_SHORT[best].how == 'e' && q + 3 < n && thai_at(t, n, q) && t[q + 3] == '.')
+        return 0; /* ส.ส.ท. */
     if (TH_SHORT[best].how != 'e') {
         size_t a = q < n && t[q] == ' ' ? q + 1 : q, b = p;
         while (b && t[b - 1] == ' ')
@@ -1665,6 +1676,12 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         }
     }
 not_time:
+    /* 1080p หนึ่งพันแปดสิบพี: a video format */
+    if (!*sign && z - q >= 3 && z - q <= 4 && z < n && (t[z] == 'p' || t[z] == 'i') && !(z + 1 < n && (alpha(t[z + 1]) || digit(t[z + 1]))) &&
+        t[z - 1] == '0') {
+        snprintf(v, sizeof(v), "n:%.*s|l:%c", (int)(z - q), t + q, t[z]);
+        return finish(in, s, z + 1, "say", v, "");
+    }
     /* 08/2027 แปดทับสองพันยี่สิบเจ็ด, 11/11 สิบเอ็ดทับสิบเอ็ด */
     if (!*sign && z - q <= 2 && z + 1 < n && t[z] == '/' && digit(t[z + 1])) {
         size_t r = z + 1;
@@ -1779,6 +1796,13 @@ not_time:
             if (!grouped && !decimal && !g2 && !d2 && u - q >= 3 && b1 - b0 >= 3 && cue_within(e, t, q, 40, "phone")) {
                 snprintf(v, sizeof(v), "%.*s", (int)(b1 - q), t + q);
                 return finish(in, s, b1, "phone", v, "");
+            }
+            /* โบอิง 757-200, เอ330-800: the variant of an aircraft */
+            if (!ue && !grouped && !decimal && !g2 && !d2 && u - q == 3 && b1 - b0 == 3 && t[b1 - 1] == '0' && t[b1 - 2] == '0' &&
+                t[u] == '-' && (t[q] == '3' || t[q] == '7') &&
+                th_before(t, q, "โบอิง|โบอิ้ง|แอร์บัส|แอร์บัส เอ|เอ|เครื่องบิน")) {
+                snprintf(v, sizeof(v), "n:%.3s|w: |n:%.3s", t + q, t + b0);
+                return finish(in, s, b1, "say", v, "");
             }
             /* 654-4, 5664-2: a range never falls, so a shorter smaller number after a hyphen makes a
                model number (2563-64 stays a range of years) */

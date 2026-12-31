@@ -982,6 +982,9 @@ static int ja_next_is(const char *t, size_t n, size_t q, const char *w) {
     size_t l = strlen(w);
     return q + l <= n && !memcmp(t + q, w, l);
 }
+static int alnum_ascii(char c) {
+    return digit(c) || alpha(c);
+}
 static size_t ja_dev_forms(const ttf_pack_input_t *in, ttf_semantic_t *s, size_t begin) {
     const char *t = in->text;
     size_t n = in->length, p = begin, q, r;
@@ -1008,6 +1011,47 @@ static size_t ja_dev_forms(const ttf_pack_input_t *in, ttf_semantic_t *s, size_t
         if (cnt) {
             snprintf(s->value, sizeof(s->value), "w:の|n:%u|w:じょう", x);
             return finish(in, s, z, TTF_SEM_COUNTER, "ja.dev-power", "@say");
+        }
+    }
+    /* ---- real-text cycle A2 ---- */
+    /* 1883年-1885年, 7月-9月, 25時-27時: a hyphen between two dates or hours is から */
+    if (t[p] == '-' && p >= 4 && p + 2 < n && digit(t[p + 1]) && digit(t[p - 4]) &&
+        (!memcmp(t + p - 3, "年", 3) || !memcmp(t + p - 3, "月", 3) || !memcmp(t + p - 3, "日", 3) || !memcmp(t + p - 3, "時", 3) ||
+         !memcmp(t + p - 3, "分", 3))) {
+        for (q = p + 1; q < n && digit(t[q]);)
+            ++q;
+        if (q - p <= 5 && (ja_next_is(t, n, q, "年") || ja_next_is(t, n, q, "月") || ja_next_is(t, n, q, "日") ||
+                           ja_next_is(t, n, q, "時") || ja_next_is(t, n, q, "分"))) {
+            snprintf(s->value, sizeof(s->value), "w:から");
+            return finish(in, s, p + 1, TTF_SEM_COUNTER, "ja.dev-span", "@say");
+        }
+    }
+    /* 13A号線 じゅうさんエーごう線: a number with a letter before 号 */
+    if (digit(t[p]) && !(p && (alnum_ascii(t[p - 1]) || t[p - 1] == '.' || t[p - 1] == '-'))) {
+        for (q = p; q < n && digit(t[q]);)
+            ++q;
+        if (q - p <= 3 && q + 1 < n && t[q] >= 'A' && t[q] <= 'Z' && ja_next_is(t, n, q + 1, "号")) {
+            char c[2] = {t[q], 0};
+            const char *name = res(in->engine, "letter_name", c);
+            if (name) {
+                snprintf(s->value, sizeof(s->value), "n:%.*s|w:%s|w:ごう", (int)(q - p), t + p, name);
+                return finish(in, s, q + 1 + strlen("号"), TTF_SEM_COUNTER, "ja.dev-lettered", "@say");
+            }
+        }
+        /* 10.4:1 じゅってんよんたいいち */
+        if (q - p <= 3 && q + 3 < n && t[q] == '.' && digit(t[q + 1])) {
+            size_t c = q + 1;
+            while (c < n && digit(t[c]))
+                ++c;
+            if (c + 1 < n && t[c] == ':' && digit(t[c + 1])) {
+                r = c + 1;
+                while (r < n && digit(t[r]))
+                    ++r;
+                if (c - p <= 8 && r - c <= 3 && !(r < n && (alpha(t[r]) || strchr("-.:/", t[r])))) {
+                    snprintf(s->value, sizeof(s->value), "n:%.*s|w:たい|n:%.*s", (int)(c - p), t + p, (int)(r - c - 1), t + c + 1);
+                    return finish(in, s, r, TTF_SEM_COUNTER, "ja.dev-ratio", "@say");
+                }
+            }
         }
     }
     /* ---- real-text cycle A1 ---- */

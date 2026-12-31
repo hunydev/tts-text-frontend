@@ -470,6 +470,66 @@ static size_t finish2(const ttf_pack_input_t *in, ttf_semantic_t *s, size_t end,
     return w > 0 && (size_t)w < sizeof(v) ? finish(in, s, end, mode, v, (size_t)w, secondary) : 0;
 }
 
+/* ---- real-text cycle A2 ---- */
+/* 次 (a train) after the pairs 1134/1135、1136/1133次: from z on, a list of pairs and then 次. */
+static int train_list(const char *t, size_t n, size_t z) {
+    int k;
+    for (k = 0; k < 6; ++k) {
+        size_t a;
+        if (has(t, n, z, "次"))
+            return 1;
+        if (!has(t, n, z, "、") && !has(t, n, z, "，"))
+            return 0;
+        z += 3;
+        if (z < n && t[z] >= 'A' && t[z] <= 'Z')
+            ++z;
+        a = z;
+        z = digits_end(t, n, z);
+        if (z == a || z - a > 4)
+            return 0;
+        if (z + 1 < n && t[z] == '/' && digit(t[z + 1]))
+            z = digits_end(t, n, z + 1);
+    }
+    return 0;
+}
+/* 1983、1989和1990年: years listed before the 年 of the last one. */
+static int year_list(const char *t, size_t n, size_t q) {
+    static const char *const join[] = {"、", "和", "及", "与", "與", "或"};
+    int k, hit;
+    for (k = 0; k < 8; ++k) {
+        size_t i;
+        if (k && (has(t, n, q, "年") || has(t, n, q, "两年") || has(t, n, q, "兩年") || has(t, n, q, "三年")))
+            return 1;
+        for (i = hit = 0; !hit && i < sizeof(join) / sizeof(*join); ++i)
+            hit = has(t, n, q, join[i]);
+        if (!hit)
+            return 0;
+        q += 3;
+        while (q < n && t[q] == ' ')
+            ++q;
+        if (digits_end(t, n, q) - q != 4 || !is_year(t, q, 4))
+            return 0;
+        q += 4;
+    }
+    return 0;
+}
+/* 第1、2期 第一、二期: p follows 第N and a mark, so 2 stays 二. */
+static int ordinal_list(const char *t, size_t p) {
+    int k;
+    for (k = 0; k < 6; ++k) {
+        size_t a;
+        if (!(prev_is(t, p, "、") || prev_is(t, p, "和") || prev_is(t, p, "及") || prev_is(t, p, "与") || prev_is(t, p, "與") || prev_is(t, p, "至")))
+            return 0;
+        a = p -= 3;
+        while (p && digit(t[p - 1]))
+            --p;
+        if (p == a)
+            return 0;
+        if (prev_is(t, p, "第"))
+            return 1;
+    }
+    return 0;
+}
 /* 10万+了, 10w+， 十万加: a plus not followed by a measure word ends the amount (owner sets,
    2026-10-14); 500+条, 2k+条 五百多条 keep 多. */
 static int plus_ends(const char *t, size_t n, size_t z) {
@@ -1050,6 +1110,10 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
             size_t uw = unit_spec(e, t, n, q, spec, sizeof(spec));
             if (uw && !(q + uw < n && alnum(t[q + uw])))
                 return finish2(in, s, q + uw, "latinunit", t, p, q - p, q, 0, spec, "");
+            /* T11/12次 T十一、十二次, K691/694、K692/693次 */
+            if (q - p <= 5 && digit(t[p + 1]) && q + 1 < n && t[q] == '/' && digit(t[q + 1]) &&
+                train_list(t, n, digits_end(t, n, q + 1)))
+                return finish2(in, s, digits_end(t, n, q + 1), "latinpair", t, p, q - p, q + 1, digits_end(t, n, q + 1) - q - 1, "", "");
         }
         return digits_seen ? finish(in, s, q, "latin", t + p, q - p, "") : 0;
     }
@@ -1538,6 +1602,13 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
                 ++z;
             return finish(in, s, z, "digits", t + p, z - p, "");
         }
+        /* 2012/13賽季 二零一二到一三, 2010/2011: two neighbouring years */
+        if (len == 4 && is_year(t, p, 4) && !train_list(t, n, z) && ((z - b2 == 2 && (a + 1) % 100 == d) || (z - b2 == 4 && d == a + 1)) &&
+            !(z < n && (alnum(t[z]) || t[z] == '/' || t[z] == '-' || t[z] == '.')))
+            return finish2(in, s, z, "yearrange", t, p, len, b2, z - b2, "", "");
+        /* 1134/1135、1136/1133次: train numbers */
+        if (len >= 2 && len <= 4 && z - b2 >= 2 && z - b2 <= 4 && train_list(t, n, z))
+            return finish2(in, s, z, "twolines", t, p, len, b2, z - b2, "", len >= 3 ? "digits" : "");
         /* 1/1,000,000 一百万分之一 */
         if (z < n && t[z] == ',' && !memchr(t + p, ',', len)) {
             size_t g = scan_number(t, n, b2);
@@ -1921,9 +1992,29 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     if (is_year(t, p, len) && (has(t, n, q, "至") || has(t, n, q, "到")) && is_year(t, q + 3, digits_end(t, n, q + 3) - q - 3) &&
         word_after(e, "year_after", t, n, q + 7))
         return finish(in, s, q, "year", t + p, len, "");
+    if (!memchr(t + p, '.', len) && !memchr(t + p, ',', len)) {
+        /* 1983、1989和1990年 */
+        if (is_year(t, p, len) &&
+            (year_list(t, n, q) || (p >= 7 && digit(t[p - 4]) && (prev_is(t, p, "、") || prev_is(t, p, "和") || prev_is(t, p, "与") || prev_is(t, p, "與")) &&
+                                    (has(t, n, q, "两年") || has(t, n, q, "兩年") || has(t, n, q, "三年")))))
+            return finish(in, s, q, "year", t + p, len, "");
+        /* 《1989》, “2016中国企业500强”: a year in a title */
+        if (is_year(t, p, len) && ((prev_is(t, p, "《") && has(t, n, q, "》")) ||
+                                   ((prev_is(t, p, "《") || prev_is(t, p, "“") || prev_is(t, p, "「") || prev_is(t, p, "『")) &&
+                                    value_of(t, p, q) >= 1900 && value_of(t, p, q) <= 2099 && q < n &&
+                                    !has(t, n, q, "多") && !has(t, n, q, "余") && !has(t, n, q, "餘") && !has(t, n, q, "个") && !has(t, n, q, "個") && (unsigned char)t[q] >= 0xe4 &&
+                                    (unsigned char)t[q] <= 0xe9 && !unit_after(e, t, n, q, key, sizeof(key)) &&
+                                    !word_after(e, "liang_counter", t, n, q) && !word_after(e, "money_after", t, n, q))))
+            return finish(in, s, q, "year", t + p, len, "");
+        /* 1134次列车: a train number */
+        if (len >= 3 && len <= 4 && t[p] != '0' && (has(t, n, q, "次列车") || has(t, n, q, "次列車")) && value_of(t, p, q) % 100 &&
+            !prev_is(t, p, "第") && !prev_is(t, p, "了") && !prev_is(t, p, "共") && !prev_is(t, p, "行") && !prev_is(t, p, "有") &&
+            !prev_is(t, p, "日") && !prev_is(t, p, "天") && !cue_before(e, "count_before", t, p, 3))
+            return finish(in, s, q, "digits", t + p, len, "");
+    }
     /* 2年级 二年级: a measure word that starts a name of an order */
     return finish(in, s, q, "int", t + p, len,
-                  word_after(e, "liang_counter", t, n, q) && !word_after(e, "liang_not", t, n, q) ? "liang"
+                  !ordinal_list(t, p) && word_after(e, "liang_counter", t, n, q) && !word_after(e, "liang_not", t, n, q) ? "liang"
                                                                                                 : "count");
 }
 
@@ -2685,8 +2776,20 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
     }
     if (!split(v, &a, &an, &bp, &bn, &u))
         return TTF_EINVAL;
+    if (!strcmp(mode, "latinpair")) {
+        char name[24];
+        snprintf(name, sizeof(name), "%.*s", (int)an, a);
+        TRY(latin(e, b, name));
+        TRY(ttf_buffer_puts(b, "、"));
+        return bn >= 3 ? digits_each(e, b, bp, bn, 0) : integer(e, b, bp, bn, 0);
+    }
     if (!strcmp(mode, "twolines")) {
         /* 9/10号线 九、十号线 */
+        if (!strcmp(s->secondary, "digits")) {
+            TRY(digits_each(e, b, a, an, 0));
+            TRY(ttf_buffer_puts(b, "、"));
+            return digits_each(e, b, bp, bn, 0);
+        }
         TRY(integer(e, b, a, an, 0));
         TRY(ttf_buffer_puts(b, "、"));
         return integer(e, b, bp, bn, 0);
