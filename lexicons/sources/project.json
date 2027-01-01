@@ -152,6 +152,14 @@
       "kind": "editorial-policy",
       "checked_at": "2026-11-02",
       "note": "ETF brands and listed company names whose reading was wrong in a stock-name test of 1,929 non-Hangul names (ACE 에이씨이, SOL 에스오엘, HANARO 해나로, WON 더블유오엔, KoAct 코크트), read as the brands are pronounced. Project-owner request 2026-11-02 (TN round 35). No human approval and no synthesized audio."
+    },
+    {
+      "id": "project-service-ko-v32",
+      "title": "Project readings of frequent English words in Korean service, IT and encyclopedia text, v32",
+      "url": "https://www.korean.go.kr/front/page/pageView.do?mn_id=97&page_id=P000124",
+      "kind": "editorial-policy",
+      "checked_at": "2027-01-01",
+      "note": "English words that are frequent in Korean service messages, IT text and encyclopedia text and whose spelling guess was wrong (Facebook 패세북, timeout 타이마우트, popup 포펍), read with the 외래어 표기법 spelling or established Korean usage. Real-text cycles K1-K3, 2027-01. No human approval and no synthesized audio."
     }
   ]
 }
