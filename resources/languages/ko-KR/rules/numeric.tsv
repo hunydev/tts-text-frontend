@@ -1196,6 +1196,30 @@ lexicon_case	ko-KR	en-US:hahaha	lower
 lexicon_case	ko-KR	en-US:hankook	lower
 lexicon_case	ko-KR	en-US:guam	lower
 # END english-common-v24 lexicon_case
+# Spelled words of service-ko-v32: capitals stay letters, so a product number keeps its digits (IPO-790T)
+lexicon_case	ko-KR	en-US:nvme	lower
+lexicon_case	ko-KR	en-US:vcpu	lower
+lexicon_case	ko-KR	en-US:qled	lower
+lexicon_case	ko-KR	en-US:sso	lower
+lexicon_case	ko-KR	en-US:mfa	lower
+lexicon_case	ko-KR	en-US:otp	lower
+lexicon_case	ko-KR	en-US:lte	lower
+lexicon_case	ko-KR	en-US:mri	lower
+lexicon_case	ko-KR	en-US:ekg	lower
+lexicon_case	ko-KR	en-US:bmi	lower
+lexicon_case	ko-KR	en-US:rna	lower
+lexicon_case	ko-KR	en-US:ipo	lower
+lexicon_case	ko-KR	en-US:esg	lower
+lexicon_case	ko-KR	en-US:qna	lower
+lexicon_case	ko-KR	en-US:suv	lower
+lexicon_case	ko-KR	en-US:ipv	lower
+lexicon_case	ko-KR	en-US:espn	lower
+lexicon_case	ko-KR	en-US:hbo	lower
+lexicon_case	ko-KR	en-US:isbn	lower
+lexicon_case	ko-KR	en-US:issn	lower
+lexicon_case	ko-KR	en-US:diy	lower
+lexicon_case	ko-KR	en-US:fyi	lower
+lexicon_case	ko-KR	en-US:tba	lower
 # Score cues found in the Jev review (2쿼터를 30-48로 마쳤다, 2-0으로 잡고; 2026-10-07).
 score_cue	ko-KR	잡고	1
 score_cue	ko-KR	쿼터	1

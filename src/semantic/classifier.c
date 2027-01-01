@@ -313,6 +313,11 @@ static int structured_tail(const ttf_pack_input_t *in, size_t p) {
         ++next;
     if (next > p + 1 && next < n && digit(s[next]))
         return 1;
+    /* 3개/5개, 10시/14시: a slash after a Korean counter and before another number or word lists
+       them; it is no part of the number (real-text cycle K3; was 삼개 다섯 개). */
+    if (s[p] == '/' && p >= 3 && p + 1 < n && (unsigned char)s[p - 3] >= 0xea && (unsigned char)s[p - 3] <= 0xed &&
+        (digit(s[p + 1]) || ((unsigned char)s[p + 1] >= 0xea && (unsigned char)s[p + 1] <= 0xed)))
+        return 0;
     /* A colon is structure only when digits follow it (3:4, 09:30). "Chapter 12:"
        is a number before a mark, and its number is read. */
     return ascii_letter(s[p]) || digit(s[p]) || (s[p] == ':' && p + 1 < n && digit(s[p + 1])) ||
