@@ -2929,7 +2929,7 @@ ttf_status_t ttf_process_unit_context(const ttf_engine_t *e, const char *prefix,
                     /* ...but a recognized phone number, or an identifier the shared
                        grammar already rejected as a range or phone, stays as it was. */
                     /* Priority 200 is for a rule that proves another meaning for that whole span
-                       (180 - 65 - 48 as a subtraction, 2027-01-01). */
+                       (500 - 120 - 80 as a subtraction, 2027-01-01). */
                     /* A hanzi-sentence pack (zh-CN) owns its sentence: the shared
                        guards do not hold its spans (120-140bpm, 11-08). */
                     int keeps_shared =

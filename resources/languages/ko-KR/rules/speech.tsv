@@ -680,7 +680,7 @@ electronic_word	ko-KR	hotmail	핫메일
 electronic_word	ko-KR	icloud	아이클라우드
 electronic_word	ko-KR	status	스테이터스
 electronic_word	ko-KR	school	스쿨
-# address words that were spelled letter by letter (beta.example.com 비이티에이); real-text cycle K1
+# address words that were spelled letter by letter (demo.example.com 디이엠오); real-text cycle K1
 electronic_word	ko-KR	guide	가이드
 electronic_word	ko-KR	post	포스트
 electronic_word	ko-KR	posts	포스츠

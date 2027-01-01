@@ -2609,8 +2609,8 @@
     {
       "lang": "ko-KR",
       "area": "주소 속 낱말",
-      "text": "https://beta.example.com",
-      "want": "에이치티티피에스 콜론 슬래시 슬래시 베타 닷 이그잼플 닷 컴",
+      "text": "https://demo.example.com",
+      "want": "에이치티티피에스 콜론 슬래시 슬래시 데모 닷 이그잼플 닷 컴",
       "fixed": "2027-01-01"
     },
     {

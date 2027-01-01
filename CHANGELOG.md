@@ -2,9 +2,9 @@
 
 ## Korean text of real services, cycle K3 (2027-01-01)
 
-- Functions and spaced subtractions: `f(x) = 2x - 1` 에프 엑스는 이 엑스 빼기 일, `180 - 65 - 48` 백팔십 빼기 육십오 빼기 사십팔; the latter read as a code. A rule with classifier_priority 200 or more may now replace a span that the shared grammar kept as an invalid range or phone number.
+- Functions and spaced subtractions: `g(x) = 7x - 3` 지 엑스는 칠 엑스 빼기 삼, `500 - 120 - 80` 오백 빼기 백이십 빼기 팔십; the latter read as a code. A rule with classifier_priority 200 or more may now replace a span that the shared grammar kept as an invalid range or phone number.
 - Pi before a unit: `36π㎠` 삼십육 파이 제곱센티미터. Reigns of a dynasty: `25대 472년` 이십오 대.
-- A month and day closed with a dot before a time or weekday: `07.18. 14:30`, `07.18.(금)`.
+- A month and day closed with a dot before a time or weekday: `09.05. 13:20`, `09.05.(일)`.
 - Masked names and stars are heard in speech: `○○은행` 땡땡은행, `홍**님`, `★★★★☆` 별 다섯 개 중 네 개. List marks (`○ 접수 기간`) and heading stars stay silent.
 - One Chinese character that stands for a word in a headline: `美 증시` 미국 증시, `韓·中·日`, `前 장관`. Glosses in brackets stay silent.
 - Official dates and written numbers: `2027. 1. 4.(월) ~ 1. 15.(금)`, `12/25층` 이십오 층 중 십이 층 (was a date), `3/6회차`, `1/2 + 1/3 = 5/6` as fractions, `3×10⁸m/s` 십의 팔제곱 미터 퍼 세컨드, `1/1.3인치`, `2EA` 두 개, `ID: 812 3456 7890` digit by digit, `3.x` 삼 점 엑스, `60 req/min`.
@@ -29,7 +29,7 @@
 ## Korean text of real services, cycle K1 (2027-01-01)
 
 - About 870 English words that are frequent in Korean messages, IT text and encyclopedia text read as Korean writes them (`popup` 팝업, `Facebook` 페이스북, `County` 카운티, `HUB` 허브, `BIOS` 바이오스); they fell to the spelling guess. Abbreviations in capitals stay letters (`ICE`, `WHO`, `POD`). Lexicon source `service-ko-v32.jsonl`.
-- 112 more words inside addresses (`beta.example.com` 베타).
+- 112 more words inside addresses (`demo.example.com` 데모).
 - `번` after a number is a count before more action words (`3번 두드린다` 세 번, `3번 더`, `버튼을 3번 눌러`), while numbered things keep their number (`3번 참가자`, `33번으로 갈아타다`, `상담은 1번 눌러`).
 - Contract real_text_v205.
 

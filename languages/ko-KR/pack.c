@@ -4983,7 +4983,7 @@ static size_t range_month_day(const ttf_pack_input_t *in, ttf_semantic_t *s) {
             !(c + 3 < n && ko_digit(t[c + 3])))
             open = 1;
     }
-    /* 07.18. 14:30, 7.18. 오후 2시, 07.18.(금): a month and day closed with a dot before a time or a
+    /* 09.05. 13:20, 9.5. 오후 2시, 09.05.(일): a month and day closed with a dot before a time or a
        weekday (real-text cycle K3; was 칠 점 일팔) */
     if (!after_date && !open && r + 2 < n && t[r] == '.' && korean_context(in)) {
         size_t c = r + 1 + (t[r + 1] == ' ');
@@ -6296,8 +6296,8 @@ static ttf_status_t function_read(const ttf_engine_t *e, const char *value, ttf_
     return algebra_side(&a, out) ? TTF_OK : TTF_EINVAL;
 }
 /* Korean text of real services, cycle K3 (2027-01-01): spaced maths, reigns, masks, stars and Hanja. */
-/* f(x) = 2x - 1 에프 엑스는 이 엑스 빼기 일, g(x)=3x²-2x: a function and its rule, with or without
-   spaces around the operators; 180 - 65 - 48 백팔십 빼기 육십오 빼기 사십팔: two or more spaced
+/* g(x) = 7x - 3 지 엑스는 칠 엑스 빼기 삼, h(x)=3x²-2x: a function and its rule, with or without
+   spaces around the operators; 500 - 120 - 80 오백 빼기 백이십 빼기 팔십: two or more spaced
    subtractions that leave something (3 - 2 - 1, 5 - 3 - 2 and 010 - 1234 - 5678 are no sums). */
 static size_t fraction_sum(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     static const char *const ops[] = {" + ", " - ", " × ", " ÷ ", " = "};
