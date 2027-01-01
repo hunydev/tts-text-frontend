@@ -1,5 +1,15 @@
 # Changelog
 
+## Korean text of real services, cycle K2 (2027-01-01)
+
+- A slash, hyphen or wave mark that only separates Korean words is a pause (`1박/2인`, `윈도우 10/윈도우 11`, `40홈런-40도루`, `우라늄-235`, `《제목》- 부제`, `(1970년 ~ , 부산)`, `「출발~」`); they were 슬래시, 하이픈, 마이너스 or 물결. `TCP/IP`, paths, fractions, `기온 -5도` and `수익률 -3%` are unchanged. The same unit or a year after both numbers is a range (`3위-5위`).
+- A Korean counter before a slash keeps its own reading (`3개/5개` 세 개 다섯 개, `10시/14시` 열 시 열네 시).
+- Ratings: `평점 8.6/10` 십 점 만점에 팔 점 육.
+- Rates and units without a number, or new after one: `km/s`, `3200MT/s`, `원/kg` 킬로그램당 원, `kWh당`, `500피트/분` 분당 오백 피트, `31.5kg·m` 킬로그램미터.
+- More words tell that `1+1` is an offer (`2+1 음료`, `1+1으로 사면`).
+- vi-VN: a number of one or two digits at the start of a text no longer makes the phone rule read before the text buffer (found with AddressSanitizer; no output changes).
+- Contract real_text_v206.
+
 ## Korean text of real services, cycle K1 (2027-01-01)
 
 - About 870 English words that are frequent in Korean messages, IT text and encyclopedia text read as Korean writes them (`popup` 팝업, `Facebook` 페이스북, `County` 카운티, `HUB` 허브, `BIOS` 바이오스); they fell to the spelling guess. Abbreviations in capitals stay letters (`ICE`, `WHO`, `POD`). Lexicon source `service-ko-v32.jsonl`.

@@ -2000,17 +2000,46 @@ static ttf_status_t verbalize(const ttf_engine_t *e, const ttf_semantic_t *s, co
         if (!strcmp(s->unit, "@inch"))
             return quantity(e, s->value, resource(e, "unit", "inch", "인치"), 0, out);
         if (!strcmp(s->unit, "@count-per")) {
-            /* time|count: 분당 칠십이 회 */
-            char label[16];
-            const char *bar = strchr(s->value, '|');
-            if (!bar || (size_t)(bar - s->value) >= sizeof(label))
+            /* time|count|unit: 분당 칠십이 회, 분당 삼백 피트 */
+            char label[32], count[16];
+            const char *bar = strchr(s->value, '|'), *bar2 = bar ? strchr(bar + 1, '|') : NULL;
+            if (!bar2 || (size_t)(bar - s->value) >= sizeof(label) || (size_t)(bar2 - bar - 1) >= sizeof(count))
                 return TTF_EINVAL;
+            (void)snprintf(count, sizeof(count), "%.*s", (int)(bar2 - bar - 1), bar + 1);
             (void)snprintf(label, sizeof(label), "%.*s", (int)(bar - s->value), s->value);
             TRY(ttf_buffer_puts(out, label));
             TRY(ttf_buffer_puts(out, resource(e, "unit", "per_unit", "당")));
             TRY(ttf_buffer_puts(out, " "));
-            TRY(cardinal(e, bar + 1, out));
-            return ttf_buffer_puts(out, unit_text(e, " 회"));
+            TRY(cardinal(e, count, out));
+            TRY(ttf_buffer_puts(out, unit_text(e, " ")));
+            return ttf_buffer_puts(out, bar2 + 1);
+        }
+        if (!strcmp(s->unit, "@number-unit")) {
+            /* number|unit: 백삼십삼 메가트랜스퍼 퍼 세컨드 */
+            char number[16];
+            const char *bar = strchr(s->value, '|');
+            if (!bar || (size_t)(bar - s->value) >= sizeof(number))
+                return TTF_EINVAL;
+            (void)snprintf(number, sizeof(number), "%.*s", (int)(bar - s->value), s->value);
+            TRY(cardinal(e, number, out));
+            TRY(ttf_buffer_puts(out, unit_text(e, " ")));
+            return ttf_buffer_puts(out, bar + 1);
+        }
+        if (!strcmp(s->unit, "@rating")) {
+            /* top|mark|tail: 십 점 만점에 팔 점 육 */
+            char top[8], mark[16];
+            const char *bar = strchr(s->value, '|'), *bar2 = bar ? strchr(bar + 1, '|') : NULL;
+            if (!bar2 || (size_t)(bar - s->value) >= sizeof(top) || (size_t)(bar2 - bar - 1) >= sizeof(mark))
+                return TTF_EINVAL;
+            (void)snprintf(top, sizeof(top), "%.*s", (int)(bar - s->value), s->value);
+            (void)snprintf(mark, sizeof(mark), "%.*s", (int)(bar2 - bar - 1), bar + 1);
+            if (top[0]) {
+                TRY(cardinal(e, top, out));
+                TRY(ttf_buffer_puts(out, unit_text(e, " 점")));
+                TRY(ttf_buffer_puts(out, " 만점에 "));
+            }
+            TRY(cardinal(e, mark, out));
+            return strcmp(bar2 + 1, "점") ? ttf_buffer_puts(out, bar2 + 1) : ttf_buffer_puts(out, unit_text(e, " 점"));
         }
         if (!strcmp(s->unit, "@countdown")) {
             TRY(ttf_buffer_puts(out, resource(e, "countdown", "D-", "디 마이너스 ")));
@@ -3103,7 +3132,9 @@ static size_t below_zero_degrees(const ttf_pack_input_t *in, ttf_semantic_t *s) 
     if (p + 1 < n && t[p] == '.' && t[p + 1] >= '0' && t[p + 1] <= '9')
         for (++p; p < n && t[p] >= '0' && t[p] <= '9'; ++p)
             ;
-    if (p + 3 > n || memcmp(t + p, "도", 3) || p - begin - 1 >= sizeof(s->value))
+    /* 50홈런-50도루: 도루, 도시 and others only begin like the degree */
+    if (p + 3 > n || memcmp(t + p, "도", 3) || p - begin - 1 >= sizeof(s->value) ||
+        (p + 6 <= n && (!memcmp(t + p, "도루", 6) || !memcmp(t + p, "도시", 6) || !memcmp(t + p, "도움", 6))))
         return 0;
     /* 각도는 -30도: an angle */
     for (i = begin > 24 ? begin - 24 : 0; i + 6 <= begin; ++i)
@@ -3254,6 +3285,19 @@ static int korean_context(const ttf_pack_input_t *in) {
             return 1;
     }
     return 0;
+}
+/* Korean context for a reading written in Hangul: a text with Latin letters and no Hangul (133MT/s alone)
+   is read by the English pack, which cannot print it. */
+static int hangul_context(const ttf_pack_input_t *in) {
+    size_t i;
+    int letters = 0;
+    for (i = 0; i < in->length; ++i) {
+        unsigned char c = (unsigned char)in->text[i];
+        if (c >= 0xEA && c <= 0xED)
+            return 1;
+        letters |= (c | 0x20) >= 'a' && (c | 0x20) <= 'z';
+    }
+    return !letters && korean_context(in);
 }
 static size_t owner_forms(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     const char *t = in->text;
@@ -3773,29 +3817,46 @@ static size_t official_number(const ttf_pack_input_t *in, ttf_semantic_t *s) {
 /* 72회/분 분당 칠십이 회: a count per hour, minute or second reads the time unit first with 당
    (round 21; was 칠십이회 슬래시 분). The unit must close the word or take a particle, so
    3회/분기 is not taken. */
+static size_t fitted_particle(const char *t, size_t n, size_t d, uint32_t cp, char *v, size_t capacity);
 static size_t count_per_time(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     static const char *const units[] = {"시간", "분", "초"};
-    static const char *const particles[] = {"로", "으로", "이", "가", "을", "를", "은", "는", "의", "에", "와", "도", "만", "까지"};
+    static const char *const particles[] = {"로", "으로", "이", "가", "을", "를", "은", "는", "의", "에", "와", "도", "만", "까지", "입니다", "였", "인 ", "인데", "씩"};
     const char *t = in->text;
     size_t n = in->length, p = in->tokens[in->index].begin, q, k, j;
-    char v[32];
+    static const char *const counted[] = {"회", "건", "피트", "미터", "킬로미터", "리터", "프레임", "타", "톤", "자", "비트", "바이트"};
+    size_t c, c_end, digits = 0;
+    char v[64], number[8];
     if (p >= n || !ko_digit(t[p]) || (p && (ko_digit(t[p - 1]) || t[p - 1] == '.' || t[p - 1] == ',')))
         return 0;
-    for (q = p; q < n && ko_digit(t[q]) && q - p < 6; ++q)
-        ;
-    if (q + 4 > n || memcmp(t + q, "회", 3) || t[q + 3] != '/')
+    for (q = p; q < n && digits + 1 < sizeof(number); ++q) {
+        if (ko_digit(t[q]))
+            number[digits++] = t[q];
+        else if (!(t[q] == ',' && q > p && q + 3 < n && ko_digit(t[q + 1]) && ko_digit(t[q + 2]) && ko_digit(t[q + 3])))
+            break;
+    }
+    number[digits] = 0;
+    for (c = 0; c < sizeof(counted) / sizeof(*counted); ++c)
+        if (q + strlen(counted[c]) < n && !memcmp(t + q, counted[c], strlen(counted[c])) && t[q + strlen(counted[c])] == '/')
+            break;
+    if (c == sizeof(counted) / sizeof(*counted))
         return 0;
+    c_end = q + strlen(counted[c]) + 1;
     for (k = 0; k < sizeof(units) / sizeof(*units); ++k) {
-        size_t w = strlen(units[k]), e = q + 4 + w;
+        size_t w = strlen(units[k]), e = c_end + w;
         int ok;
-        if (e > n || memcmp(t + q + 4, units[k], w))
+        if (e > n || memcmp(t + c_end, units[k], w))
             continue;
         ok = e >= n || (unsigned char)t[e] < 0xea || (unsigned char)t[e] > 0xed;
         for (j = 0; !ok && j < sizeof(particles) / sizeof(*particles); ++j)
             ok = e + strlen(particles[j]) <= n && !memcmp(t + e, particles[j], strlen(particles[j]));
         if (!ok || !korean_context(in))
             return 0;
-        (void)snprintf(v, sizeof(v), "%s|%.*s", units[k], (int)(q - p), t + p);
+        (void)snprintf(v, sizeof(v), "%s|%s|%s", units[k], number, counted[c]);
+        {
+            /* 60프레임/초로 초당 육십 프레임으로: the particle now follows the counted unit */
+            const unsigned char *u = (const unsigned char *)counted[c] + strlen(counted[c]) - 3;
+            e = fitted_particle(t, n, e, ((uint32_t)(u[0] & 15) << 12) | ((uint32_t)(u[1] & 63) << 6) | (u[2] & 63u), v, sizeof(v));
+        }
         return ko_finish(in, s, e, TTF_SEM_SYMBOL, v, "@count-per", "ko:count-per-time");
     }
     return 0;
@@ -4148,6 +4209,10 @@ static size_t promo_plus(const ttf_pack_input_t *in, ttf_semantic_t *s) {
         word[k] = 0;
         cue = ttf_resource_get(in->engine, "promo_cue", "ko-KR", word, NULL) != NULL;
     }
+    /* 1+1으로 사면, 2+1로 판매 */
+    if (!cue && starts_with_word(t, n, r, "으로 |로 |에 |은 |이면 |인데 |라 |이라 "))
+        cue = word_within(t, p, 60, "행사|할인|편의점|마트|증정|세일|이벤트") ||
+              starts_with_word(t, n, r + strcspn(t + r, " ") + 1, "사|구매|구입|판매|팔|살|산 |샀|드|증정|행사|제공|묶");
     if (!cue)
         return 0;
     (void)snprintf(v, sizeof(v), "%s %s %s", a,
@@ -5757,6 +5822,332 @@ static size_t english_generation(const ttf_pack_input_t *in, ttf_semantic_t *s) 
     return ko_finish(in, s, r, TTF_SEM_SYMBOL, v, "@word", "ko:english-generation");
 }
 
+/* Korean text of real services, cycle K2 (2027-01-01): slashes, hyphens, ratings and rates. */
+static int hangul_lead(const char *t, size_t n, size_t p) {
+    return p + 3 <= n && (unsigned char)t[p] >= 0xea && (unsigned char)t[p] <= 0xed;
+}
+static int hangul_before(const char *t, size_t p) {
+    return p >= 3 && (unsigned char)t[p - 3] >= 0xea && (unsigned char)t[p - 3] <= 0xed &&
+           ((unsigned char)t[p - 1] & 0xc0) == 0x80;
+}
+static int ko_letter(char c) {
+    return (c | 0x20) >= 'a' && (c | 0x20) <= 'z';
+}
+/* The width of a closing bracket or quotation mark that ends at p. */
+static size_t closing_before(const char *t, size_t p) {
+    static const char *const marks[] = {"》", "〉", "」", "』", "）", "”", "’", "】"};
+    size_t k;
+    if (p && (t[p - 1] == ')' || t[p - 1] == ']'))
+        return 1;
+    for (k = 0; p >= 3 && k < sizeof(marks) / sizeof(*marks); ++k)
+        if (!memcmp(t + p - 3, marks[k], 3))
+            return 3;
+    return 0;
+}
+/* The unit reading of the whole key at p (kWh, km²), its width in *width; NULL if it is no unit
+   or a longer word. A prefix reading (시속) is no plain unit. */
+static const char *plain_unit_at(const ttf_pack_input_t *in, size_t p, size_t *width) {
+    const char *t = in->text, *suffix, *label;
+    char id[48];
+    if (p >= in->length || ko_digit(t[p]))
+        return NULL;
+    suffix = quantity_resource_at(in, "numeric_suffix", p, width);
+    if (!suffix || strncmp(suffix, "MEASURE:", 8) || strlen(suffix + 8) >= sizeof(id))
+        return NULL;
+    (void)snprintf(id, sizeof(id), "%s", suffix + 8);
+    label = ttf_resource_get(in->engine, "unit", "ko-KR", id, NULL);
+    if (!label || ttf_resource_get(in->engine, "quantity_prefix", "ko-KR", id, NULL))
+        return NULL;
+    return p + *width < in->length && (ko_letter(t[p + *width]) || ko_digit(t[p + *width])) ? NULL : label;
+}
+/* 1회/분, 프레임/초: the Hangul word at p is a period (speech_per_word), alone or with a particle. */
+static int per_word_at(const ttf_pack_input_t *in, size_t p) {
+    const char *t = in->text;
+    size_t e = p, w;
+    char key[64];
+    while (hangul_lead(t, in->length, e))
+        e += 3;
+    for (w = e - p; w >= 3; w -= 3) {
+        if (w >= sizeof(key))
+            continue;
+        memcpy(key, t + p, w);
+        key[w] = 0;
+        if (!ttf_resource_get(in->engine, "speech_per_word", "ko-KR", key, NULL))
+            continue;
+        if (p + w == e)
+            return 1;
+        if (e - p - w < sizeof(key)) {
+            memcpy(key, t + p + w, e - p - w);
+            key[e - p - w] = 0;
+            if (ttf_resource_get(in->engine, "particle", "ko-KR", key, NULL))
+                return 1;
+        }
+    }
+    return 0;
+}
+/* 1층/2층, 1박/2인, 아이폰/Galaxy, iOS/안드로이드, (가)/(나), read/write: a slash with a Korean
+   word, or a bracket, on one side, or between two lowercase words, only separates them; it was
+   슬래시. TCP/IP and 1/2 keep theirs, a period (회/분) and a unit (원/kg) after it are rates. */
+static size_t slash_pause(const ttf_pack_input_t *in, ttf_semantic_t *s) {
+    const char *t = in->text;
+    size_t n = in->length, p = in->tokens[in->index].begin, r = p + 1, a = p, b = r, w;
+    int left, right;
+    /* 윈도우 95/윈도우 98: the shared fraction grammar kept the slash with the number before it */
+    if (ko_digit(t[p]) && !(p && (ko_digit(t[p - 1]) || ko_letter(t[p - 1]) || strchr("/.,:-~+", t[p - 1])))) {
+        char number[8];
+        for (w = p; w < n && ko_digit(t[w]) && w - p + 1 < sizeof(number); ++w)
+            number[w - p] = t[w];
+        number[w - p] = 0;
+        if (w + 1 >= n || t[w] != '/' || !hangul_lead(t, n, w + 1) || per_word_at(in, w + 1) ||
+            in->engine->frontend_options.output_mode != TTF_OUTPUT_SPEECH || !hangul_context(in) ||
+            (number[0] == '0' && number[1]))
+            return 0;
+        return ko_finish(in, s, w, TTF_SEM_CARDINAL, number, "", "ko:slash-pause");
+    }
+    /* /ㄷ/와 /ㅌ/: the slashes around a letter of the alphabet mark a sound and are not read */
+    if (t[p] == '/' && in->engine->frontend_options.output_mode == TTF_OUTPUT_SPEECH && hangul_context(in) &&
+        ((r + 3 < n && !memcmp(t + r, "\xe3\x84", 2) && t[r + 3] == '/') || (r + 3 < n && !memcmp(t + r, "\xe3\x85", 2) && t[r + 3] == '/') ||
+         (p >= 4 && t[p - 4] == '/' && (!memcmp(t + p - 3, "\xe3\x84", 2) || !memcmp(t + p - 3, "\xe3\x85", 2)))))
+        return ko_finish(in, s, r, TTF_SEM_SYMBOL, "", "@word", "ko:slash-pause");
+    if (t[p] != '/' || !p || r >= n || t[p - 1] == '/' || t[r] == '/' ||
+        in->engine->frontend_options.output_mode != TTF_OUTPUT_SPEECH || !hangul_context(in))
+        return 0;
+    while (a && ko_letter(t[a - 1]))
+        --a;
+    while (b < n && ko_letter(t[b]))
+        ++b;
+    left = hangul_before(t, p) ? 1 : closing_before(t, p) ? 2 : ko_digit(t[p - 1]) ? 3 : p - a >= 2 || (a < p && a && ko_digit(t[a - 1])) ? 4 : 0;
+    right = hangul_lead(t, n, r) ? 1 : t[r] == '(' ? 2 : ko_digit(t[r]) ? 3 : b - r >= 2 ? 4 : 0;
+    if (!left || !right || (right == 1 && per_word_at(in, r)))
+        return 0;
+    if (left == 2 && right != 1 && !hangul_before(t, p - closing_before(t, p)) && right != 4)
+        return 0;
+    if (left == 4 && right == 4) {
+        size_t k;
+        if (p - a < 3 || b - r < 3 || (a && strchr("/.:_-~", t[a - 1])) || (b < n && strchr("/._-:", t[b])) ||
+            (b < n && ko_digit(t[b])) || (a && ko_digit(t[a - 1])))
+            return 0;
+        for (k = a; k < b; ++k)
+            if (k != p && !(t[k] >= 'a' && t[k] <= 'z'))
+                return 0;
+    } else if (left >= 3 && right >= 2)
+        return 0;
+    if (right == 4 && plain_unit_at(in, r, &w))
+        return 0;
+    return ko_finish(in, s, r, TTF_SEM_SYMBOL, " ", "@word", "ko:slash-pause");
+}
+/* 50홈런-50도루, 3승-2패, 우라늄-235: a hyphen between a Korean word and a whole number joins
+   them; it was 영하 or 마이너스. 기온-5도, 수익률-3% and 편차-0.5 keep the sign.
+   《제목》- 부제, (1998년) - 데뷔작: after a closing bracket or quotation mark it is a pause. */
+static size_t hyphen_pause(const ttf_pack_input_t *in, ttf_semantic_t *s) {
+    const char *t = in->text;
+    size_t n = in->length, p = in->tokens[in->index].begin, q = p + 1, b = p;
+    if (t[p] != '-' || !p || q >= n || in->engine->frontend_options.output_mode != TTF_OUTPUT_SPEECH ||
+        !hangul_context(in))
+        return 0;
+    if (ko_digit(t[q]) && hangul_before(t, p)) {
+        int counted;
+        while (b >= 3 && hangul_before(t, b))
+            b -= 3;
+        counted = b && ko_digit(t[b - 1]);
+        if (p - b < 6 && !counted)
+            return 0;
+        while (q < n && ko_digit(t[q]))
+            ++q;
+        if (q < n && (strchr("-.,%/:~", t[q]) || ko_letter(t[q]) || starts_with_word(t, n, q, "％|℃|℉|°|˚|퍼센트|포인트")))
+            return 0;
+        if (starts_with_word(t, n, q, "도") && !starts_with_word(t, n, q, "도루|도시|도움|도로"))
+            return 0;
+        /* 1892년 8월 19일-1937년, 1위-8위: the same unit, or a year, after both numbers is a range */
+        if (counted && ((q + (p - b) <= n && !memcmp(t + q, t + b, p - b)) ||
+                        (starts_with_word(t, n, q, "년") && starts_with_word(t, p, b, "일|월|년"))))
+            return ko_finish(in, s, p + 1, TTF_SEM_SYMBOL, "에서 ", "@word", "ko:hyphen-pause");
+        return ko_finish(in, s, p + 1, TTF_SEM_SYMBOL, " ", "@word", "ko:hyphen-pause");
+    }
+    /* 시스- 형태, 레젠도- 레젠도: a hyphen that only closes a Korean word is not read */
+    if (hangul_before(t, p) && (t[q] == ' ' || t[q] == ',' || t[q] == ')'))
+        return ko_finish(in, s, q, TTF_SEM_SYMBOL, "", "@word", "ko:hyphen-pause");
+    if (t[b - 1] == ' ')
+        --b;
+    /* 우라늄 - 235: a hyphen with spaces between a Korean word and a whole number */
+    if (b < p && t[q] == ' ' && q + 1 < n && ko_digit(t[q + 1]) && hangul_before(t, b)) {
+        size_t c = b, e = q + 1;
+        while (c >= 3 && hangul_before(t, c))
+            c -= 3;
+        while (e < n && ko_digit(t[e]))
+            ++e;
+        if (b - c >= 6 && !(c && ko_digit(t[c - 1])) &&
+            !(e < n && (strchr("-.,%/:~+=", t[e]) || ko_letter(t[e]) || starts_with_word(t, n, e, "％|℃|℉|°|˚|도|퍼센트|포인트| -| +| =| ×"))))
+            return ko_finish(in, s, q + 1, TTF_SEM_SYMBOL, "", "@word", "ko:hyphen-pause");
+    }
+    if (closing_before(t, b)) {
+        int spaced = b < p, after = t[q] == ' ';
+        size_t r = q + (size_t)after;
+        if (hangul_lead(t, n, r) || (r + 1 < n && ko_letter(t[r]) && ko_letter(t[r + 1])) ||
+            (!spaced && !after && ko_digit(t[r]) && hangul_before(t, b - closing_before(t, b))))
+            return ko_finish(in, s, spaced && after ? r : q, TTF_SEM_SYMBOL, spaced || after ? "" : " ", "@word",
+                             "ko:hyphen-pause");
+    }
+    return 0;
+}
+/* (1956년 1월 26일 ~ , 대전), (2003년 ~ ): a wave mark before a comma or a closing bracket leaves
+   the range open and is not read. */
+static size_t tilde_pause(const ttf_pack_input_t *in, ttf_semantic_t *s) {
+    const char *t = in->text;
+    size_t n = in->length, p = in->tokens[in->index].begin, q = p + 1;
+    if (t[p] != '~' || in->engine->frontend_options.output_mode != TTF_OUTPUT_SPEECH || !hangul_context(in))
+        return 0;
+    /* (~2022년), (~2,200피트): what is left of a mark before a number: until a date, or about */
+    if (p && t[p - 1] == '(' && q < n && ko_digit(t[q])) {
+        while (q < n && (ko_digit(t[q]) || t[q] == ','))
+            ++q;
+        if (starts_with_word(t, n, q, "년|월|일|시)|시 |세기"))
+            return ko_finish(in, s, p + 1, TTF_SEM_SYMBOL, "", "@word", "ko:tilde-pause");
+        return hangul_lead(t, n, q) ? ko_finish(in, s, p + 1, TTF_SEM_SYMBOL, "약 ", "@word", "ko:tilde-pause") : 0;
+    }
+    /* 「도전~」: a wave mark that closes a title is an ornament */
+    if (p >= 3 && hangul_before(t, p) && starts_with_word(t, n, q, "」|』|》|〉|”|’")) {
+        size_t b = p;
+        while (hangul_before(t, b))
+            b -= 3;
+        return b && ko_digit(t[b - 1]) ? 0 : ko_finish(in, s, q, TTF_SEM_SYMBOL, "", "@word", "ko:tilde-pause");
+    }
+    if (p < 2 || t[p - 1] != ' ' || !(hangul_before(t, p - 1) || ko_digit(t[p - 2])))
+        return 0;
+    while (q < n && t[q] == ' ')
+        ++q;
+    if (q >= n || !(t[q] == ',' || t[q] == ')'))
+        return 0;
+    return ko_finish(in, s, q, TTF_SEM_SYMBOL, "", "@word", "ko:tilde-pause");
+}
+/* 평점 8.6/10 십 점 만점에 팔 점 육, 별점 4.8/5점: a decimal over 5, 10 or 100, or a whole number
+   after 평점 or 별점, is a mark out of that; it was 슬래시 십 (and 평점 9/10 십 분의 구). */
+static size_t rating_out_of(const ttf_pack_input_t *in, ttf_semantic_t *s) {
+    static const uint32_t last[] = {0xc601, 0xc77c, 0xc774, 0xc0bc, 0xc0ac, 0xc624, 0xc721, 0xce60, 0xd314, 0xad6c}; /* 영 일 이 … 구 */
+    const char *t = in->text;
+    size_t n = in->length, p = in->tokens[in->index].begin, d = p, q, whole;
+    int top, decimal = 0;
+    char v[64];
+    if (!ko_digit(t[p]) || (p && (ko_digit(t[p - 1]) || ko_letter(t[p - 1]) || strchr("./-,~:", t[p - 1]))) ||
+        in->engine->frontend_options.output_mode != TTF_OUTPUT_SPEECH || !hangul_context(in))
+        return 0;
+    while (d < n && ko_digit(t[d]))
+        ++d;
+    whole = d;
+    if (d + 1 < n && t[d] == '.' && ko_digit(t[d + 1])) {
+        decimal = 1;
+        for (++d; d < n && ko_digit(t[d]); ++d)
+            ;
+    }
+    if (d >= n || t[d] != '/' || whole - p > 3 || d - whole > 3)
+        return 0;
+    for (q = d + 1; q < n && ko_digit(t[q]); ++q)
+        ;
+    top = q - d - 1 <= 3 && q > d + 1 ? atoi(t + d + 1) : 0;
+    if (!(top == 5 || top == 10 || top == 100) || atoi(t + p) > top ||
+        (!decimal && !word_within(t, p, 16, "평점|별점|평균 점수|만족도")) ||
+        (q < n && (ko_letter(t[q]) || t[q] == '/' || t[q] == '%' || t[q] == '-' ||
+                   (t[q] == '.' && q + 1 < n && ko_digit(t[q + 1])))))
+        return 0;
+    (void)snprintf(v, sizeof(v), "%s|%.*s|", word_within(t, p, 20, "점 만점") ? "" : top == 5 ? "5" : top == 10 ? "10" : "100",
+                   (int)(d - p), t + p);
+    if (starts_with_word(t, n, q, "점")) {
+        q += 3;
+        (void)snprintf(v + strlen(v), sizeof(v) - strlen(v), "점");
+    } else
+        q = fitted_particle(t, n, q, last[t[d - 1] - '0'], v, sizeof(v));
+    return ko_finish(in, s, q, TTF_SEM_SYMBOL, v, "@rating", "ko:rating-out-of");
+}
+/* kWh당, GB당: a unit symbol without a number before 당 reads as the unit; km/h로 적는다, 수백
+   km/s, 133MT/s: a rate symbol the number grammar did not take is its two units with 퍼; 원/kg,
+   명/km²: a Korean unit per symbol reads the symbol first with 당. */
+static size_t bare_unit(const ttf_pack_input_t *in, ttf_semantic_t *s) {
+    static const char *const joined[][2] = {{"MT/s", "메가트랜스퍼 퍼 세컨드"}, {"GT/s", "기가트랜스퍼 퍼 세컨드"},
+                                            {"kgf·m", "킬로그램포스미터"}, {"kgf.m", "킬로그램포스미터"}, {"kg·m", "킬로그램미터"},
+                                            {"kg.m", "킬로그램미터"}, {"N·m", "뉴턴미터"}, {"Nm", "뉴턴미터"}};
+    static const char *const names[][2] = {{"MT", "메가트랜스퍼"}, {"GT", "기가트랜스퍼"}, {"MH", "메가해시"},
+                                           {"GH", "기가해시"}, {"TH", "테라해시"}, {"PH", "페타해시"}, {"EH", "엑사해시"}};
+    static const char *const times[][2] = {{"s", "세컨드"}, {"sec", "세컨드"}, {"h", "아워"}, {"hr", "아워"}, {"min", "분"}};
+    const char *t = in->text, *label = NULL, *right = NULL;
+    size_t n = in->length, p = in->tokens[in->index].begin, q = p, w = 0, k, r;
+    char key[16], v[TTF_IR_VALUE_SIZE];
+    if (in->engine->frontend_options.output_mode != TTF_OUTPUT_SPEECH || !hangul_context(in))
+        return 0;
+    /* 133MT/s, 27.0kg·m, 250N·m: a transfer rate or a torque after its number */
+    if (ko_digit(t[p]) && !(p && (ko_digit(t[p - 1]) || ko_letter(t[p - 1]) || strchr(".,/-~", t[p - 1])))) {
+        size_t digits = 0;
+        for (q = p; q < n && (ko_digit(t[q]) || ((t[q] == '.' || t[q] == ',') && q + 1 < n && ko_digit(t[q + 1]))); ++q)
+            if (t[q] != ',' && digits + 1 < sizeof(key))
+                key[digits++] = t[q];
+        key[digits] = 0;
+        if (q < n && t[q] == ' ')
+            ++q;
+        for (k = 0; digits + 1 < sizeof(key) && k < sizeof(joined) / sizeof(*joined); ++k) {
+            w = strlen(joined[k][0]);
+            if (q + w > n || memcmp(t + q, joined[k][0], w) || (q + w < n && (ko_letter(t[q + w]) || ko_digit(t[q + w]) || strchr("/^", t[q + w]))))
+                continue;
+            (void)snprintf(v, sizeof(v), "%s|%s", key, joined[k][1]);
+            return ko_finish(in, s, q + w, TTF_SEM_SYMBOL, v, "@number-unit", "ko:bare-unit");
+        }
+        return 0;
+    }
+    if (starts_with_word(t, n, p, "원/|만원/|만 원/|명/|개/|건/|회/|마리/|달러/|톤/|가구/|세대/") && !hangul_before(t, p) &&
+        !(p && ko_digit(t[p - 1]))) {
+        q = p + strcspn(t + p, "/");
+        right = plain_unit_at(in, q + 1, &w);
+        if (!right)
+            return 0;
+        (void)snprintf(v, sizeof(v), "%s당 %.*s", right, (int)(q - p), t + p);
+        k = (size_t)fitted_particle(t, n, q + 1 + w, ((uint32_t)((unsigned char)t[q - 3] & 15) << 12) |
+                                    ((uint32_t)((unsigned char)t[q - 2] & 63) << 6) | ((unsigned char)t[q - 1] & 63u), v, sizeof(v));
+        return ko_finish(in, s, k, TTF_SEM_SYMBOL, v, "@word", "ko:bare-unit");
+    }
+    if (!ko_letter(t[p]) || (p && (ko_letter(t[p - 1]) || strchr("/-_.", t[p - 1]))) ||
+        (p >= 2 && (!memcmp(t + p - 2, "\xc2\xb5", 2) || !memcmp(t + p - 2, "\xce\xbc", 2)))) /* µ μ */
+        return 0;
+    while (q < n && ko_letter(t[q]))
+        ++q;
+    if (q - p >= sizeof(key) || q >= n)
+        return 0;
+    (void)snprintf(key, sizeof(key), "%.*s", (int)(q - p), t + p);
+    if (starts_with_word(t, n, q, "당") && !hangul_lead(t, n, q + 3)) {
+        if ((q - p == 1 && t[p] < 'a') || (p && ko_digit(t[p - 1])))
+            return 0;
+        label = plain_unit_at(in, p, &w);
+        return label && w == q - p ? ko_finish(in, s, q, TTF_SEM_SYMBOL, label, "@word", "ko:bare-unit") : 0;
+    }
+    if (t[q] != '/' || q + 1 >= n || !ko_letter(t[q + 1]))
+        return 0;
+    for (k = 0; k < sizeof(names) / sizeof(*names); ++k)
+        if (!strcmp(key, names[k][0]))
+            label = names[k][1];
+    if (!label && !(q - p == 1 && t[p] < 'a')) {
+        const char *suffix = ttf_resource_get(in->engine, "numeric_suffix", "*", key, NULL);
+        if (suffix && !strncmp(suffix, "MEASURE:", 8))
+            label = ttf_resource_get(in->engine, "unit", "ko-KR", suffix + 8, NULL);
+    }
+    if (!label)
+        return 0;
+    /* km/h alone, with no Korean word in the text, is left as it was */
+    for (r = 0; r < n && !hangul_lead(t, n, r); ++r)
+        ;
+    if (r >= n)
+        return 0;
+    for (r = q + 1; r < n && ko_letter(t[r]); ++r)
+        ;
+    for (k = 0; k < sizeof(times) / sizeof(*times); ++k)
+        if (r - q - 1 == strlen(times[k][0]) && !memcmp(t + q + 1, times[k][0], r - q - 1))
+            right = times[k][1];
+    if (right)
+        w = r - q - 1;
+    else if (!(r == q + 2 && t[q + 1] < 'a' && t[q + 1] != 'L' && t[q + 1] != 'K'))
+        right = plain_unit_at(in, q + 1, &w);
+    if (!right || (q + 1 + w < n && (ko_letter(t[q + 1 + w]) || ko_digit(t[q + 1 + w]) || t[q + 1 + w] == '/' || t[q + 1 + w] == '-')))
+        return 0;
+    (void)snprintf(v, sizeof(v), "%s 퍼 %s", label, right);
+    return ko_finish(in, s, q + 1 + w, TTF_SEM_SYMBOL, v, "@word", "ko:bare-unit");
+}
+
 static size_t classify_grammar(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     const char *text = in->text;
     size_t n = in->length, begin = in->tokens[in->index].begin, p, q;
@@ -5764,14 +6155,16 @@ static size_t classify_grammar(const ttf_pack_input_t *in, ttf_semantic_t *s) {
     size_t identifier = below_zero_degrees(in, s);
     if (identifier)
         return identifier;
-    if ((identifier = official_number(in, s)) != 0 || (identifier = count_per_time(in, s)) != 0 || (identifier = field_mark(in, s)) != 0 || (identifier = open_tilde(in, s)) != 0 || (identifier = screen_inch(in, s)) != 0 || (identifier = algebra(in, s)) != 0 || (identifier = english_generation(in, s)) != 0 || (identifier = chem_isotope(in, s)) != 0 || (identifier = chem_formula_rule(in, s)) != 0 || (identifier = trig_function(in, s)) != 0 || (identifier = log_base(in, s)) != 0 || (identifier = currency_code_prefix(in, s)) != 0 || (identifier = scripture_verse(in, s)) != 0 || (identifier = number_mark(in, s)) != 0 || (identifier = day_countdown(in, s)) != 0 || (identifier = times_or_quarter(in, s)) != 0 || (identifier = country_code(in, s)) != 0 || (identifier = promo_plus(in, s)) != 0 || (identifier = rating_minus(in, s)) != 0 || (identifier = file_dot(in, s)) != 0 || (identifier = range_month_day(in, s)) != 0 || (identifier = weekday_range(in, s)) != 0 || (identifier = letter_unit(in, s)) != 0 || (identifier = name_version(in, s)) != 0 || (identifier = geo_coordinate(in, s)) != 0 || (identifier = colon_score(in, s)) != 0 || (identifier = price_per_unit(in, s)) != 0 ||
+    if ((identifier = rating_out_of(in, s)) != 0 || (identifier = official_number(in, s)) != 0 || (identifier = count_per_time(in, s)) != 0 || (identifier = field_mark(in, s)) != 0 || (identifier = open_tilde(in, s)) != 0 || (identifier = screen_inch(in, s)) != 0 || (identifier = algebra(in, s)) != 0 || (identifier = english_generation(in, s)) != 0 || (identifier = chem_isotope(in, s)) != 0 || (identifier = chem_formula_rule(in, s)) != 0 || (identifier = trig_function(in, s)) != 0 || (identifier = log_base(in, s)) != 0 || (identifier = currency_code_prefix(in, s)) != 0 || (identifier = scripture_verse(in, s)) != 0 || (identifier = number_mark(in, s)) != 0 || (identifier = day_countdown(in, s)) != 0 || (identifier = times_or_quarter(in, s)) != 0 || (identifier = country_code(in, s)) != 0 || (identifier = promo_plus(in, s)) != 0 || (identifier = rating_minus(in, s)) != 0 || (identifier = file_dot(in, s)) != 0 || (identifier = range_month_day(in, s)) != 0 || (identifier = weekday_range(in, s)) != 0 || (identifier = letter_unit(in, s)) != 0 || (identifier = name_version(in, s)) != 0 || (identifier = geo_coordinate(in, s)) != 0 || (identifier = colon_score(in, s)) != 0 || (identifier = price_per_unit(in, s)) != 0 ||
         (identifier = currency_pair(in, s)) != 0 || (identifier = short_dotted_date(in, s)) != 0 || (identifier = quarter(in, s)) != 0 ||
         (identifier = owner_forms(in, s)) != 0 || (identifier = owner_forms5(in, s)) != 0 ||
         (identifier = chemical_formula(in, s)) != 0 || (identifier = subscript_index(in, s)) != 0 ||
         (identifier = letters_decimal(in, s)) != 0 || (identifier = court_case(in, s)) != 0 ||
         (identifier = superscript_expression(in, s)) != 0 || (identifier = caret_power(in, s)) != 0 ||
         (identifier = trailing_power(in, s)) != 0 ||
-        (identifier = approximate_unit(in, s)) != 0)
+        (identifier = approximate_unit(in, s)) != 0 || (identifier = bare_unit(in, s)) != 0 ||
+        (identifier = slash_pause(in, s)) != 0 || (identifier = hyphen_pause(in, s)) != 0 ||
+        (identifier = tilde_pause(in, s)) != 0)
         return identifier;
     identifier = ttf_ko_classify_basement(in, s);
     if (identifier)

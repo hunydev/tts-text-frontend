@@ -1779,7 +1779,7 @@ static size_t classify(const ttf_pack_input_t *in, ttf_semantic_t *s) {
             /* seven or more ungrouped digits not ending in 000 are a code (7480201);
                so are five after số (mang số 240715) and four after cổng (8080) */
             int ungrouped = !(de + 1 < n && strchr(".,", t[de]) && digit(t[de + 1])) &&
-                            strncmp(t + de - 3, "000", 3);
+                            !(de - q >= 3 && !memcmp(t + de - 3, "000", 3));
             int long_code = ungrouped && (de - q >= 7 ||
                                           (de - q >= 5 && previous_cue(e, t, p, "id5")) ||
                                           (de - q >= 4 && previous_cue(e, t, p, "id4")));

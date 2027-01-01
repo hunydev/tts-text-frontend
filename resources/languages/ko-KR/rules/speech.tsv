@@ -253,6 +253,23 @@ promo_cue	ko-KR	특가	1
 promo_cue	ko-KR	혜택	1
 promo_cue	ko-KR	프로모션	1
 promo_cue	ko-KR	이라	1
+promo_cue	ko-KR	기획	1
+promo_cue	ko-KR	구성	1
+promo_cue	ko-KR	쿠폰	1
+promo_cue	ko-KR	세일	1
+promo_cue	ko-KR	적용	1
+promo_cue	ko-KR	대상	1
+promo_cue	ko-KR	음료	1
+promo_cue	ko-KR	과자	1
+promo_cue	ko-KR	묶음	1
+promo_cue	ko-KR	패키지	1
+promo_cue	ko-KR	가격	1
+promo_cue	ko-KR	찬스	1
+promo_cue	ko-KR	판매	1
+promo_cue	ko-KR	교환권	1
+promo_cue	ko-KR	기프티콘	1
+promo_cue	ko-KR	증정품	1
+promo_cue	ko-KR	사은	1
 # A mark before a number reads around it (▲1.2% 일 점 이 퍼센트 상승; 2026-10-29).
 number_mark	ko-KR	▲	{N} 상승
 number_mark	ko-KR	▼	{N} 하락
@@ -894,3 +911,9 @@ scripture_book	ko-KR	요한삼서	1
 scripture_book	ko-KR	유다서	1
 scripture_book	ko-KR	요한계시록	1
 scripture_book	ko-KR	계시록	1
+# Slashes, hyphens, ratings and rates of service text (real-text cycle K2).
+classifier_priority	ko-KR	ko:slash-pause	100
+classifier_priority	ko-KR	ko:hyphen-pause	100
+classifier_priority	ko-KR	ko:tilde-pause	100
+classifier_priority	ko-KR	ko:rating-out-of	100
+classifier_priority	ko-KR	ko:bare-unit	100
