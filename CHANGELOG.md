@@ -1,5 +1,12 @@
 # Changelog
 
+## Korean text of real services, cycle K1 (2027-01-01)
+
+- About 870 English words that are frequent in Korean messages, IT text and encyclopedia text read as Korean writes them (`popup` 팝업, `Facebook` 페이스북, `County` 카운티, `HUB` 허브, `BIOS` 바이오스); they fell to the spelling guess. Abbreviations in capitals stay letters (`ICE`, `WHO`, `POD`). Lexicon source `service-ko-v32.jsonl`.
+- 112 more words inside addresses (`beta.example.com` 베타).
+- `번` after a number is a count before more action words (`3번 두드린다` 세 번, `3번 더`, `버튼을 3번 눌러`), while numbered things keep their number (`3번 참가자`, `33번으로 갈아타다`, `상담은 1번 눌러`).
+- Contract real_text_v205.
+
 ## Real Japanese, Chinese, Thai and Arabic text, cycles A1–A3 (2027-01-01)
 
 - Measured on 150 + 150 frozen Wikipedia sentences a language; the most frequent errors fixed first. Dev spans 95.12% → 98.70%, sentences that keep a digit 60 → 21 of 20,000. See `docs/tn-real-text.ko.md`.

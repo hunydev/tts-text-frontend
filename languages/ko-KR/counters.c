@@ -99,7 +99,7 @@ static int role_value(const char *value) {
 
 static int role(const ttf_pack_input_t *in, size_t begin, size_t end, ttf_resource_layer_t *layer, int after) {
     size_t i, p = begin, q;
-    int found = 0, case_particle = 0;
+    int found = 0, case_particle = 0, particled;
     ttf_resource_layer_t right_layer = TTF_LAYER_COMMON;
     char key[96];
     while (p && (in->text[p - 1] == ' ' || in->text[p - 1] == '\t'))
@@ -156,7 +156,8 @@ static int role(const ttf_pack_input_t *in, size_t begin, size_t end, ttf_resour
                 ttf_resource_get(in->engine, "quantity_tail", "ko-KR", key, NULL))
                 p = token->end;
             /* 5번을 틀려: with a case particle, 틀리다 names what went wrong
-               (question 5), not how often; other verbs keep counting (20번을
+               (question 5), not how often, and a particle before 이용, 환승, 갈아타다, 왔 names a route
+               (36번으로 환승, 25번도 왔다); other verbs keep counting (20번을
                읽고). Measured: the wider rule lost 43 benchmark counts (2026-10-08). */
             case_particle = !strcmp(key, "을") || !strcmp(key, "를") || !strcmp(key, "이") ||
                             !strcmp(key, "가") || !strcmp(key, "은") || !strcmp(key, "는") ||
@@ -164,6 +165,7 @@ static int role(const ttf_pack_input_t *in, size_t begin, size_t end, ttf_resour
             break;
         }
     }
+    particled = p != end;
     q = p;
     p = spaces(in, p);
     /* The right cue must be a following word, never an attached unrelated noun. */
@@ -174,11 +176,26 @@ static int role(const ttf_pack_input_t *in, size_t begin, size_t end, ttf_resour
         int current =
             role_value(ttf_resource_get(in->engine, "counter_role_after", "ko-KR", key, NULL));
         if (current >= found && current &&
-            !(case_particle && current == 1 && !strncmp(key, "틀", 3))) {
+            !(case_particle && current == 1 && !strncmp(key, "틀", 3)) &&
+            !(particled && current == 1 &&
+              (!strcmp(key, "이용") || !strcmp(key, "사용") || !strcmp(key, "환승") ||
+               !strcmp(key, "갈아") || !strcmp(key, "왔")))) {
             found = current;
             if (right_layer > *layer)
                 *layer = right_layer;
         }
+    } else if (after && !found && !case_particle) {
+        /* 3번 더 하세요 세 번 더; 버튼을 3번 눌러 주세요 세 번: with its object before the number
+           눌러 tells how often, while 상담은 1번 눌러 주세요 names the key (real-text cycle K1) */
+        size_t b = begin;
+        while (b && (in->text[b - 1] == ' ' || in->text[b - 1] == '\t'))
+            --b;
+        if (in->length - p > 3 && !memcmp(in->text + p, "더", 3) && in->text[p + 3] == ' ')
+            found = 1;
+        else if (in->length - p >= 6 &&
+                 (!memcmp(in->text + p, "눌러", 6) || !memcmp(in->text + p, "눌렀", 6)) && b >= 3 &&
+                 (!memcmp(in->text + b - 3, "을", 3) || !memcmp(in->text + b - 3, "를", 3)))
+            found = 1;
     }
     return found;
 }
