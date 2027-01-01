@@ -193,7 +193,9 @@ static int role(const ttf_pack_input_t *in, size_t begin, size_t end, ttf_resour
         if (in->length - p > 3 && !memcmp(in->text + p, "더", 3) && in->text[p + 3] == ' ')
             found = 1;
         else if (in->length - p >= 6 &&
-                 (!memcmp(in->text + p, "눌러", 6) || !memcmp(in->text + p, "눌렀", 6)) && b >= 3 &&
+                 (!memcmp(in->text + p, "눌러", 6) || !memcmp(in->text + p, "눌렀", 6) ||
+                  !memcmp(in->text + p, "밀어", 6) || !memcmp(in->text + p, "당겨", 6) ||
+                  !memcmp(in->text + p, "돌려", 6) || !memcmp(in->text + p, "접어", 6)) && b >= 3 &&
                  (!memcmp(in->text + b - 3, "을", 3) || !memcmp(in->text + b - 3, "를", 3)))
             found = 1;
     }

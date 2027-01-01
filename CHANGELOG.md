@@ -1,5 +1,21 @@
 # Changelog
 
+## Korean text of real services, cycle K3 (2027-01-01)
+
+- Functions and spaced subtractions: `f(x) = 2x - 1` 에프 엑스는 이 엑스 빼기 일, `180 - 65 - 48` 백팔십 빼기 육십오 빼기 사십팔; the latter read as a code. A rule with classifier_priority 200 or more may now replace a span that the shared grammar kept as an invalid range or phone number.
+- Pi before a unit: `36π㎠` 삼십육 파이 제곱센티미터. Reigns of a dynasty: `25대 472년` 이십오 대.
+- A month and day closed with a dot before a time or weekday: `07.18. 14:30`, `07.18.(금)`.
+- Masked names and stars are heard in speech: `○○은행` 땡땡은행, `홍**님`, `★★★★☆` 별 다섯 개 중 네 개. List marks (`○ 접수 기간`) and heading stars stay silent.
+- One Chinese character that stands for a word in a headline: `美 증시` 미국 증시, `韓·中·日`, `前 장관`. Glosses in brackets stay silent.
+- Official dates and written numbers: `2027. 1. 4.(월) ~ 1. 15.(금)`, `12/25층` 이십오 층 중 십이 층 (was a date), `3/6회차`, `1/2 + 1/3 = 5/6` as fractions, `3×10⁸m/s` 십의 팔제곱 미터 퍼 세컨드, `1/1.3인치`, `2EA` 두 개, `ID: 812 3456 7890` digit by digit, `3.x` 삼 점 엑스, `60 req/min`.
+- More words inside program names (`max_tokens` 맥스 언더스코어 토큰스).
+- Particles joined to marks: `π는` 파이는, `Ⅲ의` 삼의, `#1024를` 천이십사 번을, `5!은` 오 팩토리얼은; `25kg/m²` 킬로그램 퍼 제곱미터, `480명/km²` 제곱킬로미터당 사백팔십 명, `110-***-123456`, `4.7/5.0`; `↔` and `☞` are silent like `→`.
+- `국번 없이 110` digit by digit, `A:B=2:3` 에이 대 비는 이 대 삼, `기온 -8~-2도` 영하 팔 도에서 영하 이 도.
+- `2/15 자동이체` and `9.30.까지` as dates, `v3.1.0-beta.4`, `-p 9090:90` digit by digit (it was left as digits), `가로 50cm x 세로 90cm` 곱하기.
+- 155 more English words, brands and place names as written in Korea (`REST` 레스트, `vCPU` 브이씨피유, `Dubai` 두바이, `Gmarket` 지마켓); contract `ko-song-titles-v130-caps-acronym-stays` now expects `NCSOFT` 엔씨소프트.
+- `배를 5번 밀어` counts.
+- Contract real_text_v207.
+
 ## Korean text of real services, cycle K2 (2027-01-01)
 
 - A slash, hyphen or wave mark that only separates Korean words is a pause (`1박/2인`, `윈도우 10/윈도우 11`, `40홈런-40도루`, `우라늄-235`, `《제목》- 부제`, `(1970년 ~ , 부산)`, `「출발~」`); they were 슬래시, 하이픈, 마이너스 or 물결. `TCP/IP`, paths, fractions, `기온 -5도` and `수익률 -3%` are unchanged. The same unit or a year after both numbers is a range (`3위-5위`).
